@@ -148,9 +148,10 @@ Sem o consentimento, a casa funciona e o mordomo fica desligado para aquela pess
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-064. O "entregar a casa" (DEC-012) **apaga
 tudo** da Central, **inclusive as cenas de entrega**. O **projeto da casa** guardado pela AVX (DEC-017) **continua na
-AVX**, para reinstalar se precisar. O que acontece com as conversas guardadas na Evolution é a Q-070.
+AVX**, para reinstalar se precisar. ~~O que acontece com as conversas guardadas na Evolution é a Q-070.~~ (Decidido
+na DEC-043: o "entregar a casa" apaga as conversas daquela casa.)
 
-## DEC-037 — A Central guarda o histórico para sempre
+## DEC-037 — A Central guarda o histórico para sempre (substituída em parte pela DEC-047)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-062. Decisão do Jean. A Central guarda o
 histórico (estados, presença, o que o mordomo fez, o consumo de energia, os pedidos, as respostas e as tentativas)
@@ -166,9 +167,10 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-061. Dec
 conversas do mordomo pelo WhatsApp.
 
 **Risco registrado:** as conversas ficam ~~na **VPS compartilhada com o RXSync**~~ na **Evolution própria da AVX**
-(substituída pela DEC-053, ADR 0011), fora da casa. O prazo de guarda é a
+(substituída pela DEC-053, ADR 0011), fora da casa. ~~O prazo de guarda é a
 Q-070, e se os áudios entram nessas conversas (a DEC-012 diz que a voz não é guardada de ninguém) é a Q-071. Mexer na
-Evolution é recurso compartilhado: pare e pergunte.
+Evolution é recurso compartilhado: pare e pergunte.~~ (Decidido na DEC-043: para sempre, só o texto, apagadas no
+"entregar a casa". Pela DEC-053, a Evolution é da AVX; o Dokploy em que ela roda continua sendo de todos.)
 
 ## DEC-035 — À OpenAI vai o contexto completo; as câmeras, por foto na hora
 
@@ -329,6 +331,9 @@ WhatsApp) vira texto **sempre na OpenAI**: vai só o áudio do pedido, sem nome.
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-042. O mordomo cria a cena a partir da rotina
 e avisa (DEC-008); ela fica pronta para usar, e **só roda sozinha depois do sim do titular**.
 
+Nota de 01/12/2026: vale **só para a cena criada pelo mordomo**. As automações da instalação rodam desde a entrega
+(DEC-046), e a regra dos sensores de segurança também (DEC-051); nenhuma das duas espera o sim do titular.
+
 ## DEC-018 — O mordomo pelo WhatsApp usa a Evolution
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-041.
@@ -437,7 +442,8 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-015, Q-
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-010, Q-012, Q-013 e Q-014.
 
 - **Autonomia (Q-010):** o mordomo **avisa**, **sugere** e **age** só nas regras que o titular ligou. Porta, fechadura
-  e alarme **sempre** pedem confirmação. (**Substituída em parte pela DEC-046**: as automações montadas na instalação
+  e alarme **sempre** pedem confirmação (exceção da DEC-051: a sirene dispara sozinha com os sensores de segurança;
+  armar e desarmar o alarme continuam com confirmação). (**Substituída em parte pela DEC-046**: as automações montadas na instalação
   rodam desde a entrega sem o titular ligar; ele desliga as que não quiser.)
 - **Nome (Q-012):** o mordomo é **"a casa"**, sem nome. Os moradores podem dar um nome e trocar quando quiserem.
 - **Rotina (Q-013):** o mordomo **cria cenas sozinho** a partir da rotina, avisa e permite desfazer. A cena criada

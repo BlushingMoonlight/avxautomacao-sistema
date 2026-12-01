@@ -101,7 +101,8 @@ Quem liga é **só o titular** (DEC-008, DEC-027); as da instalação já vêm l
   consentimento (DEC-039).
 - As automações montadas na instalação (como as do site) **rodam sozinhas desde a entrega** (DEC-046). A cena criada
   pelo mordomo continua precisando do sim do titular (DEC-019).
-- Porta, fechadura e alarme **nunca** mudam sozinhos por regra sem confirmação de uma pessoa (DEC-008).
+- Porta, fechadura e alarme **nunca** mudam sozinhos por regra sem confirmação de uma pessoa (DEC-008). A exceção é a
+  dos sensores de segurança: a sirene dispara sozinha (DEC-051); armar e desarmar o alarme continuam com confirmação.
 
 ## 5. O gêmeo
 

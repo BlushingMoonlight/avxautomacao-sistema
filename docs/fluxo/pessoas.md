@@ -130,7 +130,7 @@ entregue).
 | O "entregar a casa" (DEC-029, DEC-038) | pede | não | não | não | o administrador faz |
 | Assinar e pagar a mensalidade (DEC-032) | sim | não | não | não | não |
 | Usar o acesso de fora de casa (DEC-032, DEC-042) | sim | sim | não | não | não |
-| Ver os sinais técnicos da Central (DEC-029, DEC-034) | um resumo simples | não | não | só da Central que instala, até a entrega | suporte e administrador; venda não |
+| Ver os sinais técnicos da Central (DEC-029, DEC-034) | um resumo simples | não | não | só da Central que instala, até a entrega (e na visita reaberta, DEC-049) | suporte e administrador; venda não |
 | Escolher quais avisos recebe e por onde; o aviso dos sensores de segurança aos adultos não se desliga (DEC-040, DEC-051) | sim | sim | sim, só pela notificação do App AVX (DEC-026) | — | — |
 
 Notas:

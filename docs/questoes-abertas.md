@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-086**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-090**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -18,7 +18,7 @@ Entre parênteses, o documento de onde a questão veio.
 ## Em aberto
 
 As Q-001 a Q-080 estão respondidas (DEC-005 a DEC-052). As de agora são do plano do projeto próprio (ADR 0011,
-DEC-053).
+DEC-053) e o que as respostas de 01/12/2026 abriram.
 
 ### O projeto próprio e o formulário ([planos/projeto-proprio.md](planos/projeto-proprio.md))
 
@@ -26,9 +26,10 @@ DEC-053).
   Dokploy (como o do RXSync)?
   *Sugestão:* um subdomínio próprio, `n8n.avxautomacao.com.br`, com HTTPS pelo Traefik do Dokploy; o endereço do
   formulário fica `https://n8n.avxautomacao.com.br/webhook/formulario-avx`.
-- **Q-082** (planos/projeto-proprio) Por onde chega o aviso do formulário à equipe da AVX?
-  *Sugestão:* o **mesmo Bot AVX do Telegram** e o mesmo chat de hoje, com o token numa credencial do n8n da AVX (o bot
-  é da AVX); assim, a Política só troca quem recebe o formulário.
+- **Q-082** (planos/projeto-proprio) Por onde chega o aviso do formulário à equipe da AVX, no n8n da AVX? Hoje ele vai
+  à Central RXSync (com os dados, 90 dias), e não ao Telegram (o 02 do RXSync tirou o Telegram no `sql/083`).
+  *Sugestão:* um **e-mail para `sac@avxautomacao.com.br`**, sem guardar o contato em tabela (é o que a Política promete,
+  e o e-mail já é o canal público); o Bot AVX do Telegram é a outra opção, com o token numa credencial do n8n da AVX.
 - **Q-083** (planos/projeto-proprio) O repositório segue o pipeline do ADR 0003 (a Cópia diária do n8n e o Publicar no
   Merge, pelas Actions) desde o primeiro workflow?
   *Sugestão:* **sim**, como o RXSync e o Toada: o workflow do formulário entra por PR e é publicado pela Action, e a
@@ -36,12 +37,33 @@ DEC-053).
 - **Q-084** (planos/projeto-proprio) As faixas de número dos workflows da AVX (`NN - Área - Nome`)?
   *Sugestão:* 00 Sistema, 10 Site e venda, 20 Mordomo, 30 Casa e frota, 40 Avisos, 50 Assinatura; o formulário é o
   `10 - Site - Formulário de contato`.
-- **Q-085** (planos/projeto-proprio) O mapa do RXSync diz que, desde o `sql/083`, o contato da AVX também vai à
-  Central RXSync › Avisos, com os dados, por 90 dias; a Política da AVX diz que nenhuma tabela guarda o contato. Qual
-  vale, e o que fazer com os avisos da AVX que estiverem na Central RXSync?
-  *Sugestão:* conferir no banco do RXSync (sessão do RXSync, só leitura) se há avisos com o assunto AVX; se houver,
-  apagá-los no PR 3 do plano, com o ok do Jean (apaga dado em produção), e a Política nova da AVX (PR 2) não promete
-  mais do que acontece.
+- **Q-085** (planos/projeto-proprio) Desde o `sql/083` do RXSync, o contato da AVX fica na Central RXSync › Avisos, com
+  os dados, por 90 dias, e não vai ao Telegram (conferido no `rxsync-sistema` em 01/12/2026). A Política publicada da
+  AVX diz o contrário (Telegram, nenhuma tabela, sem misturar com os dados da RXSync). Corrigir a Política já, antes do
+  plano? E o que fazer com os contatos da AVX guardados na Central RXSync?
+  *Sugestão:* **já**, um PR no `avxautomacao` com a Política dizendo o que acontece hoje (a Central RXSync, 90 dias),
+  sem esperar o plano; depois, no PR 3, apagar os avisos de assunto AVX da Central RXSync, com o ok do Jean (apaga dado
+  em produção), e a Política do PR 2 diz o caminho novo.
+
+### O que as respostas de 01/12/2026 abriram
+
+- **Q-086** (decisoes, DEC-045) A localização do celular (DEC-045) entra no consentimento do mordomo (DEC-039) ou é um
+  **terceiro consentimento**? A DEC-039 só tem dois: o mordomo na nuvem e o WhatsApp.
+  *Sugestão:* um **consentimento próprio**, pedido na primeira regra de chegar e sair; sem ele, as outras regras
+  funcionam.
+- **Q-087** (fluxo/dados, DEC-045) A regra de chegar e sair depende da mensalidade? O celular precisa falar com a Central
+  de fora de casa, e o acesso de fora é da mensalidade (DEC-032).
+  *Sugestão:* **não**: a localização usa um caminho só dela, que manda só "chegou" ou "saiu" à Central; o caminho é
+  desenhado no `arquitetura.md`.
+- **Q-088** (juridico, DEC-033, DEC-043) Quando um morador é tirado da casa, ou retira o consentimento do WhatsApp, as
+  conversas e as fotos dele na Evolution ficam para sempre (a DEC-043 só as apaga no "entregar a casa")? A LGPD dá a ele
+  o direito de pedir que apague.
+  *Sugestão:* **apagar** as conversas e as fotos daquela pessoa na Evolution quando ela sai da casa ou retira o
+  consentimento do WhatsApp; o que está no WhatsApp do próprio celular fica com ela.
+- **Q-089** (fluxo/casa, DEC-051) O titular pode desligar a **regra** dos sensores de segurança (a sirene), ou só o
+  **aviso** é que não se desliga?
+  *Sugestão:* a sirene e o aviso **não se desligam** (é segurança); o titular só escolhe por onde recebe, além do
+  obrigatório.
 
 ## Respondidas
 

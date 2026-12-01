@@ -17,7 +17,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | A AVX é controladora do que ela trata (o suporte, a frota, o mordomo na nuvem, o cadastro); o que fica só na Central é do morador | DEC-012 |
 | O encarregado de dados é o Jean; o canal é `privacidade@avxautomacao.com.br` | DEC-012 |
 | Os dados sensíveis: voz, imagem e biometria; a biometria fica na fechadura e o produto só recebe "abriu" ou "não abriu" | DEC-012, DEC-014 |
-| O produto percebe presença, não identifica pessoas; o texto pronto de aviso para hóspedes e funcionários | DEC-012 |
+| O produto percebe presença, não identifica pessoas; o texto pronto de aviso para hóspedes e funcionários, que também diz que a foto de uma câmera pedida pelo WhatsApp pode mostrá-los e fica guardada (**risco**: imagem de terceiros) | DEC-012, DEC-052 |
 | Os consentimentos, um por finalidade, no primeiro uso: o mordomo na nuvem (OpenAI, com a voz, o contexto completo e as fotos das câmeras) e o WhatsApp; sem eles, o mordomo fica desligado para aquela pessoa | DEC-039 |
 
 ### O que sai da casa e para onde (a lista fechada do `fluxo/dados.md`, seção 9)
@@ -27,9 +27,10 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | **Risco:** o pedido vai à OpenAI com o **contexto completo, inclusive nomes e histórico** | DEC-035 |
 | A voz vira texto na OpenAI (só o áudio do pedido, sem nome), e por quanto tempo a OpenAI guarda o áudio | DEC-020 |
 | **Risco:** a foto da câmera vai à OpenAI na hora em que o morador pergunta; pelo App AVX, não é guardada; **pelo WhatsApp, a imagem fica guardada na Evolution, para sempre** | DEC-035, DEC-052 |
-| **Risco:** a **localização do celular** (chegar e sair) é usada nas regras | DEC-045 |
+| **Risco:** a **localização do celular** (chegar e sair) é usada nas regras e, pelo contexto completo, pode ir à OpenAI; qual consentimento a cobre é a Q-086 | DEC-035, DEC-045 |
 | **Risco:** as conversas do mordomo pelo WhatsApp ficam na **Evolution da AVX, para sempre** (só o texto; o áudio é apagado depois de virar texto); o "entregar a casa" apaga as daquela casa | DEC-043, DEC-053 |
-| O WhatsApp (Meta) recebe as mensagens; a Evolution não é oficial | DEC-018 |
+| O WhatsApp (Meta) recebe as mensagens; a Evolution não é oficial. As conversas e as fotos também ficam no WhatsApp e no celular de quem conversou, fora do alcance do "entregar a casa" | DEC-018, DEC-043, DEC-052 |
+| **Risco:** quando um morador sai da casa ou retira o consentimento do WhatsApp, o que acontece com as conversas e as fotos dele na Evolution é a Q-088 (a LGPD dá a ele o direito de pedir que apague) | DEC-033, DEC-039, DEC-043 |
 | Os avisos pela notificação do App AVX (serviço da Apple ou do Google) e pelo WhatsApp | DEC-040 |
 | O acesso de fora passa o mesmo que o App AVX dentro de casa, só na hora do uso, sem guardar nada fora | DEC-042 |
 | Os sinais técnicos da Central vão ao painel da AVX pelo túnel da frota (Headscale, no Dokploy da AVX) | DEC-010, DEC-023 |
@@ -63,6 +64,11 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | A mensalidade (o mordomo na nuvem e o acesso de fora), paga pelo titular | DEC-011, DEC-032 |
 
 ## 3. Antes, só do site
+
+**Urgente:** a Política publicada (versão 2026-10-v1) não bate com o que acontece hoje: desde o `sql/083` do RXSync,
+o contato do formulário fica na Central RXSync, com os dados, por 90 dias, e não vai ao Telegram (Q-085, e a seção 1
+do [plano](../planos/projeto-proprio.md)).
+
 
 A troca do formulário para o n8n da AVX (DEC-053, [plano](../planos/projeto-proprio.md)) muda a Política do site
 antes do produto: sai a RXSync como quem recebe o formulário. Esse texto vai no PR 2 do plano, no `avxautomacao`.

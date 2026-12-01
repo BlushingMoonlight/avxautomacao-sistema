@@ -75,8 +75,9 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
 ## O mordomo (DEC-008, DEC-019, DEC-044 a DEC-046, DEC-052)
 
 - É **"a casa"**, sem nome; os moradores podem dar um nome e trocar quando quiserem.
-- **Avisa** o que aconteceu, **sugere** e **age** só nas regras que o titular ligou.
-- **Porta, fechadura e alarme sempre pedem confirmação.**
+- **Avisa** o que aconteceu, **sugere** e **age** nas regras que o titular ligou e nas automações da instalação, que
+  rodam desde a entrega até o titular desligá-las (DEC-046).
+- **Porta, fechadura e alarme sempre pedem confirmação** (a sirene dos sensores de segurança dispara sozinha, DEC-051).
 - **Cria cenas sozinho** a partir da rotina, avisa e permite desfazer; a cena criada só roda sozinha depois do sim do
   titular (DEC-019).
 - **Quando erra ou cai,** a casa segue normal; ele oferece as cenas mais próximas; toda ação dele se desfaz em 1 toque.
@@ -84,7 +85,7 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
 - **Contexto completo:** junto com o pedido vão à OpenAI os nomes e o histórico, para respostas mais pessoais
   (DEC-035; risco registrado: mais dado pessoal fora da casa).
 - **As câmeras:** sem vídeo ao vivo; quando o morador pergunta sobre uma câmera, o mordomo tira uma foto na hora, a
-  OpenAI analisa e a foto não é guardada (DEC-035).
+  OpenAI analisa; pelo App AVX, a foto não é guardada (DEC-035); pelo WhatsApp, fica na conversa (DEC-052).
 - **Consentimento:** cada pessoa autoriza, no primeiro uso, o mordomo na nuvem e o WhatsApp; sem isso, a casa funciona
   e o mordomo fica desligado para ela (DEC-039).
 - **Os avisos** chegam pela notificação do App AVX e pelo WhatsApp; cada um escolhe quais e por onde (DEC-040), menos
@@ -108,7 +109,7 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   do uso, DEC-042) e o projeto da casa.
 - **A casa funciona inteira sem internet:** param só o mordomo e o acesso de fora (o do morador e o da AVX) (DEC-015).
 - **O projeto próprio da AVX** (ADR 0011, DEC-053): o n8n e a Evolution da AVX ficam num projeto só dela no Dokploy;
-  nada usa o RXSync. A VPS e o Dokploy continuam sendo de todos.
+  nada usa o RXSync, menos o formulário do site, até a troca do plano. A VPS e o Dokploy continuam sendo de todos.
 - **Sem cópia do banco fora da casa.** Se o SSD morrer, a AVX reinstala a casa como foi entregue, a partir do projeto
   que ela guarda; o que a família criou depois e o histórico se perdem, e os Termos dizem isso (DEC-017).
 
