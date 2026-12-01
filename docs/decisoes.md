@@ -15,7 +15,7 @@ toques** (ou frases, na voz); o resto, a **até 3**. Aplicada em `fluxo/LEIA-ME.
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-029, Q-030, Q-031, Q-032, Q-033 e Q-035.
 
-- **Controlador (Q-029):** a AVX é controladora do que ela trata (cadastro, suporte, frota, o mordomo na nuvem); o que
+- **Controlador (Q-029):** a AVX é controladora do que ela trata (por exemplo, o suporte, a frota e o mordomo na nuvem); o que
   fica só na Central é do morador.
 - **Dados sensíveis (Q-030):** voz e imagem. Decisão do Jean. Ponto de atenção: a biometria das fechaduras (digital ou
   rosto) é dado sensível pela LGPD mesmo assim (Q-037).

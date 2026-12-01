@@ -66,13 +66,13 @@ A meta de toques é a do Boora: o que é de todo dia a 1 ou 2 toques (ou frases)
 - **Cria cenas sozinho** a partir da rotina, avisa e permite desfazer (se a cena criada também roda sozinha é a
   Q-042).
 - **Quando erra ou cai,** a casa segue normal; ele oferece as cenas mais próximas; toda ação dele se desfaz em 1 toque.
-- **A IA é da OpenAI**, por API, na nuvem (DEC-009). Sem internet, o mordomo para e o resto da casa continua.
+- **A IA é da OpenAI**, por API, na nuvem (DEC-009). Sem internet, o mordomo para e o resto da casa continua (DEC-008, DEC-009).
 
 ## Casa e nuvem (DEC-009)
 
 - **Na casa:** os aparelhos, as cenas, as automações, o gêmeo e **um Postgres só** (o histórico do Home Assistant e,
   em esquema próprio, o mordomo e o gêmeo).
-- **O que sai:** tudo o que for preciso para o produto funcionar: o pedido ao mordomo (OpenAI), os sinais técnicos
+- **O que sai:** tudo o que for preciso para o produto funcionar; até agora: o pedido ao mordomo (OpenAI), os sinais técnicos
   para o painel da frota, o acesso de fora de casa e o WhatsApp. A lista fechada, a promessa "a casa funciona com ou
   sem internet" e a Política são a Q-038.
 - **Sem cópia do banco fora da casa.** Se o SSD morrer, o que se recupera é a Q-040.
@@ -98,7 +98,7 @@ A meta de toques é a do Boora: o que é de todo dia a 1 ou 2 toques (ou frases)
 
 ## Dados e LGPD (DEC-012)
 
-- A AVX é **controladora** do que ela trata (cadastro, suporte, frota, mordomo na nuvem); o que fica só na Central é
+- A AVX é **controladora** do que ela trata (por exemplo, o suporte, a frota e o mordomo na nuvem); o que fica só na Central é
   do morador. O encarregado de dados é o Jean.
 - **Dados sensíveis:** voz e imagem; a biometria das fechaduras é a Q-037.
 - **A voz não é guardada de ninguém** (onde ela vira texto é a Q-043).
@@ -108,7 +108,7 @@ A meta de toques é a do Boora: o que é de todo dia a 1 ou 2 toques (ou frases)
 
 ## O que o produto nunca faz
 
-- **nunca** deixa a casa parada sem internet: interruptores, keypads, cenas e automações seguem (DEC-007, DEC-008);
+- **nunca** deixa a casa parada sem internet (DEC-004, o local-first; a lista do que para sem internet é a Q-038);
 - **nunca** abre porta, fechadura ou alarme sem confirmação (DEC-008);
 - **nunca** guarda a voz de ninguém (DEC-012);
 - **nunca** identifica quem está no ambiente, só percebe presença (DEC-012);

@@ -16,7 +16,7 @@ Para o orquestrador (a sessão do `saas-standards`), que escreve o ADR. Escrito 
 ## O que o acesso precisa garantir
 
 1. **Só saída:** a Central disca para fora; nada entra pelo roteador do cliente.
-2. **Uma chave por Central**, desfeita sozinha (no "entregar a casa", DEC-012, ou com a Central roubada).
+2. **Uma chave por Central**, que pode ser desfeita uma a uma (no "entregar a casa", DEC-012, ou com a Central roubada).
 3. **Isolamento:** a AVX alcança as Centrais; uma Central nunca alcança outra.
 4. **Registro:** quem entrou, em qual Central, quando; visível ao titular (Q-039).
 5. **A casa não depende do túnel:** sem ele, tudo funciona; só o suporte e o painel param.
@@ -26,8 +26,8 @@ Para o orquestrador (a sessão do `saas-standards`), que escreve o ADR. Escrito 
 
 | Opção | Como funciona | A favor | Contra |
 | --- | --- | --- | --- |
-| A. Tailscale | Rede privada gerenciada (WireGuard por baixo); a Central entra com uma chave própria; regras por etiqueta | Sem servidor próprio; regras de isolamento prontas; desfazer uma Central é um toque; app no iPad | Serviço de terceiro (vê os metadados da rede, não o conteúdo); custo por aparelho conforme o plano (conferir na hora) |
-| B. Headscale | O mesmo cliente da opção A, com o servidor de coordenação hospedado pela AVX | Sem terceiro na coordenação; migração da A sem trocar nada nas Centrais | Precisa de servidor (na VPS compartilhada é recurso compartilhado); manutenção é da AVX |
+| A. Tailscale | Rede privada gerenciada (WireGuard por baixo); a Central entra com uma chave própria; regras por etiqueta | Sem servidor próprio; regras de isolamento prontas; desfazer uma Central é um toque; app no iPad | Serviço de terceiro (vê os metadados da rede, não o conteúdo); custo conforme o plano e o número de aparelhos (conferir na hora) |
+| B. Headscale | O mesmo cliente da opção A, com o servidor de coordenação hospedado pela AVX | Sem terceiro na coordenação; o mesmo cliente nas Centrais (migrar da A pede apontar cada uma para o servidor novo e autorizá-la de novo) | Precisa de servidor (na VPS compartilhada é recurso compartilhado); manutenção é da AVX |
 | C. WireGuard com um servidor da AVX | Cada Central disca para um servidor central | Sem terceiro; simples | Porta aberta no servidor da AVX; chaves e registro feitos à mão |
 | D. Cloudflare Tunnel | A Central abre um túnel para a Cloudflare, com login na frente | Sem servidor; bom para páginas web | A Cloudflare abre o tráfego das páginas no meio do caminho; pior para dado da casa |
 | E. SSH reverso | A Central mantém uma conexão SSH com um servidor | Muito simples | Frágil, sem gestão nem regras; não escala |
@@ -35,7 +35,7 @@ Para o orquestrador (a sessão do `saas-standards`), que escreve o ADR. Escrito 
 ## Proposta
 
 **Opção A (Tailscale) para começar**, com a B (Headscale) como saída planejada se o custo ou a dependência pesarem: as
-Centrais não mudam, só o servidor de coordenação.
+Centrais mantêm o mesmo cliente; cada uma é apontada para o servidor novo e autorizada de novo.
 
 - Cada Central entra com a etiqueta `central` e uma chave só dela; a regra de isolamento deixa só os aparelhos da AVX
   falarem com as Centrais.

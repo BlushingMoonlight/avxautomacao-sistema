@@ -45,7 +45,7 @@ Não mudam as respostas: dizem o que cada uma pede para ficar de pé.
   é histórico de vida; com ele, reinstala uma Central nova e devolve a casa como foi entregue. O que a família criou
   depois e o histórico se perdem, e os Termos dizem isso.
 - **Q-041** (decisoes, DEC-007) **O mordomo pelo WhatsApp.** Pelo Evolution (não oficial: o número pode ser bloqueado
-  pelo WhatsApp, e a VPS é compartilhada com o RXSync) ou pela API oficial (paga por conversa, com modelos aprovados)?
+  pelo WhatsApp, e a VPS é compartilhada com o RXSync) ou pela API oficial (paga por mensagem de modelo, com modelos aprovados; conferir o preço na hora)?
   E que dados da casa passam por ele, já que o WhatsApp guarda as mensagens fora da casa e fora do controle da AVX?
   *Sugestão:* **API oficial**, com um número da AVX; pelo WhatsApp, o mordomo comanda cenas e responde o estado da
   casa, mas **não** abre porta, fechadura nem alarme e não manda imagem de câmera; áudio do WhatsApp só se a Q-043
