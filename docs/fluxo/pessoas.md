@@ -22,19 +22,21 @@ flowchart LR
     CRI[Morador com limites<br/>criança]
   end
   subgraph AVX
-    EQ[Equipe da AVX<br/>venda, administrador, suporte]
+    EQ[Equipe da AVX<br/>venda, suporte, administrador]
     INS[Instalador parceiro]
   end
   MC & INC & ARQ -- simulador, proposta, venda --> EQ
   EQ -- casa vendida --> INS
   INS -- casa entregue --> TIT
-  TIT -. Q-050 .-> MOR
-  TIT -. Q-050 .-> CRI
+  TIT -- convida --> MOR
+  TIT -- convida --> CRI
+  MOR -- convida --> MOR
+  MOR -- convida --> CRI
   EQ -. sinais técnicos e suporte, pelo túnel .-> Casa
   HOS[Hóspedes e funcionários] -. só presença percebida .-> Casa
 ```
 
-As linhas tracejadas entre o titular e os moradores dependem da Q-050 (quem convida e como).
+O titular e o morador convidam moradores (DEC-024); quem pode tirar um morador é a Q-058.
 
 ## 1. Quem compra (DEC-005, DEC-011, DEC-022)
 
@@ -44,65 +46,88 @@ venda, que o fluxograma desenha em `venda.md`. Cada um vira um registro no **cad
 | Quem | O que faz no produto | Até quando |
 | --- | --- | --- |
 | **Morador comprador** | Monta o projeto no simulador, recebe a proposta, compra. Na entrega da casa, vira o titular dela | Até o "entregar a casa" (DEC-012) |
-| **Incorporadora** | Monta o projeto de várias unidades, recebe a proposta, compra. Não mora em nenhuma | Q-047, Q-048 |
-| **Arquiteto** | Monta o projeto para um cliente dele e recebe a proposta | Q-047, Q-048 |
+| **Incorporadora** | Monta o projeto de várias unidades, recebe a proposta, compra. Não mora em nenhuma. Informa à AVX quem é o morador final de cada unidade antes da entrega | Até a venda: depois dela, não vê nada, nem o andamento da instalação (DEC-025) |
+| **Arquiteto** | Monta o projeto para um cliente dele e recebe a proposta. Quem compra é o cliente; o arquiteto fica no cadastro como quem indicou e informa quem é o morador final antes da entrega | Até a venda: depois dela, não vê nada (DEC-025) |
 
-Comprar não dá uso da casa: o uso da casa é só do titular e dos moradores.
+Comprar não dá uso da casa: o uso da casa é só do titular e dos moradores. O titular é sempre o **morador final**
+(DEC-025).
 
-## 2. Quem usa a casa (DEC-005, DEC-008, DEC-012, DEC-019)
+## 2. Quem usa a casa (DEC-005, DEC-008, DEC-019, DEC-024, DEC-026, DEC-027)
 
 Dentro da casa há só **dois papéis**: **titular** e **morador**. Não há convidado nem funcionário no produto.
 
 - **Titular:** responde pela casa no produto. É quem **liga as regras** em que o mordomo age sozinho (DEC-008) e quem
-  dá o **sim** para uma cena criada pelo mordomo rodar sozinha (DEC-019). Quantos titulares uma casa pode ter é a
-  Q-046; quem convida e tira moradores é a Q-050.
-- **Morador:** usa a casa no dia a dia. O que ele pode é a tabela da seção 5.
-- **Morador com limites (criança):** é um morador, com limites (DEC-012). Quais limites e quem os define é a Q-049.
+  dá o **sim** para uma cena criada pelo mordomo rodar sozinha (DEC-019, DEC-027). Uma casa tem **um ou mais
+  titulares, sempre pelo menos um**, e um titular pode passar a titularidade a um morador (DEC-024). Assina e paga a
+  mensalidade (DEC-032) e pede o "entregar a casa" (DEC-029).
+- **Morador:** usa a casa no dia a dia, convida moradores (DEC-024), cria e muda cenas (DEC-027) e, se adulto, mexe em
+  porta, fechadura e alarme com confirmação (DEC-027) e usa o acesso de fora (DEC-032).
+- **Morador com limites (criança):** é um morador, com limites (DEC-026). O titular libera os ambientes; ele comanda
+  as cenas e os aparelhos desses ambientes e fala com o mordomo no App AVX. **Sem** WhatsApp, acesso de fora, porta,
+  fechadura, alarme nem criar cenas.
+
+Todos entram pelo **celular, com um código**; o titular entra na entrega da casa (DEC-024).
 
 Os moradores podem dar um nome ao mordomo e trocar quando quiserem (DEC-008).
 
 ## 3. Quem trabalha na casa e na AVX
 
-- **Instalador** (DEC-011): parceiro credenciado pela AVX. Acessa **só a casa em instalação** dele. O acesso abre
-  quando a casa vendida é passada a ele e fecha na entrega ao titular. O que ele vê e faz, e onde é credenciado, é a
-  Q-053.
-- **Equipe da AVX:** quem cuida da venda (a proposta e o cadastro de clientes, DEC-022) e da frota. A frota chega à
-  Central pelo túnel do ADR 0010 (DEC-023): o painel recebe **só sinais técnicos**, as atualizações saem em ondas e
-  entrar numa Central para suporte fica registrado. O cliente não pode cortar esse acesso (DEC-010, DEC-016). Quais
-  papéis a equipe tem (suporte, administrador), o que cada um pode e quem vê o registro de quem entrou é a Q-052.
+- **Instalador** (DEC-011, DEC-030): parceiro **credenciado pelo administrador** da AVX. **Vê e comanda só a casa que
+  está instalando**, monta as **cenas de entrega** e **testa porta, fechadura e alarme**. O acesso abre quando a casa
+  vendida é passada a ele e fecha na entrega ao titular: depois dela, não vê nada.
+- **Equipe da AVX** (DEC-029), em três papéis. A frota chega à Central pelo túnel do ADR 0010 (DEC-023); o cliente
+  não pode cortar esse acesso (DEC-010, DEC-016).
+  - **Venda:** as propostas e o cadastro de clientes (DEC-022); nada das casas.
+  - **Suporte:** os sinais técnicos e entrar na Central para consertar, **com registro**, sem comandar a casa nem falar
+    com o mordomo. O titular vê o registro de quem entrou.
+  - **Administrador** (o Jean): credencia instaladores, dá e tira acesso à frota e faz o "entregar a casa", a pedido
+    do titular.
 
 ## 4. Quem não é pessoa do produto
 
 - **Hóspedes e funcionários da casa:** não têm conta nem papel (DEC-005). O produto só **percebe presença** num
   ambiente, sem identificar ninguém (DEC-012). O titular recebe um **texto pronto de aviso** para eles.
-- **Quem manda mensagem de um número desconhecido** ao WhatsApp do mordomo: não é morador. O que ele recebe é a Q-051.
+- **Quem manda mensagem de um número desconhecido** ao WhatsApp do mordomo: não é morador. Recebe uma resposta
+  neutra, sem nada da casa, e o titular é avisado da tentativa (DEC-028).
 - **O comprador que não mora na casa** (incorporadora, arquiteto): continua no cadastro de clientes, sem uso da casa.
 
 ## 5. O que cada um pode
 
-`sim` e `não` estão decididos (a DEC está na linha); `Q-NNN` está em aberto, com a sugestão na questão.
+`sim` e `não` estão decididos (a DEC está na linha ou na nota); `Q-058` e `Q-059` estão em aberto, com a sugestão na
+questão.
 
 | Ação | Titular | Morador | Morador com limites | Instalador | Equipe da AVX |
 | --- | --- | --- | --- | --- | --- |
-| Comandar cenas e aparelhos (DEC-007) | sim | sim | Q-049 | Q-053 | Q-052 |
-| Ver o gêmeo e o estado da casa (DEC-007) | sim | sim | Q-049 | Q-053 | Q-052 |
-| Falar com o mordomo pelo App AVX, por texto e voz (DEC-007) | sim | sim | Q-049 | Q-053 | Q-052 |
-| Falar com o mordomo pelo WhatsApp (DEC-007) | sim | sim | Q-049 | Q-053 | Q-052 |
-| Porta, fechadura e alarme, sempre com confirmação (DEC-008); nunca pelo WhatsApp (DEC-018) | Q-054 | Q-054 | Q-049 | Q-053 | Q-052 |
-| Criar e mudar cenas | Q-055 | Q-055 | Q-049 | Q-053 | Q-052 |
-| Dar o sim para uma cena criada pelo mordomo rodar sozinha (DEC-019) | sim | não | não | não | não |
-| Ligar as regras em que o mordomo age sozinho (DEC-008) | sim | não | não | não | não |
-| Dar nome ao mordomo (DEC-008) | sim | sim | Q-049 | Q-053 | Q-052 |
-| Convidar e tirar moradores | Q-050 | Q-050 | Q-050 | Q-050 | Q-050 |
-| Ver quem da AVX entrou na Central | Q-052 | Q-052 | Q-052 | Q-052 | Q-052 |
-| Pedir e fazer o "entregar a casa" (DEC-012) | Q-052 | Q-052 | Q-052 | Q-052 | Q-052 |
-| Assinar e pagar a mensalidade (DEC-011) | Q-057 | Q-057 | Q-057 | Q-057 | Q-057 |
-| Usar o acesso de fora de casa (DEC-011) | Q-057 | Q-057 | Q-049 | Q-053 | Q-052 |
-| Ver os sinais técnicos da Central (DEC-010, DEC-023) | Q-052 | Q-052 | Q-052 | Q-053 | sim |
+| Comandar cenas e aparelhos (DEC-007, DEC-026, DEC-030) | sim | sim | só nos ambientes liberados | só na casa em instalação | não |
+| Ver o gêmeo e o estado da casa (DEC-007, DEC-030) | sim | sim | Q-059 | só na casa em instalação | não |
+| Falar com o mordomo pelo App AVX, por texto e voz (DEC-007, DEC-026) | sim | sim | sim | Q-059 | não |
+| Falar com o mordomo pelo WhatsApp (DEC-007, DEC-026) | sim | sim | não | Q-059 | não |
+| Porta, fechadura e alarme, sempre com confirmação e nunca pelo WhatsApp (DEC-027, DEC-026, DEC-030) | sim | sim, se adulto | não | testa, na casa em instalação | não |
+| Criar e mudar cenas (DEC-027, DEC-026, DEC-030) | sim | sim | não | só as cenas de entrega | não |
+| Dar o sim para uma cena criada pelo mordomo rodar sozinha (DEC-019, DEC-027) | sim | não | não | não | não |
+| Ligar as regras em que o mordomo age sozinho (DEC-008, DEC-027) | sim | não | não | não | não |
+| Dar nome ao mordomo (DEC-008) | sim | sim | sim | Q-059 | não |
+| Convidar moradores (DEC-024) | sim | sim | Q-058 | não | não |
+| Tirar moradores | Q-058 | Q-058 | Q-058 | não | não |
+| Passar a titularidade a um morador (DEC-024) | sim | não | não | não | não |
+| Ver quem da AVX entrou na Central (DEC-029) | sim | Q-059 | Q-059 | não | — |
+| O "entregar a casa" (DEC-029) | pede | não | não | não | o administrador faz |
+| Assinar e pagar a mensalidade (DEC-032) | sim | não | não | não | não |
+| Usar o acesso de fora de casa (DEC-032) | sim | sim, se adulto | não | não | não |
+| Ver os sinais técnicos da Central (DEC-029) | Q-059 | Q-059 | Q-059 | Q-059 | suporte sim; venda não; administrador Q-059 |
 
-Nas linhas de ação na casa, "sim" para titular e morador vem da DEC-007 (o App AVX tem o gêmeo e o mordomo, por texto
-e voz; o mordomo atende pelo WhatsApp) e da DEC-005 (são os dois papéis que usam a casa). "Não" para a equipe da AVX e
-o instalador nas regras do mordomo vem da DEC-008 e da DEC-019, que dão isso só ao titular.
+Notas:
+
+- **Equipe da AVX:** "não" nas ações da casa vem da DEC-029: a venda não vê nada das casas, o suporte entra só para
+  consertar (sem comandar a casa nem falar com o mordomo) e o administrador faz só o que a DEC lista.
+- **Instalador:** "não" nas regras do mordomo, nos convites, na titularidade, na mensalidade e no acesso de fora vem
+  das DEC-019, DEC-024, DEC-027 e DEC-032, que dão essas ações a outros papéis.
+- **Titular e morador** nas ações do dia a dia: DEC-007 (o App AVX tem o gêmeo e o mordomo, por texto e voz; o mordomo
+  atende pelo WhatsApp) e DEC-005 (são os dois papéis que usam a casa).
+- **Morador com limites:** onde a DEC-026 não tira, vale o que as DECs dão aos moradores (o nome do mordomo, DEC-008).
+  A exceção é **convidar moradores**: a DEC-024 dá isso ao morador e a DEC-026 não tira, mas convidar dá acesso à casa,
+  e por segurança a célula ficou na Q-058.
+- **"—"**: não se aplica (o registro é da própria AVX).
 
 ## 6. Como cada um entra e sai
 
@@ -111,18 +136,18 @@ stateDiagram-v2
   [*] --> Cliente: simulador do site
   Cliente --> CasaEmInstalacao: venda
   CasaEmInstalacao --> CasaEntregue: o instalador entrega
-  CasaEntregue --> CasaEntregue: moradores entram e saem (Q-050)
+  CasaEntregue --> CasaEntregue: moradores entram por convite (DEC-024) e saem (Q-058)
   CasaEntregue --> CasaZerada: entregar a casa
   CasaZerada --> CasaEntregue: novo titular
 ```
 
 | Quem | Nasce quando | Some quando |
 | --- | --- | --- |
-| Cliente (os três compradores) | Pede a proposta pelo simulador (DEC-022) | Por quanto tempo o cadastro guarda o registro é a Q-056 |
-| Instalador | A AVX credencia o parceiro e passa a casa vendida a ele (Q-053) | A casa é entregue ao titular |
-| Titular | Na entrega da casa (`instalacao.md`); como entra no produto é a Q-050 | "Entregar a casa" (DEC-012) |
-| Morador e morador com limites | Q-050 | Q-050, ou "entregar a casa" |
-| Equipe da AVX | Q-052 | Q-052 |
+| Cliente (os três compradores) | Pede a proposta pelo simulador (DEC-022) | Quem não comprou: 2 anos depois do último contato. Quem comprou: quando acabam o contrato e a garantia, mais o prazo fiscal (DEC-031) |
+| Instalador | O administrador credencia o parceiro e passa a casa vendida a ele (DEC-030) | A casa é entregue ao titular |
+| Titular | Na entrega da casa, pelo celular com um código (DEC-024; o passo a passo fica em `instalacao.md`) | "Entregar a casa" (DEC-012). Deixa de ser titular quando passa a titularidade a um morador, desde que fique pelo menos um titular (DEC-024); se continua como morador é a Q-058 |
+| Morador e morador com limites | Por convite do titular ou de um morador, e entra pelo celular com um código (DEC-024) | Q-058, ou "entregar a casa" |
+| Equipe da AVX | O administrador dá o acesso à frota (DEC-029) | O administrador tira o acesso (DEC-029) |
 
 "Entregar a casa" apaga contas, histórico, vozes e o gêmeo pessoal, remove o nó da Central do túnel e deixa a Central
 pronta para o novo dono (DEC-012, DEC-023). O novo dono entra como titular, pelo mesmo caminho da entrega.
@@ -138,18 +163,10 @@ pronta para o novo dono (DEC-012, DEC-023). O novo dono entra como titular, pelo
 
 ## Questões abertas para o Jean
 
-Também em [questoes-abertas.md](../questoes-abertas.md), com uma sugestão cada:
+As Q-046 a Q-057 viraram as DEC-024 a DEC-032. Ficaram duas, também em
+[questoes-abertas.md](../questoes-abertas.md), com uma sugestão cada:
 
-- **Q-046** Quantos titulares uma casa pode ter.
-- **Q-047** Quem vira titular quando quem compra é a incorporadora ou o arquiteto, e quem compra no caso do arquiteto.
-- **Q-048** O que a incorporadora e o arquiteto veem depois da venda.
-- **Q-049** Os limites do morador com limites (criança) e quem os define.
-- **Q-050** Como o titular e os moradores entram no produto, e quem convida e tira moradores.
-- **Q-051** O que o mordomo responde a um número desconhecido no WhatsApp.
-- **Q-052** Os papéis da equipe da AVX, o que cada um pode na Central, quem faz o "entregar a casa" e quem vê o
-  registro de quem entrou.
-- **Q-053** O que o instalador vê e faz na casa em instalação, e onde é credenciado.
-- **Q-054** Porta, fechadura e alarme: o titular e o morador adulto podem mexer (com confirmação)?
-- **Q-055** Quem pode criar e mudar cenas.
-- **Q-056** Por quanto tempo o cadastro de clientes guarda cada registro.
-- **Q-057** Quem assina e paga a mensalidade, e quem usa o acesso de fora de casa.
+- **Q-058** Quem pode tirar um morador da casa, se o morador com limites pode convidar e se quem passa a titularidade
+  continua como morador.
+- **Q-059** As células da tabela que as respostas não cobriram: o instalador e o mordomo; os sinais técnicos para o
+  titular, o morador e o administrador; o registro de quem entrou para o morador; o gêmeo para o morador com limites.

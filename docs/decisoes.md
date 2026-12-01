@@ -4,7 +4,82 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-024**.
+Próximo número livre: **DEC-033**.
+
+## DEC-032 — A mensalidade e o acesso de fora de casa
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-057. O **titular** assina e paga a
+mensalidade (DEC-011). O **acesso de fora de casa** vale para o titular e os **moradores adultos**; não vale para o
+morador com limites (DEC-026).
+
+## DEC-031 — Por quanto tempo o cadastro de clientes guarda cada registro
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-056.
+
+- **Quem não comprou:** até 2 anos depois do último contato.
+- **Quem comprou:** enquanto houver contrato e garantia, mais o prazo fiscal.
+
+Entra na Política de Privacidade antes do primeiro cliente (DEC-015).
+
+## DEC-030 — O instalador
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-053. O instalador **vê e comanda só a casa que
+está instalando**, monta as **cenas de entrega** e **testa porta, fechadura e alarme**. Não vê nada depois da entrega.
+É **credenciado pelo administrador** da AVX (DEC-029). O que as respostas não cobriram (o mordomo, o nome do mordomo,
+os sinais técnicos) é a Q-059.
+
+## DEC-029 — A equipe da AVX: venda, suporte e administrador
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-052.
+
+- **Venda:** as propostas e o cadastro de clientes; nada das casas.
+- **Suporte:** os sinais técnicos e entrar na Central para consertar, com registro, **sem comandar a casa nem falar
+  com o mordomo**.
+- **Administrador** (o Jean): credencia instaladores, dá e tira acesso à frota e faz o "entregar a casa", **a pedido
+  do titular**.
+- **O titular vê o registro** de quem da AVX entrou na Central. Se o morador também vê é a Q-059.
+
+## DEC-028 — Número desconhecido no WhatsApp
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-051. Quem manda mensagem de um número que não
+é de titular nem de morador recebe uma **resposta neutra, sem nada da casa**, e **o titular é avisado da tentativa**.
+
+## DEC-027 — Porta, fechadura, alarme e cenas: titular e morador adulto
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-054 e Q-055.
+
+- **Porta, fechadura e alarme (Q-054):** o titular e o morador adulto, **sempre com confirmação** (DEC-008) e **nunca
+  pelo WhatsApp** (DEC-018).
+- **Cenas (Q-055):** o titular e o morador criam e mudam cenas (o morador com limites não, DEC-026). **Só o titular**
+  liga as regras em que o mordomo age sozinho e aprova as cenas criadas pelo mordomo (DEC-008, DEC-019).
+
+## DEC-026 — O morador com limites (criança)
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-049.
+
+- O **titular libera os ambientes**; o morador com limites comanda as cenas e os aparelhos **desses ambientes** e fala
+  com o mordomo **no App AVX**.
+- **Sem** WhatsApp, **sem** acesso de fora, **sem** porta, fechadura e alarme, **sem** criar cenas.
+
+Se ele vê o gêmeo da casa toda ou só dos ambientes liberados é a Q-059.
+
+## DEC-025 — Incorporadora e arquiteto
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-047 e Q-048.
+
+- **O titular é o morador final** (Q-047): a incorporadora ou o arquiteto informam quem é **antes da entrega**.
+- **No caso do arquiteto, quem compra é o cliente dele**; o arquiteto fica no cadastro de clientes como **quem
+  indicou**.
+- **Depois da venda, a incorporadora e o arquiteto não veem nada** (Q-048): nem o andamento da instalação.
+
+## DEC-024 — Titulares, a entrada pelo celular e os convites
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-046 e Q-050.
+
+- **Titulares (Q-046):** um ou mais por casa, **sempre pelo menos um**. Dá para passar a titularidade a um morador.
+- **Entrada (Q-050):** pelo **celular, com um código**. O titular entra **na entrega da casa**.
+- **Convites:** o **titular e o morador** podem convidar moradores.
+- **Quem pode tirar um morador** não foi respondido: é a Q-058.
 
 ## DEC-023 — O acesso da AVX às Centrais segue o ADR 0010 (Headscale)
 

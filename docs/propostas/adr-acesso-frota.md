@@ -23,7 +23,7 @@ Decisão transversal é ADR, e o ADR vence a DEC.
 1. **Só saída:** a Central disca para fora; nada entra pelo roteador do cliente.
 2. **Uma chave por Central**, que pode ser desfeita uma a uma (no "entregar a casa", DEC-012, ou com a Central roubada).
 3. **Isolamento:** a AVX alcança as Centrais; uma Central nunca alcança outra.
-4. **Registro:** quem entrou, em qual Central, quando. (Mostrar ao titular era sugestão; o ADR 0010 não adotou; a questão é a Q-052.)
+4. **Registro:** quem entrou, em qual Central, quando. (O ADR 0010 não tratou de quem vê o registro; o Jean decidiu que o titular vê, na DEC-029.)
 5. **A casa não depende do túnel:** sem ele, tudo funciona; só o suporte e o painel param.
 6. **Operável pelo iPad** e sem servidor novo na VPS compartilhada sem decisão.
 
@@ -45,7 +45,7 @@ Centrais mantêm o mesmo cliente; cada uma é apontada para o servidor novo e au
 - Cada Central entra com a etiqueta `central` e uma chave só dela; a regra de isolamento deixa só os aparelhos da AVX
   falarem com as Centrais.
 - O painel técnico (DEC-010) e as atualizações em ondas usam o mesmo túnel; o painel recebe **só sinais técnicos**.
-- Entrar numa Central para suporte fica registrado. (Aparecer para o titular era sugestão não adotada pelo ADR 0010; a questão é a Q-052.)
+- Entrar numa Central para suporte fica registrado. (O titular vê esse registro, DEC-029.)
 - A conta da AVX no serviço tem verificação em duas etapas e pouquíssimos administradores (o Jean), porque abre todas
   as casas.
 - O túnel é tratamento de dados pela AVX (DEC-012): entra na Política de Privacidade e nos Termos (DEC-015, DEC-016).

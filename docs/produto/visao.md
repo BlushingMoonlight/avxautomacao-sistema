@@ -1,8 +1,8 @@
 # Visão do produto
 
 O que é o produto AVX e para que serve: a referência do fluxograma (`docs/fluxo/`), para o Jean e para as sessões do
-Claude. Escrita em 01/12/2026 a partir do site público (avxautomacao.com.br) e das respostas do Jean às Q-001 a Q-045
-(DEC-005 a DEC-022) e do ADR 0010 do `saas-standards` (DEC-023). O que ainda não está decidido fica nas questões do fim.
+Claude. Escrita em 01/12/2026 a partir do site público (avxautomacao.com.br) e das respostas do Jean às Q-001 a Q-057
+(DEC-005 a DEC-022 e DEC-024 a DEC-032) e do ADR 0010 do `saas-standards` (DEC-023). O que ainda não está decidido fica nas questões do fim.
 
 ## Em uma frase
 
@@ -27,14 +27,24 @@ funciona com ou sem internet.
 - **A entrada de clientes:** o formulário do site, que passa pelo workflow 41 do RXSync e avisa a equipe (recurso
   compartilhado; fica como está até a entrega que o substituir, DEC-022).
 
-## Para quem é (DEC-005)
+## Para quem é (DEC-005, DEC-024 a DEC-032)
+
+Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md). Em resumo:
 
 - **Quem compra:** o **morador** de imóvel de alto padrão, a **incorporadora** e o **arquiteto**, os três igualmente.
-- **Quem usa dentro da casa:** dois papéis, o **titular** (responde pela casa e liga as regras) e o **morador**.
-  Crianças são moradoras com limites (DEC-012). Não há convidado nem funcionário no produto: hóspedes e funcionários
-  recebem um aviso do titular, com texto pronto (DEC-012).
-- **Fora da casa:** o **instalador**, parceiro credenciado, que só acessa a casa em obra (DEC-011), e o **suporte da
-  AVX**, pela frota (DEC-010).
+  O titular é sempre o **morador final**, que a incorporadora ou o arquiteto informam antes da entrega; no caso do
+  arquiteto, quem compra é o cliente dele, e o arquiteto fica no cadastro como quem indicou. Depois da venda, a
+  incorporadora e o arquiteto não veem nada (DEC-025).
+- **Quem usa dentro da casa:** dois papéis. O **titular** (um ou mais, sempre pelo menos um) liga as regras do
+  mordomo, aprova as cenas que o mordomo cria, paga a mensalidade e pede o "entregar a casa". O **morador** usa a casa no dia
+  a dia, convida moradores e cria cenas (o morador com limites não cria); se adulto, mexe em porta, fechadura e alarme com confirmação e usa o acesso de
+  fora. Todos entram pelo celular, com um código (DEC-024, DEC-027, DEC-032).
+- **A criança** é moradora com limites: comanda só os ambientes que o titular liberou e fala com o mordomo no App AVX;
+  sem WhatsApp, acesso de fora, porta, fechadura, alarme nem criar cenas (DEC-026).
+- **Hóspedes e funcionários** não têm papel no produto: recebem um aviso do titular, com texto pronto (DEC-012).
+- **Fora da casa:** o **instalador**, parceiro credenciado pelo administrador, que só vê e comanda a casa que está
+  instalando, monta as cenas de entrega e testa porta, fechadura e alarme (DEC-030); e a **equipe da AVX**, em três
+  papéis: venda, suporte e administrador (o Jean) (DEC-029).
 - **Que casa:** só **residencial**; pronta ou em obra, com a **casa pronta** como caminho principal.
 
 ## O que a casa tem (DEC-006)
@@ -100,7 +110,7 @@ A meta de toques é a do Boora: o que é de todo dia a 1 ou 2 toques (ou frases)
 - **O fluxograma começa no simulador do site:** a proposta, a venda e o **cadastro próprio de clientes** entram
   (DEC-022). O formulário do site continua pelo workflow 41 do RXSync até a entrega que o substituir.
 
-## Dados e LGPD (DEC-012, DEC-014, DEC-020)
+## Dados e LGPD (DEC-012, DEC-014, DEC-020, DEC-028, DEC-031)
 
 - A AVX é **controladora** do que ela trata (por exemplo, o suporte, a frota e o mordomo na nuvem); o que fica só na Central é
   do morador. O encarregado de dados é o Jean.
@@ -108,7 +118,10 @@ A meta de toques é a do Boora: o que é de todo dia a 1 ou 2 toques (ou frases)
   abriu" (DEC-014).
 - **A voz não é guardada de ninguém:** vira texto na OpenAI, só o áudio do pedido, sem nome (DEC-020).
 - **A Política de Privacidade muda antes do primeiro cliente** (DEC-015).
-- **O produto percebe presença, não identifica pessoas.**
+- **O produto percebe presença, não identifica pessoas.** Um número desconhecido no WhatsApp recebe uma resposta
+  neutra, e o titular é avisado da tentativa (DEC-028).
+- **O cadastro de clientes** guarda quem não comprou por 2 anos depois do último contato, e quem comprou enquanto
+  houver contrato e garantia, mais o prazo fiscal (DEC-031).
 - **"Entregar a casa":** quando o cliente cancela, muda ou vende o imóvel, apagam-se as contas, o histórico, as vozes
   e o gêmeo pessoal, desfaz-se o acesso e a Central fica pronta para o novo dono.
 
@@ -131,5 +144,5 @@ código.
 ## Questões abertas para o Jean
 
 Nenhuma sobre a visão (as Q-001 a Q-045 estão respondidas). As do fluxograma nascem nos documentos de `docs/fluxo/` e
-são juntadas em [questoes-abertas.md](../questoes-abertas.md): as de [pessoas.md](../fluxo/pessoas.md) são as Q-046 a
-Q-057.
+são juntadas em [questoes-abertas.md](../questoes-abertas.md): as de [pessoas.md](../fluxo/pessoas.md) que
+sobraram são as Q-058 e Q-059 (as Q-046 a Q-057 viraram as DEC-024 a DEC-032).
