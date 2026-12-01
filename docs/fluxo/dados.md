@@ -173,8 +173,8 @@ consentimento (DEC-039).
 
 **Reset total:** apaga **tudo** da Central, **inclusive as cenas de entrega** (DEC-012, DEC-038), e a Central fica
 pronta para o novo dono (DEC-012). O nó da Central no túnel é removido (DEC-023). A tabela abaixo lista o que fica
-**fora da Central**; os outros dados da AVX ligados àquela casa (a `mensalidade`, os `sinais_tecnicos`) seguem o
-contrato e ficam para o `frota.md`.
+**fora da Central**; os outros dados da AVX ligados àquela casa (a `mensalidade`, os `sinais_tecnicos`) ficam para
+o `frota.md`.
 
 | Fica | Base |
 | --- | --- |
