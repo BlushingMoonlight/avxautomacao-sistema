@@ -41,7 +41,10 @@ O método está em [`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.md) (DEC-003):
    frases, na voz). Nos documentos de `docs/fluxo/` **não** se escreve cor, fonte, tamanho, ícone nem nome de
    componente visual.
 2. **O encaixe:** em que ponto da árvore a tela ou a ação entra, com os nomes do dicionário.
-3. **Só então o visual:** pesquisa → Figma → código (ADR 0004 do `saas-standards`), depois que o Jean aprovar o fluxo.
+3. **Só então o visual:** pesquisa de design profunda (com fontes e datas) → Figma (o arquivo da AVX, o site atual
+   como "antes", o padrão de marca do `avxautomacao` mandando nos valores) → código (ADR 0004 do `saas-standards`, sem
+   exceção: o site novo, o App AVX e o painel técnico; DEC-078). É a Fase 2, depois que o Jean aprovar o fluxo
+   ([plano](docs/planos/fase-2.md)).
 
 **Fase 1 (a atual; é a Fase 1 do produto, dentro da "Fase 3 — Produtos" do `BACKLOG.md` do `saas-standards`): só
 documentos.** Nenhum código do produto, nenhum servidor, nenhum banco. O plano da fase está na
@@ -108,8 +111,15 @@ de quem mora ali (LGPD). Voz, imagem e biometria são sensíveis (DEC-012, DEC-0
   `propostas/` (propostas de ADR para o orquestrador; a do acesso à frota virou o ADR 0010), `planos/` (planos de
   trabalho em vários PRs, como o do projeto próprio) e `juridico/` (o que a Política e os Termos precisam dizer).
 - `scripts/`: cada script explica no topo o que faz e como rodar. O `verificar.mjs` roda em todo PR (Action "Conferir").
-- Pastas que ainda não existem e chegam depois da Fase 1, pelo padrão do `saas-standards`: `n8n/` (se houver
-  automação de nuvem; `NN - Área - Nome`) e `sql/` (`NNN_assunto.sql`, um arquivo aplicado nunca é editado).
+- `n8n/` (DEC-056, DEC-074): um arquivo por workflow, `NN - Área - Nome` nas faixas da DEC-057, com o mesmo nome no
+  arquivo; nós em português, começando pelo que fazem. A Action "Publicar no n8n" publica no Merge; a "Cópia diária do
+  n8n" grava o que está no n8n (commit `[backup]` na `main`, feito pela própria Action, a exceção do `saas-standards`);
+  a "Conferir n8n" roda o `scripts/conferir_n8n.mjs` em todo PR que mexe em `n8n/`. Antes de editar um workflow, peça
+  uma cópia nova (rode a "Cópia diária do n8n" pelo "Run workflow", pela API do GitHub) e trabalhe em cima dela;
+  nunca edite só na tela do n8n. Credencial entra no arquivo pelo nome e pelo id, nunca o valor; o id se lê pelo
+  conector `n8n AVX` (só leitura). Mais em [`n8n/LEIA-ME.md`](n8n/LEIA-ME.md).
+- `sql/` ainda não existe (a AVX não tem banco no servidor): quando vier, `NNN_assunto.sql`, e um arquivo aplicado
+  nunca é editado.
 
 ## Antes de abrir o PR
 

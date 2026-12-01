@@ -1,0 +1,39 @@
+# n8n
+
+Os workflows do n8n da AVX, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `connections`, `settings`). Para
+quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-056, da DEC-057 e da DEC-074.
+
+- Nome do workflow: `NN - Área - Nome`, nas faixas da DEC-057 (00 Sistema, 10 Site e venda, 20 Mordomo, 30 Casa e
+  frota, 40 Avisos, 50 Assinatura). O arquivo tem o mesmo nome.
+- Nós em português, começando pelo que fazem ("Conferir o contato"). Nos textos, cite o workflow pelo número.
+- **Em todo workflow:** não guardar execuções que dão certo, que dão erro nem as manuais; o fuso de Brasília; o 01 como
+  workflow de erro (menos no próprio 01), escrito `"errorWorkflow": "nome:01 - Sistema - Falhas"`; nunca "Available in
+  MCP". Nada de Telegram (DEC-055).
+- **Credenciais:** pelo nome e pelo id do n8n, nunca o valor. O id se lê pelo conector `n8n AVX` (só leitura). Sem o id, a
+  "Conferir n8n" avisa e a "Publicar no n8n" para sem publicar
+  nada.
+- Nenhum token, senha nem dado de cliente nos arquivos. Sem banco no servidor, não há chave de publicação de SQL (DEC-077): o
+  conferidor recusa se ele voltar.
+
+## Como entra no n8n
+
+- **Conferir:** a Action "Conferir n8n" roda o `scripts/conferir_n8n.mjs` em todo PR que mexe em `n8n/`.
+- **Publicar:** no Merge que muda `n8n/`, a Action "Publicar no n8n" publica os workflows alterados pela API do n8n
+  (segredos `N8N_URL` e `N8N_API_KEY`): primeiro o 01, depois o resto. Um workflow que falhou só volta com "Re-run jobs"
+  naquela execução ou com "Run workflow" marcando "Publicar TODOS". Enquanto uma publicação estiver vermelha, a cópia
+  diária para e não grava por cima.
+- **Copiar:** a Action "Cópia diária do n8n" grava os workflows do n8n aqui, num commit `[backup]` na `main`, todo dia
+  às 6h (Brasília). Antes de editar um workflow, rode-a pelo "Run workflow" e trabalhe em cima da cópia.
+
+## Os workflows
+
+| Workflow | Disparo | O que faz |
+| --- | --- | --- |
+| 01 - Sistema - Falhas | Erro em qualquer workflow | Manda ao `sac@`, pelo Resend, só o workflow, o nó e o tipo do erro (e-mails e números mascarados) |
+| 10 - Site - Formulário de contato | Webhook `POST /formulario-avx`, só do site da AVX | Confere o contato como o 41 do RXSync conferia, limita a 30 por hora e manda o aviso por e-mail ao `sac@` pelo Resend; não guarda o contato |
+
+## Credenciais
+
+| Nome no n8n | Tipo | Quem usa | Quem cria |
+| --- | --- | --- | --- |
+| `Resend (envio AVX)` | Header Auth: `Authorization`, valor `Bearer ` + a chave só de envio do domínio | 01 e 10 | O Jean (01/12/2026) |

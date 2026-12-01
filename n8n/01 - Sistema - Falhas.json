@@ -1,0 +1,107 @@
+{
+  "name": "01 - Sistema - Falhas",
+  "active": true,
+  "nodes": [
+    {
+      "id": "386e8138-50b1-493e-8959-6389f29eb2c8",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -240
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 200,
+        "content": "## 01 - Sistema - Falhas\n\nO workflow de erro de todos os outros. Manda ao sac@avxautomacao.com.br, pelo domínio da AVX no Resend, o nome do workflow, o nó e só o tipo do erro, nunca os dados de quem escreveu. Sem Telegram (DEC-055). O destino e os endereços estão na DEC-076."
+      }
+    },
+    {
+      "id": "beb29738-6380-4e8f-8176-1c3ffc6d5d03",
+      "name": "Receber o erro",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2da8c15a-d2cc-49f0-ba96-0eb50331a28f",
+      "name": "Montar a falha",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// O aviso de falha leva o workflow, o nó e só o TIPO do erro (com o código HTTP, se houver), nunca a mensagem crua do\n// n8n: um erro de uma API pode trazer o e-mail ou o telefone de quem escreveu. A mensagem só vai quando o erro é um\n// \"Parar com alerta\" escrito por nós, e mesmo assim com números longos e e-mails mascarados. Adaptado do 01 do RXSync.\n// Nunca falha: se algo der errado aqui, sai um aviso curto.\nconst j = $input.first().json || {};\nlet texto;\ntry {\n  const ex = j.execution || {}, e = ex.error || (j.trigger || {}).error || {};\n  const limpo = s => String(s == null ? '' : s).replace(/[^\\s@]+@[^\\s@]+\\.[^\\s@]+/g, '[e-mail]').replace(/\\d[\\d\\s().\\/-]{2,}\\d/g, '••••');\n  const tipo = [String(e.name || '').replace(/[^A-Za-z0-9 ]/g, '').slice(0, 40) || 'erro',\n    /^\\d{3}$/.test(String(e.httpCode || '')) ? 'HTTP ' + e.httpCode : ''].filter(Boolean).join(' · ');\n  const nosso = ((e.node || {}).type || '') === 'n8n-nodes-base.stopAndError';\n  texto = 'Falha no n8n da AVX\\n\\nWorkflow: ' + String((j.workflow || {}).name || '?').slice(0, 80) + '\\nNó: '\n    + String(ex.lastNodeExecuted || '(gatilho do workflow)').slice(0, 80) + '\\nErro: ' + tipo\n    + (nosso && e.message ? '\\nDetalhe: ' + limpo(e.message).slice(0, 200) : '')\n    + '\\n\\nA execução não fica guardada no n8n (DEC-056): o detalhe é só este.';\n} catch (err) {\n  texto = 'Falha no n8n da AVX (não consegui montar os detalhes)';\n}\nreturn [{ json: { email: { from: 'n8n da AVX <sistema@avxautomacao.com.br>', to: ['sac@avxautomacao.com.br'], subject: 'Falha no n8n da AVX', text: texto } } }];"
+      }
+    },
+    {
+      "id": "e5ac7a15-0845-427e-8383-77247a7e82b1",
+      "name": "Avisar por e-mail (falha)",
+      "notes": "API HTTP do Resend, com a chave na credencial \"Resend (envio AVX)\", a mesma do formulário.",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.email) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "chbKDFJhhj9C4YTZ",
+          "name": "Resend (envio AVX)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receber o erro": {
+      "main": [
+        [
+          {
+            "node": "Montar a falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar a falha": {
+      "main": [
+        [
+          {
+            "node": "Avisar por e-mail (falha)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false
+  }
+}

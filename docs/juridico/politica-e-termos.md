@@ -61,6 +61,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | **Risco:** quando o disco enche, a Central apaga sozinha o histórico mais antigo | DEC-047 |
 | As automações da instalação rodam desde a entrega, e o titular desliga as que não quiser; os sensores de segurança disparam a sirene e avisam todos os adultos, sem poder desligar o aviso | DEC-046, DEC-051 |
 | **Risco:** o titular **pode desligar a sirene** dos sensores de segurança; desligada, ninguém ouve o alerta dentro de casa numa emergência, e o aviso no celular depende de internet | DEC-062 |
+| **Risco:** ninguém testa os sensores de segurança, a sirene nem o aviso, nem o instalador na entrega nem a casa sozinha depois; a sirene ou o aviso podem não funcionar no dia em que precisar, sem ninguém saber | DEC-073, DEC-075 |
 | A regra de chegar e sair só funciona com a mensalidade (usa o acesso de fora) | DEC-060 |
 | O mordomo pelo WhatsApp usa um canal não oficial, que pode ser bloqueado | DEC-018 |
 | Os papéis (titular, morador, morador com limites), quem tira moradores e quem passa a titularidade | DEC-024, DEC-033 |

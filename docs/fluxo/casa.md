@@ -64,8 +64,8 @@ Fora do catálogo do site, mas no produto:
 - **Os sensores de segurança** (fumaça, gás, inundação, abertura, sirene, alarme disparado): a Central dispara a
   sirene local na hora, sem internet (o titular pode desligar a sirene, DEC-062); avisa todos os moradores adultos
   assim que houver internet, e esse aviso não pode ser desligado; a regra vem pronta e roda desde a entrega (DEC-051).
-  O instalador **não testa** esses sensores (só porta, fechadura e alarme, DEC-073; risco: a sirene e o aviso podem não
-  funcionar no primeiro dia sem ninguém saber); como a casa confere sozinha é a Q-103.
+  O instalador **não testa** esses sensores (só porta, fechadura e alarme, DEC-073), e a casa também não os testa sozinha
+  (DEC-075). **Risco:** a sirene ou o aviso podem não funcionar no dia em que precisar, sem ninguém saber.
 
 ## 3. As cenas
 
@@ -172,7 +172,5 @@ A conta no App AVX é a da [árvore](arvore.md) (DEC-066 a DEC-071).
 
 ## Questões abertas para o Jean
 
-As Q-073 a Q-080 viraram as DEC-045 a DEC-052; a Q-089, a DEC-062; a Q-091, a DEC-064. Ficou, também em
-[questoes-abertas.md](../questoes-abertas.md):
-
-- **Q-103** Como a casa confere sozinha que os sensores de segurança, a sirene e o aviso funcionam.
+As Q-073 a Q-080 viraram as DEC-045 a DEC-052; a Q-089, a DEC-062; a Q-091, a DEC-064; a Q-103, a DEC-075. Nenhuma
+em aberto.

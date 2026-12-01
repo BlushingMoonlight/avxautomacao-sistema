@@ -10,22 +10,17 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-104**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-106**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-102 estão respondidas (DEC-005 a DEC-073). As próximas nascem no fluxograma (`docs/fluxo/`), no fim de
+As Q-001 a Q-105 estão respondidas (DEC-005 a DEC-077). As próximas nascem no fluxograma (`docs/fluxo/`), no fim de
 cada documento.
 
-- **Q-103** (decisoes, DEC-073; fluxo/casa) Como a casa confere sozinha que os sensores de segurança, a sirene e o
-  aviso funcionam, já que o instalador não os testa?
-  *Sugestão:* a Central faz um **teste silencioso** na entrega e uma vez por mês: confere que cada sensor responde e
-  que a sirene aceita o comando (sem tocar); no dia da entrega, manda um **aviso de teste** aos moradores adultos; o
-  que falhar vira um aviso que pede ação no início do titular (DEC-069) e um sinal técnico para o suporte da AVX
-  (DEC-010).
+Nenhuma em aberto agora.
 
 ## Respondidas
 
@@ -134,3 +129,6 @@ reusado.
 - Q-100 → DEC-071
 - Q-101 → DEC-072
 - Q-102 → DEC-073
+- Q-103 → DEC-075
+- Q-104 → DEC-076
+- Q-105 → DEC-077
