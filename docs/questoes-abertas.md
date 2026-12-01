@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-094**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-100**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -25,6 +25,33 @@ cada documento.
   *Sugestão:* **quem lê é o Jean** (o encarregado, DEC-012), no painel do Resend; ficam pelo prazo de guarda do plano do
   Resend (conferir no painel) e, se for preciso guardar mais, o Jean copia só o necessário para o atendimento; a
   Política diz o prazo, a região São Paulo e quem lê.
+
+### A árvore ([fluxo/arvore.md](fluxo/arvore.md))
+
+A árvore é uma proposta; cada questão tem como sugestão o que está nela.
+
+- **Q-094** (fluxo/arvore) O App AVX tem quatro seções no primeiro nível (Casa, que é o início; Cenas; Segurança;
+  Ajustes) e o mordomo a 1 toque de qualquer tela?
+  *Sugestão:* **sim**: o de todo dia (cenas, luz, clima, cortina) fica na Casa e em Cenas; o que pede confirmação fica
+  junto, na Segurança; o raro, em Ajustes; o mordomo acompanha a pessoa em qualquer tela.
+- **Q-095** (fluxo/arvore) As cenas favoritas no início: quantas, e quem escolhe?
+  *Sugestão:* **até 4**, e **cada pessoa escolhe as suas**; até ela escolher, aparecem as cenas de entrega mais usadas.
+- **Q-096** (fluxo/arvore) O gêmeo é o próprio início (a casa em 3D é o mapa para abrir cada ambiente), ou uma tela à
+  parte?
+  *Sugestão:* **o próprio início**: a pessoa toca no ambiente dentro da casa e ele abre; a lista dos ambientes vem
+  logo depois, para quem prefere a lista.
+- **Q-097** (fluxo/arvore) As regras (as do titular e as automações da instalação) ficam em Ajustes, e não numa seção
+  própria?
+  *Sugestão:* **em Ajustes**: só o titular mexe, e não é de todo dia; desligar uma automação fica a 3 toques.
+- **Q-098** (fluxo/arvore) O aviso que pede ação aparece primeiro no início, antes de tudo, um por vez, na ordem: segurança, cena nova
+  do mordomo para aprovar, regra parada por falta da mensalidade? E o morador com limites vê o aviso e os sensores de
+  segurança (a DEC-051 avisa os adultos)?
+  *Sugestão:* **sim** à ordem; o morador com limites **vê** o alerta de segurança que está acontecendo (fumaça, gás,
+  inundação), para sair de casa, mas não recebe o aviso no celular nem mexe na sirene.
+- **Q-099** (fluxo/arvore) A foto da câmera também é pedida pela Segurança (Câmeras › pedir a foto, que chama o mordomo),
+  e não só pela conversa? E o "entregar a casa" fica com 4 toques (uma confirmação a mais que a meta)?
+  *Sugestão:* **sim** aos dois: a foto pela Segurança é o caminho de quem não quer conversar; o "entregar a casa" é
+  irreversível e pede a confirmação a mais.
 
 ## Respondidas
 
