@@ -13,8 +13,8 @@
      Se não muda, escreva "Não muda tela". -->
 - [ ] O fluxo em 3 a 6 linhas: quem, o quê, em que ordem, onde é o lugar natural.
 - [ ] A árvore antes e depois (só as linhas que mudam), conferida com `docs/fluxo/arvore.md`.
-- [ ] Os toques (ou frases) do início até a função nova ou mudada: N (todo dia: 1; toda semana: até 2; o resto: até 3).
-- [ ] Uma ação principal por tela; o perigoso no fim e separado (porta, fechadura e alarme pedem confirmação).
+- [ ] Os toques (ou frases) do início até a função nova ou mudada: N, dentro da meta de `docs/fluxo/LEIA-ME.md`.
+- [ ] Uma ação principal por tela; o perigoso no fim e separado.
 - [ ] Nomes iguais aos do dicionário (`docs/fluxo/dados.md`); nome novo entra lá no mesmo PR.
 - [ ] Na Fase 1: nenhum visual nos documentos de fluxo (cor, fonte, tamanho, ícone, nome de componente).
 

@@ -47,13 +47,13 @@ O morador de imóvel de alto padrão, no Sul do Brasil, que quer uma casa que re
 controle. O portfólio do site é de apartamentos e coberturas no litoral de Santa Catarina e em Curitiba. Quem compra e
 quem usa ainda estão em aberto (Q-001 a Q-004).
 
-## O que o produto nunca faz
+## O que o produto nunca faz (proposta)
 
-Tirado das promessas do site e da LGPD; vale até o Jean decidir o contrário:
+A primeira linha vem da promessa do site; as outras são as sugestões das questões, até o Jean responder:
 
-- **nunca** deixa a casa parada sem internet: interruptores, keypads e cenas funcionam localmente;
-- **nunca** manda imagem, voz ou rotina da casa para fora sem um consentimento específico;
-- **nunca** abre porta, fechadura ou alarme sem confirmação;
+- **nunca** deixa a casa parada sem internet ("processamento 100% local — a casa funciona com ou sem internet");
+- **nunca** manda imagem, voz ou rotina da casa para fora sem um consentimento específico (Q-030);
+- **nunca** abre porta, fechadura ou alarme sem confirmação (Q-010);
 - **nunca** usa o WhatsApp no site; no produto, só se o Jean decidir (Q-011).
 
 ## Como a Fase 1 anda
@@ -73,3 +73,4 @@ Todas estão em [questoes-abertas.md](../questoes-abertas.md), com uma sugestão
 - **Como a AVX cuida da frota:** Q-020 a Q-023.
 - **Preço e modelo de venda:** Q-024 a Q-028.
 - **LGPD:** Q-029 a Q-035.
+- **O método do fluxo:** Q-036 (a meta de toques).

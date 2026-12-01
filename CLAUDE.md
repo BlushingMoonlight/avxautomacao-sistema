@@ -43,7 +43,8 @@ O método está em [`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.md) (DEC-003):
 2. **O encaixe:** em que ponto da árvore a tela ou a ação entra, com os nomes do dicionário.
 3. **Só então o visual:** pesquisa → Figma → código (ADR 0004 do `saas-standards`), depois que o Jean aprovar o fluxo.
 
-**Fase 1 (a atual): só documentos.** Nenhum código do produto, nenhum servidor, nenhum banco. O plano da fase está na
+**Fase 1 (a atual; é a Fase 1 do produto, dentro da "Fase 3 — Produtos" do `BACKLOG.md` do `saas-standards`): só
+documentos.** Nenhum código do produto, nenhum servidor, nenhum banco. O plano da fase está na
 Issue "Fase 1 — índice" (#1).
 
 ## Decisões, questões e Issues
@@ -57,8 +58,8 @@ Issue "Fase 1 — índice" (#1).
 ## Arquitetura de partida (DEC-004)
 
 - **Local-first.** A casa funciona com ou sem internet. Cada cliente tem um Raspberry com o Home Assistant e um
-  **Postgres local** (ADR 0002 do `saas-standards`: na AVX não há Supabase; a linha "Banco" do bloco acima vale para os
-  SaaS em nuvem). Não crie banco em nuvem para dado da casa.
+  **Postgres local**: o próprio ADR 0002, que a linha "Banco" do bloco cita, deixa a AVX só com o Postgres local no
+  Raspberry, sem Supabase. Não crie banco em nuvem para dado da casa.
 - O "mordomo" (a IA) e o gêmeo digital 3D ficam em cima disso. O que roda na nuvem, se algo rodar, ainda é questão
   aberta: não assuma.
 - **Acesso remoto à frota** de Raspberrys: vira ADR no `saas-standards` quando o fluxograma chegar lá. Não monte VPN,
@@ -77,7 +78,8 @@ Issue "Fase 1 — índice" (#1).
   `avxautomacao` e é a fonte única. Os documentos daqui usam os mesmos nomes e as mesmas frases; não invente claim,
   projeto, cliente, número nem certificação.
 - Os nomes que o site já usa para os produtos (AVX-Touchpad, AVX-H&T, AVX-MMWave, AVX-IP, AVX-Curtain, AVX-Socket,
-  AVX-Pro-Server, App AVX) e as categorias são os do dicionário até o Jean decidir outra coisa.
+  AVX-Pro-Server, App AVX) e as categorias entram no dicionário (`docs/fluxo/dados.md`) quando ele for escrito, até o
+  Jean decidir outra coisa.
 - **WhatsApp nunca no site.** No produto, só se o Jean decidir (questão aberta).
 
 ## Dados da casa são pessoais

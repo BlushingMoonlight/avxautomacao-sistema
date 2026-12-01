@@ -10,7 +10,8 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-036**.
+Próximo número livre: **Q-037**. As respondidas ficam na seção "Respondidas", no fim, e o número
+nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
@@ -81,7 +82,7 @@ Entre parênteses, o documento de onde a questão veio.
   *Sugestão:* sai só (1) a cópia cifrada do banco, (2) os sinais técnicos de saúde da Central e (3) o caminho para o
   app falar com a casa de fora; nada de histórico de presença ou rotina.
 - **Q-017** (visao) Qual hardware fica na casa: Raspberry Pi 5, com quanta memória, cartão ou SSD, nobreak?
-  *Sugestão:* Raspberry Pi 5 de 8 GB com **SSD** (cartão de memória queima com banco), nobreak pequeno e rádio Zigbee
+  *Sugestão:* Raspberry Pi 5 de 8 GB com **SSD** (cartão de memória se desgasta com as gravações do banco), nobreak pequeno e rádio Zigbee
   dedicado; o modelo exato fica para a pesquisa técnica.
 - **Q-018** (visao) A cópia do Postgres local: para onde vai, cifrada com a chave de quem, e quem pode abrir?
   *Sugestão:* cópia diária **cifrada na própria casa** com uma chave do cliente guardada também pela AVX num cofre,
@@ -148,3 +149,14 @@ Entre parênteses, o documento de onde a questão veio.
 - **Q-035** (visao) Crianças em casa: o mordomo fala com elas? Guarda a voz delas?
   *Sugestão:* criança é morador com limites (Q-002); a voz não é guardada de ninguém, só o texto do pedido, e só pelo
   tempo de cumprir.
+
+## 8. O método do fluxo
+
+- **Q-036** (fluxo/LEIA-ME) A meta de toques. No Boora, o que é de todo dia fica a 1 ou 2 toques e o resto a até 3.
+  *Sugestão:* na AVX, mais rígida, porque acender a luz não pode dar trabalho: o que é de **todo dia** (luz, cena,
+  clima, cortina) a **1 toque ou 1 frase**; o de toda semana, a até 2; o resto, a até 3.
+
+## Respondidas
+
+Cada questão respondida fica aqui, com a decisão que a respondeu (`- Q-NNN → DEC-NNN`), para o número nunca ser
+reusado. Nenhuma ainda.

@@ -27,14 +27,13 @@ não se sabe vai para as questões, nunca para o texto como se estivesse decidid
 ## Os jeitos de comandar a casa
 
 A AVX tem mais de uma porta de entrada para a mesma casa. O fluxograma desenha todas, com a mesma árvore e os mesmos
-nomes:
+nomes. A lista abaixo é a proposta das Q-009 e Q-011, até o Jean responder:
 
-- **o toque físico:** interruptor e keypad (AVX-Touchpad), que funcionam sempre, mesmo com tudo fora do ar;
+- **o toque físico:** interruptor e keypad (AVX-Touchpad), que funcionam com ou sem internet;
 - **o App AVX:** o gêmeo digital, as cenas, o mordomo e os ajustes;
 - **a voz:** com o mordomo e com as assistentes de mercado;
 - **a casa sozinha:** as automações e o que o mordomo faz por conta, dentro das regras do titular.
 
-Quais delas entram e onde (painel de parede, TV) são as Q-009 e Q-011.
 
 ## Como contar os toques
 
@@ -42,8 +41,8 @@ Quais delas entram e onde (painel de parede, TV) são as Q-009 e Q-011.
 - Conta cada toque até chegar ao que a pessoa queria, incluindo o de confirmar. Digitar um texto conta como um toque.
 - Na voz, conta cada frase que a pessoa diz, incluindo a de confirmar.
 - No keypad, conta cada aperto.
-- Meta: o que é de **todo dia** (luz, cena, clima, cortina) fica a **1 toque ou 1 frase**; o que é de toda semana, a
-  até 2; o resto, a até 3.
+- Meta (proposta, Q-036): o que é de **todo dia** (luz, cena, clima, cortina) fica a **1 toque ou 1 frase**; o que é
+  de toda semana, a até 2; o resto, a até 3.
 
 ## Os documentos, na ordem em que serão escritos
 
@@ -75,4 +74,4 @@ Nenhum deles existe ainda: são escritos na etapa 3 da Fase 1 (Issue #1), depois
 ## Questões abertas para o Jean
 
 As que travam o começo do fluxograma estão em [questoes-abertas.md](../questoes-abertas.md), sobretudo Q-002 (os
-papéis), Q-009 e Q-011 (os jeitos de comandar) e Q-010 (o que o mordomo faz sozinho).
+papéis), Q-009 e Q-011 (os jeitos de comandar), Q-010 (o que o mordomo faz sozinho) e Q-036 (a meta de toques).
