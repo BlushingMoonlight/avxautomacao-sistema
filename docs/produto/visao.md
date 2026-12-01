@@ -36,7 +36,7 @@ Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md
   arquiteto, quem compra é o cliente dele, e o arquiteto fica no cadastro como quem indicou. Depois da venda, a
   incorporadora e o arquiteto não veem nada (DEC-025).
 - **Quem usa dentro da casa:** dois papéis. O **titular** (um ou mais, sempre pelo menos um) liga as regras do
-  mordomo, aprova as cenas que o mordomo cria, paga a mensalidade e pede o "entregar a casa" e é o único que tira moradores (DEC-033). O **morador** usa a casa no dia
+  mordomo, aprova as cenas que o mordomo cria, paga a mensalidade e pede o "entregar a casa"; é o único que tira moradores (DEC-033). O **morador** usa a casa no dia
   a dia, convida moradores e cria cenas (o morador com limites não convida nem cria, DEC-033); se adulto, mexe em porta, fechadura e alarme com confirmação e usa o acesso de
   fora. Todos entram pelo celular, com um código (DEC-024, DEC-027, DEC-032).
 - **A criança** é moradora com limites: comanda só os ambientes que o titular liberou e fala com o mordomo no App AVX;

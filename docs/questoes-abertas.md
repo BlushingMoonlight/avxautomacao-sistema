@@ -33,10 +33,11 @@ As Q-058 a Q-069 viraram as DEC-033 a DEC-042. Ficaram três: duas de riscos das
   que a voz não é guardada de ninguém, e a DEC-020 manda a voz à OpenAI sem guardar.
   *Sugestão:* a Evolution guarda **só o texto** (o pedido transcrito e a resposta); o áudio é apagado logo depois de
   virar texto.
-- **Q-072** (fluxo/pessoas, DEC-034) O morador e o morador com limites veem o que o mordomo fez ("A casa agiu")? A
-  DEC-034 diz que o titular vê, e que o morador com limites não lê o histórico.
-  *Sugestão:* o morador **vê**, porque a ação mudou a casa em que ele mora (sem o pedido de quem pediu); o morador com
-  limites vê só o que aconteceu nos ambientes liberados dele.
+- **Q-072** (fluxo/pessoas, DEC-034) O morador vê o que o mordomo fez ("A casa agiu") e pode receber esse aviso
+  (DEC-040)? A DEC-034 só diz que o titular vê. (O morador com limites não vê: "o que o mordomo fez" está no histórico,
+  DEC-037, que ele não lê, DEC-034.)
+  *Sugestão:* o morador **vê** e pode escolher receber o aviso, porque a ação mudou a casa em que ele mora (sem o pedido
+  de quem pediu).
 
 ### A casa ([fluxo/casa.md](fluxo/casa.md))
 

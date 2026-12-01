@@ -26,7 +26,10 @@ o que fez numa disputa. Entra nos Termos e na Política antes do primeiro client
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-066. Os avisos (a tentativa de número
 desconhecido, o que o mordomo fez, uma cena nova para aprovar) chegam pelos **dois canais**: a **notificação do App
 AVX** e o **WhatsApp**. **Cada usuário escolhe**, numa configuração, quais avisos recebe e por onde. A notificação do
-App AVX passa pelo serviço de notificações da Apple ou do Google e entra na lista do que sai da casa.
+App AVX.
+
+Consequência técnica: a notificação passa pelo serviço de notificações da Apple ou do Google e entra na lista do que
+sai da casa (`fluxo/dados.md`, seção 9).
 
 ## DEC-039 — Os consentimentos: um por finalidade, no primeiro uso
 

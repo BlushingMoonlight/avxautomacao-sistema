@@ -115,7 +115,7 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 | `pedido_texto` | O pedido em texto (digitado ou já transcrito); guardado para sempre (DEC-037) | Central | Pessoa, Sistema | a própria pessoa, Mo (DEC-034) | Sis | P |
 | `pedido_canal` | App AVX ou WhatsApp (DEC-007) | Central | Sistema | Mo | Sis | — |
 | `resposta` | O que o mordomo respondeu; guardada para sempre (DEC-037) | Central | Mordomo | a própria pessoa (DEC-034) | Mo | P |
-| `acao_mordomo` | O que o mordomo fez, com a hora e o porquê ("A casa agiu"); toda ação se desfaz em 1 toque (DEC-008) | Central | Mordomo | T (DEC-034), Mo (M, L: Q-072) | Mo | P |
+| `acao_mordomo` | O que o mordomo fez, com a hora e o porquê ("A casa agiu"); toda ação se desfaz em 1 toque (DEC-008) | Central | Mordomo | T (DEC-034), Mo (M: Q-072; L não, DEC-034, DEC-037) | Mo | P |
 | `confirmacao` | O "sim" de quem pediu porta, fechadura ou alarme (DEC-008) | Central | Pessoa | T, Mo | a própria pessoa | P |
 | `sugestao_cena` | A cena que o mordomo criou da rotina, avisada aos moradores (DEC-008) | Central | Mordomo | T, M, Mo | Mo | P |
 | `tentativa_desconhecida` | Uma mensagem de um número que não é de titular nem de morador, para avisar o titular (DEC-028) | Central | Sistema | T | Sis | P |
@@ -171,8 +171,10 @@ consentimento (DEC-039).
 
 ## 10. O que o "entregar a casa" apaga (DEC-038)
 
-**Reset total:** apaga **tudo** da Central, **inclusive as cenas de entrega** (DEC-012, DEC-038). O nó da Central no
-túnel é removido e entra de novo para o novo dono (DEC-023).
+**Reset total:** apaga **tudo** da Central, **inclusive as cenas de entrega** (DEC-012, DEC-038), e a Central fica
+pronta para o novo dono (DEC-012). O nó da Central no túnel é removido (DEC-023). A tabela abaixo lista o que fica
+**fora da Central**; os outros dados da AVX ligados àquela casa (a `mensalidade`, os `sinais_tecnicos`) seguem o
+contrato e ficam para o `frota.md`.
 
 | Fica | Base |
 | --- | --- |
