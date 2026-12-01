@@ -48,8 +48,9 @@ nomes (DEC-007):
 
 ## Os documentos, na ordem em que serão escritos
 
-São escritos na etapa 3 da Fase 1 (Issue #1), um PR por documento, nesta ordem. Os que já existem têm link. As respostas do Jean às Q-001 a
-Q-045 estão nas DEC-005 a DEC-023 e na [visão](../produto/visao.md).
+São escritos na etapa 3 da Fase 1 (Issue #1), um PR por documento, nesta ordem. Os que já existem têm link. As
+respostas do Jean às Q-001 a Q-045 estão nas DEC-005 a DEC-022 (a DEC-023 aplica o ADR 0010) e na
+[visão](../produto/visao.md).
 
 | Documento | O que responde |
 | --- | --- |

@@ -21,7 +21,8 @@ Próximo número livre: **DEC-024**.
 - **a casa não depende do túnel:** sem ele, param só o suporte, o painel técnico e as atualizações;
 - o Jean opera pelo iPad; o painel técnico recebe só sinais técnicos; entrar numa Central para suporte fica
   registrado;
-- o acesso entra na Política de Privacidade e nos Termos antes do primeiro cliente (DEC-015).
+- o acesso entra na Política de Privacidade e nos Termos antes do primeiro cliente (DEC-015);
+- se a VPS cair, o suporte remoto para (as casas, não); o Headscale entra no backup da VPS.
 
 ## DEC-022 — O cadastro de clientes próprio entra no fluxograma da Fase 1
 
@@ -31,8 +32,7 @@ DEC-011 (Q-028).**
 - O fluxograma desenha a **proposta**, a **venda** e o **cadastro próprio de clientes** já na Fase 1.
 - O formulário do site continua pelo **workflow 41 do RXSync** até a entrega que o substituir. Essa troca é recurso
   compartilhado: um par de PRs com o `rxsync-sistema`, mais tarde, com a ordem do Merge.
-- Onde o cadastro fica guardado é desenhado no `fluxo/arquitetura.md` (o cadastro não é dado de uma casa, então não
-  mora numa Central; banco em nuvem segue o ADR 0002 do `saas-standards`).
+- Onde o cadastro fica guardado é desenhado no `fluxo/arquitetura.md`, com as questões que aparecerem lá.
 
 ## DEC-021 — O "2.500+ dispositivos compatíveis" sai do site
 
@@ -73,7 +73,7 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-039. **F
 o cliente não pode cortar o acesso da AVX, sem a explicação "por contrato".
 
 **Risco registrado:** a cláusula pode ser vista como abusiva pelo CDC, e o titular dos dados pode se opor ao
-tratamento pela LGPD. É **tarefa jurídica do Jean**, antes do primeiro cliente, junto com os Termos. No "entregar a
+tratamento pela LGPD. É **tarefa jurídica do Jean**, junto com os Termos, que mudam antes do primeiro cliente (ADR 0010). No "entregar a
 casa" (DEC-012), o acesso à casa entregue é desfeito removendo o nó da Central (DEC-023).
 
 ## DEC-015 — O que sai da casa: lista fechada no fluxograma
@@ -146,8 +146,8 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-020 a Q
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-015, Q-016, Q-018, Q-019 e Q-034.
 
-- **A IA do mordomo (Q-015, Q-034):** por API, na nuvem, da **OpenAI**. É transferência internacional (Política do
-  site, no PR que trouxer o produto).
+- **A IA do mordomo (Q-015, Q-034):** por API, na nuvem, da **OpenAI**. É transferência internacional: entra na Política
+  antes do primeiro cliente (DEC-015).
 - **O que sai da casa (Q-016):** tudo o que for preciso para o produto funcionar. Decisão do Jean. A lista fechada, a
   promessa e a Política ficaram na DEC-015.
 - **Sem cópia do banco fora da casa (Q-018).** Se o SSD morrer, a casa volta como foi entregue (DEC-017).
@@ -160,7 +160,7 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-010, Q-
 - **Autonomia (Q-010):** o mordomo **avisa**, **sugere** e **age** só nas regras que o titular ligou. Porta, fechadura
   e alarme **sempre** pedem confirmação.
 - **Nome (Q-012):** o mordomo é **"a casa"**, sem nome. Os moradores podem dar um nome e trocar quando quiserem.
-- **Rotina (Q-013):** o mordomo **cria cenas sozinho** a partir da rotina, avisa e permite desfazer. Se a cena criada
+- **Rotina (Q-013):** o mordomo **cria cenas sozinho** a partir da rotina, avisa e permite desfazer. A cena criada
   só roda sozinha com o sim do titular (DEC-019).
 - **Quando erra ou cai (Q-014):** a casa segue normal; ele oferece as cenas mais próximas; toda ação dele se desfaz em
   1 toque.
