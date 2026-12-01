@@ -2,7 +2,7 @@
 
 O que é o produto AVX e para que serve: a referência do fluxograma (`docs/fluxo/`), para o Jean e para as sessões do
 Claude. Escrita em 01/12/2026 a partir do site público (avxautomacao.com.br) e das respostas do Jean às Q-001 a Q-045
-(DEC-005 a DEC-023). O que ainda não está decidido fica nas questões do fim.
+(DEC-005 a DEC-022) e do ADR 0010 do `saas-standards` (DEC-023). O que ainda não está decidido fica nas questões do fim.
 
 ## Em uma frase
 
