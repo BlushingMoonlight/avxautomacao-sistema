@@ -58,9 +58,11 @@ cada documento.
   Ajustes, numa tela nova, que entra na árvore no PR que a responder. A lista vai à OpenAI dentro do contexto
   (DEC-035), e a do morador com limites só o titular apaga, por analogia com a DEC-072.
 - **Q-114** (fluxo/mordomo) O que a pessoa recebe pelo WhatsApp quando a casa está sem internet ou a OpenAI está fora do ar.
-  *Sugestão:* uma frase pronta da Evolution, sem nada da casa: "a casa está sem conexão agora; os interruptores e o App
-  AVX dentro de casa seguem funcionando". A frase sai uma vez por conversa, para não repetir a cada mensagem. Como a
-  Evolution sabe que a casa caiu é desenhado no `arquitetura.md`.
+  *Sugestão:* uma frase pronta, mandada pelo n8n da AVX pela Evolution, só aos números de titular e morador (o número
+  desconhecido segue com a resposta neutra, DEC-028), uma vez por conversa. Sem internet na casa: "a casa está sem
+  conexão agora; os interruptores e o App AVX dentro de casa seguem funcionando". Com a OpenAI fora do ar: "não consigo
+  entender pedidos agora; tente em alguns minutos ou use o App AVX". Como o n8n sabe que a casa caiu é desenhado no
+  `arquitetura.md`.
 
 ## Respondidas
 
