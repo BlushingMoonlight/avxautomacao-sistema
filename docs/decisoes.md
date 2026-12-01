@@ -4,7 +4,97 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-033**.
+Próximo número livre: **DEC-043**.
+
+## DEC-042 — O acesso de fora passa o mesmo que o App AVX dentro de casa
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-069. Pelo acesso de fora (DEC-032) passa **o
+mesmo que o App AVX mostra e comanda dentro de casa**, a quem pode, **só na hora do uso**, sem guardar nada fora da
+casa. O caminho é desenhado no `fluxo/arquitetura.md`.
+
+## DEC-041 — Não existe registro de quem da AVX entrou numa Central
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-067. Decisão do Jean. Entrar numa Central para
+suporte **não deixa registro**. **Substitui a parte do registro da DEC-029 e da DEC-023**; o item 6 do ADR 0010 do
+`saas-standards` já foi atualizado.
+
+**Risco registrado** (o mesmo do ADR 0010): o titular não fica sabendo quando a AVX entra, e a AVX não tem como provar
+o que fez numa disputa. Entra nos Termos e na Política antes do primeiro cliente (DEC-015, DEC-016).
+
+## DEC-040 — Os avisos: notificação do App AVX e WhatsApp, à escolha de cada um
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-066. Os avisos (a tentativa de número
+desconhecido, o que o mordomo fez, uma cena nova para aprovar) chegam pelos **dois canais**: a **notificação do App
+AVX** e o **WhatsApp**. **Cada usuário escolhe**, numa configuração, quais avisos recebe e por onde. A notificação do
+App AVX passa pelo serviço de notificações da Apple ou do Google e entra na lista do que sai da casa.
+
+## DEC-039 — Os consentimentos: um por finalidade, no primeiro uso
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-065. Cada pessoa dá um consentimento **por
+finalidade**, pedido **no primeiro uso**:
+
+- **o mordomo na nuvem**: a OpenAI, com a voz, o contexto completo (DEC-035) e as fotos das câmeras (DEC-035);
+- **o WhatsApp** (DEC-018, DEC-036).
+
+Sem o consentimento, a casa funciona e o mordomo fica desligado para aquela pessoa.
+
+## DEC-038 — "Entregar a casa" é reset total
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-064. O "entregar a casa" (DEC-012) **apaga
+tudo** da Central, **inclusive as cenas de entrega**. O **projeto da casa** guardado pela AVX (DEC-017) **continua na
+AVX**, para reinstalar se precisar. O que acontece com as conversas guardadas na Evolution é a Q-070.
+
+## DEC-037 — A Central guarda o histórico para sempre
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-062. Decisão do Jean. A Central guarda o
+histórico (estados, presença, o que o mordomo fez, o consumo de energia, os pedidos, as respostas e as tentativas)
+**para sempre, enquanto o SSD aguentar**. O titular continua podendo apagar.
+
+**Risco registrado:** a LGPD pede um prazo para cada dado (sem prazo, é mais difícil justificar a guarda), e o disco
+enche com o tempo; o que acontece quando ele enche fica para o `fluxo/arquitetura.md`.
+
+## DEC-036 — A Evolution guarda as conversas do mordomo pelo WhatsApp
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-061. Decisão do Jean. A Evolution **guarda** as
+conversas do mordomo pelo WhatsApp.
+
+**Risco registrado:** as conversas ficam na **VPS compartilhada com o RXSync**, fora da casa. O prazo de guarda é a
+Q-070, e se os áudios entram nessas conversas (a DEC-012 diz que a voz não é guardada de ninguém) é a Q-071. Mexer na
+Evolution é recurso compartilhado: pare e pergunte.
+
+## DEC-035 — À OpenAI vai o contexto completo; as câmeras, por foto na hora
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-060 e Q-063.
+
+- **O contexto completo (Q-060):** junto com o pedido vai à OpenAI o contexto completo, **inclusive nomes e
+  histórico**, para respostas mais pessoais. Decisão do Jean. **Risco registrado:** mais dado pessoal sai da casa;
+  entra no consentimento (DEC-039) e na Política (DEC-015).
+- **As câmeras (Q-063):** **sem vídeo ao vivo** no produto. Quando o morador pergunta sobre uma câmera, o mordomo **tira
+  uma foto na hora** e a OpenAI analisa a imagem. A imagem sai da casa **só nesse momento**, entra no consentimento
+  (DEC-039) e na Política, e o produto **não guarda a foto** depois de responder.
+
+## DEC-034 — Quem vê e grava o quê: as células que faltavam
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-059 e Q-068 (as sugestões).
+
+- **O instalador** não fala com o mordomo nem dá nome a ele; vê os sinais técnicos **só da Central que instala, até a
+  entrega**. Lê do cadastro só o nome e o celular do morador final.
+- **Os sinais técnicos:** o titular vê um **resumo simples** da saúde da Central; o morador não; o administrador vê o
+  que o suporte vê.
+- **O morador com limites** vê o gêmeo **só dos ambientes liberados**; não lê as regras, o consumo nem o histórico.
+- **O administrador** lê o cadastro de clientes.
+- **O titular marca** quem é morador com limites, e **todo morador sem limites conta como adulto**.
+- **Depois da entrega,** o titular cria e muda ambientes (a equipe da AVX, a pedido dele).
+- **O morador lê as regras.**
+- **Cada pessoa vê só a própria conversa** com o mordomo; o titular vê o que o mordomo **fez**.
+
+(O item da Q-059 sobre o registro de quem entrou foi respondido na Q-067: não existe registro, DEC-041.)
+
+## DEC-033 — Quem tira moradores e quem passa a titularidade
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-058. **Só o titular** tira moradores (e outro
+titular). O morador com limites **não convida**. Quem passa a titularidade **continua como morador**, até o novo
+titular tirá-lo.
 
 ## DEC-032 — A mensalidade e o acesso de fora de casa
 
@@ -33,11 +123,12 @@ os sinais técnicos) é a Q-059.
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-052.
 
 - **Venda:** as propostas e o cadastro de clientes; nada das casas.
-- **Suporte:** os sinais técnicos e entrar na Central para consertar, com registro, **sem comandar a casa nem falar
-  com o mordomo**.
+- **Suporte:** os sinais técnicos e entrar na Central para consertar, ~~com registro~~ (**substituída pela DEC-041**:
+  não há registro), **sem comandar a casa nem falar com o mordomo**.
 - **Administrador** (o Jean): credencia instaladores, dá e tira acesso à frota e faz o "entregar a casa", **a pedido
   do titular**.
-- **O titular vê o registro** de quem da AVX entrou na Central. Se o morador também vê é a Q-059.
+- ~~**O titular vê o registro** de quem da AVX entrou na Central.~~ **Substituída pela DEC-041**: não existe esse
+  registro.
 
 ## DEC-028 — Número desconhecido no WhatsApp
 
@@ -94,8 +185,8 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-046 e Q
 - **uma chave por Central**, com a etiqueta `central`; as regras (ACL) deixam só os aparelhos da AVX falarem com as
   Centrais, e uma Central nunca alcança outra; desfazer uma Central (entregar a casa, roubo) é remover o nó dela;
 - **a casa não depende do túnel:** sem ele, param só o suporte, o painel técnico e as atualizações;
-- o Jean opera pelo iPad; o painel técnico recebe só sinais técnicos; entrar numa Central para suporte fica
-  registrado;
+- o Jean opera pelo iPad; o painel técnico recebe só sinais técnicos; ~~entrar numa Central para suporte fica
+  registrado~~ (**substituída pela DEC-041**: entrar não deixa registro; o item 6 do ADR 0010 foi atualizado);
 - o acesso entra na Política de Privacidade e nos Termos antes do primeiro cliente (DEC-015);
 - se a VPS cair, o suporte remoto para (as casas, não); o Headscale entra no backup da VPS.
 
@@ -167,7 +258,7 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-037. A b
 própria fechadura**: o produto só recebe "abriu" ou "não abriu", nunca a digital nem o rosto. A biometria entra na
 lista dos dados sensíveis, com a voz e a imagem (DEC-012).
 
-## DEC-013 — A meta de toques é a do Boora
+## DEC-013 — A meta de toques é a do Toada
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-036. O que é de **todo dia** fica a **1 ou 2
 toques** (ou frases, na voz); o resto, a **até 3**. Aplicada em `fluxo/LEIA-ME.md`.

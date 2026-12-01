@@ -43,13 +43,13 @@ nomes (DEC-007):
 - Na voz, conta cada frase que a pessoa diz, incluindo a de confirmar.
 - No keypad, conta cada aperto.
 - No WhatsApp, conta cada mensagem que a pessoa manda, incluindo a de confirmar.
-- Meta (DEC-013, a mesma do Boora): o que é de **todo dia** (luz, cena, clima, cortina) fica a **1 ou 2 toques** (ou
+- Meta (DEC-013, a mesma do Toada): o que é de **todo dia** (luz, cena, clima, cortina) fica a **1 ou 2 toques** (ou
   frases); o resto, a **até 3**.
 
 ## Os documentos, na ordem em que serão escritos
 
 São escritos na etapa 3 da Fase 1 (Issue #1), um PR por documento, nesta ordem. Os que já existem têm link. As
-respostas do Jean às Q-001 a Q-045 estão nas DEC-005 a DEC-022 (a DEC-023 aplica o ADR 0010) e na
+respostas do Jean às Q-001 a Q-069 estão nas DEC-005 a DEC-022 e DEC-024 a DEC-042 (a DEC-023 aplica o ADR 0010) e na
 [visão](../produto/visao.md).
 
 | Documento | O que responde |
@@ -81,5 +81,4 @@ respostas do Jean às Q-001 a Q-045 estão nas DEC-005 a DEC-022 (a DEC-023 apli
 ## Questões abertas para o Jean
 
 Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e em
-[questoes-abertas.md](../questoes-abertas.md) (as de [pessoas.md](pessoas.md) que sobraram são as Q-058 e Q-059; as de [dados.md](dados.md), as Q-060 a
-Q-069).
+[questoes-abertas.md](../questoes-abertas.md) (em aberto: a Q-070 e a Q-071, de [dados.md](dados.md), e a Q-072, de [pessoas.md](pessoas.md)).
