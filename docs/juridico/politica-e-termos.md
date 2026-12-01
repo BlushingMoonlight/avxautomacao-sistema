@@ -35,7 +35,8 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | O acesso de fora passa o mesmo que o App AVX dentro de casa, só na hora do uso, sem guardar nada fora | DEC-042 |
 | Os sinais técnicos da Central vão ao painel da AVX pelo túnel da frota (Headscale, no Dokploy da AVX) | DEC-010, DEC-023 |
 | O projeto da casa (aparelhos, ambientes, cenas de entrega e o gêmeo) fica com a AVX, também depois do "entregar a casa" | DEC-017, DEC-038 |
-| A transferência internacional (OpenAI, WhatsApp, Apple ou Google, ; o domínio da AVX no Resend fica na região São Paulo, DEC-063) | DEC-009, DEC-015, DEC-063 |
+| A transferência internacional (OpenAI, WhatsApp, Apple ou Google) | DEC-009, DEC-015 |
+| Os e-mails `@avxautomacao.com.br` (envio e recebimento, como o `sac@` e o `privacidade@`) passam pelo Resend, no domínio da AVX, região São Paulo | DEC-063 |
 | Onde ficam os serviços da AVX: o n8n e a Evolution próprios, na Hostinger, no Brasil | DEC-053 |
 
 ### Por quanto tempo
@@ -46,6 +47,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | **Risco:** as conversas na Evolution ficam **para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) | DEC-043 |
 | O cadastro de clientes: quem não comprou, até 2 anos depois do último contato; quem comprou, enquanto houver contrato e garantia, mais o prazo fiscal | DEC-031 |
 | O "entregar a casa" apaga tudo da Central, inclusive as cenas de entrega, e as conversas daquela casa na Evolution | DEC-038, DEC-043 |
+| Os e-mails recebidos no `sac@` e no `privacidade@` (no Resend): por quanto tempo ficam e quem os lê é a Q-093 | DEC-063 |
 
 ## 2. Termos de Uso
 
