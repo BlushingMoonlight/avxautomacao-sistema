@@ -16,7 +16,7 @@ morador com limites (DEC-026).
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-056.
 
-- **Quem não comprou:** 2 anos depois do último contato; depois, o registro é apagado.
+- **Quem não comprou:** até 2 anos depois do último contato.
 - **Quem comprou:** enquanto houver contrato e garantia, mais o prazo fiscal.
 
 Entra na Política de Privacidade antes do primeiro cliente (DEC-015).
@@ -50,8 +50,8 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-054 e Q
 
 - **Porta, fechadura e alarme (Q-054):** o titular e o morador adulto, **sempre com confirmação** (DEC-008) e **nunca
   pelo WhatsApp** (DEC-018).
-- **Cenas (Q-055):** o titular e o morador criam e mudam cenas. **Só o titular** liga as regras em que o mordomo age
-  sozinho e aprova as cenas criadas por ele (DEC-008, DEC-019).
+- **Cenas (Q-055):** o titular e o morador criam e mudam cenas (o morador com limites não, DEC-026). **Só o titular**
+  liga as regras em que o mordomo age sozinho e aprova as cenas criadas pelo mordomo (DEC-008, DEC-019).
 
 ## DEC-026 — O morador com limites (criança)
 
