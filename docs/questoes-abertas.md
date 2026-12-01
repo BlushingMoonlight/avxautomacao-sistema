@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-114**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-115**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -24,9 +24,11 @@ cada documento.
   *Sugestão:* trata por "você", em frases curtas, em português do Brasil e sem gíria. Primeiro diz o que fez ou vai
   fazer e só depois o porquê. Nunca promete o que a casa não faz, e diz "não sei" quando não sabe. Usa o mesmo jeito no
   App AVX e no WhatsApp.
-- **Q-107** (fluxo/mordomo) Quem confirma o convite feito pela voz, e por onde.
-  *Sugestão:* quem pediu confirma na mesma conversa, só no App AVX e nunca pelo WhatsApp, porque o convite dá acesso
-  à casa. O titular recebe o aviso do convite, como no convite pelo App AVX.
+- **Q-107** (fluxo/mordomo) Por onde o mordomo faz o convite e o renomear pela voz (DEC-071), e quem confirma.
+  *Sugestão:* os dois só no App AVX, nunca pelo WhatsApp, porque o convite dá acesso à casa e o nome muda em todo
+  lugar. Quem pediu confirma na mesma conversa, e o convite diz o papel (morador ou morador com limites). O titular
+  recebe um aviso do convite feito pelo mordomo: é um aviso novo, que entra na lista da DEC-040 se a sugestão for
+  aceita.
 - **Q-108** (fluxo/mordomo) O mordomo liga, muda ou desliga regras pela conversa?
   *Sugestão:* sim, só para o titular e só no App AVX. O mordomo monta a regra (quando, se, faça), repete em uma frase
   e liga com o sim. A regra aparece em Ajustes › Regras como as outras.
@@ -54,7 +56,11 @@ cada documento.
 - **Q-113** (fluxo/mordomo) O mordomo guarda o que a pessoa conta de si ("gosto da sala a 23 graus") para usar depois?
   *Sugestão:* sim, na Central, numa lista da própria pessoa. Ela vê, corrige e apaga a lista a qualquer momento, em
   Ajustes, numa tela nova, que entra na árvore no PR que a responder. A lista vai à OpenAI dentro do contexto
-  (DEC-035), e a do morador com limites só o titular apaga (DEC-072).
+  (DEC-035), e a do morador com limites só o titular apaga, por analogia com a DEC-072.
+- **Q-114** (fluxo/mordomo) O que a pessoa recebe pelo WhatsApp quando a casa está sem internet ou a OpenAI está fora do ar.
+  *Sugestão:* uma frase pronta da Evolution, sem nada da casa: "a casa está sem conexão agora; os interruptores e o App
+  AVX dentro de casa seguem funcionando". A frase sai uma vez por conversa, para não repetir a cada mensagem. Como a
+  Evolution sabe que a casa caiu é desenhado no `arquitetura.md`.
 
 ## Respondidas
 

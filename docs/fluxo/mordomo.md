@@ -14,7 +14,7 @@ Não diz **como** ele aparece no App AVX (regra de [LEIA-ME.md](LEIA-ME.md)). Os
 [casa.md](casa.md) e as telas são as de [arvore.md](arvore.md). Para o Jean aprovar e para as sessões do Claude
 seguirem.
 
-O que não está decidido vai para as questões, no fim (Q-106 a Q-113), cada uma com a sugestão. Este documento não
+O que não está decidido vai para as questões, no fim (Q-106 a Q-114), cada uma com a sugestão. Este documento não
 trata nada disso como decidido.
 
 ## 1. Quem é o mordomo
@@ -26,7 +26,7 @@ trata nada disso como decidido.
   do que sai da casa ([dados.md](dados.md), seção 9; DEC-015).
 - Ele precisa de três coisas:
   - **internet**: sem ela, param só ele e o acesso de fora (DEC-015);
-  - a **mensalidade**, que libera o mordomo na nuvem (DEC-011, DEC-032);
+  - a **mensalidade**, que libera o mordomo na nuvem (DEC-011);
   - o **consentimento** de cada pessoa para o mordomo na nuvem (DEC-039).
 - Sem qualquer uma dessas três coisas, **a casa funciona inteira** e o mordomo fica parado: para todos, sem internet ou
   sem a mensalidade; só para a pessoa que não consentiu, sem o consentimento dela.
@@ -92,13 +92,12 @@ flowchart TD
 | Acender, apagar, abrir, fechar ou ajustar um aparelho | Quem comanda o ambiente | App AVX e WhatsApp | 1 | O clima, para qualquer número em 1 frase ([arvore.md](arvore.md)) |
 | Perguntar como está a casa ("ficou alguma luz acesa?") | Quem vê o ambiente | App AVX e WhatsApp | 1 | Só o que a pessoa pode ver |
 | Perguntar por que a casa fez algo | Titular e morador (DEC-044) | App AVX e WhatsApp | 1 | Lê "A casa agiu"; para o morador, sem quem pediu |
-| Desfazer o que ele fez | Quem pediu, titular e morador | App AVX e WhatsApp | 1 | E 1 toque em "A casa agiu" (DEC-008) |
+| Desfazer o que ele fez | Titular e morador, que veem "A casa agiu" (DEC-044) | App AVX e WhatsApp; o que mexe em porta, fechadura ou alarme, só no App AVX e com o sim (DEC-018, DEC-027) | 1 | E 1 toque em "A casa agiu" (DEC-008) |
 | Pedir a foto de uma câmera | Titular e morador; o morador com limites, só nos ambientes liberados (DEC-052) | App AVX e WhatsApp | 1 | Sem vídeo ao vivo. No App AVX a foto não é guardada; pelo WhatsApp, fica na conversa (DEC-035, DEC-052) |
 | Criar ou mudar uma cena | Titular e morador (DEC-027) | App AVX e WhatsApp | 2 (o pedido e o sim do que ele montou) | O morador com limites não cria (DEC-026) |
 | Abrir a porta, trancar ou destrancar a fechadura, armar ou desarmar o alarme | Titular e morador (DEC-027) | **Só no App AVX** (DEC-018) | 2 (o pedido e o sim) | Sempre com confirmação (DEC-008) |
-| Convidar um morador | Titular e morador (DEC-024) | App AVX | 2 (o pedido com o nome e o celular, e o sim) | Pela voz, DEC-071. Quem confirma e por onde é a Q-107 |
-| Renomear um ambiente | Titular (DEC-048) | App AVX | 2 (o pedido e o sim) | Pela voz, DEC-071 |
-| Dar ou trocar o nome do mordomo | Titular, morador e morador com limites (`nome_mordomo`) | App AVX | 1 | DEC-008 |
+| Convidar um morador | Titular e morador (DEC-024) | É a Q-107 | 2 (o pedido com o nome, o celular e o papel, e o sim) | Pela voz, DEC-071 |
+| Renomear um ambiente | Titular (DEC-048) | É a Q-107 | 2 (o pedido e o sim) | Pela voz, DEC-071 |
 | Ligar, mudar ou desligar uma regra | Só o titular (DEC-027) | — | — | Se o mordomo faz isso pela conversa é a Q-108 |
 | Assunto fora da casa ("vai chover amanhã?") | — | — | — | É a Q-110 |
 
@@ -109,23 +108,25 @@ frases acima contam a partir da conversa aberta.
 
 ```mermaid
 flowchart TD
-  A[Convida a Ana, celular tal] --> B[O mordomo repete o nome e o celular<br/>e pergunta se confirma]
+  A[Convida a Ana, celular tal,<br/>como morador ou morador com limites] --> B[O mordomo repete o nome, o celular e o papel<br/>e pergunta se confirma]
   B -- sim --> C[O convite sai como em Ajustes › Convidar alguém<br/>DEC-024]
   B -- não --> D[Não convida]
   C --> E[Grava em A casa agiu]
 ```
 
-São 2 frases, contra 4 toques pelo App AVX (DEC-071). Quem é convidado entra como morador, e o titular muda o papel
-depois, em Ajustes, como no convite pelo App AVX (DEC-024, DEC-033).
+São 2 frases, contra 4 toques pelo App AVX (DEC-071). O papel vai no próprio convite, como pelo App AVX
+(`pessoa_papel`, [dados.md](dados.md)): se a pessoa não disser, o mordomo pergunta antes de repetir. Por onde o
+convite e o renomear pela voz podem ser feitos, e quem confirma, é a Q-107.
 
 ### O renomear pela voz (DEC-071)
 
 "Chama a sala de Estar" → o mordomo repete o nome antigo e o novo e pergunta se confirma → sim → o nome muda em todo
-lugar (App AVX, gêmeo, keypad, regras). São 2 frases, contra 4 toques. Só o titular renomeia (DEC-048).
+lugar (App AVX, gêmeo, regras). São 2 frases, contra 4 toques. Só o titular renomeia (DEC-048).
 
 ## 5. O que ele faz sozinho
 
-Sozinho, o mordomo **avisa**, **sugere** e **age só nas regras que o titular ligou** (DEC-008).
+Sozinho, o mordomo **avisa**, **sugere** e **age só nas regras ligadas**: as que o titular ligou (DEC-008) e as
+automações da instalação, que já vêm ligadas e o titular desliga se quiser (DEC-046).
 
 | O quê | Como | Quem decide |
 | --- | --- | --- |
@@ -146,11 +147,11 @@ Com que frequência ele sugere cenas, para não incomodar, é a Q-111.
 | Cena nova do mordomo para aprovar | O titular, para dar o sim; os moradores, para saber (DEC-008, DEC-019) | Sim (DEC-040) |
 | O que o mordomo fez ("A casa agiu") | Titular e morador, quem escolheu; sem quem pediu, para o morador (DEC-044) | Sim (DEC-040) |
 | Tentativa de número desconhecido no WhatsApp | O titular (DEC-028) | Sim (DEC-040) |
-| Regra parada por falta da mensalidade | O titular (DEC-060) | Sim (DEC-040) |
 
 - **Por onde:** pela notificação do App AVX e pelo WhatsApp, à escolha de cada pessoa, em Ajustes › Avisos (DEC-040).
 - **No início do App AVX:** o aviso que pede ação vem primeiro, um por vez, nesta ordem: segurança, cena nova do
-  mordomo, regra parada (DEC-069).
+  mordomo, regra parada por falta da mensalidade (DEC-069). A regra parada aparece no início e na própria regra
+  (DEC-060); não é um aviso no celular.
 - Se há um **horário de silêncio** para os avisos que não são de segurança é a Q-109.
 
 ## 7. O que ele nunca faz
@@ -177,7 +178,7 @@ consentimentos e a mensalidade) é a Q-112.
 | --- | --- |
 | **Fez a coisa errada** | Toda ação dele se desfaz em **1 toque**, em "A casa agiu", ou com 1 frase (DEC-008) |
 | **Não entendeu** | Pergunta de novo e oferece as cenas mais próximas do pedido (DEC-008) |
-| **Sem internet** | A casa segue normal. A tela M diz que o mordomo está sem internet, e o resto do App AVX funciona; pelo WhatsApp, não há resposta (DEC-015) |
+| **Sem internet** | A casa segue normal. A tela M diz que o mordomo está sem internet, e o resto do App AVX funciona (DEC-015). O que a pessoa recebe pelo WhatsApp nessa hora é a Q-114 |
 | **A OpenAI fora do ar** | O mesmo que sem internet: a casa segue e ele oferece as cenas mais próximas (DEC-008) |
 | **Sem a mensalidade** | Ele fica parado; o titular vê o caminho para Ajustes › Mensalidade (J6) |
 | **Sem o consentimento da pessoa** | Para aquela pessoa, ele fica parado, e o pedido do consentimento aparece no primeiro uso (DEC-039) |
@@ -198,9 +199,11 @@ Também em [questoes-abertas.md](../questoes-abertas.md).
   *Sugestão:* trata por "você", em frases curtas, em português do Brasil e sem gíria. Primeiro diz o que fez ou vai
   fazer e só depois o porquê. Nunca promete o que a casa não faz, e diz "não sei" quando não sabe. Usa o mesmo jeito no
   App AVX e no WhatsApp.
-- **Q-107** Quem confirma o convite feito pela voz, e por onde.
-  *Sugestão:* quem pediu confirma na mesma conversa, só no App AVX e nunca pelo WhatsApp, porque o convite dá acesso
-  à casa. O titular recebe o aviso do convite, como no convite pelo App AVX.
+- **Q-107** Por onde o mordomo faz o convite e o renomear pela voz (DEC-071), e quem confirma.
+  *Sugestão:* os dois só no App AVX, nunca pelo WhatsApp, porque o convite dá acesso à casa e o nome muda em todo
+  lugar. Quem pediu confirma na mesma conversa, e o convite diz o papel (morador ou morador com limites). O titular
+  recebe um aviso do convite feito pelo mordomo: é um aviso novo, que entra na lista da DEC-040 se a sugestão for
+  aceita.
 - **Q-108** O mordomo liga, muda ou desliga regras pela conversa?
   *Sugestão:* sim, só para o titular e só no App AVX. O mordomo monta a regra (quando, se, faça), repete em uma frase
   e liga com o sim. A regra aparece em Ajustes › Regras como as outras.
@@ -228,4 +231,8 @@ Também em [questoes-abertas.md](../questoes-abertas.md).
 - **Q-113** O mordomo guarda o que a pessoa conta de si ("gosto da sala a 23 graus") para usar depois?
   *Sugestão:* sim, na Central, numa lista da própria pessoa. Ela vê, corrige e apaga a lista a qualquer momento, em
   Ajustes, numa tela nova, que entra na árvore no PR que a responder. A lista vai à OpenAI dentro do contexto
-  (DEC-035), e a do morador com limites só o titular apaga (DEC-072).
+  (DEC-035), e a do morador com limites só o titular apaga, por analogia com a DEC-072.
+- **Q-114** O que a pessoa recebe pelo WhatsApp quando a casa está sem internet ou a OpenAI está fora do ar.
+  *Sugestão:* uma frase pronta da Evolution, sem nada da casa: "a casa está sem conexão agora; os interruptores e o App
+  AVX dentro de casa seguem funcionando". A frase sai uma vez por conversa, para não repetir a cada mensagem. Como a
+  Evolution sabe que a casa caiu é desenhado no `arquitetura.md`.
