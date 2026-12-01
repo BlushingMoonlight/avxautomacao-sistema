@@ -82,7 +82,7 @@ A meta de toques é a do Boora: o que é de todo dia a 1 ou 2 toques (ou frases)
 
 - **Na casa:** os aparelhos, as cenas, as automações, o gêmeo e **um Postgres só** (o histórico do Home Assistant e,
   em esquema próprio, o mordomo e o gêmeo).
-- **O que sai:** tudo o que for preciso para o produto funcionar, numa **lista fechada** no `fluxo/dados.md`, cada
+- **O que sai:** tudo o que for preciso para o produto funcionar, numa **lista fechada** no [`fluxo/dados.md`](../fluxo/dados.md) (seção 9), cada
   dado com destino e finalidade (DEC-015). Até agora: o pedido ao mordomo e o áudio do pedido (OpenAI, DEC-020), os
   sinais técnicos para o painel da frota, o acesso de fora de casa e o WhatsApp.
 - **A casa funciona inteira sem internet:** param só o mordomo e o acesso de fora (o do morador e o da AVX) (DEC-015).
@@ -145,4 +145,5 @@ código.
 
 Nenhuma sobre a visão (as Q-001 a Q-045 estão respondidas). As do fluxograma nascem nos documentos de `docs/fluxo/` e
 são juntadas em [questoes-abertas.md](../questoes-abertas.md): as de [pessoas.md](../fluxo/pessoas.md) que
-sobraram são as Q-058 e Q-059 (as Q-046 a Q-057 viraram as DEC-024 a DEC-032).
+sobraram são as Q-058 e Q-059 (as Q-046 a Q-057 viraram as DEC-024 a DEC-032); as de
+[dados.md](../fluxo/dados.md) são as Q-060 a Q-069.
