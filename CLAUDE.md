@@ -1,0 +1,104 @@
+<!-- bloco-saas-standards v6 — início (copiado do saas-standards; não editar à mão). ADICIONADO no topo do CLAUDE.md do repo; o conteúdo local continua abaixo. -->
+Este repositório segue os padrões de `saas-standards` (fonte única da verdade).
+**Em conflito entre este bloco e o conteúdo local abaixo, o bloco vence** (ex.: fluxo, PR, revisão, merge).
+
+- **Fluxograma primeiro:** toda feature nova **ou mudança de comportamento** passa pelo fluxograma antes do design. Depois: pesquisa → Figma → código. O fluxograma é fluxo/dados/conexões/toques, não visual.
+- **Git é a única via de escrita em produção;** MCP é leitura/rascunho.
+- **Tudo por PR em português, com revisor independente; nunca push na `main`.** Quem dá o merge é o **orquestrador** (sessão do `saas-standards`), com a CI verde; PR que apaga dado em produção precisa do ok do Jean antes. Esta sessão abre o PR e para; não mergeia.
+- **Alinhamento perfeito:** o PR escreve a doc no estado de **depois do merge** ("saiu", "concluída", nunca "aberto" sobre si mesmo); o último PR de um trabalho fecha tudo; Issues e índice são atualizados logo depois do merge.
+- **Transversal é ADR; local é DEC; ADR vence DEC.**
+- **Banco:** o **destino** é Supabase (ADR 0002). **Até a migração deste repo acontecer por plano aprovado, o banco atual segue valendo** — não migre nem adapte por conta própria.
+- **Recurso compartilhado: pare e pergunte.** A VPS é única (n8n, Postgres, Chatwoot, Evolution juntos) e o formulário da AVX passa pelo workflow 41 do RXSync. A "Central RXSync" é o painel admin do RXSync e **fica** (a antiga Central pessoal já foi apagada).
+<!-- bloco-saas-standards v6 — fim -->
+
+# Instruções para o Claude neste repositório
+
+O que vem abaixo vale só para este repositório e segue o bloco acima.
+
+A AVX vende automação residencial Bespoke ("A casa que age."). Este repositório (privado) guarda o produto: os
+documentos, o fluxograma e, mais tarde, o banco local, as automações e os scripts. O site público fica no
+`BlushingMoonlight/avxautomacao` (GitHub Pages). A visão do produto está em
+[`docs/produto/visao.md`](docs/produto/visao.md).
+
+## Como trabalhar
+
+- O dono, Jean, trabalha **só pelo iPad**. Toda entrega é um **pull request em português**, pequeno e fácil de ler no
+  iPad, no modelo [`.github/pull_request_template.md`](.github/pull_request_template.md).
+- **Nunca** faça merge nem push direto na `main`. Esta sessão roda o `node scripts/verificar.mjs`, abre um revisor
+  independente, abre o PR e para. **Quem faz o Merge é o orquestrador** (a sessão do `saas-standards`), com a CI verde
+  e o revisor sem bloqueio (DEC-002).
+- Diagramas em Mermaid dentro do Markdown (o GitHub mostra no iPad). Nada de imagem que o Jean não consiga abrir.
+- Cada arquivo começa dizendo o que é e para quem.
+- O que você não souber vai para "Questões abertas para o Jean", no fim do documento, e para
+  [`docs/questoes-abertas.md`](docs/questoes-abertas.md); nunca para dentro do texto como se estivesse decidido.
+- Datas no horário de Brasília.
+
+## Primeiro o fluxo, depois o design
+
+O método está em [`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.md) (DEC-003):
+
+1. **O fluxo, sem visual.** Quem usa, o que precisa resolver, em que ordem, onde é o lugar natural, quantos toques (ou
+   frases, na voz). Nos documentos de `docs/fluxo/` **não** se escreve cor, fonte, tamanho, ícone nem nome de
+   componente visual.
+2. **O encaixe:** em que ponto da árvore a tela ou a ação entra, com os nomes do dicionário.
+3. **Só então o visual:** pesquisa → Figma → código (ADR 0004 do `saas-standards`), depois que o Jean aprovar o fluxo.
+
+**Fase 1 (a atual; é a Fase 1 do produto, dentro da "Fase 3 — Produtos" do `BACKLOG.md` do `saas-standards`): só
+documentos.** Nenhum código do produto, nenhum servidor, nenhum banco. O plano da fase está na
+Issue "Fase 1 — índice" (#1).
+
+## Decisões, questões e Issues
+
+- Toda decisão entra em [`docs/decisoes.md`](docs/decisoes.md) como `DEC-NNN` (o próximo número no topo), no mesmo PR
+  que a aplica. Decisão que muda outra marca a antiga como "substituída por DEC-NNN".
+- Questões têm número `Q-NNN` em [`docs/questoes-abertas.md`](docs/questoes-abertas.md). Quando o Jean responde, a
+  resposta vira `DEC-NNN` e a questão sai da lista, no mesmo PR.
+- **Issues só neste repositório.** O `avxautomacao` é público.
+
+## Arquitetura de partida (DEC-004)
+
+- **Local-first.** A casa funciona com ou sem internet. Cada cliente tem um Raspberry com o Home Assistant e um
+  **Postgres local**: o próprio ADR 0002, que a linha "Banco" do bloco cita, deixa a AVX só com o Postgres local no
+  Raspberry, sem Supabase. Não crie banco em nuvem para dado da casa.
+- O "mordomo" (a IA) e o gêmeo digital 3D ficam em cima disso. O que roda na nuvem, se algo rodar, ainda é questão
+  aberta: não assuma.
+- **Acesso remoto à frota** de Raspberrys: vira ADR no `saas-standards` quando o fluxograma chegar lá. Não monte VPN,
+  túnel nem conta em serviço externo por conta própria.
+
+## Recursos compartilhados (pare e pergunte)
+
+- O **formulário do site** passa pelo **workflow 41 do RXSync** (repositório `rxsync-sistema`) e avisa a equipe no
+  Telegram. Não mexa nele daqui. Mudança no formulário é um par de PRs (`avxautomacao` + `rxsync-sistema`) com a ordem
+  do Merge.
+- A VPS da Hostinger é a mesma do RXSync. Nada da AVX entra nela sem decisão do Jean e do orquestrador.
+
+## Marca e site
+
+- O padrão de marca (nome, tagline, claims com redação fechada, paleta, tipografia, categorias) mora no `CLAUDE.md` do
+  `avxautomacao` e é a fonte única. Os documentos daqui usam os mesmos nomes e as mesmas frases; não invente claim,
+  projeto, cliente, número nem certificação.
+- Os nomes que o site já usa para os produtos (AVX-Touchpad, AVX-H&T, AVX-MMWave, AVX-IP, AVX-Curtain, AVX-Socket,
+  AVX-Pro-Server, App AVX) e as categorias entram no dicionário (`docs/fluxo/dados.md`) quando ele for escrito, até o
+  Jean decidir outra coisa.
+- **WhatsApp nunca no site.** No produto, só se o Jean decidir (questão aberta).
+
+## Dados da casa são pessoais
+
+Presença, rotinas, horários, quem mora na casa, voz, imagem, fechaduras, a planta e o endereço do imóvel revelam a vida
+de quem mora ali (LGPD). Por isso:
+
+- nunca coloque dado de cliente, planta, endereço, foto de casa real, token, senha ou chave em PR, Issue, commit ou log;
+- exemplos usam só casas e pessoas inventadas (como a cobertura simulada do `app.html` do site);
+- peça só o que é usado e diga para que; o morador vê, corrige e apaga.
+
+## Nomes e pastas
+
+- `docs/`: `produto/` (o que é a AVX), `fluxo/` (o esqueleto: dados, árvore, jornadas, mordomo, arquitetura).
+- `scripts/`: cada script explica no topo o que faz e como rodar. O `verificar.mjs` roda em todo PR (Action "Conferir").
+- Pastas que ainda não existem e chegam depois da Fase 1, pelo padrão do `saas-standards`: `n8n/` (se houver
+  automação de nuvem; `NN - Área - Nome`) e `sql/` (`NNN_assunto.sql`, um arquivo aplicado nunca é editado).
+
+## Antes de abrir o PR
+
+`node scripts/verificar.mjs` (links, títulos, numeração das DECs e das questões, nada de visual em `docs/fluxo/`, nada
+parecido com senha ou token).

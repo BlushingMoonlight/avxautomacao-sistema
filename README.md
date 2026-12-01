@@ -1,2 +1,35 @@
 # avxautomacao-sistema
-AVX — sistema (fluxograma, produto, banco local, automações). Privado.
+
+Sistema da **AVX** (automação residencial Bespoke): o produto, o fluxograma e, depois da Fase 1, o banco local, as
+automações e os scripts. Repositório privado.
+
+O site público fica no `BlushingMoonlight/avxautomacao` (GitHub Pages, avxautomacao.com.br).
+
+## Onde está cada coisa
+
+| Pasta ou arquivo | O que tem |
+| --- | --- |
+| `docs/produto/` | O que é o produto ([visao.md](docs/produto/visao.md)) |
+| `docs/fluxo/` | O esqueleto, sem visual ([LEIA-ME.md](docs/fluxo/LEIA-ME.md): o método e a ordem dos documentos) |
+| `docs/decisoes.md` | As decisões (`DEC-NNN`) |
+| `docs/questoes-abertas.md` | O que falta o Jean decidir (`Q-NNN`) |
+| `scripts/verificar.mjs` | A conferência dos documentos, em todo PR |
+| `.github/` | O modelo de PR e a Action "Conferir" |
+
+As pastas `n8n/` e `sql/` entram quando houver o que guardar nelas (depois da Fase 1).
+
+## Como se trabalha aqui
+
+Tudo entra por pull request em português, lido por um revisor independente. O Merge é do orquestrador (a sessão do
+`saas-standards`), com a CI verde (DEC-002). As regras estão no [CLAUDE.md](CLAUDE.md), que começa pelo bloco do
+`saas-standards`. A regra principal: **primeiro o fluxo, depois o design**.
+
+## Fases
+
+1. **Fase 1** (a atual; a Fase 1 do produto, dentro da "Fase 3 — Produtos" do `saas-standards`): estrutura, visão e
+   o fluxograma completo em `docs/fluxo/`, até a aprovação do Jean. O plano está na Issue "Fase 1 — índice" (#1).
+2. Depois: pesquisa de design, Figma e código, pela ordem do `saas-standards` (ADR 0004).
+
+## Padrões
+
+Este projeto segue os padrões do `saas-standards` (ver o bloco no topo do `CLAUDE.md`).
