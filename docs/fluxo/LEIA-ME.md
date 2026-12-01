@@ -59,7 +59,7 @@ DEC-053, o ADR 0011) e na
 | [dados.md](dados.md) | O dicionário: que informações existem, de onde vêm, onde ficam (casa ou nuvem), quem usa e o que é sensível; e a lista fechada do que sai da casa, com destino e finalidade (DEC-015) |
 | [casa.md](casa.md) | O modelo da casa: ambientes, aparelhos, cenas, automações e como o gêmeo 3D representa cada um |
 | [arvore.md](arvore.md) | As seções, telas e ações do App AVX, e a quantos toques cada uma fica do início |
-| `mordomo.md` | O mordomo: o que sabe, o que faz sozinho, quando fala, o tom e o que nunca faz |
+| `mordomo.md` | O mordomo: o que sabe, o que faz sozinho, quando fala, o tom e o que nunca faz (com o convite e o renomear pela voz, DEC-071) |
 | `jornadas.md` | As situações do dia a dia, passo a passo, com a conta dos toques e das frases |
 | `venda.md` | Do simulador do site à casa vendida: o projeto, a proposta, a venda e o cadastro de clientes (DEC-011, DEC-022) |
 | `instalacao.md` | Da casa vendida à casa entregue: o projeto, a instalação, o gêmeo e a primeira conta |
