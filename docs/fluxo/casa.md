@@ -160,13 +160,13 @@ todo dia é ligar uma cena, acender ou apagar uma luz, mudar o clima e abrir ou 
 
 | Ação | Interruptor ou keypad | Voz | App AVX (a partir do início) |
 | --- | --- | --- | --- |
-| Ligar uma cena (todo dia) | 1 aperto | 1 frase (mordomo ou assistente de mercado, DEC-007) | Depende da árvore (`arvore.md`) |
-| Acender ou apagar uma luz (todo dia) | 1 aperto, onde houver tecla | 1 frase (mordomo) | Depende da árvore |
-| Mudar o clima (todo dia) | Depende do projeto | 1 frase (mordomo) | Depende da árvore |
-| Abrir ou fechar uma cortina (todo dia) | Depende do projeto | 1 frase (mordomo) | Depende da árvore |
-| Abrir a porta (o resto: até 3) | — | 2 frases (o pedido e a confirmação), nunca pelo WhatsApp (DEC-008, DEC-018) | Depende da árvore, com confirmação |
+| Ligar uma cena (todo dia) | 1 aperto | 1 frase (mordomo ou assistente de mercado, DEC-007) | 1 (favorita) ou 2 ([arvore.md](arvore.md)) |
+| Acender ou apagar uma luz (todo dia) | 1 aperto, onde houver tecla | 1 frase (mordomo) | 2 |
+| Mudar o clima (todo dia) | Depende do projeto | 1 frase (mordomo) | 2 para 1 grau |
+| Abrir ou fechar uma cortina (todo dia) | Depende do projeto | 1 frase (mordomo) | 2 |
+| Abrir a porta (o resto: até 3) | — | 2 frases (o pedido e a confirmação), nunca pelo WhatsApp (DEC-008, DEC-018) | 3, com a confirmação |
 
-A conta no App AVX entra quando a árvore for escrita.
+A conta no App AVX é a da [árvore](arvore.md) (proposta, Q-094 a Q-102).
 
 ## Questões abertas para o Jean
 

@@ -83,4 +83,4 @@ DEC-053, o ADR 0011) e na
 
 Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e em
 [questoes-abertas.md](../questoes-abertas.md); as de [pessoas.md](pessoas.md), [dados.md](dados.md) e
-[casa.md](casa.md) estão todas respondidas, e as de [arvore.md](arvore.md) são as Q-094 a Q-099.
+[casa.md](casa.md) estão todas respondidas, e as de [arvore.md](arvore.md) são as Q-094 a Q-102.

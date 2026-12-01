@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-100**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-103**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -48,10 +48,21 @@ A árvore é uma proposta; cada questão tem como sugestão o que está nela.
   segurança (a DEC-051 avisa os adultos)?
   *Sugestão:* **sim** à ordem; o morador com limites **vê** o alerta de segurança que está acontecendo (fumaça, gás,
   inundação), para sair de casa, mas não recebe o aviso no celular nem mexe na sirene.
-- **Q-099** (fluxo/arvore) A foto da câmera também é pedida pela Segurança (Câmeras › pedir a foto, que chama o mordomo),
-  e não só pela conversa? E o "entregar a casa" fica com 4 toques (uma confirmação a mais que a meta)?
-  *Sugestão:* **sim** aos dois: a foto pela Segurança é o caminho de quem não quer conversar; o "entregar a casa" é
-  irreversível e pede a confirmação a mais.
+- **Q-099** (fluxo/arvore) A foto da câmera também é pedida pela Segurança (Câmeras › pedir a foto, que chama o
+  mordomo), e não só pela conversa?
+  *Sugestão:* **sim**: é o caminho de quem não quer conversar, a 3 toques.
+- **Q-100** (fluxo/arvore) Três ações raras passam da meta de 3 toques (DEC-013): convidar um morador (4: Ajustes ›
+  Convidar alguém › o celular › enviar), renomear um ambiente (4) e o "entregar a casa" (4, com a confirmação). Aceitar
+  como exceção?
+  *Sugestão:* **sim**: as três acontecem poucas vezes na vida da casa, e o celular, o nome novo e a confirmação não
+  dá para tirar; pela voz, o mordomo faz o convite e o renomear em 1 frase (o "entregar a casa", não).
+- **Q-101** (fluxo/arvore) Quem dá e retira os consentimentos do morador com limites (a criança, DEC-026)? Pela LGPD
+  (art. 14), o consentimento de criança é de um dos pais ou do responsável.
+  *Sugestão:* **o titular**, como responsável, dá e retira por ele, em Ajustes › Pessoas › aquela pessoa; o morador
+  com limites vê o que está autorizado, mas não muda.
+- **Q-102** (fluxo/arvore) O instalador testa os sensores de segurança (fumaça, gás, inundação, sirene) na casa em
+  instalação? A DEC-030 fala de porta, fechadura e alarme.
+  *Sugestão:* **sim**, até a entrega, porque a sirene e o aviso precisam funcionar no primeiro dia.
 
 ## Respondidas
 
