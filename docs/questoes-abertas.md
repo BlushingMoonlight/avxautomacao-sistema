@@ -55,7 +55,7 @@ A árvore é uma proposta; cada questão tem como sugestão o que está nela.
   Convidar alguém › o celular › enviar), renomear um ambiente (4) e o "entregar a casa" (4, com a confirmação). Aceitar
   como exceção?
   *Sugestão:* **sim**: as três acontecem poucas vezes na vida da casa, e o celular, o nome novo e a confirmação não
-  dá para tirar; pela voz, o mordomo faz o convite e o renomear em 1 frase (o "entregar a casa", não).
+  dá para tirar; se o mordomo também puder fazer o convite e o renomear pela voz, fica para o `mordomo.md`.
 - **Q-101** (fluxo/arvore) Quem dá e retira os consentimentos do morador com limites (a criança, DEC-026)? Pela LGPD
   (art. 14), o consentimento de criança é de um dos pais ou do responsável.
   *Sugestão:* **o titular**, como responsável, dá e retira por ele, em Ajustes › Pessoas › aquela pessoa; o morador

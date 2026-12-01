@@ -51,11 +51,12 @@ flowchart TD
   C --> C2["Criar cena"]
   C --> C3["Cenas que o mordomo criou"]
 
-  S --> S1["Portas e fechaduras"]
+  S --> S1["Uma porta"]
   S --> S2["Alarme"]
   S --> S3["Câmeras"]
   S --> S4["Sensores de segurança"]
 
+  J --> JC["Convidar alguém"]
   J --> J1["Pessoas"]
   J1 --> J1a["Uma pessoa"]
   J --> J2["Regras"]
