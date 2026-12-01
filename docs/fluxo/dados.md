@@ -77,7 +77,7 @@ veem nada da casa (DEC-025).
 | Nome | O que é | Fica | Origem | Lê | Grava | Sens. |
 | --- | --- | --- | --- | --- | --- | --- |
 | `pessoa_nome` | Como a pessoa quer ser chamada pela casa | Central | Pessoa | T, M, L, Mo | a própria pessoa | P |
-| `pessoa_papel` | Titular ou morador (DEC-005) | Central | Sis (no convite, DEC-024), T (na passagem de titularidade, DEC-024) | T, M, L, Mo | Sis, T | — |
+| `pessoa_papel` | Titular ou morador (DEC-005) | Central | Sistema, Pessoa | T, M, L, Mo | Sis (no convite), T (na passagem de titularidade) (DEC-024) | — |
 | `pessoa_limites` | Se o morador é "com limites" (DEC-026). Quem marca, e se todo morador sem limites conta como adulto (DEC-027, DEC-032), é a Q-068 | Central | Pessoa | T, Mo | Q-068 | P |
 | `ambientes_liberados` | Os ambientes que o morador com limites comanda (DEC-026) | Central | Pessoa | T, L, Mo | T | — |
 | `pessoa_celular` | O celular da entrada com código e do WhatsApp (DEC-018, DEC-024) | Central | Pessoa | T, Mo | a própria pessoa | P |
@@ -170,11 +170,10 @@ O `registro_acesso` não está na lista porque nasce na AVX, não na casa: o tit
 | --- | --- |
 | **DEC-012** | Apaga as contas (as pessoas da seção 3), o histórico, as vozes e o gêmeo pessoal; desfaz o acesso; deixa a Central pronta para o novo dono |
 | **DEC-023** | O nó da Central no túnel é removido (e entra de novo para o novo dono) |
-| **DEC-017** | O que a família criou depois da entrega se perde quando a casa volta como foi entregue (aqui, por analogia: as cenas criadas pela família e as regras) |
 | **DEC-031** | O cadastro de clientes, na AVX, segue os seus prazos |
 
-O resto (os pedidos, as respostas, as ações do mordomo, os consentimentos, as tentativas desconhecidas, se os ambientes
-e as cenas de entrega ficam, e o `projeto_casa` na AVX) é a Q-064.
+O resto (as cenas criadas pela família, as regras, os pedidos, as respostas, as ações do mordomo, os consentimentos, as
+tentativas desconhecidas, se os ambientes e as cenas de entrega ficam, e o `projeto_casa` na AVX) é a Q-064.
 
 ## Questões abertas para o Jean
 
