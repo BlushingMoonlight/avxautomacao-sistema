@@ -38,20 +38,29 @@ flowchart TD
 
 ## 2. Os aparelhos, por categoria
 
-As categorias são as do site, nesta ordem. Os aparelhos vêm do **catálogo fechado**, escolhidos e testados pela AVX,
-de preferência **Zigbee e Matter** (DEC-006).
+Os aparelhos vêm do **catálogo fechado**, escolhidos e testados pela AVX, de preferência **Zigbee e Matter** (DEC-006).
+A lista abaixo são os **exemplos do catálogo do site** (`catalogo.html` do `avxautomacao`), nas categorias do site. O
+que cada um faz é a descrição do catálogo, não uma decisão do produto; a lista fechada do produto entra quando o
+catálogo for revisto.
 
-| Categoria | Aparelhos do site | O que a casa lê | O que a casa comanda |
-| --- | --- | --- | --- |
-| Central de Controle | AVX-Pro-Server (a Central) | Os sinais técnicos (DEC-010) | — |
-| Iluminação | AVX-Touchpad (keypads, cenas) | Ligado, intensidade | Ligar, desligar, intensidade, cenas |
-| Elétrica & Acabamentos | AVX-Socket (tomadas que medem energia) | Ligado, consumo | Ligar, desligar |
-| Climatização | AVX-H&T (temperatura e umidade) | Temperatura, umidade | O ar-condicionado e o aquecimento do projeto |
-| Cortinas & Persianas | AVX-Curtain | Aberta, fechada, posição | Abrir, fechar, posição |
-| Multimídia | AVX-IP | Tocando, volume | Tocar, parar, volume, a fonte do som |
-| AI Security | AVX-MMWave (radar de presença), fechaduras, alarme | Presença por ambiente (sem identificar ninguém, DEC-012); "abriu" ou "não abriu" (DEC-014); o alarme | A fechadura e o alarme, **sempre com confirmação** e nunca pelo WhatsApp (DEC-008, DEC-018, DEC-027) |
+| Categoria | Exemplos do catálogo do site | O que fazem (pela descrição do catálogo) |
+| --- | --- | --- |
+| Central de Controle | AVX-Pro-Server | A Central (DEC-006) |
+| Iluminação | AVX-Touchpad 1 a 4, AVX-Dimmer, AVX-RGBW, AVX-Plus-1 e 2, AVX-Pro-4 | Teclas, intensidade da luz, módulos de 1 a 4 canais |
+| Elétrica & Acabamentos | AVX-Socket 1 a 3, AVX-Socket & Touch 1 e 2, tomadas USB, ponto de rede, ponto de TV, acabamentos | Tomadas que medem energia; os outros são pontos e acabamentos, sem automação |
+| Climatização | AVX-H&T, AVX-RM | Temperatura e umidade; o ar-condicionado e a TV por infravermelho |
+| Cortinas & Persianas | AVX-Curtain, AVX-2PM | Motor de cortina; motores de persiana que já existem |
+| Multimídia | AVX-IP | Som e home theater |
+| AI Security | AVX-MMWave, AVX-Motion, AVX-Door Window, AVX-Smoke, AVX-GasGLP, AVX-Flood, AVX-Siren | Presença (sem identificar ninguém, DEC-012), movimento, abertura de porta e janela, fumaça, gás, inundação, sirene |
 
-A biometria das fechaduras fica na fechadura; a casa só recebe "abriu" ou "não abriu" (DEC-014).
+Fora do catálogo do site, mas no produto:
+
+- **Fechaduras:** a biometria fica na fechadura, e a casa só recebe "abriu" ou "não abriu" (DEC-014). Porta,
+  fechadura e alarme **sempre com confirmação** e nunca pelo WhatsApp (DEC-008, DEC-018, DEC-027).
+- **Câmeras do cliente:** seção 6.
+- **Aparelhos que o cliente já tem:** Q-077.
+- **Os sensores de segurança** (fumaça, gás, inundação, abertura, sirene, alarme disparado): quem é avisado, por onde
+  e o que acontece sem internet é a Q-079.
 
 ## 3. As cenas
 
@@ -68,8 +77,9 @@ stateDiagram-v2
   RodaSozinha --> Pronta: o titular tira o sim
 ```
 
-- Uma cena **sempre** pode ser ligada por quem pode comandar aquele ambiente: pelo interruptor ou keypad, pelo App AVX,
-  pelas assistentes de mercado ou pelo mordomo (DEC-007).
+- Quem pode comandar aquele ambiente liga a cena pelo interruptor ou keypad, que **sempre** funcionam (DEC-007); pelo
+  App AVX, pelas assistentes de mercado e pelo mordomo, como cada um permite (o mordomo e as assistentes param sem
+  internet, DEC-015).
 - Uma cena **só roda sozinha** (num horário ou numa situação) com o **sim do titular** (DEC-019); quem liga essa regra
   é só o titular (DEC-027).
 - Toda ação do mordomo se desfaz em **1 toque** (DEC-008).
@@ -88,7 +98,7 @@ Quem liga é **só o titular** (DEC-008, DEC-027); o morador lê (DEC-034); o mo
 
 ## 5. O gêmeo
 
-- Nasce **da planta**, montado pelo instalador; cada caso é um caso (DEC-006).
+- Cada caso é um caso, **com prioridade para a planta** (DEC-006); quem monta é o instalador (DEC-030).
 - Mostra os ambientes, os aparelhos no lugar e o estado de agora, e aceita comandos.
 - Quem vê: o titular e o morador, a casa toda; o morador com limites, só os ambientes liberados (DEC-034); o instalador,
   a casa em instalação (DEC-030).
@@ -111,28 +121,31 @@ stateDiagram-v2
   Entregue --> Reinstalada: o SSD morre (DEC-017)
   Reinstalada --> Entregue: volta como foi entregue
   Entregue --> Zerada: entregar a casa (DEC-038)
-  Zerada --> EmInstalacao: o novo dono (a partir do projeto da casa)
+  Zerada --> Entregue: novo titular (DEC-012; como, Q-078)
 ```
 
 | Momento | O que acontece |
 | --- | --- |
 | **Em instalação** | O instalador monta ambientes, aparelhos, cenas de entrega e o gêmeo, testa porta, fechadura e alarme e vê os sinais técnicos daquela Central (DEC-030, DEC-034). A AVX guarda o projeto da casa (DEC-017) |
 | **Entregue** | Só o titular e os moradores usam (DEC-005). O acesso do instalador fecha (DEC-030) |
-| **Sem internet** | A casa funciona inteira: interruptores, keypads, cenas, regras e o App AVX dentro de casa. Param só o mordomo e o acesso de fora (o do morador e o da AVX) (DEC-015) |
-| **O disco enche** | O histórico é guardado para sempre (DEC-037); o que a casa faz quando o disco enche é a Q-075 |
+| **Sem internet** | A casa funciona inteira; param só o mordomo e o acesso de fora (o do morador e o da AVX) (DEC-004, DEC-015). Assim, seguem os interruptores, os keypads, as cenas, as regras e o App AVX dentro de casa |
+| **O disco enche** | O histórico é guardado para sempre (DEC-037); o que a casa faz quando o disco enche é a Q-075 (a DEC-037 deixava isso para cá) |
 | **O SSD morre** | A AVX reinstala a casa como foi entregue, a partir do projeto da casa; o que a família criou depois e o histórico se perdem, e os Termos dizem isso (DEC-017) |
-| **Entregar a casa** | Reset total: apaga tudo da Central, inclusive as cenas de entrega; o projeto da casa continua na AVX (DEC-038). Como o novo dono recebe a casa fica para o `instalacao.md` |
+| **Entregar a casa** | Reset total: apaga tudo da Central, inclusive as cenas de entrega; o projeto da casa continua na AVX (DEC-038), e a Central fica pronta para o novo dono (DEC-012). Como ela volta a ter ambientes, aparelhos e cenas para o novo titular é a Q-078 |
 
 ## 8. Os toques para o que é de todo dia
 
 A meta é a do Toada: o que é de todo dia a **1 ou 2 toques** (ou frases); o resto, a até 3 (DEC-013). Na casa, o de
-todo dia é ligar uma cena, acender ou apagar uma luz, mudar o clima e abrir ou fechar uma cortina.
+todo dia é ligar uma cena, acender ou apagar uma luz, mudar o clima e abrir ou fechar uma cortina. Pela regra do
+[LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque ou frase.
 
-| Ação de todo dia | Interruptor ou keypad | Voz (mordomo ou assistente) | App AVX (a partir do início) |
+| Ação | Interruptor ou keypad | Voz | App AVX (a partir do início) |
 | --- | --- | --- | --- |
-| Ligar uma cena | 1 aperto | 1 frase | Depende da árvore (`arvore.md`) |
-| Acender ou apagar uma luz | 1 aperto | 1 frase | Depende da árvore |
-| Abrir ou fechar a porta | — | 1 frase + 1 confirmação, nunca pelo WhatsApp | Depende da árvore, com confirmação |
+| Ligar uma cena (todo dia) | 1 aperto | 1 frase (mordomo ou assistente de mercado, DEC-007) | Depende da árvore (`arvore.md`) |
+| Acender ou apagar uma luz (todo dia) | 1 aperto, onde houver tecla | 1 frase (mordomo) | Depende da árvore |
+| Mudar o clima (todo dia) | Depende do projeto | 1 frase (mordomo) | Depende da árvore |
+| Abrir ou fechar uma cortina (todo dia) | Depende do projeto | 1 frase (mordomo) | Depende da árvore |
+| Abrir a porta (o resto: até 3) | — | 2 frases (o pedido e a confirmação), nunca pelo WhatsApp (DEC-008, DEC-018) | Depende da árvore, com confirmação |
 
 A conta no App AVX entra quando a árvore for escrita.
 
@@ -144,4 +157,7 @@ Também em [questoes-abertas.md](../questoes-abertas.md), com uma sugestão cada
 - **Q-074** Se as automações montadas na instalação já rodam desde a entrega.
 - **Q-075** O que a casa faz quando o disco enche.
 - **Q-076** Quem pode mexer no gêmeo depois da entrega.
-- **Q-077** Os aparelhos que o cliente já tem e não são do catálogo.
+- **Q-077** Os aparelhos que o cliente já tem e os que compra depois da entrega.
+- **Q-078** Como a Central zerada volta a ter a casa montada para o novo titular.
+- **Q-079** Os sensores de segurança: quem é avisado, por onde e sem internet.
+- **Q-080** A foto da câmera para o morador com limites e pelo WhatsApp.

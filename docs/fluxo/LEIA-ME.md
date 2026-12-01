@@ -81,5 +81,5 @@ respostas do Jean às Q-001 a Q-069 estão nas DEC-005 a DEC-022 e DEC-024 a DEC
 ## Questões abertas para o Jean
 
 Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e em
-[questoes-abertas.md](../questoes-abertas.md) (em aberto: a Q-070 e a Q-071, de [dados.md](dados.md); a Q-072, de [pessoas.md](pessoas.md); as Q-073 a Q-077, de
+[questoes-abertas.md](../questoes-abertas.md) (em aberto: a Q-070 e a Q-071, de [dados.md](dados.md); a Q-072, de [pessoas.md](pessoas.md); as Q-073 a Q-080, de
 [casa.md](casa.md)).
