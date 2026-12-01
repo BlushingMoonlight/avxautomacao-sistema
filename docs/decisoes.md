@@ -4,7 +4,33 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-063**.
+Próximo número livre: **DEC-065**.
+
+## DEC-064 — O consentimento da localização é de cada pessoa localizada
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-091. O consentimento da localização (DEC-059)
+é de **cada pessoa cujo celular a regra de chegar e sair usa**, pedido a ela. **Sem ele, a regra ignora o celular
+daquela pessoa** e segue com os outros. Completa a DEC-039 e a DEC-059.
+
+## DEC-063 — O domínio da AVX no Resend: São Paulo, envio e recebimento
+
+Resposta do Jean de 01/12/2026 à Q-090, registrada em 01/12/2026 com o que já está feito nesse dia. Responde também à
+Q-092 (a região), pelo fato.
+
+- **Feito em 01/12/2026:** o domínio **`avxautomacao.com.br` foi criado e verificado no Resend**, na **conta única do
+  Jean**, na região **São Paulo (`sa-east-1`)**, com **envio e recebimento** de qualquer endereço
+  `@avxautomacao.com.br`, igual ao RXSync. É a **exceção do Resend** no ADR 0011 (item 3): uma conta só, **um domínio e
+  uma chave por projeto**; nenhum projeto usa a chave nem o domínio de outro. Não existe conta do Resend só da AVX.
+- O **aviso do formulário** ao `sac@` (DEC-055) sai por esse domínio.
+- A **chave da API do Resend da AVX** é **só de envio, restrita ao domínio** `avxautomacao.com.br`. Quem cria é o
+  **orquestrador**, quando o n8n da AVX existir, e ela vai numa **credencial do n8n da AVX**; nunca no repositório.
+
+**Achado de 01/12/2026:** até esse dia, o domínio **não tinha MX**: o `sac@` e o `privacidade@`, publicados no site e
+na Política, **não recebiam e-mail**. Agora recebem no Resend. Por quanto tempo os e-mails recebidos ficam no Resend e
+quem os lê é a Q-093.
+
+Consequência: a Política do site diz, no PR 2 do [plano](planos/projeto-proprio.md), que os e-mails da AVX passam
+pelo Resend na região São Paulo, com o prazo de guarda da Q-093.
 
 ## DEC-062 — O titular pode desligar a sirene; o aviso não se desliga
 
@@ -31,9 +57,10 @@ titular, o caminho para assinar (`fluxo/casa.md`, seção 4). As outras regras f
 ## DEC-059 — A localização do celular tem consentimento próprio
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-086. A localização do celular (DEC-045) tem um
-**consentimento próprio**, o terceiro da DEC-039, pedido **na primeira regra de chegar e sair**. Sem ele, as outras
-regras funcionam. De quem é o consentimento, já que a regra é do titular e o celular pode ser de outro morador, é a
-Q-091.
+**consentimento próprio**, o terceiro da DEC-039, pedido **na primeira regra de chegar e sair** (a quem, a DEC-064:
+a cada pessoa cujo celular a regra usa). Sem ele, as outras
+regras funcionam. ~~De quem é o consentimento, já que a regra é do titular e o celular pode ser de outro morador, é a
+Q-091.~~ (Decidido na DEC-064: de cada pessoa cujo celular a regra usa.)
 
 ## DEC-058 — A Política do site corrigida já; os avisos da AVX na Central RXSync saem no fim da troca
 
@@ -65,8 +92,9 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-082.
 - **Nada de Telegram em nenhum lugar** (ADR 0011, item 5, aceito em 01/12/2026): a AVX não manda aviso, não recebe
   comando e não guarda token do Telegram. Os documentos dos dois repositórios da AVX não citam mais o Telegram como
   canal.
-- O e-mail de envio é uma conta própria da AVX, que ainda não existe: é pendência do Jean (o
-  [plano](planos/projeto-proprio.md), seção 5), e qual serviço é a Q-090.
+- ~~O e-mail de envio é uma conta própria da AVX, que ainda não existe: é pendência do Jean; qual serviço é a
+  Q-090.~~ (**Substituída pela DEC-063**: o domínio `avxautomacao.com.br` no Resend, na conta única do Jean, região São
+  Paulo, criado e verificado em 01/12/2026.)
 
 ## DEC-054 — O n8n da AVX no endereço automático do Dokploy
 
@@ -212,7 +240,8 @@ finalidade**, pedido **no primeiro uso**:
 - **o WhatsApp** (DEC-018, DEC-036).
 
 Sem o consentimento, a casa funciona e o mordomo fica desligado para aquela pessoa. (A DEC-059 acrescenta um terceiro,
-o da **localização do celular**.)
+o da **localização do celular**, e a DEC-064 diz de quem é: de **cada pessoa cujo celular a regra de chegar e sair
+usa**; sem ele, a regra ignora o celular daquela pessoa.)
 
 ## DEC-038 — "Entregar a casa" é reset total
 

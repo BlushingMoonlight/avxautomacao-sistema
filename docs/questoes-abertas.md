@@ -10,23 +10,21 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-092**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-094**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-089 estão respondidas (DEC-005 a DEC-062).
+As Q-001 a Q-091 estão respondidas (DEC-005 a DEC-064). As próximas nascem no fluxograma (`docs/fluxo/`), no fim de
+cada documento.
 
-- **Q-090** (decisoes, DEC-055) Qual serviço manda o e-mail do aviso do formulário ao `sac@`, numa conta própria da AVX
-  (ADR 0011)? A Política de hoje já cita o Resend para os e-mails `@avxautomacao.com.br`.
-  *Sugestão:* uma **conta própria da AVX no Resend**, com o domínio `avxautomacao.com.br` já usado nos e-mails; a
-  Política diz o prazo de guarda do Resend (hoje, 30 dias) também para o aviso do formulário.
-- **Q-091** (decisoes, DEC-059) De quem é o consentimento da localização? A regra de chegar e sair é ligada pelo titular
-  (DEC-008, DEC-027), mas o celular localizado pode ser de outro morador.
-  *Sugestão:* de **cada pessoa cujo celular a regra usa**, pedido no App AVX dela, na primeira vez; sem ele, a regra
-  ignora o celular daquela pessoa e segue com os outros.
+- **Q-093** (decisoes, DEC-063; juridico) Os e-mails **recebidos** no `sac@` e no `privacidade@` (desde 01/12/2026, no
+  Resend): por quanto tempo ficam lá, e quem os lê?
+  *Sugestão:* **quem lê é o Jean** (o encarregado, DEC-012), no painel do Resend; ficam pelo prazo de guarda do plano do
+  Resend (conferir no painel) e, se for preciso guardar mais, o Jean copia só o necessário para o atendimento; a
+  Política diz o prazo, a região São Paulo e quem lê.
 
 ## Respondidas
 
@@ -122,3 +120,6 @@ reusado.
 - Q-087 → DEC-060
 - Q-088 → DEC-061
 - Q-089 → DEC-062
+- Q-090 → DEC-063
+- Q-091 → DEC-064
+- Q-092 → DEC-063

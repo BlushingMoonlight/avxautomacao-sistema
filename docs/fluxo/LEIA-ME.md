@@ -82,5 +82,5 @@ DEC-053, o ADR 0011) e na
 ## Questões abertas para o Jean
 
 Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e em
-[questoes-abertas.md](../questoes-abertas.md). Em aberto: a Q-091, de [dados.md](dados.md) e [casa.md](casa.md); as de
-[pessoas.md](pessoas.md) estão todas respondidas.
+[questoes-abertas.md](../questoes-abertas.md); as de [pessoas.md](pessoas.md), [dados.md](dados.md) e
+[casa.md](casa.md) estão todas respondidas.
