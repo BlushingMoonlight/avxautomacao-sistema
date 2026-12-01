@@ -100,7 +100,8 @@ Quem liga é **só o titular** (DEC-008, DEC-027); as da instalação já vêm l
 - Os "quando" que a casa entende (DEC-045): horário; nascer e pôr do sol; presença ou ausência num ambiente; o valor
   de um sensor; o estado de outro aparelho; a casa vazia; e a localização do celular (chegar e sair), com o
   consentimento (DEC-039).
-- **A regra de chegar e sair** tem um consentimento próprio, pedido na primeira vez que alguém a cria (DEC-059), e usa o
+- **A regra de chegar e sair** tem um consentimento próprio, pedido na primeira regra de chegar e sair (DEC-059; de
+  quem, Q-091), e usa o
   acesso de fora: **sem a mensalidade, ela não funciona** (DEC-060). A pessoa vê isso na própria regra, no App AVX: sem
   mensalidade, a regra fica parada, com o motivo escrito ("precisa da mensalidade") e, para o titular, o caminho para
   assinar. As outras regras funcionam sem mensalidade.
@@ -170,4 +171,8 @@ A conta no App AVX entra quando a árvore for escrita.
 
 ## Questões abertas para o Jean
 
-Nenhuma. As Q-073 a Q-080 viraram as DEC-045 a DEC-052, e a Q-089, a DEC-062.
+As Q-073 a Q-080 viraram as DEC-045 a DEC-052, e a Q-089, a DEC-062.
+
+Ficou, também em [questoes-abertas.md](../questoes-abertas.md):
+
+- **Q-091** De quem é o consentimento da localização do celular.

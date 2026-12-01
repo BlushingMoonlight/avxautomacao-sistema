@@ -32,7 +32,8 @@ titular, o caminho para assinar (`fluxo/casa.md`, seção 4). As outras regras f
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-086. A localização do celular (DEC-045) tem um
 **consentimento próprio**, o terceiro da DEC-039, pedido **na primeira regra de chegar e sair**. Sem ele, as outras
-regras funcionam.
+regras funcionam. De quem é o consentimento, já que a regra é do titular e o celular pode ser de outro morador, é a
+Q-091.
 
 ## DEC-058 — A Política do site corrigida já; os avisos da AVX na Central RXSync saem no fim da troca
 
@@ -99,16 +100,16 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-080.
 **Risco registrado:** uma imagem de dentro da casa fica guardada fora dela, sem prazo. Entra no consentimento (DEC-039)
 e na Política antes do primeiro cliente.
 
-## DEC-051 — Os sensores de segurança
+## DEC-051 — Os sensores de segurança (substituída em parte pela DEC-062)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-079. Fumaça, gás, inundação, abertura, sirene e
 alarme disparado:
 
-- a Central **dispara a sirene local na hora**, sem depender de internet nem do mordomo;
+- a Central **dispara a sirene local na hora**, sem depender de internet nem do mordomo (**substituída em parte pela
+  DEC-062**: o titular pode desligar a sirene);
 - avisa **todos os moradores adultos** pelos canais da DEC-040 assim que houver internet, e esse aviso **não pode ser
   desligado** na configuração (exceção à escolha da DEC-040);
-- a regra **vem pronta da instalação e roda desde a entrega**, em linha com a DEC-046. (A DEC-062 deixa o titular
-  desligar a sirene; o aviso continua sem poder ser desligado.)
+- a regra **vem pronta da instalação e roda desde a entrega**, em linha com a DEC-046.
 
 ## DEC-050 — A Central zerada volta para o novo titular
 
@@ -164,13 +165,13 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-072. O *
 casa agiu") e pode escolher **receber o aviso** (DEC-040), **sem mostrar quem pediu**. O morador com limites continua
 sem ver (o histórico, DEC-034).
 
-## DEC-043 — As conversas do mordomo na Evolution: só texto, para sempre
+## DEC-043 — As conversas do mordomo na Evolution: só texto, para sempre (substituída em parte pela DEC-061)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-070 e Q-071.
 
 - As conversas do mordomo pelo WhatsApp ficam guardadas na Evolution **para sempre** (Q-070). O "entregar a casa"
-  (reset total, DEC-038) **apaga as daquela casa**. (A DEC-061 apaga também as de um morador que sai da casa ou retira
-  o consentimento do WhatsApp.)
+  (reset total, DEC-038) **apaga as daquela casa**. ~~Só o "entregar a casa" apaga.~~ (**Substituída em parte pela
+  DEC-061**: apaga também as de um morador que sai da casa ou retira o consentimento do WhatsApp.)
 - A Evolution guarda **só o texto** (Q-071): o **áudio é apagado logo depois de virar texto** (em linha com a DEC-012 e
   a DEC-020). A imagem da câmera pelo WhatsApp é a exceção da DEC-052.
 

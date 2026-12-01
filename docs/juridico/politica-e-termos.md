@@ -28,7 +28,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | A voz vira texto na OpenAI (só o áudio do pedido, sem nome), e por quanto tempo a OpenAI guarda o áudio | DEC-020 |
 | **Risco:** a foto da câmera vai à OpenAI na hora em que o morador pergunta; pelo App AVX, não é guardada; **pelo WhatsApp, a imagem fica guardada na Evolution, para sempre** | DEC-035, DEC-052 |
 | **Risco:** a **localização do celular** (chegar e sair) é usada nas regras e, pelo contexto completo, pode ir à OpenAI; tem consentimento próprio, pedido na primeira regra de chegar e sair | DEC-035, DEC-045, DEC-059 |
-| **Risco:** as conversas do mordomo pelo WhatsApp ficam na **Evolution da AVX, para sempre** (só o texto; o áudio é apagado depois de virar texto); o "entregar a casa" apaga as daquela casa | DEC-043, DEC-053 |
+| **Risco:** as conversas do mordomo pelo WhatsApp ficam na **Evolution da AVX, para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) (só o texto; o áudio é apagado depois de virar texto); o "entregar a casa" apaga as daquela casa | DEC-043, DEC-053 |
 | O WhatsApp (Meta) recebe as mensagens; a Evolution não é oficial. As conversas e as fotos também ficam no WhatsApp e no celular de quem conversou, fora do alcance do "entregar a casa" | DEC-018, DEC-043, DEC-052 |
 | Quando um morador sai da casa ou retira o consentimento do WhatsApp, as conversas e as fotos dele na Evolution **são apagadas**; o que está no WhatsApp do próprio celular fica com ele | DEC-033, DEC-039, DEC-043, DEC-061 |
 | Os avisos pela notificação do App AVX (serviço da Apple ou do Google) e pelo WhatsApp | DEC-040 |
@@ -43,7 +43,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | O que dizer | Base |
 | --- | --- |
 | **Risco:** o histórico da casa fica na Central **até o disco encher**, e aí a Central apaga sozinha o mais antigo; o titular pode apagar antes | DEC-037, DEC-047 |
-| **Risco:** as conversas na Evolution ficam **para sempre** | DEC-043 |
+| **Risco:** as conversas na Evolution ficam **para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) | DEC-043 |
 | O cadastro de clientes: quem não comprou, até 2 anos depois do último contato; quem comprou, enquanto houver contrato e garantia, mais o prazo fiscal | DEC-031 |
 | O "entregar a casa" apaga tudo da Central, inclusive as cenas de entrega, e as conversas daquela casa na Evolution | DEC-038, DEC-043 |
 

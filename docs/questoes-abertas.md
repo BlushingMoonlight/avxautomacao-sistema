@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-091**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-092**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -23,6 +23,10 @@ As Q-001 a Q-089 estão respondidas (DEC-005 a DEC-062).
   (ADR 0011)? A Política de hoje já cita o Resend para os e-mails `@avxautomacao.com.br`.
   *Sugestão:* uma **conta própria da AVX no Resend**, com o domínio `avxautomacao.com.br` já usado nos e-mails; a
   Política diz o prazo de guarda do Resend (hoje, 30 dias) também para o aviso do formulário.
+- **Q-091** (decisoes, DEC-059) De quem é o consentimento da localização? A regra de chegar e sair é ligada pelo titular
+  (DEC-008, DEC-027), mas o celular localizado pode ser de outro morador.
+  *Sugestão:* de **cada pessoa cujo celular a regra usa**, pedido no App AVX dela, na primeira vez; sem ele, a regra
+  ignora o celular daquela pessoa e segue com os outros.
 
 ## Respondidas
 

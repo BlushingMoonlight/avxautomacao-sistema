@@ -175,4 +175,5 @@ código.
 ## Questões abertas para o Jean
 
 Nenhuma sobre a visão; as Q-001 a Q-089 estão respondidas. Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): a Q-090 (o serviço do e-mail de envio da AVX).
+[questoes-abertas.md](../questoes-abertas.md): a Q-090 (o serviço do e-mail de envio da AVX) e a Q-091 (de quem é o
+consentimento da localização).
