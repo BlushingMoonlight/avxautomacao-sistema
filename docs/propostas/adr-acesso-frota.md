@@ -1,7 +1,12 @@
 # Proposta de ADR: o acesso remoto da AVX à frota de Centrais
 
-Para o orquestrador (a sessão do `saas-standards`), que escreve o ADR. Escrito em 01/12/2026 a partir da DEC-010. É
-**proposta**: nada daqui está montado, e nenhuma conta foi criada. Decisão transversal é ADR, e o ADR vence a DEC.
+> **Virou o ADR 0010 do `saas-standards`** (01/12/2026): **Headscale** no Dokploy da VPS, com o cliente do Tailscale
+> nas Centrais apontado para o servidor da AVX, uma chave por Central e as regras (ACL) com a etiqueta `central`. O
+> ADR escolheu a opção B, e não a A proposta abaixo, porque o plano grátis do Tailscale é só para uso não comercial
+> e o Jean pediu "grátis e sem mudar depois". Aplicado na DEC-023. Este arquivo fica como o registro da comparação.
+
+Para o orquestrador (a sessão do `saas-standards`), que escreveu o ADR. Escrito em 01/12/2026 a partir da DEC-010.
+Decisão transversal é ADR, e o ADR vence a DEC.
 
 ## Contexto
 
@@ -51,7 +56,6 @@ Centrais mantêm o mesmo cliente; cada uma é apontada para o servidor novo e au
   público: entra no `fluxo/arquitetura.md` na etapa 3 da Fase 1 e, se for transversal, em outro ADR.
 - **O mordomo pela OpenAI e pelo WhatsApp** (DEC-007, DEC-009) não passa por este túnel.
 
-## Questões abertas para o Jean
+## Questões abertas para o Jean (respondidas)
 
-- Q-039 (o acesso que o cliente não corta, com a LGPD e o CDC).
-- Q-038 (o que sai da casa e a Política).
+Nenhuma: a Q-039 virou a DEC-016 e a Q-038, a DEC-015.

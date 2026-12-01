@@ -32,7 +32,7 @@ nomes (DEC-007):
 - **o toque físico:** interruptor e keypad (AVX-Touchpad), que sempre funcionam;
 - **o App AVX:** o gêmeo digital, as cenas, o mordomo (por texto e por voz) e os ajustes;
 - **as assistentes de mercado:** comandam as cenas;
-- **o WhatsApp:** o mordomo atende também por lá (o canal e o que passa por ele são a Q-041);
+- **o WhatsApp:** o mordomo atende também por lá, pela Evolution, sem abrir porta, fechadura nem alarme (DEC-018);
 - **a casa sozinha:** as automações e o que o mordomo faz por conta, dentro das regras do titular (DEC-008).
 
 
@@ -48,21 +48,21 @@ nomes (DEC-007):
 
 ## Os documentos, na ordem em que serão escritos
 
-Nenhum deles existe ainda: são escritos na etapa 3 da Fase 1 (Issue #1). As respostas do Jean às Q-001 a Q-036 estão
-nas DEC-005 a DEC-013 e na [visão](../produto/visao.md).
+São escritos na etapa 3 da Fase 1 (Issue #1), um PR por documento, nesta ordem. As respostas do Jean às Q-001 a
+Q-045 estão nas DEC-005 a DEC-023 e na [visão](../produto/visao.md).
 
 | Documento | O que responde |
 | --- | --- |
 | `pessoas.md` | Quem compra (morador, incorporadora, arquiteto), quem usa (titular e morador), o instalador e o suporte da AVX, e o que cada um pode |
-| `dados.md` | O dicionário: que informações existem, de onde vêm, onde ficam (casa ou nuvem), quem usa e o que é sensível |
+| `dados.md` | O dicionário: que informações existem, de onde vêm, onde ficam (casa ou nuvem), quem usa e o que é sensível; e a lista fechada do que sai da casa, com destino e finalidade (DEC-015) |
 | `casa.md` | O modelo da casa: ambientes, aparelhos, cenas, automações e como o gêmeo 3D representa cada um |
 | `arvore.md` | As seções, telas e ações do App AVX, e a quantos toques cada uma fica do início |
 | `mordomo.md` | O mordomo: o que sabe, o que faz sozinho, quando fala, o tom e o que nunca faz |
 | `jornadas.md` | As situações do dia a dia, passo a passo, com a conta dos toques e das frases |
-| `venda.md` | Do simulador do site à casa vendida: o projeto, a proposta e a venda (DEC-011) |
+| `venda.md` | Do simulador do site à casa vendida: o projeto, a proposta, a venda e o cadastro de clientes (DEC-011, DEC-022) |
 | `instalacao.md` | Da casa vendida à casa entregue: o projeto, a instalação, o gêmeo e a primeira conta |
 | `frota.md` | Como a AVX acompanha, atualiza e dá suporte às centrais sem ver a vida da casa, e o "entregar a casa" |
-| `arquitetura.md` | O que roda na casa e o que roda na nuvem, o banco local, as cópias e o acesso remoto |
+| `arquitetura.md` | O que roda na casa e o que roda na nuvem, o banco local, o projeto guardado pela AVX (DEC-017) e o acesso remoto (ADR 0010) |
 | `funcionalidades.md` | A lista única de tudo o que o produto faz, com a entrega de cada item |
 
 ## Termos usados
@@ -79,6 +79,5 @@ nas DEC-005 a DEC-013 e na [visão](../produto/visao.md).
 
 ## Questões abertas para o Jean
 
-As que mexem no começo do fluxograma estão em [questoes-abertas.md](../questoes-abertas.md): Q-041 (o mordomo pelo
-WhatsApp), Q-042 (a cena criada roda sozinha?), Q-038 (o que sai da casa) e Q-045 (proposta e venda sem cadastro
-próprio).
+Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e em
+[questoes-abertas.md](../questoes-abertas.md).
