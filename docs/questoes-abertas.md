@@ -10,72 +10,38 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-081**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-086**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-036 viraram as DEC-005 a DEC-013; as Q-037 a Q-045, as DEC-014 a DEC-022; as Q-046 a Q-057, as DEC-024
-a DEC-032; as Q-058 a Q-069, as DEC-033 a DEC-042. As de agora nascem no fluxograma (`docs/fluxo/`), no fim de cada
-documento.
+As Q-001 a Q-080 estão respondidas (DEC-005 a DEC-052). As de agora são do plano do projeto próprio (ADR 0011,
+DEC-053).
 
-### Pessoas e dados
+### O projeto próprio e o formulário ([planos/projeto-proprio.md](planos/projeto-proprio.md))
 
-As Q-058 a Q-069 viraram as DEC-033 a DEC-042. Ficaram três: duas de riscos das respostas e uma célula da tabela de permissões.
-
-- **Q-070** (decisoes, DEC-036, DEC-038) Por quanto tempo a Evolution guarda as conversas do mordomo pelo WhatsApp? E
-  o "entregar a casa" as apaga?
-  *Sugestão:* **90 dias**, apagadas sozinhas; e o "entregar a casa" apaga as conversas daquela casa no mesmo dia (é um
-  reset total, DEC-038).
-- **Q-071** (decisoes, DEC-036) As conversas guardadas pela Evolution incluem os **áudios** do WhatsApp? A DEC-012 diz
-  que a voz não é guardada de ninguém, e a DEC-020 manda a voz à OpenAI sem guardar.
-  *Sugestão:* a Evolution guarda **só o texto** (o pedido transcrito e a resposta); o áudio é apagado logo depois de
-  virar texto.
-- **Q-072** (fluxo/pessoas, DEC-034) O morador vê o que o mordomo fez ("A casa agiu") e pode receber esse aviso
-  (DEC-040)? A DEC-034 só diz que o titular vê. (O morador com limites não vê: "o que o mordomo fez" está no histórico,
-  DEC-037, que ele não lê, DEC-034.)
-  *Sugestão:* o morador **vê** e pode escolher receber o aviso, porque a ação mudou a casa em que ele mora (sem o pedido
-  de quem pediu).
-
-### A casa ([fluxo/casa.md](fluxo/casa.md))
-
-- **Q-073** (fluxo/casa) Que tipos de "quando" uma regra entende?
-  *Sugestão:* horário; nascer e pôr do sol; presença ou ausência num ambiente; o valor de um sensor (temperatura,
-  umidade, consumo); o estado de outro aparelho; e a casa ficar vazia. **Sem** a localização do celular na primeira
-  entrega (é mais um dado pessoal saindo do aparelho).
-- **Q-074** (fluxo/casa) As automações montadas na instalação (como "a luz que segue o sol" e as cortinas pelo sol, que
-  o site promete) já rodam desde a entrega, ou esperam o sim do titular (DEC-008, DEC-019)?
-  *Sugestão:* o instalador as deixa prontas e, **na entrega**, o titular revê a lista e dá o sim às que quer; as que
-  ficarem sem sim não rodam sozinhas.
-- **Q-075** (fluxo/casa) O que a casa faz quando o disco enche, já que o histórico é guardado para sempre (DEC-037, que
-  deixava esse ponto para depois)?
-  *Sugestão:* a Central avisa o titular (pelos canais da DEC-040) e a AVX (pelos sinais técnicos) quando passar de 80%;
-  **nunca apaga sozinha**; o titular escolhe o que apagar, ou a AVX troca o SSD por um maior na visita.
-- **Q-076** (fluxo/casa) Quem pode mexer no gêmeo depois da entrega (renomear um ambiente, mudar um aparelho de lugar)?
-  *Sugestão:* o titular **renomeia** ambientes e aparelhos; mudar a planta ou o lugar dos aparelhos é com a equipe da
-  AVX, a pedido dele, e atualiza o projeto da casa.
-- **Q-077** (fluxo/casa) Os aparelhos que o cliente já tem e **não** são do catálogo (uma lâmpada de outra marca, um
-  aspirador, uma geladeira conectada) entram na casa? A DEC-006 só fala das câmeras. E um aparelho do catálogo comprado
-  **depois** da entrega: quem instala, se o acesso do instalador fecha na entrega (DEC-030)?
-  *Sugestão:* os do cliente entram como **aparelho do cliente**, se o Home Assistant os aceitar, **sem garantia** da
-  AVX (a garantia cobre só o catálogo, DEC-006, DEC-011). Os do catálogo comprados depois: um instalador credenciado,
-  com o acesso reaberto pelo administrador só para aquela visita.
-- **Q-078** (fluxo/casa) O "entregar a casa" é reset total (DEC-038) e a Central fica "pronta para o novo dono"
-  (DEC-012). Como ela volta a ter ambientes, aparelhos, cenas de entrega e o gêmeo para o novo titular?
-  *Sugestão:* a Central entra de novo no túnel da frota com uma chave nova (DEC-023), a AVX **recarrega o projeto da
-  casa** (DEC-017) por ele, e o novo titular entra
-  como numa entrega (DEC-024); se a casa mudou, um instalador vai lá, com o acesso reaberto pelo administrador.
-- **Q-079** (fluxo/casa) Os sensores de segurança do catálogo (fumaça, gás, inundação, abertura, sirene, alarme
-  disparado): quem é avisado, por onde, o que acontece sem internet e se a casa age sozinha?
-  *Sugestão:* a Central **dispara a sirene local na hora**, sem depender de internet nem do mordomo; avisa **todos os
-  moradores adultos** pelos canais da DEC-040 assim que houver internet, e esse aviso **não pode ser desligado** na
-  configuração; a regra vem pronta na instalação e o titular dá o sim na entrega (DEC-019).
-- **Q-080** (fluxo/casa) A foto da câmera (DEC-035): o morador com limites pode pedir? E pelo WhatsApp, a foto vai para
-  a conversa (que a Evolution guarda, DEC-036, contra o "não guarda a foto" da DEC-035)?
-  *Sugestão:* o morador com limites pede só das câmeras dos ambientes liberados, pelo App AVX; pelo WhatsApp, o
-  mordomo **responde em texto** o que viu e **não manda a imagem**.
+- **Q-081** (planos/projeto-proprio) O endereço do n8n da AVX: um subdomínio da AVX ou o endereço automático do
+  Dokploy (como o do RXSync)?
+  *Sugestão:* um subdomínio próprio, `n8n.avxautomacao.com.br`, com HTTPS pelo Traefik do Dokploy; o endereço do
+  formulário fica `https://n8n.avxautomacao.com.br/webhook/formulario-avx`.
+- **Q-082** (planos/projeto-proprio) Por onde chega o aviso do formulário à equipe da AVX?
+  *Sugestão:* o **mesmo Bot AVX do Telegram** e o mesmo chat de hoje, com o token numa credencial do n8n da AVX (o bot
+  é da AVX); assim, a Política só troca quem recebe o formulário.
+- **Q-083** (planos/projeto-proprio) O repositório segue o pipeline do ADR 0003 (a Cópia diária do n8n e o Publicar no
+  Merge, pelas Actions) desde o primeiro workflow?
+  *Sugestão:* **sim**, como o RXSync e o Toada: o workflow do formulário entra por PR e é publicado pela Action, e a
+  cópia diária confere que o n8n e o git batem.
+- **Q-084** (planos/projeto-proprio) As faixas de número dos workflows da AVX (`NN - Área - Nome`)?
+  *Sugestão:* 00 Sistema, 10 Site e venda, 20 Mordomo, 30 Casa e frota, 40 Avisos, 50 Assinatura; o formulário é o
+  `10 - Site - Formulário de contato`.
+- **Q-085** (planos/projeto-proprio) O mapa do RXSync diz que, desde o `sql/083`, o contato da AVX também vai à
+  Central RXSync › Avisos, com os dados, por 90 dias; a Política da AVX diz que nenhuma tabela guarda o contato. Qual
+  vale, e o que fazer com os avisos da AVX que estiverem na Central RXSync?
+  *Sugestão:* conferir no banco do RXSync (sessão do RXSync, só leitura) se há avisos com o assunto AVX; se houver,
+  apagá-los no PR 3 do plano, com o ok do Jean (apaga dado em produção), e a Política nova da AVX (PR 2) não promete
+  mais do que acontece.
 
 ## Respondidas
 
@@ -151,3 +117,14 @@ reusado.
 - Q-067 → DEC-041
 - Q-068 → DEC-034
 - Q-069 → DEC-042
+- Q-070 → DEC-043
+- Q-071 → DEC-043
+- Q-072 → DEC-044
+- Q-073 → DEC-045
+- Q-074 → DEC-046
+- Q-075 → DEC-047
+- Q-076 → DEC-048
+- Q-077 → DEC-049
+- Q-078 → DEC-050
+- Q-079 → DEC-051
+- Q-080 → DEC-052

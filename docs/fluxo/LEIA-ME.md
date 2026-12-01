@@ -49,7 +49,8 @@ nomes (DEC-007):
 ## Os documentos, na ordem em que serão escritos
 
 São escritos na etapa 3 da Fase 1 (Issue #1), um PR por documento, nesta ordem. Os que já existem têm link. As
-respostas do Jean às Q-001 a Q-069 estão nas DEC-005 a DEC-022 e DEC-024 a DEC-042 (a DEC-023 aplica o ADR 0010) e na
+respostas do Jean às Q-001 a Q-080 estão nas DEC-005 a DEC-022 e DEC-024 a DEC-052 (a DEC-023 aplica o ADR 0010, e a
+DEC-053, o ADR 0011) e na
 [visão](../produto/visao.md).
 
 | Documento | O que responde |
@@ -81,5 +82,5 @@ respostas do Jean às Q-001 a Q-069 estão nas DEC-005 a DEC-022 e DEC-024 a DEC
 ## Questões abertas para o Jean
 
 Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e em
-[questoes-abertas.md](../questoes-abertas.md) (em aberto: a Q-070 e a Q-071, de [dados.md](dados.md); a Q-072, de [pessoas.md](pessoas.md); as Q-073 a Q-080, de
-[casa.md](casa.md)).
+[questoes-abertas.md](../questoes-abertas.md). As de [pessoas.md](pessoas.md), [dados.md](dados.md) e
+[casa.md](casa.md) estão todas respondidas.

@@ -55,28 +55,30 @@ Issue "Fase 1 — índice" (#1).
   resposta vira `DEC-NNN` e a questão sai da lista, no mesmo PR.
 - **Issues só neste repositório.** O `avxautomacao` é público.
 
-## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-042)
+## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-053)
 
 - **Local-first.** A casa funciona com ou sem internet. Cada cliente tem um Raspberry com o Home Assistant e um
   **Postgres local**: o próprio ADR 0002, que a linha "Banco" do bloco cita, deixa a AVX só com o Postgres local no
   Raspberry, sem Supabase. Não crie banco em nuvem para dado da casa.
 - O "mordomo" (a IA) e o gêmeo digital 3D ficam em cima disso. A IA do mordomo é a OpenAI, por API (DEC-009): a voz
   vira texto lá (DEC-020), e vão junto o contexto completo (nomes e histórico) e, quando o morador pergunta, a foto da
-  câmera, sem guardar (DEC-035). Sai da casa o que for preciso, numa lista fechada no [`docs/fluxo/dados.md`](docs/fluxo/dados.md) (DEC-015); sem
+  câmera, sem guardar no App AVX; pelo WhatsApp, a foto fica na conversa (DEC-035, DEC-052). Sai da casa o que for preciso, numa lista fechada no [`docs/fluxo/dados.md`](docs/fluxo/dados.md) (DEC-015); sem
   internet, param só o mordomo e o acesso de fora. Sem cópia do banco fora da casa (DEC-017).
-- **Acesso remoto à frota** de Raspberrys: o **ADR 0010** do `saas-standards` (DEC-023): o Headscale no Dokploy da VPS
-  e o cliente do Tailscale em cada Central, uma chave por Central, sem porta aberta no roteador. O Headscale e o
-  Dokploy são recurso compartilhado: quem monta é o Jean, com o passo a passo do orquestrador. Não monte VPN, túnel nem
-  conta em serviço externo por conta própria.
+- **Projeto próprio** (ADR 0011, DEC-053): a AVX tem **n8n e Evolution próprios**, num projeto só dela do Dokploy;
+  nada da AVX usa o RXSync (nenhum workflow, instância, banco ou credencial de lá). O plano está em
+  [`docs/planos/projeto-proprio.md`](docs/planos/projeto-proprio.md).
+- **Acesso remoto à frota** de Raspberrys: o **ADR 0010** do `saas-standards` (DEC-023): o Headscale no projeto da AVX
+  do Dokploy e o cliente do Tailscale em cada Central, uma chave por Central, sem porta aberta no roteador. Quem monta
+  é o Jean, com o passo a passo do orquestrador. Não monte VPN, túnel nem conta em serviço externo por conta própria.
 
 ## Recursos compartilhados (pare e pergunte)
 
-- O **formulário do site** passa pelo **workflow 41 do RXSync** (repositório `rxsync-sistema`) e avisa a equipe no
-  Telegram. Não mexa nele daqui. Mudança no formulário é um par de PRs (`avxautomacao` + `rxsync-sistema`) com a ordem
-  do Merge.
-- A VPS da Hostinger é a mesma do RXSync. Nada da AVX entra nela sem decisão do Jean e do orquestrador. Isso vale
-  para o Headscale (ADR 0010) e para a **Evolution** do mordomo pelo WhatsApp (DEC-018): pare e pergunte antes de
-  mexer.
+- A **VPS da Hostinger e o Dokploy** são de todos os projetos (ADR 0011): mexer neles fora do projeto da AVX é recurso
+  compartilhado. O que fica **dentro** do projeto da AVX (o n8n, a Evolution e o Headscale dela) é da AVX, mas quem
+  monta e muda pelo painel é o Jean, com o passo a passo do orquestrador.
+- **Até a troca do plano terminar**, o **formulário do site** ainda passa pelo **workflow 41 do RXSync** (repositório
+  `rxsync-sistema`) e avisa a equipe no Telegram. Não mexa nele daqui: a troca segue o
+  [plano](docs/planos/projeto-proprio.md), um PR em cada repositório, na ordem escrita lá.
 
 ## Marca e site
 
@@ -86,7 +88,8 @@ Issue "Fase 1 — índice" (#1).
 - Os nomes que o site já usa para os produtos (AVX-Touchpad, AVX-H&T, AVX-MMWave, AVX-IP, AVX-Curtain, AVX-Socket,
   AVX-Pro-Server, App AVX) e as categorias estão no dicionário ([`docs/fluxo/dados.md`](docs/fluxo/dados.md)), até o
   Jean decidir outra coisa. Nome novo entra lá no mesmo PR que o usa.
-- **WhatsApp nunca no site.** No produto, o mordomo atende também pelo WhatsApp, pela Evolution (DEC-007, DEC-018).
+- **WhatsApp nunca no site.** No produto, o mordomo atende também pelo WhatsApp, pela Evolution da AVX (DEC-007,
+  DEC-018, DEC-053).
 
 ## Dados da casa são pessoais
 
@@ -100,7 +103,8 @@ de quem mora ali (LGPD). Voz, imagem e biometria são sensíveis (DEC-012, DEC-0
 ## Nomes e pastas
 
 - `docs/`: `produto/` (o que é a AVX), `fluxo/` (o esqueleto: dados, árvore, jornadas, mordomo, arquitetura),
-  `propostas/` (propostas de ADR para o orquestrador; a do acesso à frota virou o ADR 0010).
+  `propostas/` (propostas de ADR para o orquestrador; a do acesso à frota virou o ADR 0010), `planos/` (planos de
+  trabalho em vários PRs, como o do projeto próprio) e `juridico/` (o que a Política e os Termos precisam dizer).
 - `scripts/`: cada script explica no topo o que faz e como rodar. O `verificar.mjs` roda em todo PR (Action "Conferir").
 - Pastas que ainda não existem e chegam depois da Fase 1, pelo padrão do `saas-standards`: `n8n/` (se houver
   automação de nuvem; `NN - Área - Nome`) e `sql/` (`NNN_assunto.sql`, um arquivo aplicado nunca é editado).
