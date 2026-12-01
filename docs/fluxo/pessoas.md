@@ -31,6 +31,7 @@ flowchart LR
   TIT -- convida --> MOR
   TIT -- convida --> CRI
   MOR -- convida --> MOR
+  MOR -- convida --> CRI
   EQ -. sinais técnicos e suporte, pelo túnel .-> Casa
   HOS[Hóspedes e funcionários] -. só presença percebida .-> Casa
 ```
@@ -113,7 +114,7 @@ questão.
 | O "entregar a casa" (DEC-029) | pede | não | não | não | o administrador faz |
 | Assinar e pagar a mensalidade (DEC-032) | sim | não | não | não | não |
 | Usar o acesso de fora de casa (DEC-032) | sim | sim, se adulto | não | não | não |
-| Ver os sinais técnicos da Central (DEC-029) | Q-059 | Q-059 | Q-059 | Q-059 | suporte e administrador; venda não |
+| Ver os sinais técnicos da Central (DEC-029) | Q-059 | Q-059 | Q-059 | Q-059 | suporte sim; venda não; administrador Q-059 |
 
 Notas:
 
@@ -123,7 +124,9 @@ Notas:
   das DEC-019, DEC-024, DEC-027 e DEC-032, que dão essas ações a outros papéis.
 - **Titular e morador** nas ações do dia a dia: DEC-007 (o App AVX tem o gêmeo e o mordomo, por texto e voz; o mordomo
   atende pelo WhatsApp) e DEC-005 (são os dois papéis que usam a casa).
-- **Morador com limites** e o nome do mordomo: a DEC-008 dá isso aos moradores, e a DEC-026 não tira.
+- **Morador com limites:** onde a DEC-026 não tira, vale o que as DECs dão aos moradores (o nome do mordomo, DEC-008).
+  A exceção é **convidar moradores**: a DEC-024 dá isso ao morador e a DEC-026 não tira, mas convidar dá acesso à casa,
+  e por segurança a célula ficou na Q-058.
 - **"—"**: não se aplica (o registro é da própria AVX).
 
 ## 6. Como cada um entra e sai
@@ -142,7 +145,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | Cliente (os três compradores) | Pede a proposta pelo simulador (DEC-022) | Quem não comprou: 2 anos depois do último contato. Quem comprou: quando acabam o contrato e a garantia, mais o prazo fiscal (DEC-031) |
 | Instalador | O administrador credencia o parceiro e passa a casa vendida a ele (DEC-030) | A casa é entregue ao titular |
-| Titular | Na entrega da casa, pelo celular com um código (DEC-024; o passo a passo fica em `instalacao.md`) | "Entregar a casa" (DEC-012), ou passa a titularidade a um morador, desde que fique pelo menos um titular (DEC-024) |
+| Titular | Na entrega da casa, pelo celular com um código (DEC-024; o passo a passo fica em `instalacao.md`) | "Entregar a casa" (DEC-012). Deixa de ser titular quando passa a titularidade a um morador, desde que fique pelo menos um titular (DEC-024); se continua como morador é a Q-058 |
 | Morador e morador com limites | Por convite do titular ou de um morador, e entra pelo celular com um código (DEC-024) | Q-058, ou "entregar a casa" |
 | Equipe da AVX | O administrador dá o acesso à frota (DEC-029) | O administrador tira o acesso (DEC-029) |
 
@@ -163,6 +166,7 @@ pronta para o novo dono (DEC-012, DEC-023). O novo dono entra como titular, pelo
 As Q-046 a Q-057 viraram as DEC-024 a DEC-032. Ficaram duas, também em
 [questoes-abertas.md](../questoes-abertas.md), com uma sugestão cada:
 
-- **Q-058** Quem pode tirar um morador da casa, e se o morador com limites pode convidar.
+- **Q-058** Quem pode tirar um morador da casa, se o morador com limites pode convidar e se quem passa a titularidade
+  continua como morador.
 - **Q-059** As células da tabela que as respostas não cobriram: o instalador e o mordomo; os sinais técnicos para o
-  titular e o morador; o registro de quem entrou para o morador; o gêmeo para o morador com limites.
+  titular, o morador e o administrador; o registro de quem entrou para o morador; o gêmeo para o morador com limites.

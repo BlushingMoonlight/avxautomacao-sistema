@@ -24,19 +24,22 @@ fluxograma (`docs/fluxo/`), no fim de cada documento.
 
 As Q-046 a Q-057 viraram as DEC-024 a DEC-032. Ficaram duas, de partes que as respostas não cobriram:
 
-- **Q-058** (fluxo/pessoas, DEC-024) Quem pode **tirar** um morador da casa? E o morador com limites pode convidar?
-  *Sugestão:* **só o titular** tira moradores (e outro titular); o morador com limites **não** convida.
+- **Q-058** (fluxo/pessoas, DEC-024) Quem pode **tirar** um morador da casa? O morador com limites pode convidar? E quem
+  passa a titularidade a um morador continua na casa como morador?
+  *Sugestão:* **só o titular** tira moradores (e outro titular); o morador com limites **não** convida (convidar dá
+  acesso à casa); quem passa a titularidade **continua como morador**, até o novo titular tirá-lo.
 - **Q-059** (fluxo/pessoas, DEC-026, DEC-029, DEC-030) As células da tabela de permissões que as respostas não
   cobriram:
   1. o **instalador** fala com o mordomo (no App AVX e no WhatsApp), dá nome a ele e vê os sinais técnicos da Central
      que está instalando?
-  2. o **titular e o morador** veem os sinais técnicos da própria Central?
+  2. o **titular e o morador** veem os sinais técnicos da própria Central? E o **administrador** (a DEC-029 dá os
+     sinais técnicos ao suporte)?
   3. o **morador** (adulto e com limites) vê o registro de quem da AVX entrou?
   4. o **morador com limites** vê o gêmeo da casa toda ou só dos ambientes liberados?
 
   *Sugestão:* (1) não fala com o mordomo nem dá nome a ele; vê os sinais técnicos só da Central que está instalando,
-  até a entrega. (2) o titular vê um resumo simples (ligada, com internet, atualizada); o morador não. (3) não, só o
-  titular. (4) só dos ambientes liberados.
+  até a entrega. (2) o titular vê um resumo simples (ligada, com internet, atualizada); o morador não; o administrador
+  vê tudo o que o suporte vê. (3) não, só o titular. (4) só dos ambientes liberados.
 
 ### Dados ([fluxo/dados.md](fluxo/dados.md))
 
