@@ -146,4 +146,4 @@ código.
 Nenhuma sobre a visão (as Q-001 a Q-045 estão respondidas). As do fluxograma nascem nos documentos de `docs/fluxo/` e
 são juntadas em [questoes-abertas.md](../questoes-abertas.md): as de [pessoas.md](../fluxo/pessoas.md) que
 sobraram são as Q-058 e Q-059 (as Q-046 a Q-057 viraram as DEC-024 a DEC-032); as de
-[dados.md](../fluxo/dados.md) são as Q-060 a Q-066.
+[dados.md](../fluxo/dados.md) são as Q-060 a Q-069.

@@ -82,4 +82,4 @@ respostas do Jean às Q-001 a Q-045 estão nas DEC-005 a DEC-022 (a DEC-023 apli
 
 Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e em
 [questoes-abertas.md](../questoes-abertas.md) (as de [pessoas.md](pessoas.md) que sobraram são as Q-058 e Q-059; as de [dados.md](dados.md), as Q-060 a
-Q-066).
+Q-069).
