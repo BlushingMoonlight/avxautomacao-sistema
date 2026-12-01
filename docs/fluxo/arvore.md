@@ -158,8 +158,8 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Entregar a casa | Ajustes › Entregar a casa › pedir › confirmar | 4 | exceção (DEC-071) |
 | Renomear um ambiente | Ajustes › Ambientes › o ambiente › o nome novo | 4 | exceção (DEC-071) |
 
-Pela voz, as ações de todo dia são **1 frase**, e o mordomo também faz o convite e o renomear (DEC-071, para o
-`mordomo.md`); a porta, **2** (o pedido e a confirmação), nunca pelo WhatsApp
+Pela voz, as ações de todo dia são **1 frase**, e o mordomo também faz o convite e o renomear (DEC-071,
+[mordomo.md](mordomo.md)); a porta, **2** (o pedido e a confirmação), nunca pelo WhatsApp
 (DEC-018). No interruptor e no keypad, a cena é **1 aperto** ([casa.md](casa.md), seção 8).
 
 ## Sem internet e fora de casa

@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-106**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-114**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -20,7 +20,41 @@ Entre parênteses, o documento de onde a questão veio.
 As Q-001 a Q-105 estão respondidas (DEC-005 a DEC-077). As próximas nascem no fluxograma (`docs/fluxo/`), no fim de
 cada documento.
 
-Nenhuma em aberto agora.
+- **Q-106** (fluxo/mordomo) O jeito de falar do mordomo.
+  *Sugestão:* trata por "você", em frases curtas, em português do Brasil e sem gíria. Primeiro diz o que fez ou vai
+  fazer e só depois o porquê. Nunca promete o que a casa não faz, e diz "não sei" quando não sabe. Usa o mesmo jeito no
+  App AVX e no WhatsApp.
+- **Q-107** (fluxo/mordomo) Quem confirma o convite feito pela voz, e por onde.
+  *Sugestão:* quem pediu confirma na mesma conversa, só no App AVX e nunca pelo WhatsApp, porque o convite dá acesso
+  à casa. O titular recebe o aviso do convite, como no convite pelo App AVX.
+- **Q-108** (fluxo/mordomo) O mordomo liga, muda ou desliga regras pela conversa?
+  *Sugestão:* sim, só para o titular e só no App AVX. O mordomo monta a regra (quando, se, faça), repete em uma frase
+  e liga com o sim. A regra aparece em Ajustes › Regras como as outras.
+- **Q-109** (fluxo/mordomo) Existe um horário de silêncio para os avisos que não são de segurança?
+  *Sugestão:* sim, das 22h às 7h, que cada pessoa muda em Ajustes › Avisos. O aviso de segurança nunca silencia
+  (DEC-051), e o que chegar no silêncio espera no início.
+- **Q-110** (fluxo/mordomo) O mordomo responde assuntos fora da casa (o tempo, uma receita, uma conta)?
+  *Sugestão:* só o que serve à casa (o tempo lá fora, para as cortinas e o clima). Para o resto, ele diz em uma frase
+  que cuida só da casa. Isso evita mandar à OpenAI conversas que não são da casa e mantém o morador com limites longe
+  de assuntos fora do controle do titular.
+- **Q-111** (fluxo/mordomo) Com que frequência o mordomo sugere uma cena da rotina?
+  *Sugestão:* no máximo uma por semana, e só quando a mesma rotina se repetir em pelo menos 5 dias em 2 semanas. Uma
+  sugestão recusada não volta antes de 30 dias.
+- **Q-112** (fluxo/mordomo) Que ações de Ajustes ficam fora do mordomo?
+  *Sugestão:* ele nunca faz:
+  - "entregar a casa";
+  - tirar um morador;
+  - passar a titularidade;
+  - dar ou retirar consentimentos;
+  - assinar ou cancelar a mensalidade;
+  - desligar a sirene.
+
+  Para essas, ele diz o caminho no App AVX (como Ajustes › Entregar a casa), porque são ações que não voltam atrás ou
+  que a pessoa precisa fazer por si (LGPD).
+- **Q-113** (fluxo/mordomo) O mordomo guarda o que a pessoa conta de si ("gosto da sala a 23 graus") para usar depois?
+  *Sugestão:* sim, na Central, numa lista da própria pessoa. Ela vê, corrige e apaga a lista a qualquer momento, em
+  Ajustes, numa tela nova, que entra na árvore no PR que a responder. A lista vai à OpenAI dentro do contexto
+  (DEC-035), e a do morador com limites só o titular apaga (DEC-072).
 
 ## Respondidas
 
