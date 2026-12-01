@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-073**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-081**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -38,6 +38,44 @@ As Q-058 a Q-069 viraram as DEC-033 a DEC-042. Ficaram três: duas de riscos das
   DEC-037, que ele não lê, DEC-034.)
   *Sugestão:* o morador **vê** e pode escolher receber o aviso, porque a ação mudou a casa em que ele mora (sem o pedido
   de quem pediu).
+
+### A casa ([fluxo/casa.md](fluxo/casa.md))
+
+- **Q-073** (fluxo/casa) Que tipos de "quando" uma regra entende?
+  *Sugestão:* horário; nascer e pôr do sol; presença ou ausência num ambiente; o valor de um sensor (temperatura,
+  umidade, consumo); o estado de outro aparelho; e a casa ficar vazia. **Sem** a localização do celular na primeira
+  entrega (é mais um dado pessoal saindo do aparelho).
+- **Q-074** (fluxo/casa) As automações montadas na instalação (como "a luz que segue o sol" e as cortinas pelo sol, que
+  o site promete) já rodam desde a entrega, ou esperam o sim do titular (DEC-008, DEC-019)?
+  *Sugestão:* o instalador as deixa prontas e, **na entrega**, o titular revê a lista e dá o sim às que quer; as que
+  ficarem sem sim não rodam sozinhas.
+- **Q-075** (fluxo/casa) O que a casa faz quando o disco enche, já que o histórico é guardado para sempre (DEC-037, que
+  deixava esse ponto para depois)?
+  *Sugestão:* a Central avisa o titular (pelos canais da DEC-040) e a AVX (pelos sinais técnicos) quando passar de 80%;
+  **nunca apaga sozinha**; o titular escolhe o que apagar, ou a AVX troca o SSD por um maior na visita.
+- **Q-076** (fluxo/casa) Quem pode mexer no gêmeo depois da entrega (renomear um ambiente, mudar um aparelho de lugar)?
+  *Sugestão:* o titular **renomeia** ambientes e aparelhos; mudar a planta ou o lugar dos aparelhos é com a equipe da
+  AVX, a pedido dele, e atualiza o projeto da casa.
+- **Q-077** (fluxo/casa) Os aparelhos que o cliente já tem e **não** são do catálogo (uma lâmpada de outra marca, um
+  aspirador, uma geladeira conectada) entram na casa? A DEC-006 só fala das câmeras. E um aparelho do catálogo comprado
+  **depois** da entrega: quem instala, se o acesso do instalador fecha na entrega (DEC-030)?
+  *Sugestão:* os do cliente entram como **aparelho do cliente**, se o Home Assistant os aceitar, **sem garantia** da
+  AVX (a garantia cobre só o catálogo, DEC-006, DEC-011). Os do catálogo comprados depois: um instalador credenciado,
+  com o acesso reaberto pelo administrador só para aquela visita.
+- **Q-078** (fluxo/casa) O "entregar a casa" é reset total (DEC-038) e a Central fica "pronta para o novo dono"
+  (DEC-012). Como ela volta a ter ambientes, aparelhos, cenas de entrega e o gêmeo para o novo titular?
+  *Sugestão:* a Central entra de novo no túnel da frota com uma chave nova (DEC-023), a AVX **recarrega o projeto da
+  casa** (DEC-017) por ele, e o novo titular entra
+  como numa entrega (DEC-024); se a casa mudou, um instalador vai lá, com o acesso reaberto pelo administrador.
+- **Q-079** (fluxo/casa) Os sensores de segurança do catálogo (fumaça, gás, inundação, abertura, sirene, alarme
+  disparado): quem é avisado, por onde, o que acontece sem internet e se a casa age sozinha?
+  *Sugestão:* a Central **dispara a sirene local na hora**, sem depender de internet nem do mordomo; avisa **todos os
+  moradores adultos** pelos canais da DEC-040 assim que houver internet, e esse aviso **não pode ser desligado** na
+  configuração; a regra vem pronta na instalação e o titular dá o sim na entrega (DEC-019).
+- **Q-080** (fluxo/casa) A foto da câmera (DEC-035): o morador com limites pode pedir? E pelo WhatsApp, a foto vai para
+  a conversa (que a Evolution guarda, DEC-036, contra o "não guarda a foto" da DEC-035)?
+  *Sugestão:* o morador com limites pede só das câmeras dos ambientes liberados, pelo App AVX; pelo WhatsApp, o
+  mordomo **responde em texto** o que viu e **não manda a imagem**.
 
 ## Respondidas
 
