@@ -1,13 +1,13 @@
 # Visão do produto
 
-Rascunho de 01/12/2026, tirado do site público (avxautomacao.com.br) e do que o Jean descreveu. É a referência de
-"para que serve o produto AVX" para o fluxograma começar. O que não está decidido fica nas questões do fim, com o
-número de [questoes-abertas.md](../questoes-abertas.md).
+O que é o produto AVX e para que serve: a referência do fluxograma (`docs/fluxo/`), para o Jean e para as sessões do
+Claude. Escrita em 01/12/2026 a partir do site público (avxautomacao.com.br) e das respostas do Jean às Q-001 a Q-036
+(DEC-005 a DEC-013). O que ainda não está decidido fica nas questões do fim.
 
 ## Em uma frase
 
 A AVX projeta e instala a automação de casas de alto padrão, e o produto é **a casa que age**: um mordomo com IA que
-conhece a casa e quem mora nela, um gêmeo digital 3D onde se vê e se comanda tudo, e uma central na própria casa que
+conhece a casa e quem mora nela, um gêmeo digital 3D onde se vê e se comanda tudo, e uma Central na própria casa que
 funciona com ou sem internet.
 
 ## O que a AVX já vende (o site, hoje)
@@ -21,56 +21,110 @@ funciona com ou sem internet.
 - **Os produtos do site:** AVX-Touchpad (keypads e cenas circadianas), AVX-H&T (temperatura e umidade), AVX-MMWave
   (radar de presença, sem câmera), AVX-IP (multimídia), AVX-Curtain (cortinas), AVX-Socket (tomadas que medem energia)
   e AVX-Pro-Server (a Central de Controle).
-- **Controle por voz** compatível com as assistentes de mercado, e integração com as marcas de automação e áudio da
-  faixa do site (compatibilidade, sem vínculo oficial).
-- **O App AVX**, hoje só como demonstração no site (`app.html`): uma casa simulada com ambientes, cenas ("Bom dia",
-  "Cinema", "Dormir", "Ausente"…) e a lista do que a casa fez sozinha ("A casa agiu").
+- **O App AVX**, hoje só como demonstração no site (`app.html`): uma casa simulada com ambientes, cenas e a lista do
+  que a casa fez sozinha ("A casa agiu").
 - **O simulador de projeto** (`catalogo.html`): o visitante cria ambientes, escolhe dispositivos e pede a proposta.
 - **A entrada de clientes:** o formulário do site, que passa pelo workflow 41 do RXSync e avisa a equipe (recurso
-  compartilhado; fica como está).
+  compartilhado; fica como está, DEC-011).
 
-## O que o produto acrescenta (a visão do Jean, DEC-004)
+## Para quem é (DEC-005)
 
-1. **O mordomo.** Uma IA que conversa com o morador e age sobre a casa: entende pedidos ("estou chegando", "prepara a
-   sala para um filme"), conta o que a casa fez e sugere ajustes. Fica em cima do **Home Assistant**, que fala com os
-   aparelhos.
-2. **O gêmeo digital 3D.** A casa desenhada em 3D: cada ambiente, cada luz, cortina e sensor no lugar certo, mostrando
-   o estado de agora e aceitando comandos.
-3. **Local-first.** Uma central em cada casa (um Raspberry) com o Home Assistant e um **Postgres local** (ADR 0002 do
-   `saas-standards`). Sem internet, a casa continua funcionando.
-4. **A frota.** A AVX cuida de muitas centrais, cada uma numa casa. Precisa saber se estão saudáveis, atualizar e dar
-   suporte, sem ver a vida de quem mora ali. O acesso remoto vira ADR no `saas-standards`.
+- **Quem compra:** o **morador** de imóvel de alto padrão, a **incorporadora** e o **arquiteto**, os três igualmente.
+- **Quem usa dentro da casa:** dois papéis, o **titular** (responde pela casa e liga as regras) e o **morador**.
+  Crianças são moradoras com limites (DEC-012). Não há convidado nem funcionário no produto: hóspedes e funcionários
+  recebem um aviso do titular, com texto pronto (DEC-012).
+- **Fora da casa:** o **instalador**, parceiro credenciado, que só acessa a casa em obra (DEC-011), e o **suporte da
+  AVX**, pela frota (DEC-010).
+- **Que casa:** só **residencial**; pronta ou em obra, com a **casa pronta** como caminho principal.
 
-## Para quem é
+## O que a casa tem (DEC-006)
 
-O morador de imóvel de alto padrão, no Sul do Brasil, que quer uma casa que resolve sozinha sem virar um painel de
-controle. O portfólio do site é de apartamentos e coberturas no litoral de Santa Catarina e em Curitiba. Quem compra e
-quem usa ainda estão em aberto (Q-001 a Q-004).
+- **A Central:** a Central de Controle (AVX-Pro-Server) é um **Raspberry Pi 5 de 8 GB**, com SSD, nobreak pequeno e
+  rádio Zigbee dedicado, rodando o **Home Assistant** e um **Postgres local** (ADR 0002 do `saas-standards`).
+- **Os aparelhos:** de mercado, escolhidos e testados pela AVX, de preferência **Zigbee e Matter**, num **catálogo
+  fechado**. A relação com os "2.500+ dispositivos compatíveis" é a Q-044.
+- **Câmeras:** a AVX não projeta nem instala. Se o cliente já tiver, ou instalar por conta própria, o produto se
+  integra a elas.
+- **O gêmeo digital 3D:** a casa em 3D, com cada ambiente, luz, cortina e sensor no lugar, o estado de agora e os
+  comandos. Nasce de cada caso, com prioridade para a planta.
 
-## O que o produto nunca faz (proposta)
+## Os jeitos de comandar (DEC-007)
 
-A primeira linha vem da promessa do site; as outras são as sugestões das questões, até o Jean responder:
+1. **Interruptor e keypad** (AVX-Touchpad): sempre funcionam.
+2. **O App AVX:** o gêmeo e o mordomo, por texto e por voz.
+3. **As assistentes de mercado:** comandam as cenas.
+4. **O WhatsApp:** o mordomo atende também por lá (o canal e o que passa por ele são a Q-041). No site, o WhatsApp
+   continua fora.
 
-- **nunca** deixa a casa parada sem internet ("processamento 100% local — a casa funciona com ou sem internet");
-- **nunca** manda imagem, voz ou rotina da casa para fora sem um consentimento específico (Q-030);
-- **nunca** abre porta, fechadura ou alarme sem confirmação (Q-010);
-- **nunca** usa o WhatsApp no site; no produto, só se o Jean decidir (Q-011).
+A meta de toques é a do Boora: o que é de todo dia a 1 ou 2 toques (ou frases); o resto, a até 3 (DEC-013).
+
+## O mordomo (DEC-008)
+
+- É **"a casa"**, sem nome; os moradores podem dar um nome e trocar quando quiserem.
+- **Avisa** o que aconteceu, **sugere** e **age** só nas regras que o titular ligou.
+- **Porta, fechadura e alarme sempre pedem confirmação.**
+- **Cria cenas sozinho** a partir da rotina, avisa e permite desfazer (se a cena criada também roda sozinha é a
+  Q-042).
+- **Quando erra ou cai,** a casa segue normal; ele oferece as cenas mais próximas; toda ação dele se desfaz em 1 toque.
+- **A IA é da OpenAI**, por API, na nuvem (DEC-009). Sem internet, o mordomo para e o resto da casa continua (DEC-008, DEC-009).
+
+## Casa e nuvem (DEC-009)
+
+- **Na casa:** os aparelhos, as cenas, as automações, o gêmeo e **um Postgres só** (o histórico do Home Assistant e,
+  em esquema próprio, o mordomo e o gêmeo).
+- **O que sai:** tudo o que for preciso para o produto funcionar; até agora: o pedido ao mordomo (OpenAI), os sinais técnicos
+  para o painel da frota, o acesso de fora de casa e o WhatsApp. A lista fechada, a promessa "a casa funciona com ou
+  sem internet" e a Política são a Q-038.
+- **Sem cópia do banco fora da casa.** Se o SSD morrer, o que se recupera é a Q-040.
+
+## A frota (DEC-010)
+
+- A AVX chega a cada Central por **um túnel que sai da Central**: sem Nabu Casa e sem porta aberta no roteador. O jeito
+  exato vira ADR no `saas-standards`; a proposta está em
+  [propostas/adr-acesso-frota.md](../propostas/adr-acesso-frota.md).
+- As atualizações são testadas numa casa de teste e liberadas **em ondas**.
+- Um **painel da AVX** mostra os sinais técnicos de cada Central.
+- **O cliente não pode cortar o acesso da AVX**; como isso fica com a LGPD e o CDC é a Q-039.
+
+## Preço e venda (DEC-011)
+
+- **Projeto e instalação** pagos uma vez, mais uma **mensalidade opcional** (o mordomo na nuvem e o acesso de fora de
+  casa).
+- **A garantia** ("5 anos de garantia com check-ups anuais inclusos") cobre os aparelhos, a mão de obra da
+  instalação, as atualizações testadas e um check-up por ano; o que fica fora vai nos Termos.
+- **A instalação** é feita por **parceiros credenciados**.
+- **O fluxograma começa no simulador do site:** a proposta e a venda entram. Sem cadastro de clientes próprio na Fase
+  1; como isso se encaixa é a Q-045.
+
+## Dados e LGPD (DEC-012)
+
+- A AVX é **controladora** do que ela trata (por exemplo, o suporte, a frota e o mordomo na nuvem); o que fica só na Central é
+  do morador. O encarregado de dados é o Jean.
+- **Dados sensíveis:** voz e imagem; a biometria das fechaduras é a Q-037.
+- **A voz não é guardada de ninguém** (onde ela vira texto é a Q-043).
+- **O produto percebe presença, não identifica pessoas.**
+- **"Entregar a casa":** quando o cliente cancela, muda ou vende o imóvel, apagam-se as contas, o histórico, as vozes
+  e o gêmeo pessoal, desfaz-se o acesso e a Central fica pronta para o novo dono.
+
+## O que o produto nunca faz
+
+- **nunca** deixa a casa parada sem internet (DEC-004, o local-first; a lista do que para sem internet é a Q-038);
+- **nunca** abre porta, fechadura ou alarme sem confirmação (DEC-008);
+- **nunca** guarda a voz de ninguém (DEC-012);
+- **nunca** identifica quem está no ambiente, só percebe presença (DEC-012);
+- **nunca** usa o WhatsApp no site (padrão do `avxautomacao`).
 
 ## Como a Fase 1 anda
 
-O plano está na Issue "Fase 1 — índice" (#1): a estrutura deste repositório → esta visão, com as respostas do Jean às
-questões → o fluxograma completo em [`docs/fluxo/`](../fluxo/LEIA-ME.md) → a aprovação do Jean. Só depois vêm a
-pesquisa de design, o Figma e o código.
+O plano está na Issue "Fase 1 — índice" (#1). A estrutura (etapa 0) e as respostas com esta visão (etapas 1 e 2)
+estão feitas. Agora vem o fluxograma completo em [`docs/fluxo/`](../fluxo/LEIA-ME.md), com as Q-037 a Q-045 respondidas
+no caminho, e a aprovação do Jean. Só depois vêm a pesquisa de design, o Figma e o código.
 
 ## Questões abertas para o Jean
 
 Todas estão em [questoes-abertas.md](../questoes-abertas.md), com uma sugestão cada:
 
-- **Quem é o cliente:** Q-001 a Q-004.
-- **O que a casa tem:** Q-005 a Q-009.
-- **O que o mordomo faz:** Q-010 a Q-014.
-- **O que roda na casa e o que roda na nuvem:** Q-015 a Q-019.
-- **Como a AVX cuida da frota:** Q-020 a Q-023.
-- **Preço e modelo de venda:** Q-024 a Q-028.
-- **LGPD:** Q-029 a Q-035.
-- **O método do fluxo:** Q-036 (a meta de toques).
+- **Pontos de atenção das respostas:** Q-037 (biometria), Q-038 (o que sai da casa, a promessa e a Política), Q-039
+  (o acesso que o cliente não corta), Q-040 (se o SSD morrer), Q-041 (o mordomo pelo WhatsApp).
+- **Dúvidas abertas pelas respostas:** Q-042 (a cena criada roda sozinha?), Q-043 (onde a voz vira texto), Q-044
+  (catálogo fechado e "2.500+"), Q-045 (proposta e venda sem cadastro próprio).

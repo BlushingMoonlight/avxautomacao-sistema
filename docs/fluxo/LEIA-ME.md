@@ -27,12 +27,13 @@ não se sabe vai para as questões, nunca para o texto como se estivesse decidid
 ## Os jeitos de comandar a casa
 
 A AVX tem mais de uma porta de entrada para a mesma casa. O fluxograma desenha todas, com a mesma árvore e os mesmos
-nomes. A lista abaixo é a proposta das Q-009 e Q-011, até o Jean responder:
+nomes (DEC-007):
 
-- **o toque físico:** interruptor e keypad (AVX-Touchpad), que funcionam com ou sem internet;
-- **o App AVX:** o gêmeo digital, as cenas, o mordomo e os ajustes;
-- **a voz:** com o mordomo e com as assistentes de mercado;
-- **a casa sozinha:** as automações e o que o mordomo faz por conta, dentro das regras do titular.
+- **o toque físico:** interruptor e keypad (AVX-Touchpad), que sempre funcionam;
+- **o App AVX:** o gêmeo digital, as cenas, o mordomo (por texto e por voz) e os ajustes;
+- **as assistentes de mercado:** comandam as cenas;
+- **o WhatsApp:** o mordomo atende também por lá (o canal e o que passa por ele são a Q-041);
+- **a casa sozinha:** as automações e o que o mordomo faz por conta, dentro das regras do titular (DEC-008).
 
 
 ## Como contar os toques
@@ -41,37 +42,43 @@ nomes. A lista abaixo é a proposta das Q-009 e Q-011, até o Jean responder:
 - Conta cada toque até chegar ao que a pessoa queria, incluindo o de confirmar. Digitar um texto conta como um toque.
 - Na voz, conta cada frase que a pessoa diz, incluindo a de confirmar.
 - No keypad, conta cada aperto.
-- Meta (proposta, Q-036): o que é de **todo dia** (luz, cena, clima, cortina) fica a **1 toque ou 1 frase**; o que é
-  de toda semana, a até 2; o resto, a até 3.
+- No WhatsApp, conta cada mensagem que a pessoa manda, incluindo a de confirmar.
+- Meta (DEC-013, a mesma do Boora): o que é de **todo dia** (luz, cena, clima, cortina) fica a **1 ou 2 toques** (ou
+  frases); o resto, a **até 3**.
 
 ## Os documentos, na ordem em que serão escritos
 
-Nenhum deles existe ainda: são escritos na etapa 3 da Fase 1 (Issue #1), depois das respostas do Jean às questões.
+Nenhum deles existe ainda: são escritos na etapa 3 da Fase 1 (Issue #1). As respostas do Jean às Q-001 a Q-036 estão
+nas DEC-005 a DEC-013 e na [visão](../produto/visao.md).
 
 | Documento | O que responde |
 | --- | --- |
-| `pessoas.md` | Quem usa (titular, morador, convidado, funcionário, instalador, suporte da AVX) e o que cada um pode |
+| `pessoas.md` | Quem compra (morador, incorporadora, arquiteto), quem usa (titular e morador), o instalador e o suporte da AVX, e o que cada um pode |
 | `dados.md` | O dicionário: que informações existem, de onde vêm, onde ficam (casa ou nuvem), quem usa e o que é sensível |
 | `casa.md` | O modelo da casa: ambientes, aparelhos, cenas, automações e como o gêmeo 3D representa cada um |
 | `arvore.md` | As seções, telas e ações do App AVX, e a quantos toques cada uma fica do início |
 | `mordomo.md` | O mordomo: o que sabe, o que faz sozinho, quando fala, o tom e o que nunca faz |
 | `jornadas.md` | As situações do dia a dia, passo a passo, com a conta dos toques e das frases |
+| `venda.md` | Do simulador do site à casa vendida: o projeto, a proposta e a venda (DEC-011) |
 | `instalacao.md` | Da casa vendida à casa entregue: o projeto, a instalação, o gêmeo e a primeira conta |
-| `frota.md` | Como a AVX acompanha, atualiza e dá suporte às centrais sem ver a vida da casa |
+| `frota.md` | Como a AVX acompanha, atualiza e dá suporte às centrais sem ver a vida da casa, e o "entregar a casa" |
 | `arquitetura.md` | O que roda na casa e o que roda na nuvem, o banco local, as cópias e o acesso remoto |
 | `funcionalidades.md` | A lista única de tudo o que o produto faz, com a entrega de cada item |
 
 ## Termos usados
 
-- **Central:** o Raspberry da casa, com o Home Assistant e o Postgres local (Q-006).
-- **Mordomo:** a IA do produto (o nome e o tom são a Q-012).
+- **Central:** a Central de Controle (AVX-Pro-Server), o Raspberry da casa com o Home Assistant e o Postgres local
+  (DEC-006).
+- **Mordomo:** a IA do produto. Fala como "a casa", sem nome; os moradores podem dar um nome (DEC-008).
 - **Gêmeo:** o gêmeo digital 3D da casa.
 - **Cena:** um conjunto de estados que se liga de uma vez ("Cinema", "Dormir").
 - **Automação:** uma regra que a casa cumpre sozinha ("quando o sol bater na fachada, baixa a cortina").
-- **Titular:** quem responde pela casa no produto (Q-002).
+- **Titular:** quem responde pela casa no produto e liga as regras; o outro papel da casa é o **morador** (DEC-005).
+- **Instalador:** o parceiro credenciado que instala; só acessa a casa em obra (DEC-011).
 - **Frota:** todas as centrais instaladas pela AVX.
 
 ## Questões abertas para o Jean
 
-As que travam o começo do fluxograma estão em [questoes-abertas.md](../questoes-abertas.md), sobretudo Q-002 (os
-papéis), Q-009 e Q-011 (os jeitos de comandar), Q-010 (o que o mordomo faz sozinho) e Q-036 (a meta de toques).
+As que mexem no começo do fluxograma estão em [questoes-abertas.md](../questoes-abertas.md): Q-041 (o mordomo pelo
+WhatsApp), Q-042 (a cena criada roda sozinha?), Q-038 (o que sai da casa) e Q-045 (proposta e venda sem cadastro
+próprio).

@@ -55,15 +55,17 @@ Issue "Fase 1 — índice" (#1).
   resposta vira `DEC-NNN` e a questão sai da lista, no mesmo PR.
 - **Issues só neste repositório.** O `avxautomacao` é público.
 
-## Arquitetura de partida (DEC-004)
+## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-013)
 
 - **Local-first.** A casa funciona com ou sem internet. Cada cliente tem um Raspberry com o Home Assistant e um
   **Postgres local**: o próprio ADR 0002, que a linha "Banco" do bloco cita, deixa a AVX só com o Postgres local no
   Raspberry, sem Supabase. Não crie banco em nuvem para dado da casa.
-- O "mordomo" (a IA) e o gêmeo digital 3D ficam em cima disso. O que roda na nuvem, se algo rodar, ainda é questão
-  aberta: não assuma.
-- **Acesso remoto à frota** de Raspberrys: vira ADR no `saas-standards` quando o fluxograma chegar lá. Não monte VPN,
-  túnel nem conta em serviço externo por conta própria.
+- O "mordomo" (a IA) e o gêmeo digital 3D ficam em cima disso. A IA do mordomo é a OpenAI, por API (DEC-009). Sai da
+  casa o que for preciso para o produto funcionar; a lista fechada é a Q-038. Sem cópia do banco fora da casa.
+- **Acesso remoto à frota** de Raspberrys: um túnel que sai da Central, sem Nabu Casa e sem porta aberta no roteador
+  (DEC-010). O jeito exato vira ADR no `saas-standards`; a proposta está em
+  [`docs/propostas/adr-acesso-frota.md`](docs/propostas/adr-acesso-frota.md). Não monte VPN, túnel nem conta em
+  serviço externo por conta própria.
 
 ## Recursos compartilhados (pare e pergunte)
 
@@ -80,12 +82,12 @@ Issue "Fase 1 — índice" (#1).
 - Os nomes que o site já usa para os produtos (AVX-Touchpad, AVX-H&T, AVX-MMWave, AVX-IP, AVX-Curtain, AVX-Socket,
   AVX-Pro-Server, App AVX) e as categorias entram no dicionário (`docs/fluxo/dados.md`) quando ele for escrito, até o
   Jean decidir outra coisa.
-- **WhatsApp nunca no site.** No produto, só se o Jean decidir (questão aberta).
+- **WhatsApp nunca no site.** No produto, o mordomo atende também pelo WhatsApp (DEC-007); o canal é a Q-041.
 
 ## Dados da casa são pessoais
 
 Presença, rotinas, horários, quem mora na casa, voz, imagem, fechaduras, a planta e o endereço do imóvel revelam a vida
-de quem mora ali (LGPD). Por isso:
+de quem mora ali (LGPD). Voz e imagem são tratadas como sensíveis (DEC-012); a biometria é a Q-037. Por isso:
 
 - nunca coloque dado de cliente, planta, endereço, foto de casa real, token, senha ou chave em PR, Issue, commit ou log;
 - exemplos usam só casas e pessoas inventadas (como a cobertura simulada do `app.html` do site);
@@ -93,7 +95,8 @@ de quem mora ali (LGPD). Por isso:
 
 ## Nomes e pastas
 
-- `docs/`: `produto/` (o que é a AVX), `fluxo/` (o esqueleto: dados, árvore, jornadas, mordomo, arquitetura).
+- `docs/`: `produto/` (o que é a AVX), `fluxo/` (o esqueleto: dados, árvore, jornadas, mordomo, arquitetura),
+  `propostas/` (propostas de ADR para o orquestrador).
 - `scripts/`: cada script explica no topo o que faz e como rodar. O `verificar.mjs` roda em todo PR (Action "Conferir").
 - Pastas que ainda não existem e chegam depois da Fase 1, pelo padrão do `saas-standards`: `n8n/` (se houver
   automação de nuvem; `NN - Área - Nome`) e `sql/` (`NNN_assunto.sql`, um arquivo aplicado nunca é editado).
