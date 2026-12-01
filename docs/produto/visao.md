@@ -177,5 +177,5 @@ código.
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-105 estão respondidas (DEC-005 a DEC-077). Nenhuma em aberto em
-[questoes-abertas.md](../questoes-abertas.md).
+As Q-001 a Q-105 estão respondidas (DEC-005 a DEC-077). Em aberto, em [questoes-abertas.md](../questoes-abertas.md):
+as Q-106 a Q-114, do mordomo ([mordomo.md](../fluxo/mordomo.md)).
