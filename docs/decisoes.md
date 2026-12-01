@@ -19,7 +19,7 @@ plano está em [planos/fase-2.md](planos/fase-2.md).
 ## DEC-077 — Sai o token do deploy
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-105. O segredo `DEPLOY_TOKEN` e a credencial
-`Token do deploy (GitHub)` **saem da AVX** (o Jean apaga os dois): sem banco no servidor, não há SQL para publicar nem o
+`Token do deploy (GitHub)` **saem da AVX** (o Jean apagou os dois em 01/12/2026): sem banco no servidor, não há SQL para publicar nem o
 workflow que o token protegeria. Nenhum script, Action ou documento cita o token, e o `scripts/conferir_n8n.mjs`
 **recusa** se ele voltar enquanto não houver `sql/` no repositório. Se um dia houver banco no servidor, ele volta por
 decisão nova, junto com o SQL.

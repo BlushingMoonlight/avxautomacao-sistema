@@ -6,7 +6,7 @@ com as respostas do Jean às Q-081 a Q-085, Q-090, Q-092 e Q-093 (DEC-054 a DEC-
 pronto nesse dia (DEC-074), para o orquestrador montar o passo a passo do Jean e para as sessões do Claude seguirem.
 
 **Onde está (01/12/2026):** o projeto `avx` do Dokploy e o n8n da AVX existem; o pipeline e o workflow do formulário
-estão no repositório (PR 1, seção 4); faltam a credencial do Resend no n8n (e o id dela nos arquivos, antes de publicar), o PR 2 (o site) e o PR 3 (o RXSync).
+e a credencial do Resend estão no repositório e no n8n (PR 1, seção 4); faltam o PR 2 (o site) e o PR 3 (o RXSync).
 
 ## 1. O que existe hoje
 
@@ -70,16 +70,13 @@ flowchart TD
 | **Conector `n8n AVX` no Claude** | Só leitura (ADR 0005) |
 | **Segredos do `avxautomacao-sistema`** | `N8N_URL` e `N8N_API_KEY` |
 | **Resend** | O domínio `avxautomacao.com.br` verificado, envio pela região São Paulo (DEC-063, DEC-065), e a chave da API da AVX, só de envio e restrita ao domínio |
+| **Credencial `Resend (envio AVX)`** | No n8n da AVX: Header Auth, cabeçalho `Authorization`, valor `Bearer ` + a chave; o id dela está nos workflows 01 e 10 |
 
 Sem banco no servidor, a AVX não tem SQL para publicar nem chave de publicação de SQL: o segredo e a credencial que existiam
-saíram (DEC-077), e o `scripts/conferir_n8n.mjs` recusa se o token voltar sem `sql/`.
+foram apagados pelo Jean em 01/12/2026 (DEC-077), e o `scripts/conferir_n8n.mjs` recusa se o token voltar sem `sql/`.
 
 **Falta:**
 
-- a **credencial no n8n da AVX**: tipo **Header Auth**, nome **`Resend (envio AVX)`**, cabeçalho **`Authorization`**,
-  valor **`Bearer ` + a chave** (o Jean cria, com a chave do Resend da AVX, só de envio e restrita ao domínio, que já
-  existe). Depois, o id dela entra nos dois arquivos de `n8n/`, no lugar marcado `PREENCHER-ID-DA-CREDENCIAL` (lido
-  pelo conector `n8n AVX`, só leitura, ou preenchido pelo orquestrador); a publicação para enquanto o id faltar;
 - a **Evolution** (quando o mordomo for construído) e o **Headscale** (quando a primeira Central for instalada).
 
 ## 4. A troca do formulário, em PRs
@@ -124,13 +121,9 @@ sem citar o workflow 41.
 
 ## 5. O que depende do Jean
 
-- **Criar a credencial `Resend (envio AVX)`** no n8n da AVX (seção 3), com a chave do Resend da AVX, que já existe.
-- **Passar o endereço do n8n da AVX** (o `N8N_URL`) para o PR 2: ele não aparece em nenhum lugar que a sessão do Claude
-  leia (só nos segredos do GitHub e no Dokploy).
 - Conferir no `sac@` o primeiro aviso de teste, antes do PR 2.
 - Dar o ok ao PR 3, que apaga os avisos da AVX da Central RXSync.
 - **Conta própria da OpenAI** (ADR 0011, item 3), para o mordomo, antes da entrega que construir o mordomo.
-- Apagar o segredo e a credencial de publicação de SQL no GitHub e no n8n (DEC-077).
 
 ## Questões abertas para o Jean
 
