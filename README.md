@@ -12,6 +12,8 @@ O site público fica no `BlushingMoonlight/avxautomacao` (GitHub Pages, avxautom
 | `docs/produto/` | O que é o produto ([visao.md](docs/produto/visao.md)) |
 | `docs/fluxo/` | O esqueleto, sem visual ([LEIA-ME.md](docs/fluxo/LEIA-ME.md): o método e a ordem dos documentos) |
 | `docs/propostas/` | Propostas de ADR para o orquestrador ([acesso à frota](docs/propostas/adr-acesso-frota.md), que virou o ADR 0010) |
+| `docs/planos/` | Planos em vários PRs ([o projeto próprio e o formulário](docs/planos/projeto-proprio.md), ADR 0011) |
+| `docs/juridico/` | O que a Política e os Termos precisam dizer antes do primeiro cliente ([lista](docs/juridico/politica-e-termos.md)) |
 | `docs/decisoes.md` | As decisões (`DEC-NNN`) |
 | `docs/questoes-abertas.md` | O que falta o Jean decidir (`Q-NNN`) |
 | `scripts/verificar.mjs` | A conferência dos documentos, em todo PR |

@@ -35,7 +35,8 @@ Os termos que todos os documentos usam, com o mesmo sentido.
 | **Mordomo** | A IA do produto. Fala como "a casa", sem nome; os moradores podem dar um nome (DEC-008) |
 | **Cena** | Um conjunto de estados que se liga de uma vez ("Cinema", "Dormir") |
 | **Cena de entrega** | Cena montada pelo instalador, que vem com a casa (DEC-030) |
-| **Regra** | O que o titular liga para o mordomo agir sozinho, ou para uma cena criada pelo mordomo rodar sozinha (DEC-008, DEC-019) |
+| **Regra** | O que a casa faz sozinha: as que o titular liga, as automações da instalação (rodam desde a entrega, DEC-046) e a cena criada pelo mordomo com o sim do titular (DEC-008, DEC-019) |
+| **Automação da instalação** | Regra montada pelo instalador; roda desde a entrega, e o titular desliga as que não quiser (DEC-046). O aviso dos sensores de segurança não se desliga (DEC-051); a sirene, Q-089 |
 | **Gêmeo** | O gêmeo digital 3D da casa (DEC-006) |
 | **Projeto da casa** | Os aparelhos, os ambientes, as cenas de entrega e o gêmeo, guardados pela AVX para reinstalar a casa (DEC-017) |
 | **Acesso de fora** | O App AVX usado fora de casa (mensalidade, DEC-011, DEC-032) |
@@ -52,8 +53,8 @@ Cortinas & Persianas · Multimídia · AI Security.
 ## 2. Cadastro de clientes (fica na AVX)
 
 Quem pediu proposta, comprou ou indicou (DEC-022). Hoje o formulário do site chega pelo workflow 41 do RXSync e não
-vira cadastro (recurso compartilhado; o aviso chega à equipe no Telegram); o cadastro próprio substitui isso numa entrega futura, num par de PRs com o
-`rxsync-sistema`.
+vira cadastro da AVX (o aviso fica na Central RXSync, Q-085). Pelo ADR 0011, ele passa para o n8n da AVX
+([plano](../planos/projeto-proprio.md), DEC-053); o cadastro próprio vem numa entrega futura.
 
 | Nome | O que é | Fica | Origem | Lê | Grava | Sens. |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -84,26 +85,27 @@ veem nada da casa (DEC-025).
 | `convidado_por` | Quem convidou o morador: o titular ou um morador adulto (DEC-024, DEC-033) | Central | Sistema | T | Sis | — |
 | `nome_mordomo` | O nome que os moradores deram ao mordomo, se deram (DEC-008) | Central | Pessoa | T, M, L, Mo | T, M, L | — |
 | `consentimentos` | O que cada pessoa autorizou, com data e versão do texto: um por finalidade, no primeiro uso: o mordomo na nuvem (OpenAI, com a voz, o contexto completo e as fotos das câmeras) e o WhatsApp (DEC-039) | Central | Pessoa | T, a própria pessoa | a própria pessoa | P |
-| `preferencias_avisos` | Quais avisos a pessoa recebe e por onde: notificação do App AVX, WhatsApp ou os dois (DEC-040) | Central | Pessoa | a própria pessoa, Sis | a própria pessoa | — |
+| `preferencias_avisos` | Quais avisos a pessoa recebe e por onde: notificação do App AVX, WhatsApp ou os dois (DEC-040); o aviso dos sensores de segurança aos adultos não pode ser desligado (DEC-051) | Central | Pessoa | a própria pessoa, Sis | a própria pessoa | — |
+| `localizacao_celular` | Se o celular da pessoa chegou ou saiu de casa, para as regras (DEC-045); vem do celular, com o consentimento (qual, Q-086) | Central | Aparelho (o celular) | Mo, Sis | Sis | P |
 
 ## 4. A casa (fica na Central)
 
 | Nome | O que é | Fica | Origem | Lê | Grava | Sens. |
 | --- | --- | --- | --- | --- | --- | --- |
 | `ambiente` | Cada ambiente da casa (sala, suíte, varanda) | Central | Instalação | T, M, L (os liberados), I, Mo | I (DEC-030); depois da entrega, T (e a equipe da AVX, a pedido dele) (DEC-034) | — |
-| `aparelho` | Cada aparelho, do catálogo fechado (DEC-006), com o ambiente e a categoria | Central | Instalação | T, M, L (os liberados), I, Mo | I | — |
+| `aparelho` | Cada aparelho, do catálogo fechado (DEC-006) ou do cliente, sem garantia (DEC-049), com o ambiente, a categoria e o nome (o titular renomeia, DEC-048) | Central | Instalação | T, M, L (os liberados), I, Mo | I (também numa visita depois da entrega, DEC-049); o nome, T (DEC-048) | — |
 | `aparelho_estado` | O estado de agora (ligado, aberto, temperatura) | Central | Aparelho | T, M, L (os liberados), I, Mo | Aparelho, quem comanda | P |
 | `cena` | Uma cena, com a origem: de entrega (I), criada por pessoa (T, M) ou pelo mordomo (DEC-008) | Central | Instalação, Pessoa, Mordomo | T, M, L (as dos ambientes liberados), I, Mo | I, T, M, Mo | P |
 | `cena_aprovada` | Se a cena criada pelo mordomo pode rodar sozinha (o sim do titular, DEC-019) | Central | Pessoa | T, Mo | T | — |
-| `regra` | Uma regra em que o mordomo age sozinho (DEC-008) | Central | Pessoa | T, M, Mo (DEC-034) | T | P |
+| `regra` | Uma regra: "quando" (horário, nascer e pôr do sol, presença, sensor, estado de aparelho, casa vazia, localização do celular, DEC-045), "se" e "faça"; com a origem (do titular ou da instalação, DEC-046) e se está ligada | Central | Pessoa, Instalação | T, M, Mo (DEC-034) | T; I (as da instalação) | P |
 | `presenca` | Se há alguém no ambiente, sem identificar quem (DEC-012) | Central | Aparelho | T, M, L (os liberados), Mo | Aparelho | P |
 | `fechadura_evento` | "Abriu" ou "não abriu", com a hora; nunca a digital nem o rosto (DEC-014) | Central | Aparelho | T, M (adulto), I (na casa em instalação), Mo | Aparelho | P |
 | `alarme_estado` | Ligado, desligado ou disparado | Central | Aparelho | T, M (adulto), I (na casa em instalação), Mo | Aparelho, T, M (adulto), I (testa, DEC-030) | P |
 | `energia` | O consumo medido pelas tomadas (AVX-Socket) | Central | Aparelho | T, M, Mo (DEC-034) | Aparelho | P |
-| `historico` | O histórico de estados do Home Assistant, no mesmo Postgres (DEC-009). Guardado para sempre, enquanto o SSD aguentar; o titular pode apagar (DEC-037) | Central | Sistema | T, M, Mo (DEC-034) | Sis | P |
-| `gemeo` | O gêmeo 3D, feito a partir da planta (DEC-006) | Central | Instalação | T, M, L (só os ambientes liberados, DEC-034), I, Mo | I | P |
+| `historico` | O histórico de estados do Home Assistant, no mesmo Postgres (DEC-009). Guardado até o disco encher; aí a Central apaga sozinha o mais antigo; o titular pode apagar antes (DEC-037, DEC-047) | Central | Sistema | T, M, Mo (DEC-034) | Sis | P |
+| `gemeo` | O gêmeo 3D, feito a partir da planta (DEC-006) | Central | Instalação | T, M, L (só os ambientes liberados, DEC-034), I, Mo | I; a planta e o lugar dos aparelhos, a equipe da AVX a pedido do titular (DEC-048) | P |
 | `camera` | Uma câmera que o cliente já tinha ou instalou por conta própria (DEC-006). Sem vídeo ao vivo no produto (DEC-035) | a própria câmera | Aparelho | Mo (só pela `camera_foto`) | — | S |
-| `camera_foto` | A foto que o mordomo tira na hora em que um morador pergunta sobre uma câmera; a OpenAI analisa e o produto não guarda a foto depois de responder (DEC-035) | Passa | Aparelho | Mo | — | S |
+| `camera_foto` | A foto que o mordomo tira na hora em que um morador pergunta sobre uma câmera (o morador com limites, só das câmeras dos ambientes liberados, DEC-052); a OpenAI analisa. Pelo App AVX, não é guardada (DEC-035); **pelo WhatsApp, vai na conversa e fica na Evolution** (DEC-052) | Passa (App AVX); Evolution (WhatsApp) | Aparelho | Mo; quem pediu | — | S |
 
 A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, porque o produto nunca a recebe.
 
@@ -111,14 +113,15 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 
 | Nome | O que é | Fica | Origem | Lê | Grava | Sens. |
 | --- | --- | --- | --- | --- | --- | --- |
-| `pedido_audio` | A voz do pedido, no App AVX ou no áudio do WhatsApp. Vai à OpenAI para virar texto e a Central não o guarda (DEC-020); se os áudios ficam na Evolution é a Q-071 | Passa | Pessoa | Mo | — | S |
-| `pedido_texto` | O pedido em texto (digitado ou já transcrito); guardado para sempre (DEC-037) | Central | Pessoa, Sistema | a própria pessoa, Mo (DEC-034) | Sis | P |
+| `pedido_audio` | A voz do pedido, no App AVX ou no áudio do WhatsApp. Vai à OpenAI para virar texto; a Central não o guarda (DEC-020), e a Evolution o apaga logo depois de virar texto (DEC-043) | Passa | Pessoa | Mo | — | S |
+| `pedido_texto` | O pedido em texto (digitado ou já transcrito); guardado como o histórico (DEC-037, DEC-047) | Central | Pessoa, Sistema | a própria pessoa, Mo (DEC-034) | Sis | P |
 | `pedido_canal` | App AVX ou WhatsApp (DEC-007) | Central | Sistema | Mo | Sis | — |
-| `resposta` | O que o mordomo respondeu; guardada para sempre (DEC-037) | Central | Mordomo | a própria pessoa (DEC-034) | Mo | P |
-| `acao_mordomo` | O que o mordomo fez, com a hora e o porquê ("A casa agiu"); toda ação se desfaz em 1 toque (DEC-008) | Central | Mordomo | T (DEC-034), Mo (M: Q-072; L não, DEC-034, DEC-037) | Mo | P |
+| `resposta` | O que o mordomo respondeu; guardada como o histórico (DEC-037, DEC-047) | Central | Mordomo | a própria pessoa (DEC-034) | Mo | P |
+| `acao_mordomo` | O que o mordomo fez, com a hora e o porquê ("A casa agiu"); toda ação se desfaz em 1 toque (DEC-008) | Central | Mordomo | T (DEC-034), M (sem mostrar quem pediu, DEC-044), Mo; L não (DEC-034) | Mo | P |
 | `confirmacao` | O "sim" de quem pediu porta, fechadura ou alarme (DEC-008) | Central | Pessoa | T, Mo | a própria pessoa | P |
 | `sugestao_cena` | A cena que o mordomo criou da rotina, avisada aos moradores (DEC-008) | Central | Mordomo | T, M, Mo | Mo | P |
 | `tentativa_desconhecida` | Uma mensagem de um número que não é de titular nem de morador, para avisar o titular (DEC-028) | Central | Sistema | T | Sis | P |
+| `conversa_whatsapp` | As conversas do mordomo pelo WhatsApp: só o texto (o áudio é apagado depois de virar texto) e as fotos das câmeras pedidas por lá; para sempre, até o "entregar a casa" (DEC-043, DEC-052) | Evolution da AVX (DEC-053) | Pessoa, Mordomo | a própria pessoa (no WhatsApp) | Sis | S |
 
 ## 6. A frota (fica na AVX)
 
@@ -144,13 +147,14 @@ O serviço de cobrança e o que acontece no atraso ficam para o `venda.md`.
 ## 8. O que é sensível
 
 - **Sensível pela decisão do produto (S):** voz, imagem e biometria (DEC-012, DEC-014). A voz passa pela OpenAI e a
-  Central não a guarda (DEC-020); a biometria fica na fechadura; a imagem das câmeras sai só como a foto do momento,
-  sem ser guardada (DEC-035).
+  Central não a guarda, e a Evolution a apaga depois de virar texto (DEC-020, DEC-043); a biometria fica na
+  fechadura; a imagem das câmeras sai como a foto do momento, sem ser guardada pelo App AVX (DEC-035), mas **guardada na
+  Evolution** quando pedida pelo WhatsApp (DEC-052).
 - **Pessoal (P):** presença, rotina, horários, quem mora na casa, o que a casa fez, a planta (no gêmeo) e o contato
   dos clientes. Saem da casa só pela seção 9; o contexto completo do mordomo leva nomes e histórico à OpenAI (DEC-035).
 - O produto **percebe presença, não identifica pessoas** (DEC-012).
-- **Prazos:** a Central guarda o histórico para sempre, e o titular pode apagar (DEC-037); o cadastro de clientes segue
-  a DEC-031; as conversas na Evolution, a Q-070.
+- **Prazos:** a Central guarda o histórico até o disco encher, e o titular pode apagar antes (DEC-037, DEC-047); o
+  cadastro de clientes segue a DEC-031; as conversas na Evolution ficam para sempre, até o "entregar a casa" (DEC-043).
 
 ## 9. A lista fechada do que sai da casa (DEC-015)
 
@@ -162,17 +166,19 @@ consentimento (DEC-039).
 | --- | --- | --- | --- |
 | `pedido_audio` (só o áudio do pedido, sem nome) | OpenAI | Virar texto | DEC-020 |
 | `pedido_texto` com o contexto completo, **inclusive nomes e histórico** | OpenAI | O mordomo entender e responder de um jeito mais pessoal | DEC-009, DEC-035 |
-| `camera_foto` (a foto do momento) | OpenAI | Responder a uma pergunta sobre a câmera; não é guardada | DEC-035 |
-| As conversas do mordomo pelo WhatsApp | WhatsApp, pela Evolution na VPS compartilhada com o RXSync, que **guarda** as conversas (prazo: Q-070; os áudios: Q-071) | Atender pelo WhatsApp | DEC-018, DEC-036 |
-| Os avisos (tentativa desconhecida, o que o mordomo fez, cena nova), conforme as `preferencias_avisos` | O celular de quem escolheu: pela notificação do App AVX (o serviço de notificações da Apple ou do Google) e pelo WhatsApp | Avisar | DEC-028, DEC-040 |
+| `camera_foto` (a foto do momento) | OpenAI; pelo WhatsApp, também a conversa na Evolution | Responder a uma pergunta sobre a câmera; pelo App AVX, não é guardada | DEC-035, DEC-052 |
+| A `conversa_whatsapp` (só o texto, e as fotos pedidas por lá) | WhatsApp, pela **Evolution própria da AVX**, que **guarda** as conversas para sempre, até o "entregar a casa" | Atender pelo WhatsApp | DEC-018, DEC-043, DEC-053 |
+| A `localizacao_celular` (chegou ou saiu) | Do celular para a Central (o caminho é desenhado no `arquitetura.md`; se depende da mensalidade é a Q-087); pelo contexto completo, também à OpenAI (DEC-035) | As regras de chegar e sair | DEC-045 |
+| Os avisos (tentativa desconhecida, o que o mordomo fez, cena nova, e os dos sensores de segurança, que não se desligam), conforme as `preferencias_avisos` | O celular de quem escolheu: pela notificação do App AVX (o serviço de notificações da Apple ou do Google) e pelo WhatsApp | Avisar | DEC-028, DEC-040, DEC-044, DEC-051 |
 | O mesmo que o App AVX mostra e comanda dentro de casa, só na hora do uso, sem guardar nada fora | O caminho do acesso de fora (desenhado em `arquitetura.md`) | O acesso de fora | DEC-032, DEC-042 |
 | `sinais_tecnicos` | Painel técnico da AVX, pelo túnel da frota | Saúde da frota e atualizações | DEC-010, DEC-023 |
 | O `projeto_casa` (aparelhos, ambientes, cenas de entrega e o gêmeo) | AVX, na instalação | Reinstalar a casa se precisar | DEC-017 |
 
 ## 10. O que o "entregar a casa" apaga (DEC-038)
 
-**Reset total:** apaga **tudo** da Central, **inclusive as cenas de entrega** (DEC-012, DEC-038), e a Central fica
-pronta para o novo dono (DEC-012). O nó da Central no túnel é removido (DEC-023). A tabela abaixo lista o que fica
+**Reset total:** apaga **tudo** da Central, **inclusive as cenas de entrega** (DEC-012, DEC-038), e as conversas
+daquela casa na Evolution (DEC-043); a Central fica pronta para o novo dono, que a recebe com uma chave nova no túnel e
+o projeto da casa recarregado (DEC-012, DEC-050). O nó da Central no túnel é removido (DEC-023). A tabela abaixo lista o que fica
 **fora da Central**; os outros dados da AVX ligados àquela casa (a `mensalidade`, os `sinais_tecnicos`) ficam para
 o `frota.md`.
 
@@ -180,12 +186,10 @@ o `frota.md`.
 | --- | --- |
 | O `projeto_casa`, na AVX, para reinstalar se precisar | DEC-017, DEC-038 |
 | O cadastro de clientes, na AVX, pelos prazos dele | DEC-031 |
-| As conversas na Evolution: se o "entregar a casa" as apaga é a Q-070 | DEC-036 |
 
 ## Questões abertas para o Jean
 
-As Q-060 a Q-069 viraram as DEC-034 a DEC-042. Ficaram, também em [questoes-abertas.md](../questoes-abertas.md):
+As Q-060 a Q-072 viraram as DEC-034 a DEC-044. Ficaram, também em [questoes-abertas.md](../questoes-abertas.md):
 
-- **Q-070** Por quanto tempo a Evolution guarda as conversas do mordomo, e se o "entregar a casa" as apaga.
-- **Q-071** Se os áudios do WhatsApp entram nas conversas guardadas pela Evolution.
-- **Q-072** Se o morador e o morador com limites veem o que o mordomo fez (de [pessoas.md](pessoas.md)).
+- **Q-086** Qual consentimento cobre a localização do celular.
+- **Q-087** Se a regra de chegar e sair depende da mensalidade.

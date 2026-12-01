@@ -1,8 +1,8 @@
 # Visão do produto
 
 O que é o produto AVX e para que serve: a referência do fluxograma (`docs/fluxo/`), para o Jean e para as sessões do
-Claude. Escrita em 01/12/2026 a partir do site público (avxautomacao.com.br) e das respostas do Jean às Q-001 a Q-069
-(DEC-005 a DEC-022 e DEC-024 a DEC-042) e do ADR 0010 do `saas-standards` (DEC-023). O que ainda não está decidido fica nas questões do fim.
+Claude. Escrita em 01/12/2026 a partir do site público (avxautomacao.com.br) e das respostas do Jean às Q-001 a Q-080
+(DEC-005 a DEC-022 e DEC-024 a DEC-052) e dos ADR 0010 e 0011 do `saas-standards` (DEC-023, DEC-053). O que ainda não está decidido fica nas questões do fim.
 
 ## Em uma frase
 
@@ -24,8 +24,8 @@ funciona com ou sem internet.
 - **O App AVX**, hoje só como demonstração no site (`app.html`): uma casa simulada com ambientes, cenas e a lista do
   que a casa fez sozinha ("A casa agiu").
 - **O simulador de projeto** (`catalogo.html`): o visitante cria ambientes, escolhe dispositivos e pede a proposta.
-- **A entrada de clientes:** o formulário do site, que passa pelo workflow 41 do RXSync e avisa a equipe (recurso
-  compartilhado; fica como está até a entrega que o substituir, DEC-022).
+- **A entrada de clientes:** o formulário do site, que hoje passa pelo workflow 41 do RXSync e avisa a equipe. Pelo
+  ADR 0011, ele passa para o n8n da própria AVX ([plano](../planos/projeto-proprio.md), DEC-053).
 
 ## Para quem é (DEC-005, DEC-024 a DEC-032)
 
@@ -55,6 +55,10 @@ Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md
   fechado**: o que a AVX instala e garante.
 - **Câmeras:** a AVX não projeta nem instala. Se o cliente já tiver, ou instalar por conta própria, o produto se
   integra a elas.
+- **Aparelhos do cliente** que não são do catálogo entram sem garantia da AVX, se o Home Assistant os aceitar; os do
+  catálogo comprados depois, por um instalador credenciado, numa visita (DEC-049).
+- **Sensores de segurança** (fumaça, gás, inundação, abertura, alarme): a sirene toca na hora, sem internet, e todos
+  os moradores adultos são avisados, sem poder desligar esse aviso (DEC-051).
 - **O gêmeo digital 3D:** a casa em 3D, com cada ambiente, luz, cortina e sensor no lugar, o estado de agora e os
   comandos. Nasce de cada caso, com prioridade para a planta.
 
@@ -68,11 +72,12 @@ Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md
 
 A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases); o resto, a até 3 (DEC-013).
 
-## O mordomo (DEC-008, DEC-019)
+## O mordomo (DEC-008, DEC-019, DEC-044 a DEC-046, DEC-052)
 
 - É **"a casa"**, sem nome; os moradores podem dar um nome e trocar quando quiserem.
-- **Avisa** o que aconteceu, **sugere** e **age** só nas regras que o titular ligou.
-- **Porta, fechadura e alarme sempre pedem confirmação.**
+- **Avisa** o que aconteceu, **sugere** e **age** nas regras que o titular ligou e nas automações da instalação, que
+  rodam desde a entrega até o titular desligá-las (DEC-046).
+- **Porta, fechadura e alarme sempre pedem confirmação** (a sirene dos sensores de segurança dispara sozinha, DEC-051).
 - **Cria cenas sozinho** a partir da rotina, avisa e permite desfazer; a cena criada só roda sozinha depois do sim do
   titular (DEC-019).
 - **Quando erra ou cai,** a casa segue normal; ele oferece as cenas mais próximas; toda ação dele se desfaz em 1 toque.
@@ -80,22 +85,31 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
 - **Contexto completo:** junto com o pedido vão à OpenAI os nomes e o histórico, para respostas mais pessoais
   (DEC-035; risco registrado: mais dado pessoal fora da casa).
 - **As câmeras:** sem vídeo ao vivo; quando o morador pergunta sobre uma câmera, o mordomo tira uma foto na hora, a
-  OpenAI analisa e a foto não é guardada (DEC-035).
+  OpenAI analisa; pelo App AVX, a foto não é guardada (DEC-035); pelo WhatsApp, fica na conversa (DEC-052).
 - **Consentimento:** cada pessoa autoriza, no primeiro uso, o mordomo na nuvem e o WhatsApp; sem isso, a casa funciona
   e o mordomo fica desligado para ela (DEC-039).
-- **Os avisos** chegam pela notificação do App AVX e pelo WhatsApp; cada um escolhe quais e por onde (DEC-040).
+- **Os avisos** chegam pela notificação do App AVX e pelo WhatsApp; cada um escolhe quais e por onde (DEC-040), menos
+  o dos sensores de segurança (DEC-051). O morador também vê "A casa agiu", sem mostrar quem pediu (DEC-044).
+- **As regras:** a casa age sozinha nas regras que o titular liga e nas **automações da instalação, que rodam desde a
+  entrega** (o titular desliga as que não quiser, DEC-046). Os "quando" incluem a **localização do celular** (chegar e
+  sair), com o consentimento (DEC-045; risco registrado: mais um dado pessoal sai do aparelho).
+- **A foto da câmera pelo WhatsApp** vai na conversa e fica guardada na Evolution (DEC-052; risco registrado: imagem de
+  dentro da casa guardada fora dela).
 
-## Casa e nuvem (DEC-009, DEC-015, DEC-017, DEC-036, DEC-037, DEC-042)
+## Casa e nuvem (DEC-009, DEC-015, DEC-017, DEC-043, DEC-047, DEC-042, DEC-053)
 
 - **Na casa:** os aparelhos, as cenas, as automações, o gêmeo e **um Postgres só** (o histórico do Home Assistant e,
-  em esquema próprio, o mordomo e o gêmeo), guardado **para sempre**, enquanto o SSD aguentar; o titular pode apagar
-  (DEC-037; risco registrado: LGPD sem prazo e o disco que enche).
+  em esquema próprio, o mordomo e o gêmeo), guardado **até o disco encher**; aí a Central apaga sozinha o mais
+  antigo; o titular pode apagar antes (DEC-037, DEC-047; risco registrado: o titular perde o histórico antigo sem
+  escolher).
 - **O que sai:** tudo o que for preciso para o produto funcionar, numa **lista fechada** no [`fluxo/dados.md`](../fluxo/dados.md) (seção 9), cada
   dado com destino e finalidade (DEC-015). O que sai: o pedido com o contexto completo, o áudio
-  do pedido e a foto da câmera (OpenAI), as conversas do WhatsApp (guardadas pela Evolution na VPS compartilhada com o
-  RXSync, DEC-036), os avisos, os sinais técnicos, o acesso de fora (o mesmo que o App AVX dentro de casa, só na hora
+  do pedido e a foto da câmera (OpenAI), as conversas do WhatsApp (só o texto e as fotos pedidas por lá,
+  guardadas para sempre na **Evolution própria da AVX**, até o "entregar a casa", DEC-043, DEC-053), os avisos, os sinais técnicos, o acesso de fora (o mesmo que o App AVX dentro de casa, só na hora
   do uso, DEC-042) e o projeto da casa.
 - **A casa funciona inteira sem internet:** param só o mordomo e o acesso de fora (o do morador e o da AVX) (DEC-015).
+- **O projeto próprio da AVX** (ADR 0011, DEC-053): o n8n e a Evolution da AVX ficam num projeto só dela no Dokploy;
+  nada usa o RXSync, menos o formulário do site, até a troca do plano. A VPS e o Dokploy continuam sendo de todos.
 - **Sem cópia do banco fora da casa.** Se o SSD morrer, a AVX reinstala a casa como foi entregue, a partir do projeto
   que ela guarda; o que a família criou depois e o histórico se perdem, e os Termos dizem isso (DEC-017).
 
@@ -120,7 +134,8 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   instalação, as atualizações testadas e um check-up por ano; o que fica fora vai nos Termos.
 - **A instalação** é feita por **parceiros credenciados**.
 - **O fluxograma começa no simulador do site:** a proposta, a venda e o **cadastro próprio de clientes** entram
-  (DEC-022). O formulário do site continua pelo workflow 41 do RXSync até a entrega que o substituir.
+  (DEC-022). O formulário do site passa do workflow 41 do RXSync para o n8n da AVX, pelo
+  [plano](../planos/projeto-proprio.md) (DEC-053).
 
 ## Dados e LGPD (DEC-012, DEC-014, DEC-020, DEC-028, DEC-031, DEC-038, DEC-039)
 
@@ -128,9 +143,10 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   do morador. O encarregado de dados é o Jean.
 - **Dados sensíveis:** voz, imagem e biometria. A biometria fica na fechadura: o produto só recebe "abriu" ou "não
   abriu" (DEC-014).
-- **A voz não é guardada de ninguém:** vira texto na OpenAI, só o áudio do pedido, sem nome (DEC-020). Se os áudios
-  do WhatsApp ficam nas conversas guardadas pela Evolution é a Q-071.
-- **A Política de Privacidade muda antes do primeiro cliente** (DEC-015).
+- **A voz não é guardada de ninguém:** vira texto na OpenAI, só o áudio do pedido, sem nome (DEC-020). A Evolution guarda
+  só o texto do WhatsApp: o áudio é apagado depois de virar texto (DEC-043).
+- **A Política de Privacidade e os Termos mudam antes do primeiro cliente** (DEC-015): a lista do que precisa estar
+  neles, com os riscos, está em [juridico/politica-e-termos.md](../juridico/politica-e-termos.md).
 - **O produto percebe presença, não identifica pessoas.** Um número desconhecido no WhatsApp recebe uma resposta
   neutra, e o titular é avisado da tentativa (DEC-028).
 - **O cadastro de clientes** guarda quem não comprou por 2 anos depois do último contato, e quem comprou enquanto
@@ -156,7 +172,6 @@ código.
 
 ## Questões abertas para o Jean
 
-Nenhuma sobre a visão. As do fluxograma nascem nos documentos de `docs/fluxo/` e são juntadas em
-[questoes-abertas.md](../questoes-abertas.md). Em aberto: a Q-070 (por quanto tempo a Evolution guarda as conversas),
-a Q-071 (os áudios do WhatsApp na Evolution), a Q-072 (quem, além do titular, vê o que o mordomo fez) e as Q-073 a
-Q-080, de [casa.md](../fluxo/casa.md).
+Nenhuma sobre a visão; as Q-001 a Q-080 estão respondidas. Em aberto, em
+[questoes-abertas.md](../questoes-abertas.md): as Q-081 a Q-085, do [plano do projeto
+próprio](../planos/projeto-proprio.md), e as Q-086 a Q-089, que as respostas de 01/12/2026 abriram.

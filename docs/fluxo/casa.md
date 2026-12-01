@@ -13,7 +13,7 @@ flowchart TD
   CEN[Central<br/>Home Assistant e Postgres] --> AMB[Ambientes]
   AMB --> APA[Aparelhos<br/>catálogo fechado]
   APA --> EST[Estado de agora]
-  EST --> HIS[Histórico<br/>para sempre]
+  EST --> HIS[Histórico<br/>até o disco encher]
   CENA[Cenas] -- ligam vários estados --> EST
   REG[Regras] -- quando algo acontece --> CENA
   REG -- quando algo acontece --> APA
@@ -28,12 +28,12 @@ flowchart TD
 | --- | --- | --- | --- |
 | **Central** | O Raspberry Pi 5 com o Home Assistant e o Postgres local (DEC-006, DEC-009) | Na instalação | Nas atualizações em ondas (DEC-010) |
 | **Ambiente** | Cada cômodo ou área da casa | O instalador monta, a partir do projeto (DEC-030) | Depois da entrega, o titular cria e muda (a equipe da AVX, a pedido dele) (DEC-034) |
-| **Aparelho** | Cada aparelho do catálogo fechado, num ambiente e numa categoria (DEC-006) | O instalador liga à Central | Aparelho do cliente que não é do catálogo: Q-077 |
+| **Aparelho** | Cada aparelho do catálogo fechado, num ambiente e numa categoria (DEC-006) | O instalador liga à Central | Aparelho do cliente, sem garantia; do catálogo comprado depois, numa visita (DEC-049) |
 | **Estado** | Como cada aparelho está agora (ligado, aberto, temperatura) | O próprio aparelho informa | A cada comando ou mudança |
-| **Histórico** | Os estados de antes, a presença, o que o mordomo fez, o consumo | A Central grava | Guardado para sempre; o titular apaga (DEC-037) |
+| **Histórico** | Os estados de antes, a presença, o que o mordomo fez, o consumo | A Central grava | Guardado até o disco encher; aí a Central apaga sozinha o mais antigo; o titular apaga antes (DEC-037, DEC-047) |
 | **Cena** | Vários estados que se ligam de uma vez | Na entrega (instalador), por pessoa (titular e morador) ou pelo mordomo (DEC-008, DEC-027, DEC-030) | Titular e morador mudam (DEC-027) |
-| **Regra** | "Quando acontecer isto, faça aquilo": o que a casa faz sozinha | O titular liga (DEC-008, DEC-019) | Só o titular (DEC-027) |
-| **Gêmeo** | A casa em 3D, com cada ambiente e aparelho no lugar (DEC-006) | O instalador monta, a partir da planta (DEC-006) | Quem pode mexer nele: Q-076 |
+| **Regra** | "Quando acontecer isto, faça aquilo": o que a casa faz sozinha | O titular liga (DEC-008, DEC-019), ou vem da instalação e roda desde a entrega (DEC-046) | Só o titular, que também desliga as da instalação (DEC-027, DEC-046) |
+| **Gêmeo** | A casa em 3D, com cada ambiente e aparelho no lugar (DEC-006) | O instalador monta, a partir da planta (DEC-006) | O titular renomeia; a planta e o lugar dos aparelhos, só a equipe da AVX a pedido dele (DEC-048) |
 | **Câmera** | A câmera que o cliente já tinha (a AVX não instala) (DEC-006) | O cliente | Sem vídeo ao vivo; foto na hora, a pedido (DEC-035) |
 
 ## 2. Os aparelhos, por categoria
@@ -58,9 +58,12 @@ Fora do catálogo do site, mas no produto:
 - **Fechaduras:** a biometria fica na fechadura, e a casa só recebe "abriu" ou "não abriu" (DEC-014). Porta,
   fechadura e alarme **sempre com confirmação** e nunca pelo WhatsApp (DEC-008, DEC-018, DEC-027).
 - **Câmeras do cliente:** seção 6.
-- **Aparelhos que o cliente já tem:** Q-077.
-- **Os sensores de segurança** (fumaça, gás, inundação, abertura, sirene, alarme disparado): quem é avisado, por onde
-  e o que acontece sem internet é a Q-079.
+- **Aparelhos que o cliente já tem:** entram como aparelho do cliente, se o Home Assistant os aceitar, sem garantia da
+  AVX; os do catálogo comprados depois da entrega, por um instalador credenciado, com o acesso reaberto pelo
+  administrador só para a visita (DEC-049).
+- **Os sensores de segurança** (fumaça, gás, inundação, abertura, sirene, alarme disparado): a Central dispara a
+  sirene local na hora, sem internet; avisa todos os moradores adultos assim que houver internet, e esse aviso não pode
+  ser desligado; a regra vem pronta e roda desde a entrega (DEC-051).
 
 ## 3. As cenas
 
@@ -88,13 +91,18 @@ stateDiagram-v2
 ## 4. As regras (o que a casa faz sozinha)
 
 Uma regra tem três partes: **quando** (o que dispara), **se** (a condição, opcional) e **faça** (a cena ou o comando).
-Quem liga é **só o titular** (DEC-008, DEC-027); o morador lê (DEC-034); o morador com limites não lê (DEC-034).
+Quem liga é **só o titular** (DEC-008, DEC-027); as da instalação já vêm ligadas, e ele desliga as que não quiser
+(DEC-046). O morador lê (DEC-034); o morador com limites não lê (DEC-034).
 
 - Exemplos que o site já promete: "a luz que segue o sol" (cenas circadianas), "o conforto que antecipa" (clima pelos
   sensores), as cortinas que se movem com o sol, "no horário certo".
-- Os tipos de "quando" que a casa entende: Q-073.
-- Se as automações montadas na instalação (como as do site) já rodam desde a entrega: Q-074.
-- Porta, fechadura e alarme **nunca** mudam sozinhos por regra sem confirmação de uma pessoa (DEC-008).
+- Os "quando" que a casa entende (DEC-045): horário; nascer e pôr do sol; presença ou ausência num ambiente; o valor
+  de um sensor; o estado de outro aparelho; a casa vazia; e a localização do celular (chegar e sair), com o
+  consentimento (DEC-039).
+- As automações montadas na instalação (como as do site) **rodam sozinhas desde a entrega** (DEC-046). A cena criada
+  pelo mordomo continua precisando do sim do titular (DEC-019).
+- Porta, fechadura e alarme **nunca** mudam sozinhos por regra sem confirmação de uma pessoa (DEC-008). A exceção é a
+  dos sensores de segurança: a sirene dispara sozinha (DEC-051); armar e desarmar o alarme continuam com confirmação.
 
 ## 5. O gêmeo
 
@@ -102,13 +110,18 @@ Quem liga é **só o titular** (DEC-008, DEC-027); o morador lê (DEC-034); o mo
 - Mostra os ambientes, os aparelhos no lugar e o estado de agora, e aceita comandos.
 - Quem vê: o titular e o morador, a casa toda; o morador com limites, só os ambientes liberados (DEC-034); o instalador,
   a casa em instalação (DEC-030).
+- O titular renomeia ambientes e aparelhos; a planta e o lugar dos aparelhos mudam só com a equipe da AVX, a pedido
+  dele, e atualizam o projeto da casa (DEC-048).
 - Vai junto no **projeto da casa** guardado pela AVX (DEC-017).
 
 ## 6. As câmeras
 
 - A AVX não projeta nem instala câmera; o produto se integra às do cliente (DEC-006).
 - **Sem vídeo ao vivo** no produto. Quando um morador pergunta sobre uma câmera, o mordomo **tira uma foto na hora**,
-  a OpenAI analisa e a foto **não é guardada** (DEC-035). Isso entra no consentimento do mordomo (DEC-039).
+  a OpenAI analisa. Pelo App AVX, a foto **não é guardada** (DEC-035); **pelo WhatsApp, a imagem vai na conversa e
+  fica guardada na Evolution** (DEC-052; risco registrado: imagem de dentro da casa guardada fora dela). Isso entra no
+  consentimento do mordomo (DEC-039).
+- O morador com limites pede foto só das câmeras dos ambientes liberados (DEC-052).
 
 ## 7. A vida da casa
 
@@ -121,7 +134,7 @@ stateDiagram-v2
   Entregue --> Reinstalada: o SSD morre (DEC-017)
   Reinstalada --> Entregue: volta como foi entregue
   Entregue --> Zerada: entregar a casa (DEC-038)
-  Zerada --> Entregue: novo titular (DEC-012; como, Q-078)
+  Zerada --> Entregue: chave nova e projeto recarregado, novo titular (DEC-050)
 ```
 
 | Momento | O que acontece |
@@ -129,9 +142,9 @@ stateDiagram-v2
 | **Em instalação** | O instalador monta ambientes, aparelhos, cenas de entrega e o gêmeo, testa porta, fechadura e alarme e vê os sinais técnicos daquela Central (DEC-030, DEC-034). A AVX guarda o projeto da casa (DEC-017) |
 | **Entregue** | Só o titular e os moradores usam (DEC-005). O acesso do instalador fecha (DEC-030) |
 | **Sem internet** | A casa funciona inteira; param só o mordomo e o acesso de fora (o do morador e o da AVX) (DEC-004, DEC-015). Assim, seguem os interruptores, os keypads, as cenas, as regras e o App AVX dentro de casa |
-| **O disco enche** | O histórico é guardado para sempre (DEC-037); o que a casa faz quando o disco enche é a Q-075 (a DEC-037 deixava isso para cá) |
+| **O disco enche** | A Central apaga sozinha o histórico mais antigo (DEC-047); o titular perde o antigo sem escolher, e os Termos dizem isso |
 | **O SSD morre** | A AVX reinstala a casa como foi entregue, a partir do projeto da casa; o que a família criou depois e o histórico se perdem, e os Termos dizem isso (DEC-017) |
-| **Entregar a casa** | Reset total: apaga tudo da Central, inclusive as cenas de entrega; o projeto da casa continua na AVX (DEC-038), e a Central fica pronta para o novo dono (DEC-012). Como ela volta a ter ambientes, aparelhos e cenas para o novo titular é a Q-078 |
+| **Entregar a casa** | Reset total: apaga tudo da Central, inclusive as cenas de entrega; o projeto da casa continua na AVX (DEC-038), e a Central fica pronta para o novo dono (DEC-012). Ela entra de novo no túnel com uma chave nova, a AVX recarrega o projeto da casa e o novo titular entra como numa entrega; se a casa mudou, vai um instalador (DEC-050) |
 
 ## 8. Os toques para o que é de todo dia
 
@@ -151,13 +164,6 @@ A conta no App AVX entra quando a árvore for escrita.
 
 ## Questões abertas para o Jean
 
-Também em [questoes-abertas.md](../questoes-abertas.md), com uma sugestão cada:
+As Q-073 a Q-080 viraram as DEC-045 a DEC-052. Ficou, também em [questoes-abertas.md](../questoes-abertas.md):
 
-- **Q-073** Os tipos de "quando" de uma regra.
-- **Q-074** Se as automações montadas na instalação já rodam desde a entrega.
-- **Q-075** O que a casa faz quando o disco enche.
-- **Q-076** Quem pode mexer no gêmeo depois da entrega.
-- **Q-077** Os aparelhos que o cliente já tem e os que compra depois da entrega.
-- **Q-078** Como a Central zerada volta a ter a casa montada para o novo titular.
-- **Q-079** Os sensores de segurança: quem é avisado, por onde e sem internet.
-- **Q-080** A foto da câmera para o morador com limites e pelo WhatsApp.
+- **Q-089** Se o titular pode desligar a sirene dos sensores de segurança, ou só o aviso é que não se desliga.

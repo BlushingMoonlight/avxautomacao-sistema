@@ -4,7 +4,110 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-043**.
+Próximo número livre: **DEC-054**.
+
+## DEC-053 — Projeto próprio da AVX: n8n e Evolution dela (ADR 0011)
+
+01/12/2026. Aplica o ADR 0011 do `saas-standards` (projetos independentes, aceito em 01/12/2026):
+
+- a AVX tem **n8n** (com o Postgres dele) e **Evolution próprios**, num **projeto próprio do Dokploy**, junto do
+  Headscale do ADR 0010. **Nada da AVX usa o RXSync**: nenhum workflow, instância, banco ou credencial de lá;
+- o mordomo pelo WhatsApp nasce na **Evolution da AVX** (substitui a parte da VPS compartilhada da DEC-018 e o texto do
+  risco da DEC-036);
+- o formulário do site **sai do workflow 41 do RXSync** e passa para o n8n da AVX, pelo plano em
+  [planos/projeto-proprio.md](planos/projeto-proprio.md) (substitui a parte da troca da DEC-022). Até a troca terminar,
+  o formulário segue pelo 41;
+- a **VPS da Hostinger e o Dokploy** continuam sendo de todos: mexer neles fora do projeto da AVX é recurso
+  compartilhado (pare e pergunte). Quem monta o projeto é o Jean, pelo painel, com o passo a passo do orquestrador;
+- contas de fora (OpenAI, e-mail, domínio): a AVX usa as suas quando existirem; onde ainda não existem, é pendência no
+  `BACKLOG.md` do `saas-standards`.
+
+## DEC-052 — A foto da câmera: o morador com limites e o WhatsApp
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-080.
+
+- O **morador com limites** pede foto **só das câmeras dos ambientes liberados**.
+- **Pelo WhatsApp, a imagem vai na conversa** e fica guardada na Evolution, **para sempre** (DEC-043). **Substitui o
+  "não guarda a foto" da DEC-035 no canal WhatsApp**; pelo App AVX, a foto continua não guardada.
+
+**Risco registrado:** uma imagem de dentro da casa fica guardada fora dela, sem prazo. Entra no consentimento (DEC-039)
+e na Política antes do primeiro cliente.
+
+## DEC-051 — Os sensores de segurança
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-079. Fumaça, gás, inundação, abertura, sirene e
+alarme disparado:
+
+- a Central **dispara a sirene local na hora**, sem depender de internet nem do mordomo;
+- avisa **todos os moradores adultos** pelos canais da DEC-040 assim que houver internet, e esse aviso **não pode ser
+  desligado** na configuração (exceção à escolha da DEC-040);
+- a regra **vem pronta da instalação e roda desde a entrega**, em linha com a DEC-046.
+
+## DEC-050 — A Central zerada volta para o novo titular
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-078. Depois do "entregar a casa" (DEC-038), a
+Central entra de novo no túnel da frota com **uma chave nova** (DEC-023), a AVX **recarrega o projeto da casa**
+(DEC-017) e o novo titular entra como numa entrega (DEC-024). Se a casa mudou, vai um instalador, com o acesso reaberto
+pelo administrador (DEC-049).
+
+## DEC-049 — Aparelhos do cliente e aparelhos comprados depois
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-077.
+
+- Os aparelhos que o cliente já tem e **não são do catálogo** entram como **aparelho do cliente**, se o Home Assistant
+  os aceitar, **sem garantia** da AVX (a garantia cobre só o catálogo, DEC-006, DEC-011).
+- Os do catálogo **comprados depois da entrega** são instalados por um **instalador credenciado**, com o acesso
+  **reaberto pelo administrador só para aquela visita** (substitui em parte o "nada depois da entrega" da DEC-030).
+
+## DEC-048 — Quem mexe no gêmeo
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-076. O **titular renomeia** ambientes e
+aparelhos. Mudar a **planta** ou o **lugar dos aparelhos** é só com a **equipe da AVX, a pedido dele**, e atualiza o
+projeto da casa (DEC-017).
+
+## DEC-047 — Quando o disco enche, a Central apaga o histórico mais antigo
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-075. Quando o disco enche, a Central **apaga
+sozinha o histórico mais antigo**. **Substitui o "para sempre" da DEC-037**: o histórico fica **até o disco encher**.
+
+**Risco registrado:** o titular perde o histórico antigo sem escolher. Entra nos Termos antes do primeiro cliente.
+
+## DEC-046 — As automações da instalação rodam desde a entrega
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-074. As automações montadas na instalação (como
+"a luz que segue o sol" e as cortinas pelo sol) **já rodam sozinhas desde a entrega**; o **titular desliga** as que não
+quiser.
+
+**Substitui em parte a DEC-008:** o mordomo e a casa agem sozinhos nas regras que o titular ligou **e** nas automações
+da instalação, até o titular desligá-las. **A DEC-019 não muda:** a cena que o **mordomo** cria da rotina continua
+rodando sozinha só com o sim do titular.
+
+## DEC-045 — Os "quando" de uma regra, com a localização do celular
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-073. Uma regra entende: **horário**; **nascer e
+pôr do sol**; **presença ou ausência** num ambiente; o **valor de um sensor**; o **estado de outro aparelho**; a **casa
+vazia**; e a **localização do celular** (chegar e sair), **já na primeira entrega**.
+
+**Risco registrado:** mais um dado pessoal sai do aparelho (onde a pessoa está). Entra no consentimento (DEC-039) e na
+Política antes do primeiro cliente.
+
+## DEC-044 — O morador vê "A casa agiu"
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-072. O **morador** vê o que o mordomo fez ("A
+casa agiu") e pode escolher **receber o aviso** (DEC-040), **sem mostrar quem pediu**. O morador com limites continua
+sem ver (o histórico, DEC-034).
+
+## DEC-043 — As conversas do mordomo na Evolution: só texto, para sempre
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-070 e Q-071.
+
+- As conversas do mordomo pelo WhatsApp ficam guardadas na Evolution **para sempre** (Q-070). O "entregar a casa"
+  (reset total, DEC-038) **apaga as daquela casa**.
+- A Evolution guarda **só o texto** (Q-071): o **áudio é apagado logo depois de virar texto** (em linha com a DEC-012 e
+  a DEC-020). A imagem da câmera pelo WhatsApp é a exceção da DEC-052.
+
+**Risco registrado:** conversas guardadas sem prazo, fora da casa (LGPD: prazo e finalidade). Entra na Política antes
+do primeiro cliente.
 
 ## DEC-042 — O acesso de fora passa o mesmo que o App AVX dentro de casa
 
@@ -25,8 +128,8 @@ o que fez numa disputa. Entra nos Termos e na Política antes do primeiro client
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-066. Os avisos (a tentativa de número
 desconhecido, o que o mordomo fez, uma cena nova para aprovar) chegam pelos **dois canais**: a **notificação do App
-AVX** e o **WhatsApp**. **Cada usuário escolhe**, numa configuração, quais avisos recebe e por onde. A notificação do
-App AVX.
+AVX** e o **WhatsApp**. **Cada usuário escolhe**, numa configuração, quais avisos recebe e por onde. (**Exceção da
+DEC-051**: o aviso dos sensores de segurança não pode ser desligado.)
 
 Consequência técnica: a notificação passa pelo serviço de notificações da Apple ou do Google e entra na lista do que
 sai da casa (`fluxo/dados.md`, seção 9).
@@ -45,25 +148,29 @@ Sem o consentimento, a casa funciona e o mordomo fica desligado para aquela pess
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-064. O "entregar a casa" (DEC-012) **apaga
 tudo** da Central, **inclusive as cenas de entrega**. O **projeto da casa** guardado pela AVX (DEC-017) **continua na
-AVX**, para reinstalar se precisar. O que acontece com as conversas guardadas na Evolution é a Q-070.
+AVX**, para reinstalar se precisar. ~~O que acontece com as conversas guardadas na Evolution é a Q-070.~~ (Decidido
+na DEC-043: o "entregar a casa" apaga as conversas daquela casa.)
 
-## DEC-037 — A Central guarda o histórico para sempre
+## DEC-037 — A Central guarda o histórico para sempre (substituída em parte pela DEC-047)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-062. Decisão do Jean. A Central guarda o
 histórico (estados, presença, o que o mordomo fez, o consumo de energia, os pedidos, as respostas e as tentativas)
-**para sempre, enquanto o SSD aguentar**. O titular continua podendo apagar.
+~~**para sempre, enquanto o SSD aguentar**~~ (**substituída pela DEC-047**: até o disco encher; aí a Central apaga sozinha
+o mais antigo). O titular continua podendo apagar.
 
 **Risco registrado:** a LGPD pede um prazo para cada dado (sem prazo, é mais difícil justificar a guarda), e o disco
-enche com o tempo; o que acontece quando ele enche fica para o `fluxo/arquitetura.md`.
+enche com o tempo; o que acontece quando ele enche foi decidido na DEC-047.
 
 ## DEC-036 — A Evolution guarda as conversas do mordomo pelo WhatsApp
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-061. Decisão do Jean. A Evolution **guarda** as
 conversas do mordomo pelo WhatsApp.
 
-**Risco registrado:** as conversas ficam na **VPS compartilhada com o RXSync**, fora da casa. O prazo de guarda é a
+**Risco registrado:** as conversas ficam ~~na **VPS compartilhada com o RXSync**~~ na **Evolution própria da AVX**
+(substituída pela DEC-053, ADR 0011), fora da casa. ~~O prazo de guarda é a
 Q-070, e se os áudios entram nessas conversas (a DEC-012 diz que a voz não é guardada de ninguém) é a Q-071. Mexer na
-Evolution é recurso compartilhado: pare e pergunte.
+Evolution é recurso compartilhado: pare e pergunte.~~ (Decidido na DEC-043: para sempre, só o texto, apagadas no
+"entregar a casa". Pela DEC-053, a Evolution é da AVX; o Dokploy em que ela roda continua sendo de todos.)
 
 ## DEC-035 — À OpenAI vai o contexto completo; as câmeras, por foto na hora
 
@@ -74,7 +181,8 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-060 e Q
   entra no consentimento (DEC-039) e na Política (DEC-015).
 - **As câmeras (Q-063):** **sem vídeo ao vivo** no produto. Quando o morador pergunta sobre uma câmera, o mordomo **tira
   uma foto na hora** e a OpenAI analisa a imagem. A imagem sai da casa **só nesse momento**, entra no consentimento
-  (DEC-039) e na Política, e o produto **não guarda a foto** depois de responder.
+  (DEC-039) e na Política, e o produto **não guarda a foto** depois de responder. (**Substituída em parte pela
+  DEC-052**: pelo WhatsApp, a imagem vai na conversa e fica guardada na Evolution.)
 
 ## DEC-034 — Quem vê e grava o quê: as células que faltavam
 
@@ -117,7 +225,9 @@ Entra na Política de Privacidade antes do primeiro cliente (DEC-015).
 ## DEC-030 — O instalador
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-053. O instalador **vê e comanda só a casa que
-está instalando**, monta as **cenas de entrega** e **testa porta, fechadura e alarme**. Não vê nada depois da entrega.
+está instalando**, monta as **cenas de entrega** e **testa porta, fechadura e alarme**. Não vê nada depois da entrega
+(**substituída em parte pela DEC-049**: o administrador reabre o acesso só para a visita de um aparelho comprado
+depois, ou de uma casa mudada, DEC-050).
 É **credenciado pelo administrador** da AVX (DEC-029). O que as respostas não cobriram (o mordomo, o nome do mordomo,
 os sinais técnicos) é a Q-059.
 
@@ -199,8 +309,9 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-045. **S
 DEC-011 (Q-028).**
 
 - O fluxograma desenha a **proposta**, a **venda** e o **cadastro próprio de clientes** já na Fase 1.
-- O formulário do site continua pelo **workflow 41 do RXSync** até a entrega que o substituir. Essa troca é recurso
-  compartilhado: um par de PRs com o `rxsync-sistema`, mais tarde, com a ordem do Merge.
+- O formulário do site continua pelo **workflow 41 do RXSync** até a entrega que o substituir. ~~Essa troca é recurso
+  compartilhado: um par de PRs com o `rxsync-sistema`, mais tarde, com a ordem do Merge.~~ (**Substituída pela
+  DEC-053**: a troca segue o ADR 0011 e o plano em `planos/projeto-proprio.md`, para o n8n próprio da AVX.)
 - Onde o cadastro fica guardado é desenhado no `fluxo/arquitetura.md`, com as questões que aparecerem lá.
 
 ## DEC-021 — O "2.500+ dispositivos compatíveis" sai do site
@@ -220,13 +331,17 @@ WhatsApp) vira texto **sempre na OpenAI**: vai só o áudio do pedido, sem nome.
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-042. O mordomo cria a cena a partir da rotina
 e avisa (DEC-008); ela fica pronta para usar, e **só roda sozinha depois do sim do titular**.
 
+Nota de 01/12/2026: vale **só para a cena criada pelo mordomo**. As automações da instalação rodam desde a entrega
+(DEC-046), e a regra dos sensores de segurança também (DEC-051); nenhuma das duas espera o sim do titular.
+
 ## DEC-018 — O mordomo pelo WhatsApp usa a Evolution
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-041.
 
 - O canal é a **Evolution** (não oficial). **Risco de bloqueio aceito** pelo Jean.
-- A Evolution roda na VPS compartilhada com o RXSync: **pare e pergunte** antes de mexer nela (recurso
-  compartilhado).
+- ~~A Evolution roda na VPS compartilhada com o RXSync: **pare e pergunte** antes de mexer nela (recurso
+  compartilhado).~~ **Substituída pela DEC-053** (ADR 0011): a Evolution é **própria da AVX**, no projeto dela do
+  Dokploy; a VPS e o Dokploy continuam sendo de todos.
 - Pelo WhatsApp, o mordomo **não abre porta, fechadura nem alarme**.
 - Os áudios viram texto na OpenAI (DEC-020).
 
@@ -327,7 +442,9 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-015, Q-
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-010, Q-012, Q-013 e Q-014.
 
 - **Autonomia (Q-010):** o mordomo **avisa**, **sugere** e **age** só nas regras que o titular ligou. Porta, fechadura
-  e alarme **sempre** pedem confirmação.
+  e alarme **sempre** pedem confirmação (exceção da DEC-051: a sirene dispara sozinha com os sensores de segurança;
+  armar e desarmar o alarme continuam com confirmação). (**Substituída em parte pela DEC-046**: as automações montadas na instalação
+  rodam desde a entrega sem o titular ligar; ele desliga as que não quiser.)
 - **Nome (Q-012):** o mordomo é **"a casa"**, sem nome. Os moradores podem dar um nome e trocar quando quiserem.
 - **Rotina (Q-013):** o mordomo **cria cenas sozinho** a partir da rotina, avisa e permite desfazer. A cena criada
   só roda sozinha com o sim do titular (DEC-019).

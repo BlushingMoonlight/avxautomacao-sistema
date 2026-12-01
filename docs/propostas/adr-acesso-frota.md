@@ -16,7 +16,8 @@ Decisão transversal é ADR, e o ADR vence a DEC.
   da Central**.
 - O cliente não pode cortar o acesso da AVX (DEC-010); o risco com a LGPD e o CDC é tarefa jurídica do Jean (DEC-016).
 - O Jean trabalha só pelo iPad: o que for escolhido precisa ser operado de lá.
-- A VPS da Hostinger é compartilhada com o RXSync: servidor novo nela é recurso compartilhado.
+- A VPS da Hostinger e o Dokploy são de todos os projetos: servidor novo neles é recurso compartilhado. (Pelo ADR 0011,
+  DEC-053, o Headscale fica no projeto próprio da AVX do Dokploy.)
 
 ## O que o acesso precisa garantir
 

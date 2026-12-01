@@ -73,7 +73,7 @@ Dentro da casa há só **dois papéis**: **titular** e **morador**. Não há con
   nem o histórico (DEC-034).
 
 Todos entram pelo **celular, com um código**; o titular entra na entrega da casa (DEC-024). Cada pessoa vê só a
-própria conversa com o mordomo; o titular vê o que o mordomo **fez** (DEC-034; o morador, Q-072).
+própria conversa com o mordomo; o titular e o morador veem o que o mordomo **fez**, sem mostrar quem pediu (DEC-034, DEC-044).
 
 Os moradores podem dar um nome ao mordomo e trocar quando quiserem (DEC-008).
 
@@ -81,7 +81,8 @@ Os moradores podem dar um nome ao mordomo e trocar quando quiserem (DEC-008).
 
 - **Instalador** (DEC-011, DEC-030): parceiro **credenciado pelo administrador** da AVX. **Vê e comanda só a casa que
   está instalando**, monta as **cenas de entrega** e **testa porta, fechadura e alarme**. O acesso abre quando a casa
-  vendida é passada a ele e fecha na entrega ao titular: depois dela, não vê nada. Não fala com o mordomo nem dá nome
+  vendida é passada a ele e fecha na entrega ao titular: depois dela, não vê nada, a não ser numa visita (um aparelho
+  comprado depois, ou a casa mudada), com o acesso reaberto pelo administrador só para ela (DEC-049, DEC-050). Não fala com o mordomo nem dá nome
   a ele; vê os sinais técnicos só da Central que instala, até a entrega; do cadastro, lê só o nome e o celular do
   morador final (DEC-034).
 - **Equipe da AVX** (DEC-029), em três papéis. A frota chega à Central pelo túnel do ADR 0010 (DEC-023); o cliente
@@ -102,7 +103,7 @@ Os moradores podem dar um nome ao mordomo e trocar quando quiserem (DEC-008).
 
 ## 5. O que cada um pode
 
-Decidido, com a DEC na linha ou nas notas, menos a Q-072. "—": não se aplica (os avisos da DEC-040 são da casa
+Tudo decidido, com a DEC na linha ou nas notas. "—": não se aplica (os avisos da DEC-040 são da casa
 entregue).
 
 | Ação | Titular | Morador | Morador com limites | Instalador | Equipe da AVX |
@@ -112,11 +113,13 @@ entregue).
 | Falar com o mordomo pelo App AVX, por texto e voz (DEC-007, DEC-026, DEC-034) | sim | sim | sim | não | não |
 | Falar com o mordomo pelo WhatsApp (DEC-007, DEC-026, DEC-034) | sim | sim | não | não | não |
 | Ver a própria conversa com o mordomo; a dos outros, não (DEC-034) | sim | sim | sim | não | não |
-| Ver o que o mordomo fez ("A casa agiu") (DEC-034, DEC-037) | sim | Q-072 | não | não | não |
+| Ver o que o mordomo fez ("A casa agiu"), sem mostrar quem pediu (DEC-034, DEC-044) | sim | sim | não | não | não |
 | Porta, fechadura e alarme, sempre com confirmação e nunca pelo WhatsApp (DEC-027, DEC-026, DEC-030) | sim | sim | não | testa, na casa em instalação | não |
 | Criar e mudar cenas (DEC-027, DEC-026, DEC-030) | sim | sim | não | só as cenas de entrega | não |
 | Dar o sim para uma cena criada pelo mordomo rodar sozinha (DEC-019, DEC-027) | sim | não | não | não | não |
 | Ligar as regras em que o mordomo age sozinho (DEC-008, DEC-027) | sim | não | não | não | não |
+| Desligar as automações da instalação, que rodam desde a entrega (DEC-046) | sim | não | não | monta, na casa em instalação | não |
+| Pedir a foto de uma câmera ao mordomo (DEC-035, DEC-052) | sim | sim | só das câmeras dos ambientes liberados | não | não |
 | Ler as regras (DEC-034) | sim | sim | não | não | não |
 | Dar nome ao mordomo (DEC-008, DEC-034) | sim | sim | sim | não | não |
 | Convidar moradores (DEC-024, DEC-033) | sim | sim | não | não | não |
@@ -127,8 +130,8 @@ entregue).
 | O "entregar a casa" (DEC-029, DEC-038) | pede | não | não | não | o administrador faz |
 | Assinar e pagar a mensalidade (DEC-032) | sim | não | não | não | não |
 | Usar o acesso de fora de casa (DEC-032, DEC-042) | sim | sim | não | não | não |
-| Ver os sinais técnicos da Central (DEC-029, DEC-034) | um resumo simples | não | não | só da Central que instala, até a entrega | suporte e administrador; venda não |
-| Escolher quais avisos recebe e por onde (DEC-040) | sim | sim | sim, só pela notificação do App AVX (DEC-026) | — | — |
+| Ver os sinais técnicos da Central (DEC-029, DEC-034) | um resumo simples | não | não | só da Central que instala, até a entrega (e na visita reaberta, DEC-049) | suporte e administrador; venda não |
+| Escolher quais avisos recebe e por onde; o aviso dos sensores de segurança aos adultos não se desliga (DEC-040, DEC-051) | sim | sim | sim, só pela notificação do App AVX (DEC-026) | — | — |
 
 Notas:
 
@@ -166,8 +169,8 @@ stateDiagram-v2
 
 "Entregar a casa" é um **reset total**: apaga tudo da Central, inclusive as cenas de entrega, remove o nó da Central do
 túnel e deixa a Central pronta para o novo dono (DEC-012, DEC-023, DEC-038). O projeto da casa continua na AVX
-(DEC-017). O novo dono entra como titular; como a Central volta a ter a casa montada para ele é a Q-078
-([casa.md](casa.md)).
+(DEC-017). O novo dono entra como titular: a Central volta ao túnel com uma chave nova, a AVX recarrega o projeto da
+casa e ele entra como numa entrega (DEC-050, [casa.md](casa.md)).
 
 ## 7. Onde estes papéis aparecem nos outros documentos
 
@@ -180,7 +183,4 @@ túnel e deixa a Central pronta para o novo dono (DEC-012, DEC-023, DEC-038). O 
 
 ## Questões abertas para o Jean
 
-As Q-046 a Q-059 viraram as DEC-024 a DEC-034 (a Q-059 também na DEC-041). Ficou uma, também em
-[questoes-abertas.md](../questoes-abertas.md):
-
-- **Q-072** Se o morador vê o que o mordomo fez ("A casa agiu") e recebe esse aviso.
+Nenhuma. As Q-046 a Q-059 viraram as DEC-024 a DEC-034 (a Q-059 também na DEC-041), e a Q-072, a DEC-044.
