@@ -177,5 +177,5 @@ código.
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-102 estão respondidas (DEC-005 a DEC-073). Em aberto, em [questoes-abertas.md](../questoes-abertas.md):
-a Q-103 (como a casa confere sozinha os sensores de segurança).
+As Q-001 a Q-105 estão respondidas (DEC-005 a DEC-077). Nenhuma em aberto em
+[questoes-abertas.md](../questoes-abertas.md).

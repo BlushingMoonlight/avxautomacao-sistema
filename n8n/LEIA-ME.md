@@ -9,9 +9,11 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
 - **Em todo workflow:** não guardar execuções que dão certo, que dão erro nem as manuais; o fuso de Brasília; o 01 como
   workflow de erro (menos no próprio 01), escrito `"errorWorkflow": "nome:01 - Sistema - Falhas"`; nunca "Available in
   MCP". Nada de Telegram (DEC-055).
-- **Credenciais:** pelo nome e pelo id do n8n, nunca o valor. O id se lê pelo conector `n8n AVX` (só leitura). Sem o id,
-  a "Conferir n8n" avisa e a "Publicar no n8n" para sem publicar nada.
-- Nenhum token, senha nem dado de cliente nos arquivos.
+- **Credenciais:** pelo nome e pelo id do n8n, nunca o valor. O id se lê pelo conector `n8n AVX` (só leitura). Sem o id (ou
+  com o lugar marcado `PREENCHER-ID-DA-CREDENCIAL`), a "Conferir n8n" avisa e a "Publicar no n8n" para sem publicar
+  nada.
+- Nenhum token, senha nem dado de cliente nos arquivos. Sem banco no servidor, não há token do deploy (DEC-077): o
+  conferidor recusa se ele voltar.
 
 ## Como entra no n8n
 
@@ -34,5 +36,4 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
 
 | Nome no n8n | Tipo | Quem usa | Quem cria |
 | --- | --- | --- | --- |
-| `Resend (envio AVX)` | Header Auth: `Authorization`, valor `Bearer ` + a chave só de envio do domínio | 01 e 10 | O Jean, com a chave que o orquestrador criar |
-| `Token do deploy (GitHub)` | Header Auth: `X-Deploy-Token` | Nenhum (Q-105) | O Jean (já existe) |
+| `Resend (envio AVX)` | Header Auth: `Authorization`, valor `Bearer ` + a chave só de envio do domínio | 01 e 10 | O Jean, com a chave do Resend da AVX (já existe) |

@@ -4,7 +4,42 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-075**.
+Próximo número livre: **DEC-079**.
+
+## DEC-078 — A Fase 2 da AVX segue o ADR 0004, sem exceção
+
+Registrada em 01/12/2026. Aplica o ADR 0004 do `saas-standards`, atualizado em 01/12/2026: tudo passa pelo padrão,
+inclusive o que já existe. O **site novo**, o **App AVX** e o **painel técnico** nascem nesta ordem: o fluxograma
+(`docs/fluxo/`, a Fase 1) → uma **pesquisa de design profunda**, escrita no repositório com as fontes e a data de cada
+uma → o **Figma**, no arquivo da AVX, com o site atual importado como "antes" e o padrão de marca do `avxautomacao`
+mandando nos valores (cada tela aponta para o trecho do fluxograma de onde veio) → **o código**. Isso é a **Fase 2** da
+AVX, e só começa quando o fluxograma da Fase 1 fechar e o Jean aprovar; até lá, a Fase 1 segue pelo índice (#1). O
+plano está em [planos/fase-2.md](planos/fase-2.md).
+
+## DEC-077 — Sai o token do deploy
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-105. O segredo `DEPLOY_TOKEN` e a credencial
+`Token do deploy (GitHub)` **saem da AVX** (o Jean apaga os dois): sem banco no servidor, não há SQL para publicar nem o
+workflow que o token protegeria. Nenhum script, Action ou documento cita o token, e o `scripts/conferir_n8n.mjs`
+**recusa** se ele voltar enquanto não houver `sql/` no repositório. Se um dia houver banco no servidor, ele volta por
+decisão nova, junto com o SQL.
+
+## DEC-076 — As falhas do n8n por e-mail ao sac@
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-104. As falhas do n8n da AVX vão **por e-mail
+ao `sac@avxautomacao.com.br`**, saindo de **`sistema@avxautomacao.com.br`** (o workflow 01); o formulário sai de
+**`site@avxautomacao.com.br`** (o workflow 10). Os dois pelo domínio da AVX no Resend (DEC-063, DEC-065). Nada de
+Telegram (DEC-055).
+
+## DEC-075 — A casa não testa sozinha os sensores de segurança
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-103. A casa **não** testa sozinha os sensores de
+segurança, a sirene nem o aviso; o instalador também não (DEC-073). Ninguém confere, na entrega nem depois, que eles
+funcionam.
+
+**Risco registrado:** a sirene ou o aviso podem não funcionar no dia em que precisar, sem ninguém saber. Um sensor com defeito, uma sirene que não toca ou um aviso que não sai só
+aparecem no dia de um incêndio, de um vazamento ou de uma invasão. O risco é aceito pelo Jean e entra na lista do que
+os Termos precisam dizer ([juridico/politica-e-termos.md](juridico/politica-e-termos.md)).
 
 ## DEC-074 — O pipeline do n8n e o workflow do formulário
 
@@ -16,7 +51,7 @@ Registrada em 01/12/2026, com o pedido do Jean de trocar o formulário (plano em
   diária do n8n" grava o que está no n8n em `n8n/` todo dia e quando o `.github/backup-agora` muda; a "Conferir n8n"
   confere o padrão em todo PR que mexe em `n8n/`. A publicação **para** se um nó usa uma credencial sem o id no arquivo.
 - **`01 - Sistema - Falhas`**: o workflow de erro de todos. Avisa por e-mail ao `sac@` só com o workflow, o nó e o tipo
-  do erro (e-mails e números aparecem mascarados). Para onde vai a falha é a Q-104.
+  do erro (e-mails e números aparecem mascarados). O destino e os endereços estão na DEC-076.
 - **`10 - Site - Formulário de contato`**: recebe o formulário com o mesmo endereço final (`/webhook/formulario-avx`),
   o mesmo cabeçalho e as mesmas conferências do workflow 41 do RXSync; manda o aviso por e-mail ao `sac@`, pelo Resend,
   com o e-mail da pessoa no "responder para"; **não guarda o contato**. Acrescenta um **limite de 30 contatos por
@@ -26,17 +61,17 @@ Registrada em 01/12/2026, com o pedido do Jean de trocar o formulário (plano em
   pode ocupar os 30 da hora e barrar contatos de verdade por até uma hora. Se acontecer, o limite passa a contar por
   endereço de origem (só um resumo dele, sem guardar o endereço).
 - Os e-mails saem de `site@avxautomacao.com.br` (o formulário) e `sistema@avxautomacao.com.br` (as falhas), pelo
-  domínio verificado no Resend (DEC-063, DEC-065); trocar os endereços é parte da Q-104.
+  domínio verificado no Resend (DEC-063, DEC-065) (DEC-076).
 - A credencial do Resend no n8n se chama **`Resend (envio AVX)`** (Header Auth, `Authorization: Bearer` + a chave só
-  de envio). O `DEPLOY_TOKEN` e a credencial `Token do deploy (GitHub)` ficam sem uso (Q-105).
+  de envio). Sem banco no servidor, não há token do deploy (DEC-077).
 
 ## DEC-073 — O instalador não testa os sensores de segurança
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-102. O instalador **não testa** os sensores de
 segurança (fumaça, gás, inundação, sirene); testa só porta, fechadura e alarme (DEC-030).
 
-**Risco registrado:** a sirene e o aviso dos sensores podem não funcionar no primeiro dia, sem ninguém saber. Como a
-casa confere isso sozinha é a Q-103.
+**Risco registrado:** a sirene e o aviso dos sensores podem não funcionar no primeiro dia, sem ninguém saber. A casa
+também não confere sozinha (DEC-075).
 
 ## DEC-072 — Os consentimentos do morador com limites são do titular
 

@@ -55,7 +55,7 @@ flowchart TD
   e-mail da pessoa no "responder para", **sem guardar o contato em tabela**. Nada passa pelo RXSync.
 - **Se o e-mail não sair**, a pessoa vê o erro do site e tenta de novo (o contato não fica guardado em lugar nenhum), e o
   `01 - Sistema - Falhas` avisa por e-mail ao `sac@`, só com o workflow, o nó e o tipo do erro (DEC-074; para onde vai a
-  falha é a Q-104).
+  falha é a DEC-076).
 - As execuções não ficam guardadas no n8n: nem as que dão certo, nem as de erro, nem as manuais (DEC-056).
 - O cadastro de clientes próprio (DEC-022) vem depois, numa entrega desenhada no fluxograma.
 
@@ -68,20 +68,18 @@ flowchart TD
 | **Projeto `avx` do Dokploy** | Criado, só da AVX |
 | **n8n** | Versão 2.40.5, fuso de Brasília, sem guardar execuções (de sucesso, de erro nem manuais), endereço automático com HTTPS, dono `n8n@avxautomacao.com.br` com verificação em duas etapas; vazio até o PR 1 |
 | **Conector `n8n AVX` no Claude** | Só leitura (ADR 0005) |
-| **Segredos do `avxautomacao-sistema`** | `N8N_URL`, `N8N_API_KEY` e `DEPLOY_TOKEN` |
-| **Credencial `Token do deploy (GitHub)`** | Header Auth (`X-Deploy-Token`), no n8n |
-| **Resend** | O domínio `avxautomacao.com.br` verificado, envio pela região São Paulo (DEC-063, DEC-065) |
+| **Segredos do `avxautomacao-sistema`** | `N8N_URL` e `N8N_API_KEY` |
+| **Resend** | O domínio `avxautomacao.com.br` verificado, envio pela região São Paulo (DEC-063, DEC-065), e a chave da API da AVX, só de envio e restrita ao domínio |
 
-O `DEPLOY_TOKEN` e a credencial `Token do deploy (GitHub)` **não são usados agora**: no Toada, eles protegem o 00, que
-aplica SQL no banco, e a AVX não tem banco no servidor nem o 00. Ficam guardados para quando houver (ou o Jean os apaga;
-é a Q-105).
+Sem banco no servidor, a AVX não tem SQL para publicar nem token do deploy: o segredo e a credencial que existiam
+saíram (DEC-077), e o `scripts/conferir_n8n.mjs` recusa se o token voltar sem `sql/`.
 
 **Falta:**
 
-- a **chave da API do Resend da AVX**, só de envio e restrita ao domínio: o orquestrador cria;
 - a **credencial no n8n da AVX**: tipo **Header Auth**, nome **`Resend (envio AVX)`**, cabeçalho **`Authorization`**,
-  valor **`Bearer ` + a chave** (o Jean cria, com a chave que o orquestrador passar). Depois, o id dela entra nos dois
-  arquivos de `n8n/` (lido pelo conector `n8n AVX`, só leitura); a publicação para enquanto o id faltar;
+  valor **`Bearer ` + a chave** (o Jean cria, com a chave do Resend da AVX, só de envio e restrita ao domínio, que já
+  existe). Depois, o id dela entra nos dois arquivos de `n8n/`, no lugar marcado `PREENCHER-ID-DA-CREDENCIAL` (lido
+  pelo conector `n8n AVX`, só leitura, ou preenchido pelo orquestrador); a publicação para enquanto o id faltar;
 - a **Evolution** (quando o mordomo for construído) e o **Headscale** (quando a primeira Central for instalada).
 
 ## 4. A troca do formulário, em PRs
@@ -126,18 +124,15 @@ sem citar o workflow 41.
 
 ## 5. O que depende do Jean
 
-- **Criar a credencial `Resend (envio AVX)`** no n8n da AVX (seção 3), com a chave que o orquestrador criar.
+- **Criar a credencial `Resend (envio AVX)`** no n8n da AVX (seção 3), com a chave do Resend da AVX, que já existe.
 - **Passar o endereço do n8n da AVX** (o `N8N_URL`) para o PR 2: ele não aparece em nenhum lugar que a sessão do Claude
   leia (só nos segredos do GitHub e no Dokploy).
 - Conferir no `sac@` o primeiro aviso de teste, antes do PR 2.
 - Dar o ok ao PR 3, que apaga os avisos da AVX da Central RXSync.
 - **Conta própria da OpenAI** (ADR 0011, item 3), para o mordomo, antes da entrega que construir o mordomo.
-- Responder às Q-104 e Q-105.
+- Apagar o segredo e a credencial do token do deploy no GitHub e no n8n (DEC-077).
 
 ## Questões abertas para o Jean
 
-As Q-081 a Q-085 viraram as DEC-054 a DEC-058; a Q-090 e a Q-092, a DEC-063; a Q-093, a DEC-065. Ficaram, também em
-[questoes-abertas.md](../questoes-abertas.md):
-
-- **Q-104** Para onde vai o aviso de falha do n8n, e de quais endereços saem os e-mails do sistema.
-- **Q-105** O que fazer com o `DEPLOY_TOKEN` e a credencial `Token do deploy (GitHub)`, que a AVX não usa agora.
+Nenhuma. As Q-081 a Q-085 viraram as DEC-054 a DEC-058; a Q-090 e a Q-092, a DEC-063; a Q-093, a DEC-065; a Q-104, a
+DEC-076; a Q-105, a DEC-077.

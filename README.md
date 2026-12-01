@@ -12,7 +12,7 @@ O site público fica no `BlushingMoonlight/avxautomacao` (GitHub Pages, avxautom
 | `docs/produto/` | O que é o produto ([visao.md](docs/produto/visao.md)) |
 | `docs/fluxo/` | O esqueleto, sem visual ([LEIA-ME.md](docs/fluxo/LEIA-ME.md): o método e a ordem dos documentos) |
 | `docs/propostas/` | Propostas de ADR para o orquestrador ([acesso à frota](docs/propostas/adr-acesso-frota.md), que virou o ADR 0010) |
-| `docs/planos/` | Planos em vários PRs ([o projeto próprio e o formulário](docs/planos/projeto-proprio.md), ADR 0011) |
+| `docs/planos/` | Planos em vários PRs ([o projeto próprio e o formulário](docs/planos/projeto-proprio.md), ADR 0011; [a Fase 2](docs/planos/fase-2.md), ADR 0004) |
 | `docs/juridico/` | O que a Política e os Termos precisam dizer antes do primeiro cliente ([lista](docs/juridico/politica-e-termos.md)) |
 | `docs/decisoes.md` | As decisões (`DEC-NNN`) |
 | `docs/questoes-abertas.md` | O que falta o Jean decidir (`Q-NNN`) |
@@ -32,7 +32,8 @@ Tudo entra por pull request em português, lido por um revisor independente. O M
 
 1. **Fase 1** (a atual; a Fase 1 do produto, dentro da "Fase 3 — Produtos" do `saas-standards`): estrutura, visão e
    o fluxograma completo em `docs/fluxo/`, até a aprovação do Jean. O plano está na Issue "Fase 1 — índice" (#1).
-2. Depois: pesquisa de design, Figma e código, pela ordem do `saas-standards` (ADR 0004).
+2. **Fase 2** (depois da aprovação da Fase 1): o site novo, o App AVX e o painel técnico, por pesquisa de design
+   profunda → Figma → código, sem exceção (ADR 0004, DEC-078; [plano](docs/planos/fase-2.md)).
 
 ## Padrões
 

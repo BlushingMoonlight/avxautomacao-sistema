@@ -8,7 +8,8 @@
 //   - não guardar execuções que dão certo, que dão erro nem as manuais; o fuso de Brasília; nunca "Available in MCP";
 //   - o 01 como workflow de erro (menos no próprio 01);
 //   - nenhum segredo escrito no arquivo; toda credencial com nome (o id pode faltar no PR: a publicação é que para);
-//   - nada de Telegram (DEC-055, ADR 0011).
+//   - nada de Telegram (DEC-055, ADR 0011);
+//   - nenhum token do deploy enquanto não houver sql/ (DEC-077): nem nos workflows, nem nos scripts, nem nas Actions.
 import fs from 'node:fs'; import path from 'node:path';
 
 const erros = [], avisos = [];
@@ -43,11 +44,22 @@ for (const f of arquivos) {
     if (/telegram/i.test(n.type || '') || /api\.telegram\.org/i.test(JSON.stringify(n.parameters || {}))) erro(f, `o nó "${n.name}" usa o Telegram (DEC-055)`);
     for (const [tipo, c] of Object.entries(n.credentials || {})) {
       if (!c || !c.name) erro(f, `o nó "${n.name}" usa uma credencial ${tipo} sem nome`);
-      else if (!c.id) avisos.push(`${f}: o nó "${n.name}" usa a credencial "${c.name}" ainda sem o id (a publicação para até o id entrar no arquivo)`);
+      else if (!c.id || /^PREENCHER/.test(c.id)) avisos.push(`${f}: o nó "${n.name}" usa a credencial "${c.name}" ainda sem o id (a publicação para até o id entrar no arquivo)`);
     }
     const txt = JSON.stringify(n.parameters || {});
     if (/(re_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|password["']?\s*[:=]\s*["'][^"']{6,})/i.test(txt)) erro(f, `o nó "${n.name}" parece ter um segredo escrito`);
   }
+}
+
+// DEC-077: sem banco no servidor, o token do deploy saiu. Se voltar sem sql/, é erro.
+if (!fs.existsSync('sql')) {
+  const TOKEN = /DEPLOY_TOKEN|X-Deploy-Token|Token do deploy/i;
+  const onde = [
+    ...arquivos.map(f => path.join('n8n', f)),
+    ...(fs.existsSync('scripts') ? fs.readdirSync('scripts').filter(f => f.endsWith('.mjs') && f !== 'conferir_n8n.mjs').map(f => path.join('scripts', f)) : []),
+    ...(fs.existsSync('.github/workflows') ? fs.readdirSync('.github/workflows').filter(f => /\.ya?ml$/.test(f)).map(f => path.join('.github/workflows', f)) : []),
+  ];
+  for (const f of onde) if (TOKEN.test(fs.readFileSync(f, 'utf8'))) erro(f, 'cita o token do deploy, que saiu da AVX (DEC-077); ele só volta com banco no servidor (sql/) e decisão nova');
 }
 
 for (const a of avisos) console.log('::warning::' + a);

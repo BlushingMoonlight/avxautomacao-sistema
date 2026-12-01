@@ -190,7 +190,7 @@
       },
       "credentials": {
         "httpHeaderAuth": {
-          "id": "",
+          "id": "PREENCHER-ID-DA-CREDENCIAL",
           "name": "Resend (envio AVX)"
         }
       }

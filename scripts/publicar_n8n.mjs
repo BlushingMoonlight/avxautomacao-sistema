@@ -44,7 +44,7 @@ if (!arquivos.length) { console.log('Nenhum workflow para publicar.'); process.e
 // Credencial sem id: o n8n não acharia a chave. Para tudo antes de publicar, para não deixar metade no ar.
 const semId = [];
 for (const arq of arquivos) for (const n of JSON.parse(fs.readFileSync(arq, 'utf8')).nodes || [])
-  for (const [tipo, c] of Object.entries(n.credentials || {})) if (!c || !c.id) semId.push(`${path.basename(arq)}: o nó "${n.name}" usa a credencial "${c && c.name}" (${tipo}) sem o id`);
+  for (const [tipo, c] of Object.entries(n.credentials || {})) if (!c || !c.id || /^PREENCHER/.test(c.id)) semId.push(`${path.basename(arq)}: o nó "${n.name}" usa a credencial "${c && c.name}" (${tipo}) sem o id`);
 if (semId.length) {
   for (const m of semId) console.log(`::error title=Publicação::${m}`);
   console.log('Nada foi publicado. Crie a credencial no n8n (o nome está acima), copie o id dela para o arquivo e rode de novo.');
