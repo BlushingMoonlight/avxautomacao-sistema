@@ -58,7 +58,7 @@ DEC-053, o ADR 0011) e na
 | [pessoas.md](pessoas.md) | Quem compra (morador, incorporadora, arquiteto), quem usa (titular e morador), o instalador e o suporte da AVX, e o que cada um pode |
 | [dados.md](dados.md) | O dicionário: que informações existem, de onde vêm, onde ficam (casa ou nuvem), quem usa e o que é sensível; e a lista fechada do que sai da casa, com destino e finalidade (DEC-015) |
 | [casa.md](casa.md) | O modelo da casa: ambientes, aparelhos, cenas, automações e como o gêmeo 3D representa cada um |
-| `arvore.md` | As seções, telas e ações do App AVX, e a quantos toques cada uma fica do início |
+| [arvore.md](arvore.md) | As seções, telas e ações do App AVX, e a quantos toques cada uma fica do início |
 | `mordomo.md` | O mordomo: o que sabe, o que faz sozinho, quando fala, o tom e o que nunca faz |
 | `jornadas.md` | As situações do dia a dia, passo a passo, com a conta dos toques e das frases |
 | `venda.md` | Do simulador do site à casa vendida: o projeto, a proposta, a venda e o cadastro de clientes (DEC-011, DEC-022) |
@@ -83,4 +83,4 @@ DEC-053, o ADR 0011) e na
 
 Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e em
 [questoes-abertas.md](../questoes-abertas.md); as de [pessoas.md](pessoas.md), [dados.md](dados.md) e
-[casa.md](casa.md) estão todas respondidas.
+[casa.md](casa.md) estão todas respondidas, e as de [arvore.md](arvore.md) são as Q-094 a Q-102.

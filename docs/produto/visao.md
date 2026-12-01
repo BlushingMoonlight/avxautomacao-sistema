@@ -175,4 +175,5 @@ código.
 ## Questões abertas para o Jean
 
 As Q-001 a Q-091 estão respondidas (DEC-005 a DEC-064). Em aberto, em [questoes-abertas.md](../questoes-abertas.md):
-a Q-093 (os e-mails recebidos no Resend: prazo e quem lê).
+a Q-093 (os e-mails recebidos no Resend: prazo e quem lê) e as Q-094 a Q-102, da
+[árvore do App AVX](../fluxo/arvore.md).
