@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-104**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-106**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -26,6 +26,16 @@ cada documento.
   que a sirene aceita o comando (sem tocar); no dia da entrega, manda um **aviso de teste** aos moradores adultos; o
   que falhar vira um aviso que pede ação no início do titular (DEC-069) e um sinal técnico para o suporte da AVX
   (DEC-010).
+
+- **Q-104** (decisoes, DEC-074; planos/projeto-proprio) Para onde vai o aviso de falha do n8n da AVX, e de quais
+  endereços saem os e-mails do sistema?
+  *Sugestão:* por enquanto, ao `sac@avxautomacao.com.br`, que o Jean já lê no painel do Resend (DEC-065), saindo de
+  `sistema@` (as falhas) e de `site@` (o formulário). Quando a AVX tiver a Evolution, a falha vai também ao WhatsApp do
+  Jean (nunca ao Telegram, DEC-055).
+- **Q-105** (decisoes, DEC-074; planos/projeto-proprio) O que fazer com o segredo `DEPLOY_TOKEN` e a credencial
+  `Token do deploy (GitHub)`, que a AVX não usa porque não tem banco no servidor?
+  *Sugestão:* apagar os dois agora (o Jean, no GitHub e no n8n) e criar de novo quando houver SQL no servidor. Chave
+  guardada sem uso é risco sem proveito.
 
 ## Respondidas
 

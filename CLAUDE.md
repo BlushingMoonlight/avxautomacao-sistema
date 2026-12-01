@@ -108,8 +108,15 @@ de quem mora ali (LGPD). Voz, imagem e biometria são sensíveis (DEC-012, DEC-0
   `propostas/` (propostas de ADR para o orquestrador; a do acesso à frota virou o ADR 0010), `planos/` (planos de
   trabalho em vários PRs, como o do projeto próprio) e `juridico/` (o que a Política e os Termos precisam dizer).
 - `scripts/`: cada script explica no topo o que faz e como rodar. O `verificar.mjs` roda em todo PR (Action "Conferir").
-- Pastas que ainda não existem e chegam depois da Fase 1, pelo padrão do `saas-standards`: `n8n/` (se houver
-  automação de nuvem; `NN - Área - Nome`) e `sql/` (`NNN_assunto.sql`, um arquivo aplicado nunca é editado).
+- `n8n/` (DEC-056, DEC-074): um arquivo por workflow, `NN - Área - Nome` nas faixas da DEC-057, com o mesmo nome no
+  arquivo; nós em português, começando pelo que fazem. A Action "Publicar no n8n" publica no Merge; a "Cópia diária do
+  n8n" grava o que está no n8n (commit `[backup]` na `main`, feito pela própria Action, a exceção do `saas-standards`);
+  a "Conferir n8n" roda o `scripts/conferir_n8n.mjs` em todo PR que mexe em `n8n/`. Antes de editar um workflow, peça
+  uma cópia nova (rode a "Cópia diária do n8n" pelo "Run workflow", pela API do GitHub) e trabalhe em cima dela;
+  nunca edite só na tela do n8n. Credencial entra no arquivo pelo nome e pelo id, nunca o valor; o id se lê pelo
+  conector `n8n AVX` (só leitura). Mais em [`n8n/LEIA-ME.md`](n8n/LEIA-ME.md).
+- `sql/` ainda não existe (a AVX não tem banco no servidor): quando vier, `NNN_assunto.sql`, e um arquivo aplicado
+  nunca é editado.
 
 ## Antes de abrir o PR
 

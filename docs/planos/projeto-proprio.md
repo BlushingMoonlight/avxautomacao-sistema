@@ -1,10 +1,12 @@
 # Plano: o projeto próprio da AVX e o formulário fora do RXSync
 
 O plano para aplicar o ADR 0011 do `saas-standards` na AVX (DEC-053): o projeto da AVX no Dokploy, com n8n e
-Evolution próprios, e a troca do formulário do site, que hoje passa pelo workflow 41 do RXSync. Escrito em 01/12/2026,
-com as respostas do Jean às Q-081 a Q-085, Q-090 e Q-092 (DEC-054 a DEC-058 e DEC-063), para o orquestrador montar o passo a passo do Jean e
-para as sessões do Claude seguirem. A Política do site já foi corrigida (DEC-058); o resto do plano **ainda não foi
-executado**: cada passo é um PR ou uma tarefa do Jean, na ordem abaixo.
+Evolution próprios, e a troca do formulário do site, que passava pelo workflow 41 do RXSync. Escrito em 01/12/2026,
+com as respostas do Jean às Q-081 a Q-085, Q-090, Q-092 e Q-093 (DEC-054 a DEC-058, DEC-063 e DEC-065) e o que ficou
+pronto nesse dia (DEC-074), para o orquestrador montar o passo a passo do Jean e para as sessões do Claude seguirem.
+
+**Onde está (01/12/2026):** o projeto `avx` do Dokploy e o n8n da AVX existem; o pipeline e o workflow do formulário
+estão no repositório (PR 1, seção 4); faltam a credencial do Resend no n8n (e o id dela nos arquivos, antes de publicar), o PR 2 (o site) e o PR 3 (o RXSync).
 
 ## 1. O que existe hoje
 
@@ -27,86 +29,113 @@ flowchart LR
   da Central (`sql/083`).
 - A **Política do site** diz isso desde a versão **2026-12-v1** (DEC-058).
 
-## 2. O que fica depois
+## 2. O que fica depois (o fluxo novo)
 
 ```mermaid
-flowchart LR
-  SITE[Site da AVX<br/>index.html] -- POST /webhook/formulario-avx<br/>x-avx-origem --> WF[10 - Site - Formulário de contato<br/>n8n da AVX]
-  WF -- e-mail --> SAC[sac@avxautomacao.com.br]
+flowchart TD
+  SITE[Site da AVX<br/>index.html] -- POST /webhook/formulario-avx<br/>x-avx-origem --> WH[10 - Site - Formulário de contato<br/>n8n da AVX]
+  WH --> CF{Conferir o contato}
+  CF -- origem errada ou campo inválido --> R400[Recusa, com a mensagem<br/>o site mostra e a pessoa corrige]
+  CF -- campo escondido preenchido --> ROBO[Responde ok<br/>e não manda nada]
+  CF -- mais de 30 contatos na hora --> R429[Pede para tentar<br/>de novo em minutos]
+  CF -- tudo certo --> MAIL[E-mail ao sac@<br/>pelo Resend da AVX]
+  MAIL -- saiu --> OK[Responde ok<br/>o site agradece]
+  MAIL -- não saiu --> R503[Responde erro<br/>a pessoa tenta de novo]
+  R503 --> F01[01 - Sistema - Falhas<br/>e-mail ao sac@ sem os dados]
 ```
 
 - O formulário vai ao **n8n da AVX**, no endereço automático do Dokploy (`sslip.io`, DEC-054), no workflow
-  **`10 - Site - Formulário de contato`** (DEC-057), com os mesmos campos, o mesmo cabeçalho, os mesmos endereços
-  aceitos e as mesmas conferências que o 41 faz hoje (campos, tamanhos, campo escondido, UF, telefone de 10 a 13
-  dígitos, mensagem até 3.000 letras).
-- O aviso vai **por e-mail ao `sac@avxautomacao.com.br`**, **sem guardar o contato em tabela** (DEC-055). Nada passa
-  pelo RXSync.
-- O cadastro de clientes próprio (DEC-022) vem depois, numa entrega desenhada no fluxograma; este plano só muda o
-  caminho do formulário.
+  **`10 - Site - Formulário de contato`** (DEC-057), com os mesmos campos, o mesmo cabeçalho (`x-avx-origem`), os mesmos
+  endereços aceitos e as mesmas conferências do 41 (campos, tamanhos, campo escondido, UF, telefone de 10 a 13 dígitos,
+  mensagem até 3.000 letras).
+- **O limite de envios** (DEC-074): até **30 contatos por hora**, o mesmo número do limite do formulário no RXSync.
+  Acima disso, a pessoa vê "tente de novo em alguns minutos". Sem banco, a conta fica nos dados do próprio workflow
+  (só os horários dos envios, nenhum dado da pessoa). No 41, o caminho da AVX não tinha limite.
+- O aviso vai **por e-mail ao `sac@avxautomacao.com.br`**, pelo domínio da AVX no Resend (DEC-055, DEC-063), com o
+  e-mail da pessoa no "responder para", **sem guardar o contato em tabela**. Nada passa pelo RXSync.
+- **Se o e-mail não sair**, a pessoa vê o erro do site e tenta de novo (o contato não fica guardado em lugar nenhum), e o
+  `01 - Sistema - Falhas` avisa por e-mail ao `sac@`, só com o workflow, o nó e o tipo do erro (DEC-074; para onde vai a
+  falha é a Q-104).
+- As execuções não ficam guardadas no n8n: nem as que dão certo, nem as de erro, nem as manuais (DEC-056).
+- O cadastro de clientes próprio (DEC-022) vem depois, numa entrega desenhada no fluxograma.
 
-## 3. O que o Jean monta no Dokploy
+## 3. O projeto da AVX no Dokploy
 
-Um **projeto novo do Dokploy, só da AVX** (o nome sugerido é `avx`). A VPS e o Dokploy são de todos: o orquestrador
-escreve o passo a passo e confere com o Jean antes, sem tocar nos projetos do RXSync, do Toada nem da Maria Luísa.
+**Pronto em 01/12/2026** (o Jean, pelo painel):
 
-| O quê | Para quê | Observação |
-| --- | --- | --- |
-| **n8n** | Os workflows da AVX (o formulário primeiro) | Com HTTPS pelo Traefik do Dokploy, no endereço automático (`sslip.io`), sem DNS (DEC-054) |
-| **Postgres do n8n** | O banco do próprio n8n | Só do n8n; não é banco de dado da casa (a casa usa o Postgres da Central, DEC-009) |
-| **Evolution** | O mordomo pelo WhatsApp (DEC-018, DEC-043) | Com o banco dela; o número da AVX e a instância nascem aqui; só quando o mordomo for construído |
-| **Headscale** | O túnel da frota (ADR 0010, DEC-023) | Só quando a primeira Central for instalada |
+| O quê | Como está |
+| --- | --- |
+| **Projeto `avx` do Dokploy** | Criado, só da AVX |
+| **n8n** | Versão 2.40.5, fuso de Brasília, sem guardar execuções (de sucesso, de erro nem manuais), endereço automático com HTTPS, dono `n8n@avxautomacao.com.br` com verificação em duas etapas; vazio até o PR 1 |
+| **Conector `n8n AVX` no Claude** | Só leitura (ADR 0005) |
+| **Segredos do `avxautomacao-sistema`** | `N8N_URL`, `N8N_API_KEY` e `DEPLOY_TOKEN` |
+| **Credencial `Token do deploy (GitHub)`** | Header Auth (`X-Deploy-Token`), no n8n |
+| **Resend** | O domínio `avxautomacao.com.br` verificado, envio pela região São Paulo (DEC-063, DEC-065) |
 
-E, para o formulário:
+O `DEPLOY_TOKEN` e a credencial `Token do deploy (GitHub)` **não são usados agora**: no Toada, eles protegem o 00, que
+aplica SQL no banco, e a AVX não tem banco no servidor nem o 00. Ficam guardados para quando houver (ou o Jean os apaga;
+é a Q-105).
 
-- a **chave da API do n8n da AVX** e os segredos das Actions do ADR 0003 (`N8N_URL`, `N8N_API_KEY`), porque o
-  repositório segue a cópia diária e o publicar no Merge desde o primeiro workflow (DEC-056);
-- o **e-mail**: o domínio `avxautomacao.com.br` já está **criado e verificado no Resend** desde 01/12/2026, na conta
-  única do Jean, com envio e recebimento pela região São Paulo e os dados nos Estados Unidos (DEC-063, DEC-065,
-  exceção do ADR 0011). Falta só a **chave da API
-  só de envio, restrita ao domínio**, que o **orquestrador cria quando o n8n da AVX existir** e guarda numa credencial
-  do n8n da AVX.
+**Falta:**
+
+- a **chave da API do Resend da AVX**, só de envio e restrita ao domínio: o orquestrador cria;
+- a **credencial no n8n da AVX**: tipo **Header Auth**, nome **`Resend (envio AVX)`**, cabeçalho **`Authorization`**,
+  valor **`Bearer ` + a chave** (o Jean cria, com a chave que o orquestrador passar). Depois, o id dela entra nos dois
+  arquivos de `n8n/` (lido pelo conector `n8n AVX`, só leitura); a publicação para enquanto o id faltar;
+- a **Evolution** (quando o mordomo for construído) e o **Headscale** (quando a primeira Central for instalada).
 
 ## 4. A troca do formulário, em PRs
 
 ```mermaid
 flowchart TD
-  P0[Jean: projeto avx no Dokploy com o n8n<br/>orquestrador: a chave do Resend da AVX] --> P1
-  P1[PR 1 · avxautomacao-sistema<br/>o workflow 10 e as Actions] --> T1[Teste com um envio de mentira]
+  P0[Jean: a credencial Resend envio AVX<br/>com a chave do orquestrador] --> ID[O id da credencial<br/>nos dois arquivos de n8n/]
+  ID --> P1[PR 1 · avxautomacao-sistema<br/>o pipeline e os workflows 01 e 10]
+  P1 --> T1[Teste com um envio de mentira]
   T1 --> P2[PR 2 · avxautomacao<br/>o site aponta para o n8n da AVX<br/>e a Política nova]
   P2 --> V[Uma semana sem envio<br/>no /formulario-avx do RXSync]
   V --> P3[PR 3 · rxsync-sistema<br/>sai a parte da AVX do 41 e do 02<br/>e os avisos da AVX da Central RXSync]
 ```
 
-1. **PR 1, `avxautomacao-sistema`:** a pasta `n8n/` com o `10 - Site - Formulário de contato` (DEC-057), feito a
-   partir dos nós da AVX no 41 (o webhook, a conferência dos campos, as duas respostas), com os mesmos endereços
-   aceitos, mandando o aviso por e-mail ao `sac@` (DEC-055), **sem** a categoria do 02 nem nada da Central RXSync. Entram
-   também as Actions do ADR 0003: a cópia diária do n8n e o publicar no Merge (DEC-056). O mapa
-   (`docs/fluxo/arquitetura.md`) ganha o workflow. Testado com um envio de mentira no n8n da AVX antes do PR 2.
-2. **PR 2, `avxautomacao` (público):** o `index.html` (o `action` do formulário e o `fetch`) e o `verificar_site.mjs`
-   (a constante do n8n e a conferência do endereço, ainda `sslip.io`) passam para o n8n da AVX; o cabeçalho
-   `x-avx-origem` continua. A **Política** ganha versão nova: sai a RXSync como quem recebe o formulário, entra o n8n da
-   própria AVX (Hostinger, Brasil) e o e-mail ao `sac@` pelo domínio da AVX no Resend (como a Política 2026-12-v2 já diz:
-   envio por São Paulo, dados nos Estados Unidos, 30 dias, DEC-065). O
-   `lastmod` do sitemap acompanha. **Ordem do Merge:** o PR 1 entra e é publicado antes; depois o PR 2.
-3. **PR 3, `rxsync-sistema`:** depois de uma semana sem nenhum envio no `/formulario-avx` do RXSync (conferido pelos
-   avisos da categoria `avx` na Central RXSync, porque o n8n não guarda as execuções que dão certo), saem do 41 os nós
-   da AVX (o webhook do formulário da AVX, a conferência, o aviso e as respostas), a categoria `avx` do 02 e, num SQL
-   novo, a `avx` da lista de assuntos da Central (`sql/083`) e **os avisos de assunto AVX guardados na Central RXSync**
-   (DEC-058). O PR apaga dado em produção: precisa do **ok do Jean** antes do Merge. O mapa do RXSync (`site.md`,
-   `sistema.md`, `funcionalidades.md`) e a decisão de lá sobre o formulário da AVX (a 128 do `rxsync-sistema`) são
-   atualizados.
+1. **PR 1, `avxautomacao-sistema`** (entrou em 01/12/2026): o pipeline do ADR 0003 (DEC-056), adaptado do
+   `toada-sistema` sem a parte do SQL: as Actions **"Publicar no n8n"** (no Merge que muda `n8n/`), **"Cópia diária do
+   n8n"** (todo dia e quando o `.github/backup-agora` muda) e **"Conferir n8n"** (em todo PR que mexe em `n8n/`), e os
+   scripts `conferir_n8n.mjs`, `publicar_n8n.mjs`, `backup_n8n.mjs`, `conferir_publicacao.mjs` e `n8n_api.mjs`; e os
+   workflows **`01 - Sistema - Falhas`** e **`10 - Site - Formulário de contato`**. Entra quando o id da credencial
+   estiver nos arquivos; publicado, o 10 é testado com um envio de mentira (o e-mail chega ao `sac@`).
+2. **PR 2, `avxautomacao` (público):** o `index.html` (o `action` do formulário) e o `verificar_site.mjs` (a constante
+   do n8n) passam para o endereço do n8n da AVX; o cabeçalho `x-avx-origem` continua. A **Política** ganha versão nova:
+   sai a RXSync como quem recebe o formulário, entra o n8n da AVX (Hostinger, Brasil) e o e-mail ao `sac@` pelo Resend
+   (envio por São Paulo, dados nos Estados Unidos, 30 dias, DEC-065); o aviso não fica guardado no n8n. O `lastmod` do
+   sitemap acompanha. **Ordem do Merge:** o PR 1 entra, é publicado e testado; depois o PR 2.
+3. **PR 3, `rxsync-sistema`** (uma semana depois do PR 2; aqui só o plano): depois de uma semana sem nenhum envio no
+   `/formulario-avx` do RXSync (conferido pelos avisos da categoria `avx` na Central RXSync, porque o n8n de lá não
+   guarda as execuções que dão certo):
+   - saem do **41** os nós da AVX: "Webhook (formulário AVX)", "Montar contato AVX", "Qual resposta?", "Notificar
+     (contato AVX)", "Responder (contato AVX)" e "Recusar (contato AVX)";
+   - sai a categoria `avx` do **02** ("Conferir aviso") e, num **SQL novo**, a `avx` da lista de assuntos da Central
+     (`sql/083`);
+   - o mesmo SQL **apaga os avisos de assunto AVX** guardados na Central RXSync (DEC-058): o PR apaga dado em produção
+     e precisa do **ok do Jean** (e do snapshot da Hostinger do dia, pela regra do RXSync) antes do Merge;
+   - o mapa do RXSync (`site.md`, `sistema.md`, `funcionalidades.md`) e a decisão de lá sobre o formulário da AVX (a 128
+     do `rxsync-sistema`) são atualizados.
 
 Quando o PR 3 entrar, o bloco dos `CLAUDE.md` muda de versão no `saas-standards` (ADR 0011, item 4): a VPS é única,
 sem citar o workflow 41.
 
 ## 5. O que depende do Jean
 
-- Montar o projeto `avx` no Dokploy (seção 3), pelo passo a passo do orquestrador.
-- **Conta própria da OpenAI** (ADR 0011, item 3), que ainda não existe, para o mordomo (DEC-009), antes da entrega que
-  construir o mordomo. (O e-mail já está resolvido: o domínio da AVX no Resend, DEC-063.)
+- **Criar a credencial `Resend (envio AVX)`** no n8n da AVX (seção 3), com a chave que o orquestrador criar.
+- **Passar o endereço do n8n da AVX** (o `N8N_URL`) para o PR 2: ele não aparece em nenhum lugar que a sessão do Claude
+  leia (só nos segredos do GitHub e no Dokploy).
 - Conferir no `sac@` o primeiro aviso de teste, antes do PR 2.
 - Dar o ok ao PR 3, que apaga os avisos da AVX da Central RXSync.
+- **Conta própria da OpenAI** (ADR 0011, item 3), para o mordomo, antes da entrega que construir o mordomo.
+- Responder às Q-104 e Q-105.
 
 ## Questões abertas para o Jean
 
-Nenhuma. As Q-081 a Q-085 viraram as DEC-054 a DEC-058; a Q-090 e a Q-092, a DEC-063; a Q-093, a DEC-065.
+As Q-081 a Q-085 viraram as DEC-054 a DEC-058; a Q-090 e a Q-092, a DEC-063; a Q-093, a DEC-065. Ficaram, também em
+[questoes-abertas.md](../questoes-abertas.md):
+
+- **Q-104** Para onde vai o aviso de falha do n8n, e de quais endereços saem os e-mails do sistema.
+- **Q-105** O que fazer com o `DEPLOY_TOKEN` e a credencial `Token do deploy (GitHub)`, que a AVX não usa agora.

@@ -4,7 +4,28 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-074**.
+Próximo número livre: **DEC-075**.
+
+## DEC-074 — O pipeline do n8n e o workflow do formulário
+
+Registrada em 01/12/2026, com o pedido do Jean de trocar o formulário (plano em
+[planos/projeto-proprio.md](planos/projeto-proprio.md)). Aplica a DEC-056 e a DEC-057.
+
+- **O pipeline do ADR 0003**, adaptado do `toada-sistema` sem a parte do SQL (a AVX não tem banco no servidor): a
+  Action "Publicar no n8n" publica, no Merge, os arquivos de `n8n/` que mudaram (o 01 antes dos outros); a "Cópia
+  diária do n8n" grava o que está no n8n em `n8n/` todo dia e quando o `.github/backup-agora` muda; a "Conferir n8n"
+  confere o padrão em todo PR que mexe em `n8n/`. A publicação **para** se um nó usa uma credencial sem o id no arquivo.
+- **`01 - Sistema - Falhas`**: o workflow de erro de todos. Avisa por e-mail ao `sac@` só com o workflow, o nó e o tipo
+  do erro (e-mails e números aparecem mascarados). Para onde vai a falha é a Q-104.
+- **`10 - Site - Formulário de contato`**: recebe o formulário com o mesmo endereço final (`/webhook/formulario-avx`),
+  o mesmo cabeçalho e as mesmas conferências do workflow 41 do RXSync; manda o aviso por e-mail ao `sac@`, pelo Resend,
+  com o e-mail da pessoa no "responder para"; **não guarda o contato**. Acrescenta um **limite de 30 contatos por
+  hora**, contado só pelos horários dos envios nos dados do próprio workflow. Se o e-mail não sair, a pessoa vê o erro e
+  tenta de novo, e o 01 avisa.
+- Os e-mails saem de `site@avxautomacao.com.br` (o formulário) e `sistema@avxautomacao.com.br` (as falhas), pelo
+  domínio verificado no Resend (DEC-063, DEC-065); trocar os endereços é parte da Q-104.
+- A credencial do Resend no n8n se chama **`Resend (envio AVX)`** (Header Auth, `Authorization: Bearer` + a chave só
+  de envio). O `DEPLOY_TOKEN` e a credencial `Token do deploy (GitHub)` ficam sem uso (Q-105).
 
 ## DEC-073 — O instalador não testa os sensores de segurança
 

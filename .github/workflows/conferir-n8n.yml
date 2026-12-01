@@ -1,0 +1,29 @@
+name: Conferir n8n
+
+# Em todo PR que mexe em n8n/ ou nos scripts de publicação: o padrão dos workflows (scripts/conferir_n8n.mjs). A Action
+# "Publicar no n8n" roda o mesmo antes de publicar. Adaptado do conferir-n8n.yml do toada-sistema, sem o SQL.
+on:
+  pull_request:
+    paths:
+      - 'n8n/**'
+      - 'scripts/conferir_n8n.mjs'
+      - 'scripts/publicar_n8n.mjs'
+      - 'scripts/n8n_api.mjs'
+      - 'scripts/backup_n8n.mjs'
+      - 'scripts/conferir_publicacao.mjs'
+      - '.github/workflows/publicar.yml'
+      - '.github/workflows/backup.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/conferir_n8n.mjs
