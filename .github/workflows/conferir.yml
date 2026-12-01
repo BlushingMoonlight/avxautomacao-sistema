@@ -1,0 +1,22 @@
+name: Conferir
+
+# Confere os documentos em todo PR: títulos, links, o bloco do saas-standards, a numeração das DECs e das questões,
+# nada de visual em docs/fluxo/ e nada parecido com senha ou token (scripts/verificar.mjs). Sem segredo nenhum.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - run: node scripts/verificar.mjs
