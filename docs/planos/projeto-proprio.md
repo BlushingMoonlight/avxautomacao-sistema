@@ -2,7 +2,7 @@
 
 O plano para aplicar o ADR 0011 do `saas-standards` na AVX (DEC-053): o projeto da AVX no Dokploy, com n8n e
 Evolution próprios, e a troca do formulário do site, que hoje passa pelo workflow 41 do RXSync. Escrito em 01/12/2026,
-com as respostas do Jean às Q-081 a Q-085 e Q-090 (DEC-054 a DEC-058 e DEC-063), para o orquestrador montar o passo a passo do Jean e
+com as respostas do Jean às Q-081 a Q-085, Q-090 e Q-092 (DEC-054 a DEC-058 e DEC-063), para o orquestrador montar o passo a passo do Jean e
 para as sessões do Claude seguirem. A Política do site já foi corrigida (DEC-058); o resto do plano **ainda não foi
 executado**: cada passo é um PR ou uma tarefa do Jean, na ordem abaixo.
 
@@ -60,17 +60,16 @@ E, para o formulário:
 
 - a **chave da API do n8n da AVX** e os segredos das Actions do ADR 0003 (`N8N_URL`, `N8N_API_KEY`), porque o
   repositório segue a cópia diária e o publicar no Merge desde o primeiro workflow (DEC-056);
-- a **conta própria da AVX no Resend**, com o domínio `avxautomacao.com.br` verificado nela (os registros no DNS do
-  domínio), e uma **chave da API só de envio, restrita ao domínio**, guardada numa credencial do n8n da AVX (DEC-063).
-  O Jean cria a conta e o DNS com o passo a passo do orquestrador. A Política de hoje já cita o Resend para os e-mails
-  `@avxautomacao.com.br`: se o domínio já estiver verificado em outra conta, o passo a passo o tira de lá antes de
-  verificar na conta nova. A região do domínio é a Q-092.
+- o **e-mail**: o domínio `avxautomacao.com.br` já está **criado e verificado no Resend** desde 01/12/2026, na conta
+  única do Jean, região São Paulo, com envio e recebimento (DEC-063, exceção do ADR 0011). Falta só a **chave da API
+  só de envio, restrita ao domínio**, que o **orquestrador cria quando o n8n da AVX existir** e guarda numa credencial
+  do n8n da AVX.
 
 ## 4. A troca do formulário, em PRs
 
 ```mermaid
 flowchart TD
-  P0[Jean: projeto avx no Dokploy<br/>com o n8n e o e-mail de envio] --> P1
+  P0[Jean: projeto avx no Dokploy com o n8n<br/>orquestrador: a chave do Resend da AVX] --> P1
   P1[PR 1 · avxautomacao-sistema<br/>o workflow 10 e as Actions] --> T1[Teste com um envio de mentira]
   T1 --> P2[PR 2 · avxautomacao<br/>o site aponta para o n8n da AVX<br/>e a Política nova]
   P2 --> V[Uma semana sem envio<br/>no /formulario-avx do RXSync]
@@ -85,8 +84,8 @@ flowchart TD
 2. **PR 2, `avxautomacao` (público):** o `index.html` (o `action` do formulário e o `fetch`) e o `verificar_site.mjs`
    (a constante do n8n e a conferência do endereço, ainda `sslip.io`) passam para o n8n da AVX; o cabeçalho
    `x-avx-origem` continua. A **Política** ganha versão nova: sai a RXSync como quem recebe o formulário, entra o n8n da
-   própria AVX (Hostinger, Brasil) e o e-mail ao `sac@` pelo Resend da AVX, com a região do domínio (Q-092) e o prazo
-   de guarda do plano contratado (DEC-063). O
+   própria AVX (Hostinger, Brasil) e o e-mail ao `sac@` pelo domínio da AVX no Resend, na região São Paulo, com o prazo
+   de guarda da Q-093 (DEC-063). O
    `lastmod` do sitemap acompanha. **Ordem do Merge:** o PR 1 entra e é publicado antes; depois o PR 2.
 3. **PR 3, `rxsync-sistema`:** depois de uma semana sem nenhum envio no `/formulario-avx` do RXSync (conferido pelos
    avisos da categoria `avx` na Central RXSync, porque o n8n não guarda as execuções que dão certo), saem do 41 os nós
@@ -102,17 +101,15 @@ sem citar o workflow 41.
 ## 5. O que depende do Jean
 
 - Montar o projeto `avx` no Dokploy (seção 3), pelo passo a passo do orquestrador.
-- **Contas próprias da AVX** (ADR 0011, item 3), que ainda não existem:
-  - **o e-mail de envio**: a conta própria da AVX no Resend, com o domínio verificado e a chave só de envio (DEC-063),
-    para o aviso do formulário e, depois, os e-mails do produto;
-  - **a OpenAI**, para o mordomo (DEC-009), antes da entrega que construir o mordomo.
-- Responder à Q-092 (a região do domínio no Resend da AVX).
+- **Conta própria da OpenAI** (ADR 0011, item 3), que ainda não existe, para o mordomo (DEC-009), antes da entrega que
+  construir o mordomo. (O e-mail já está resolvido: o domínio da AVX no Resend, DEC-063.)
+- Responder à Q-093 (os e-mails recebidos no Resend: prazo e quem lê).
 - Conferir no `sac@` o primeiro aviso de teste, antes do PR 2.
 - Dar o ok ao PR 3, que apaga os avisos da AVX da Central RXSync.
 
 ## Questões abertas para o Jean
 
-As Q-081 a Q-085 viraram as DEC-054 a DEC-058, e a Q-090, a DEC-063. Ficou, também em
+As Q-081 a Q-085 viraram as DEC-054 a DEC-058, e a Q-090 e a Q-092, a DEC-063. Ficou, também em
 [questoes-abertas.md](../questoes-abertas.md):
 
-- **Q-092** Em que região o domínio fica na conta própria da AVX no Resend.
+- **Q-093** Por quanto tempo os e-mails recebidos no Resend ficam lá, e quem os lê.

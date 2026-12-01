@@ -12,19 +12,25 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-091. O c
 é de **cada pessoa cujo celular a regra de chegar e sair usa**, pedido a ela. **Sem ele, a regra ignora o celular
 daquela pessoa** e segue com os outros. Completa a DEC-039 e a DEC-059.
 
-## DEC-063 — O aviso do formulário sai pelo Resend, numa conta própria da AVX
+## DEC-063 — O domínio da AVX no Resend: São Paulo, envio e recebimento
 
-Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-090.
+Resposta do Jean de 01/12/2026 à Q-090, registrada em 01/12/2026 com o que já está feito nesse dia. Responde também à
+Q-092 (a região), pelo fato.
 
-- O e-mail do aviso do formulário ao `sac@` (DEC-055) sai pelo **Resend**, numa **conta própria da AVX** (ADR 0011),
-  com o domínio **`avxautomacao.com.br` verificado nela**.
-- O Jean cria a conta e o DNS, com o passo a passo do orquestrador.
-- A **chave da API do Resend é só de envio, restrita ao domínio**, e fica numa **credencial do n8n da AVX**; nunca no
-  repositório.
+- **Feito em 01/12/2026:** o domínio **`avxautomacao.com.br` foi criado e verificado no Resend**, na **conta única do
+  Jean**, na região **São Paulo (`sa-east-1`)**, com **envio e recebimento** de qualquer endereço
+  `@avxautomacao.com.br`, igual ao RXSync. É a **exceção do Resend** no ADR 0011 (item 3): uma conta só, **um domínio e
+  uma chave por projeto**; nenhum projeto usa a chave nem o domínio de outro. Não existe conta do Resend só da AVX.
+- O **aviso do formulário** ao `sac@` (DEC-055) sai por esse domínio.
+- A **chave da API do Resend da AVX** é **só de envio, restrita ao domínio** `avxautomacao.com.br`. Quem cria é o
+  **orquestrador**, quando o n8n da AVX existir, e ela vai numa **credencial do n8n da AVX**; nunca no repositório.
 
-Consequência: o Resend guarda o e-mail do aviso pelo prazo do plano contratado na conta da AVX (conferido quando a
-conta for criada), na região escolhida para o domínio (a Q-092); a Política diz as duas coisas no PR 2 do
-[plano](planos/projeto-proprio.md).
+**Achado de 01/12/2026:** até esse dia, o domínio **não tinha MX**: o `sac@` e o `privacidade@`, publicados no site e
+na Política, **não recebiam e-mail**. Agora recebem no Resend. Por quanto tempo os e-mails recebidos ficam no Resend e
+quem os lê é a Q-093.
+
+Consequência: a Política do site diz, no PR 2 do [plano](planos/projeto-proprio.md), que os e-mails da AVX passam
+pelo Resend na região São Paulo, com o prazo de guarda da Q-093.
 
 ## DEC-062 — O titular pode desligar a sirene; o aviso não se desliga
 
@@ -86,9 +92,9 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-082.
 - **Nada de Telegram em nenhum lugar** (ADR 0011, item 5, aceito em 01/12/2026): a AVX não manda aviso, não recebe
   comando e não guarda token do Telegram. Os documentos dos dois repositórios da AVX não citam mais o Telegram como
   canal.
-- O e-mail de envio é uma conta própria da AVX, que ainda não existe: é pendência do Jean (o
-  [plano](planos/projeto-proprio.md), seção 5); ~~qual serviço é a Q-090~~ o serviço é o Resend, numa conta própria
-  da AVX (DEC-063).
+- ~~O e-mail de envio é uma conta própria da AVX, que ainda não existe: é pendência do Jean; qual serviço é a
+  Q-090.~~ (**Substituída pela DEC-063**: o domínio `avxautomacao.com.br` no Resend, na conta única do Jean, região São
+  Paulo, criado e verificado em 01/12/2026.)
 
 ## DEC-054 — O n8n da AVX no endereço automático do Dokploy
 
