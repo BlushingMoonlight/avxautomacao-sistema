@@ -158,4 +158,5 @@ código.
 
 Nenhuma sobre a visão. As do fluxograma nascem nos documentos de `docs/fluxo/` e são juntadas em
 [questoes-abertas.md](../questoes-abertas.md). Em aberto: a Q-070 (por quanto tempo a Evolution guarda as conversas),
-a Q-071 (os áudios do WhatsApp na Evolution) e a Q-072 (quem, além do titular, vê o que o mordomo fez).
+a Q-071 (os áudios do WhatsApp na Evolution), a Q-072 (quem, além do titular, vê o que o mordomo fez) e as Q-073 a
+Q-077, de [casa.md](../fluxo/casa.md).

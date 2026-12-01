@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-073**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-078**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -37,6 +37,27 @@ As Q-058 a Q-069 viraram as DEC-033 a DEC-042. Ficaram três: duas de riscos das
   DEC-034 diz que o titular vê, e que o morador com limites não lê o histórico.
   *Sugestão:* o morador **vê**, porque a ação mudou a casa em que ele mora (sem o pedido de quem pediu); o morador com
   limites vê só o que aconteceu nos ambientes liberados dele.
+
+### A casa ([fluxo/casa.md](fluxo/casa.md))
+
+- **Q-073** (fluxo/casa) Que tipos de "quando" uma regra entende?
+  *Sugestão:* horário; nascer e pôr do sol; presença ou ausência num ambiente; o valor de um sensor (temperatura,
+  umidade, consumo); o estado de outro aparelho; e a casa ficar vazia. **Sem** a localização do celular na primeira
+  entrega (é mais um dado pessoal saindo do aparelho).
+- **Q-074** (fluxo/casa) As automações montadas na instalação (como "a luz que segue o sol" e as cortinas pelo sol, que
+  o site promete) já rodam desde a entrega, ou esperam o sim do titular (DEC-008, DEC-019)?
+  *Sugestão:* o instalador as deixa prontas e, **na entrega**, o titular revê a lista e dá o sim às que quer; as que
+  ficarem sem sim não rodam sozinhas.
+- **Q-075** (fluxo/casa) O que a casa faz quando o disco enche, já que o histórico é guardado para sempre (DEC-037)?
+  *Sugestão:* a Central avisa o titular (pelos canais da DEC-040) e a AVX (pelos sinais técnicos) quando passar de 80%;
+  **nunca apaga sozinha**; o titular escolhe o que apagar, ou a AVX troca o SSD por um maior na visita.
+- **Q-076** (fluxo/casa) Quem pode mexer no gêmeo depois da entrega (renomear um ambiente, mudar um aparelho de lugar)?
+  *Sugestão:* o titular **renomeia** ambientes e aparelhos; mudar a planta ou o lugar dos aparelhos é com a equipe da
+  AVX, a pedido dele, e atualiza o projeto da casa.
+- **Q-077** (fluxo/casa) Os aparelhos que o cliente já tem e **não** são do catálogo (uma caixa de som, uma TV, um
+  ar-condicionado) entram na casa? A DEC-006 só fala das câmeras.
+  *Sugestão:* entram, como **aparelho do cliente**, se o Home Assistant os aceitar, **sem garantia** da AVX; o
+  fluxograma separa os dois, e a garantia cobre só o catálogo (DEC-006, DEC-011).
 
 ## Respondidas
 
