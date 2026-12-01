@@ -106,6 +106,7 @@ sem citar o workflow 41.
   - **o e-mail de envio**: a conta própria da AVX no Resend, com o domínio verificado e a chave só de envio (DEC-063),
     para o aviso do formulário e, depois, os e-mails do produto;
   - **a OpenAI**, para o mordomo (DEC-009), antes da entrega que construir o mordomo.
+- Responder à Q-092 (a região do domínio no Resend da AVX).
 - Conferir no `sac@` o primeiro aviso de teste, antes do PR 2.
 - Dar o ok ao PR 3, que apaga os avisos da AVX da Central RXSync.
 
