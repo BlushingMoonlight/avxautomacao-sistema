@@ -166,7 +166,8 @@ stateDiagram-v2
 
 "Entregar a casa" é um **reset total**: apaga tudo da Central, inclusive as cenas de entrega, remove o nó da Central do
 túnel e deixa a Central pronta para o novo dono (DEC-012, DEC-023, DEC-038). O projeto da casa continua na AVX
-(DEC-017). O novo dono entra como titular, pelo mesmo caminho da entrega.
+(DEC-017). O novo dono entra como titular; como a Central volta a ter a casa montada para ele é a Q-078
+([casa.md](casa.md)).
 
 ## 7. Onde estes papéis aparecem nos outros documentos
 

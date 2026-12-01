@@ -64,7 +64,8 @@ As Q-058 a Q-069 viraram as DEC-033 a DEC-042. Ficaram três: duas de riscos das
   com o acesso reaberto pelo administrador só para aquela visita.
 - **Q-078** (fluxo/casa) O "entregar a casa" é reset total (DEC-038) e a Central fica "pronta para o novo dono"
   (DEC-012). Como ela volta a ter ambientes, aparelhos, cenas de entrega e o gêmeo para o novo titular?
-  *Sugestão:* a AVX **recarrega o projeto da casa** (DEC-017) na Central pelo túnel da frota, e o novo titular entra
+  *Sugestão:* a Central entra de novo no túnel da frota com uma chave nova (DEC-023), a AVX **recarrega o projeto da
+  casa** (DEC-017) por ele, e o novo titular entra
   como numa entrega (DEC-024); se a casa mudou, um instalador vai lá, com o acesso reaberto pelo administrador.
 - **Q-079** (fluxo/casa) Os sensores de segurança do catálogo (fumaça, gás, inundação, abertura, sirene, alarme
   disparado): quem é avisado, por onde, o que acontece sem internet e se a casa age sozinha?
