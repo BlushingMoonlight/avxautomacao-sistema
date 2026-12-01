@@ -27,10 +27,10 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | **Risco:** o pedido vai à OpenAI com o **contexto completo, inclusive nomes e histórico** | DEC-035 |
 | A voz vira texto na OpenAI (só o áudio do pedido, sem nome), e por quanto tempo a OpenAI guarda o áudio | DEC-020 |
 | **Risco:** a foto da câmera vai à OpenAI na hora em que o morador pergunta; pelo App AVX, não é guardada; **pelo WhatsApp, a imagem fica guardada na Evolution, para sempre** | DEC-035, DEC-052 |
-| **Risco:** a **localização do celular** (chegar e sair) é usada nas regras e, pelo contexto completo, pode ir à OpenAI; qual consentimento a cobre é a Q-086 | DEC-035, DEC-045 |
-| **Risco:** as conversas do mordomo pelo WhatsApp ficam na **Evolution da AVX, para sempre** (só o texto; o áudio é apagado depois de virar texto); o "entregar a casa" apaga as daquela casa | DEC-043, DEC-053 |
+| **Risco:** a **localização do celular** (chegar e sair) é usada nas regras e, pelo contexto completo, pode ir à OpenAI; tem consentimento próprio, pedido na primeira regra de chegar e sair | DEC-035, DEC-045, DEC-059 |
+| **Risco:** as conversas do mordomo pelo WhatsApp ficam na **Evolution da AVX, para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) (só o texto; o áudio é apagado depois de virar texto); o "entregar a casa" apaga as daquela casa | DEC-043, DEC-053 |
 | O WhatsApp (Meta) recebe as mensagens; a Evolution não é oficial. As conversas e as fotos também ficam no WhatsApp e no celular de quem conversou, fora do alcance do "entregar a casa" | DEC-018, DEC-043, DEC-052 |
-| **Risco:** quando um morador sai da casa ou retira o consentimento do WhatsApp, o que acontece com as conversas e as fotos dele na Evolution é a Q-088 (a LGPD dá a ele o direito de pedir que apague) | DEC-033, DEC-039, DEC-043 |
+| Quando um morador sai da casa ou retira o consentimento do WhatsApp, as conversas e as fotos dele na Evolution **são apagadas**; o que está no WhatsApp do próprio celular fica com ele | DEC-033, DEC-039, DEC-043, DEC-061 |
 | Os avisos pela notificação do App AVX (serviço da Apple ou do Google) e pelo WhatsApp | DEC-040 |
 | O acesso de fora passa o mesmo que o App AVX dentro de casa, só na hora do uso, sem guardar nada fora | DEC-042 |
 | Os sinais técnicos da Central vão ao painel da AVX pelo túnel da frota (Headscale, no Dokploy da AVX) | DEC-010, DEC-023 |
@@ -43,7 +43,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | O que dizer | Base |
 | --- | --- |
 | **Risco:** o histórico da casa fica na Central **até o disco encher**, e aí a Central apaga sozinha o mais antigo; o titular pode apagar antes | DEC-037, DEC-047 |
-| **Risco:** as conversas na Evolution ficam **para sempre** | DEC-043 |
+| **Risco:** as conversas na Evolution ficam **para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) | DEC-043 |
 | O cadastro de clientes: quem não comprou, até 2 anos depois do último contato; quem comprou, enquanto houver contrato e garantia, mais o prazo fiscal | DEC-031 |
 | O "entregar a casa" apaga tudo da Central, inclusive as cenas de entrega, e as conversas daquela casa na Evolution | DEC-038, DEC-043 |
 
@@ -58,6 +58,8 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | Se o SSD morrer, a casa volta como foi entregue; o que a família criou depois e o histórico se perdem | DEC-017 |
 | **Risco:** quando o disco enche, a Central apaga sozinha o histórico mais antigo | DEC-047 |
 | As automações da instalação rodam desde a entrega, e o titular desliga as que não quiser; os sensores de segurança disparam a sirene e avisam todos os adultos, sem poder desligar o aviso | DEC-046, DEC-051 |
+| **Risco:** o titular **pode desligar a sirene** dos sensores de segurança; desligada, ninguém ouve o alerta dentro de casa numa emergência, e o aviso no celular depende de internet | DEC-062 |
+| A regra de chegar e sair só funciona com a mensalidade (usa o acesso de fora) | DEC-060 |
 | O mordomo pelo WhatsApp usa um canal não oficial, que pode ser bloqueado | DEC-018 |
 | Os papéis (titular, morador, morador com limites), quem tira moradores e quem passa a titularidade | DEC-024, DEC-033 |
 | O "entregar a casa": reset total, a pedido do titular | DEC-029, DEC-038 |
@@ -65,10 +67,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 
 ## 3. Antes, só do site
 
-**Urgente:** a Política publicada (versão 2026-10-v1) não bate com o que acontece hoje: desde o `sql/083` do RXSync,
-o contato do formulário fica na Central RXSync, com os dados, por 90 dias, e não vai ao Telegram (Q-085, e a seção 1
-do [plano](../planos/projeto-proprio.md)).
-
-
-A troca do formulário para o n8n da AVX (DEC-053, [plano](../planos/projeto-proprio.md)) muda a Política do site
-antes do produto: sai a RXSync como quem recebe o formulário. Esse texto vai no PR 2 do plano, no `avxautomacao`.
+A Política do site foi corrigida na versão **2026-12-v1** (DEC-058): o contato do formulário vai ao sistema da RXSync e
+fica na área de administração dela por 90 dias. A troca do formulário para o n8n da AVX (DEC-053,
+[plano](../planos/projeto-proprio.md)) muda a Política de novo, no PR 2 do plano: sai a RXSync, entra o n8n da AVX e o
+e-mail ao `sac@` (DEC-055), com o serviço de envio e o prazo de guarda dele (Q-090).

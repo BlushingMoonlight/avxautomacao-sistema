@@ -4,7 +4,74 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-054**.
+Próximo número livre: **DEC-063**.
+
+## DEC-062 — O titular pode desligar a sirene; o aviso não se desliga
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-089. O **titular pode desligar a sirene** dos
+sensores de segurança (DEC-051). O **aviso** a todos os moradores adultos **continua sem poder ser desligado**.
+
+**Risco registrado:** com a sirene desligada, numa emergência (fumaça, gás, inundação) ninguém dentro da casa ouve o
+alerta, e o aviso no celular depende de internet. Entra nos Termos antes do primeiro cliente.
+
+## DEC-061 — Quem sai da casa leva as conversas embora
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-088. Quando um morador **sai da casa** (o titular
+o tira, DEC-033) ou **retira o consentimento do WhatsApp** (DEC-039), as **conversas e as fotos dele na Evolution são
+apagadas**. Completa a DEC-043, que só apagava no "entregar a casa". O que já está no WhatsApp do próprio celular fica
+com ele.
+
+## DEC-060 — A regra de chegar e sair depende da mensalidade
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-087. A regra de chegar e sair usa o **acesso de
+fora** (DEC-032, DEC-042): **sem a mensalidade, ela não funciona**. A pessoa vê isso **na própria regra**, no App AVX:
+sem mensalidade, a regra de chegar e sair fica parada, com o motivo escrito ("precisa da mensalidade") e, para o
+titular, o caminho para assinar (`fluxo/casa.md`, seção 4). As outras regras funcionam sem mensalidade.
+
+## DEC-059 — A localização do celular tem consentimento próprio
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-086. A localização do celular (DEC-045) tem um
+**consentimento próprio**, o terceiro da DEC-039, pedido **na primeira regra de chegar e sair**. Sem ele, as outras
+regras funcionam. De quem é o consentimento, já que a regra é do titular e o celular pode ser de outro morador, é a
+Q-091.
+
+## DEC-058 — A Política do site corrigida já; os avisos da AVX na Central RXSync saem no fim da troca
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-085.
+
+- **A Política foi corrigida já**, sem esperar o plano: a versão 2026-12-v1 do `avxautomacao` diz o que acontece hoje
+  (o contato vai ao sistema da RXSync e fica na área de administração dela por 90 dias, com o telefone só com os 4
+  últimos dígitos), com a versão e a data novas no próprio documento.
+- **No fim da troca do formulário** (o PR 3 do [plano](planos/projeto-proprio.md)), os avisos de assunto AVX da
+  Central RXSync são apagados, **com o ok do Jean** antes do Merge (apaga dado em produção).
+
+## DEC-057 — As faixas de número dos workflows da AVX
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-084. Os workflows da AVX seguem
+`NN - Área - Nome`, nas faixas **00 Sistema**, **10 Site e venda**, **20 Mordomo**, **30 Casa e frota**, **40 Avisos** e
+**50 Assinatura**. O formulário é o **`10 - Site - Formulário de contato`**.
+
+## DEC-056 — O pipeline do ADR 0003 desde o primeiro workflow
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-083. O repositório segue o **ADR 0003** desde o
+primeiro workflow: a **cópia diária** do n8n para o git e o **publicar no Merge**, pelas Actions. O git é a única via
+de escrita no n8n da AVX.
+
+## DEC-055 — O aviso do formulário vai por e-mail; nada de Telegram
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-082.
+
+- O aviso do formulário chega **por e-mail ao `sac@avxautomacao.com.br`**, **sem guardar o contato em tabela**.
+- **Nada de Telegram em nenhum lugar** (ADR 0011, item 5, aceito em 01/12/2026): a AVX não manda aviso, não recebe
+  comando e não guarda token do Telegram. Os documentos dos dois repositórios da AVX não citam mais o Telegram como
+  canal.
+- O e-mail de envio é uma conta própria da AVX, que ainda não existe: é pendência do Jean (o
+  [plano](planos/projeto-proprio.md), seção 5), e qual serviço é a Q-090.
+
+## DEC-054 — O n8n da AVX no endereço automático do Dokploy
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-081. O n8n da AVX usa o **endereço automático
+do Dokploy** (`sslip.io`), como o do RXSync, **sem subdomínio nem mudança de DNS**.
 
 ## DEC-053 — Projeto próprio da AVX: n8n e Evolution dela (ADR 0011)
 
@@ -33,12 +100,13 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-080.
 **Risco registrado:** uma imagem de dentro da casa fica guardada fora dela, sem prazo. Entra no consentimento (DEC-039)
 e na Política antes do primeiro cliente.
 
-## DEC-051 — Os sensores de segurança
+## DEC-051 — Os sensores de segurança (substituída em parte pela DEC-062)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-079. Fumaça, gás, inundação, abertura, sirene e
 alarme disparado:
 
-- a Central **dispara a sirene local na hora**, sem depender de internet nem do mordomo;
+- a Central **dispara a sirene local na hora**, sem depender de internet nem do mordomo (**substituída em parte pela
+  DEC-062**: o titular pode desligar a sirene);
 - avisa **todos os moradores adultos** pelos canais da DEC-040 assim que houver internet, e esse aviso **não pode ser
   desligado** na configuração (exceção à escolha da DEC-040);
 - a regra **vem pronta da instalação e roda desde a entrega**, em linha com a DEC-046.
@@ -97,12 +165,13 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-072. O *
 casa agiu") e pode escolher **receber o aviso** (DEC-040), **sem mostrar quem pediu**. O morador com limites continua
 sem ver (o histórico, DEC-034).
 
-## DEC-043 — As conversas do mordomo na Evolution: só texto, para sempre
+## DEC-043 — As conversas do mordomo na Evolution: só texto, para sempre (substituída em parte pela DEC-061)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-070 e Q-071.
 
 - As conversas do mordomo pelo WhatsApp ficam guardadas na Evolution **para sempre** (Q-070). O "entregar a casa"
-  (reset total, DEC-038) **apaga as daquela casa**.
+  (reset total, DEC-038) **apaga as daquela casa**. ~~Só o "entregar a casa" apaga.~~ (**Substituída em parte pela
+  DEC-061**: apaga também as de um morador que sai da casa ou retira o consentimento do WhatsApp.)
 - A Evolution guarda **só o texto** (Q-071): o **áudio é apagado logo depois de virar texto** (em linha com a DEC-012 e
   a DEC-020). A imagem da câmera pelo WhatsApp é a exceção da DEC-052.
 
@@ -142,7 +211,8 @@ finalidade**, pedido **no primeiro uso**:
 - **o mordomo na nuvem**: a OpenAI, com a voz, o contexto completo (DEC-035) e as fotos das câmeras (DEC-035);
 - **o WhatsApp** (DEC-018, DEC-036).
 
-Sem o consentimento, a casa funciona e o mordomo fica desligado para aquela pessoa.
+Sem o consentimento, a casa funciona e o mordomo fica desligado para aquela pessoa. (A DEC-059 acrescenta um terceiro,
+o da **localização do celular**.)
 
 ## DEC-038 — "Entregar a casa" é reset total
 
