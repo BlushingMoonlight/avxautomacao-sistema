@@ -55,7 +55,7 @@ respostas do Jean às Q-001 a Q-045 estão nas DEC-005 a DEC-022 (a DEC-023 apli
 | Documento | O que responde |
 | --- | --- |
 | [pessoas.md](pessoas.md) | Quem compra (morador, incorporadora, arquiteto), quem usa (titular e morador), o instalador e o suporte da AVX, e o que cada um pode |
-| `dados.md` | O dicionário: que informações existem, de onde vêm, onde ficam (casa ou nuvem), quem usa e o que é sensível; e a lista fechada do que sai da casa, com destino e finalidade (DEC-015) |
+| [dados.md](dados.md) | O dicionário: que informações existem, de onde vêm, onde ficam (casa ou nuvem), quem usa e o que é sensível; e a lista fechada do que sai da casa, com destino e finalidade (DEC-015) |
 | `casa.md` | O modelo da casa: ambientes, aparelhos, cenas, automações e como o gêmeo 3D representa cada um |
 | `arvore.md` | As seções, telas e ações do App AVX, e a quantos toques cada uma fica do início |
 | `mordomo.md` | O mordomo: o que sabe, o que faz sozinho, quando fala, o tom e o que nunca faz |
@@ -81,4 +81,5 @@ respostas do Jean às Q-001 a Q-045 estão nas DEC-005 a DEC-022 (a DEC-023 apli
 ## Questões abertas para o Jean
 
 Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e em
-[questoes-abertas.md](../questoes-abertas.md) (as de [pessoas.md](pessoas.md) que sobraram são as Q-058 e Q-059).
+[questoes-abertas.md](../questoes-abertas.md) (as de [pessoas.md](pessoas.md) que sobraram são as Q-058 e Q-059; as de [dados.md](dados.md), as Q-060 a
+Q-066).
