@@ -55,24 +55,27 @@ Issue "Fase 1 — índice" (#1).
   resposta vira `DEC-NNN` e a questão sai da lista, no mesmo PR.
 - **Issues só neste repositório.** O `avxautomacao` é público.
 
-## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-013)
+## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-023)
 
 - **Local-first.** A casa funciona com ou sem internet. Cada cliente tem um Raspberry com o Home Assistant e um
   **Postgres local**: o próprio ADR 0002, que a linha "Banco" do bloco cita, deixa a AVX só com o Postgres local no
   Raspberry, sem Supabase. Não crie banco em nuvem para dado da casa.
-- O "mordomo" (a IA) e o gêmeo digital 3D ficam em cima disso. A IA do mordomo é a OpenAI, por API (DEC-009). Sai da
-  casa o que for preciso para o produto funcionar; a lista fechada é a Q-038. Sem cópia do banco fora da casa.
-- **Acesso remoto à frota** de Raspberrys: um túnel que sai da Central, sem Nabu Casa e sem porta aberta no roteador
-  (DEC-010). O jeito exato vira ADR no `saas-standards`; a proposta está em
-  [`docs/propostas/adr-acesso-frota.md`](docs/propostas/adr-acesso-frota.md). Não monte VPN, túnel nem conta em
-  serviço externo por conta própria.
+- O "mordomo" (a IA) e o gêmeo digital 3D ficam em cima disso. A IA do mordomo é a OpenAI, por API (DEC-009), e a voz
+  vira texto lá (DEC-020). Sai da casa o que for preciso, numa lista fechada no `fluxo/dados.md` (DEC-015); sem
+  internet, param só o mordomo e o acesso de fora. Sem cópia do banco fora da casa (DEC-017).
+- **Acesso remoto à frota** de Raspberrys: o **ADR 0010** do `saas-standards` (DEC-023): o Headscale no Dokploy da VPS
+  e o cliente do Tailscale em cada Central, uma chave por Central, sem porta aberta no roteador. O Headscale e o
+  Dokploy são recurso compartilhado: quem monta é o Jean, com o passo a passo do orquestrador. Não monte VPN, túnel nem
+  conta em serviço externo por conta própria.
 
 ## Recursos compartilhados (pare e pergunte)
 
 - O **formulário do site** passa pelo **workflow 41 do RXSync** (repositório `rxsync-sistema`) e avisa a equipe no
   Telegram. Não mexa nele daqui. Mudança no formulário é um par de PRs (`avxautomacao` + `rxsync-sistema`) com a ordem
   do Merge.
-- A VPS da Hostinger é a mesma do RXSync. Nada da AVX entra nela sem decisão do Jean e do orquestrador.
+- A VPS da Hostinger é a mesma do RXSync. Nada da AVX entra nela sem decisão do Jean e do orquestrador. Isso vale
+  para o Headscale (ADR 0010) e para a **Evolution** do mordomo pelo WhatsApp (DEC-018): pare e pergunte antes de
+  mexer.
 
 ## Marca e site
 
@@ -82,12 +85,12 @@ Issue "Fase 1 — índice" (#1).
 - Os nomes que o site já usa para os produtos (AVX-Touchpad, AVX-H&T, AVX-MMWave, AVX-IP, AVX-Curtain, AVX-Socket,
   AVX-Pro-Server, App AVX) e as categorias entram no dicionário (`docs/fluxo/dados.md`) quando ele for escrito, até o
   Jean decidir outra coisa.
-- **WhatsApp nunca no site.** No produto, o mordomo atende também pelo WhatsApp (DEC-007); o canal é a Q-041.
+- **WhatsApp nunca no site.** No produto, o mordomo atende também pelo WhatsApp, pela Evolution (DEC-007, DEC-018).
 
 ## Dados da casa são pessoais
 
 Presença, rotinas, horários, quem mora na casa, voz, imagem, fechaduras, a planta e o endereço do imóvel revelam a vida
-de quem mora ali (LGPD). Voz e imagem são tratadas como sensíveis (DEC-012); a biometria é a Q-037. Por isso:
+de quem mora ali (LGPD). Voz, imagem e biometria são sensíveis (DEC-012, DEC-014); a biometria fica na fechadura. Por isso:
 
 - nunca coloque dado de cliente, planta, endereço, foto de casa real, token, senha ou chave em PR, Issue, commit ou log;
 - exemplos usam só casas e pessoas inventadas (como a cobertura simulada do `app.html` do site);
@@ -96,7 +99,7 @@ de quem mora ali (LGPD). Voz e imagem são tratadas como sensíveis (DEC-012); a
 ## Nomes e pastas
 
 - `docs/`: `produto/` (o que é a AVX), `fluxo/` (o esqueleto: dados, árvore, jornadas, mordomo, arquitetura),
-  `propostas/` (propostas de ADR para o orquestrador).
+  `propostas/` (propostas de ADR para o orquestrador; a do acesso à frota virou o ADR 0010).
 - `scripts/`: cada script explica no topo o que faz e como rodar. O `verificar.mjs` roda em todo PR (Action "Conferir").
 - Pastas que ainda não existem e chegam depois da Fase 1, pelo padrão do `saas-standards`: `n8n/` (se houver
   automação de nuvem; `NN - Área - Nome`) e `sql/` (`NNN_assunto.sql`, um arquivo aplicado nunca é editado).

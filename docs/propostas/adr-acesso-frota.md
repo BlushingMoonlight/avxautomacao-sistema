@@ -1,7 +1,12 @@
 # Proposta de ADR: o acesso remoto da AVX à frota de Centrais
 
-Para o orquestrador (a sessão do `saas-standards`), que escreve o ADR. Escrito em 01/12/2026 a partir da DEC-010. É
-**proposta**: nada daqui está montado, e nenhuma conta foi criada. Decisão transversal é ADR, e o ADR vence a DEC.
+> **Virou o ADR 0010 do `saas-standards`** (01/12/2026): **Headscale** no Dokploy da VPS, com o cliente do Tailscale
+> nas Centrais apontado para o servidor da AVX, uma chave por Central e as regras (ACL) com a etiqueta `central`. O
+> ADR escolheu a opção B, e não a A proposta abaixo, porque o plano grátis do Tailscale é só para uso não comercial
+> e o Jean pediu "grátis e sem mudar depois". Aplicado na DEC-023. Este arquivo fica como o registro da comparação.
+
+Para o orquestrador (a sessão do `saas-standards`), que escreveu o ADR. Escrito em 01/12/2026 a partir da DEC-010.
+Decisão transversal é ADR, e o ADR vence a DEC.
 
 ## Contexto
 
@@ -9,7 +14,7 @@ Para o orquestrador (a sessão do `saas-standards`), que escreve o ADR. Escrito 
 - A AVX precisa chegar a cada Central para suporte, para atualizar em ondas e para o painel técnico (DEC-010).
 - O Jean decidiu (DEC-010): **sem Nabu Casa** e **sem abrir porta no roteador do cliente**. Então, **um túnel que sai
   da Central**.
-- O cliente não pode cortar o acesso da AVX (DEC-010); como isso fica com a LGPD e o CDC é a Q-039.
+- O cliente não pode cortar o acesso da AVX (DEC-010); o risco com a LGPD e o CDC é tarefa jurídica do Jean (DEC-016).
 - O Jean trabalha só pelo iPad: o que for escolhido precisa ser operado de lá.
 - A VPS da Hostinger é compartilhada com o RXSync: servidor novo nela é recurso compartilhado.
 
@@ -18,7 +23,7 @@ Para o orquestrador (a sessão do `saas-standards`), que escreve o ADR. Escrito 
 1. **Só saída:** a Central disca para fora; nada entra pelo roteador do cliente.
 2. **Uma chave por Central**, que pode ser desfeita uma a uma (no "entregar a casa", DEC-012, ou com a Central roubada).
 3. **Isolamento:** a AVX alcança as Centrais; uma Central nunca alcança outra.
-4. **Registro:** quem entrou, em qual Central, quando; visível ao titular (Q-039).
+4. **Registro:** quem entrou, em qual Central, quando. (Mostrar ao titular era sugestão; o ADR 0010 não adotou, e o assunto fica para o fluxograma, em `fluxo/pessoas.md`.)
 5. **A casa não depende do túnel:** sem ele, tudo funciona; só o suporte e o painel param.
 6. **Operável pelo iPad** e sem servidor novo na VPS compartilhada sem decisão.
 
@@ -40,10 +45,10 @@ Centrais mantêm o mesmo cliente; cada uma é apontada para o servidor novo e au
 - Cada Central entra com a etiqueta `central` e uma chave só dela; a regra de isolamento deixa só os aparelhos da AVX
   falarem com as Centrais.
 - O painel técnico (DEC-010) e as atualizações em ondas usam o mesmo túnel; o painel recebe **só sinais técnicos**.
-- Entrar numa Central para suporte fica registrado e aparece para o titular no App AVX (sugestão da Q-039).
+- Entrar numa Central para suporte fica registrado. (Aparecer para o titular era sugestão não adotada pelo ADR 0010; fica para `fluxo/pessoas.md`.)
 - A conta da AVX no serviço tem verificação em duas etapas e pouquíssimos administradores (o Jean), porque abre todas
   as casas.
-- O túnel é tratamento de dados pela AVX (DEC-012): entra na Política de Privacidade e nos Termos (Q-038, Q-039).
+- O túnel é tratamento de dados pela AVX (DEC-012): entra na Política de Privacidade e nos Termos (DEC-015, DEC-016).
 
 ## Fora desta proposta
 
@@ -51,7 +56,6 @@ Centrais mantêm o mesmo cliente; cada uma é apontada para o servidor novo e au
   público: entra no `fluxo/arquitetura.md` na etapa 3 da Fase 1 e, se for transversal, em outro ADR.
 - **O mordomo pela OpenAI e pelo WhatsApp** (DEC-007, DEC-009) não passa por este túnel.
 
-## Questões abertas para o Jean
+## Questões abertas para o Jean (respondidas)
 
-- Q-039 (o acesso que o cliente não corta, com a LGPD e o CDC).
-- Q-038 (o que sai da casa e a Política).
+Nenhuma: a Q-039 virou a DEC-016 e a Q-038, a DEC-015.

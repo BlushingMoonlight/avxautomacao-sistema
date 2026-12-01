@@ -4,7 +4,93 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-014**.
+Próximo número livre: **DEC-024**.
+
+## DEC-023 — O acesso da AVX às Centrais segue o ADR 0010 (Headscale)
+
+01/12/2026. Aplica o ADR 0010 do `saas-standards`, que fecha o "jeito exato" da DEC-010 (a proposta era
+[propostas/adr-acesso-frota.md](propostas/adr-acesso-frota.md)):
+
+- o **Headscale** (servidor de coordenação aberto e grátis) roda no **Dokploy da VPS**, num projeto próprio da AVX.
+  É recurso compartilhado: quem monta é o Jean, pelo painel, com o passo a passo do orquestrador; nada daqui mexe na
+  VPS;
+- **cada Central roda o cliente do Tailscale** apontado para o Headscale da AVX; a Central só disca para fora, nada
+  entra pelo roteador do cliente;
+- **uma chave por Central**, com a etiqueta `central`; as regras (ACL) deixam só os aparelhos da AVX falarem com as
+  Centrais, e uma Central nunca alcança outra; desfazer uma Central (entregar a casa, roubo) é remover o nó dela;
+- **a casa não depende do túnel:** sem ele, param só o suporte, o painel técnico e as atualizações;
+- o Jean opera pelo iPad; o painel técnico recebe só sinais técnicos; entrar numa Central para suporte fica
+  registrado;
+- o acesso entra na Política de Privacidade e nos Termos antes do primeiro cliente (DEC-015);
+- se a VPS cair, o suporte remoto para (as casas, não); o Headscale entra no backup da VPS.
+
+## DEC-022 — O cadastro de clientes próprio entra no fluxograma da Fase 1
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-045. **Substitui a parte do cadastro da
+DEC-011 (Q-028).**
+
+- O fluxograma desenha a **proposta**, a **venda** e o **cadastro próprio de clientes** já na Fase 1.
+- O formulário do site continua pelo **workflow 41 do RXSync** até a entrega que o substituir. Essa troca é recurso
+  compartilhado: um par de PRs com o `rxsync-sistema`, mais tarde, com a ordem do Merge.
+- Onde o cadastro fica guardado é desenhado no `fluxo/arquitetura.md`, com as questões que aparecerem lá.
+
+## DEC-021 — O "2.500+ dispositivos compatíveis" sai do site
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-044. A promessa sai das páginas do site e do
+padrão de marca do `CLAUDE.md` do `avxautomacao`, num PR em par com este (este entra primeiro). Fica o catálogo
+fechado da DEC-006: o que a AVX instala e garante. As câmeras que o cliente já tem continuam integradas (DEC-006).
+
+## DEC-020 — A voz vira texto na OpenAI
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-043. A voz (do App AVX e os áudios do
+WhatsApp) vira texto **sempre na OpenAI**: vai só o áudio do pedido, sem nome. A AVX não guarda a voz de ninguém
+(DEC-012); a Política diz por quanto tempo a OpenAI guarda o áudio.
+
+## DEC-019 — A cena que o mordomo cria só roda sozinha com o sim do titular
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-042. O mordomo cria a cena a partir da rotina
+e avisa (DEC-008); ela fica pronta para usar, e **só roda sozinha depois do sim do titular**.
+
+## DEC-018 — O mordomo pelo WhatsApp usa a Evolution
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-041.
+
+- O canal é a **Evolution** (não oficial). **Risco de bloqueio aceito** pelo Jean.
+- A Evolution roda na VPS compartilhada com o RXSync: **pare e pergunte** antes de mexer nela (recurso
+  compartilhado).
+- Pelo WhatsApp, o mordomo **não abre porta, fechadura nem alarme**.
+- Os áudios viram texto na OpenAI (DEC-020).
+
+## DEC-017 — Se o SSD morrer, a casa volta como foi entregue
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-040. A AVX guarda o **projeto da casa**
+(aparelhos, ambientes, cenas de entrega e o gêmeo) e, com ele, reinstala a casa como foi entregue. O que a família
+criou depois e o histórico se perdem (não há cópia do banco fora da casa, DEC-009), e os Termos dizem isso.
+
+## DEC-016 — O acesso da AVX que o cliente não corta: o risco é tarefa jurídica do Jean
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-039. **Fica como o Jean decidiu na DEC-010**:
+o cliente não pode cortar o acesso da AVX, sem a explicação "por contrato".
+
+**Risco registrado:** a cláusula pode ser vista como abusiva pelo CDC, e o titular dos dados pode se opor ao
+tratamento pela LGPD. É **tarefa jurídica do Jean**, junto com os Termos, que mudam antes do primeiro cliente (ADR 0010). No "entregar a
+casa" (DEC-012), o acesso à casa entregue é desfeito removendo o nó da Central (DEC-023).
+
+## DEC-015 — O que sai da casa: lista fechada no fluxograma
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-038.
+
+- **Lista fechada** no fluxograma (`fluxo/dados.md`): cada dado que sai, com destino e finalidade.
+- **A casa funciona inteira sem internet.** Param só o mordomo e o acesso de fora (o do morador e o da AVX: suporte,
+  painel técnico e atualizações, DEC-023). Assim, a promessa "processamento 100% local — a casa funciona com ou sem
+  internet" continua verdadeira.
+- **A Política de Privacidade muda antes do primeiro cliente.**
+
+## DEC-014 — A biometria fica na fechadura
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-037. A biometria (digital ou rosto) fica **na
+própria fechadura**: o produto só recebe "abriu" ou "não abriu", nunca a digital nem o rosto. A biometria entra na
+lista dos dados sensíveis, com a voz e a imagem (DEC-012).
 
 ## DEC-013 — A meta de toques é a do Boora
 
@@ -17,19 +103,19 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-029, Q-
 
 - **Controlador (Q-029):** a AVX é controladora do que ela trata (por exemplo, o suporte, a frota e o mordomo na nuvem); o que
   fica só na Central é do morador.
-- **Dados sensíveis (Q-030):** voz e imagem. Decisão do Jean. Ponto de atenção: a biometria das fechaduras (digital ou
-  rosto) é dado sensível pela LGPD mesmo assim (Q-037).
+- **Dados sensíveis (Q-030):** voz e imagem. Decisão do Jean. A biometria entrou na lista e fica na fechadura
+  (DEC-014).
 - **Encarregado de dados (Q-031):** o Jean. O canal público continua `privacidade@avxautomacao.com.br`.
 - **"Entregar a casa" (Q-032):** quando o cliente cancela, muda ou vende o imóvel, apagam-se as contas, o histórico, as
-  vozes e o gêmeo pessoal, desfaz-se o acesso e a Central fica pronta para o novo dono. Como se desfaz o acesso da AVX,
-  que o cliente não pode cortar (DEC-010), é a Q-039.
+  vozes e o gêmeo pessoal, desfaz-se o acesso e a Central fica pronta para o novo dono. O acesso à casa entregue é
+  desfeito removendo o nó da Central (DEC-016, DEC-023).
 - **Hóspedes e funcionários (Q-033):** o titular recebe um texto pronto de aviso para eles; o produto só percebe
   presença, não identifica pessoas.
-- **Crianças (Q-035):** criança é moradora com limites (DEC-005); a voz não é guardada de ninguém. Onde a voz vira
-  texto (na casa ou na OpenAI) é a Q-043.
+- **Crianças (Q-035):** criança é moradora com limites (DEC-005); a voz não é guardada de ninguém. A voz vira texto na
+  OpenAI (DEC-020).
 
-Consequência: tudo o que o produto mandar para fora (DEC-009) entra na Política de Privacidade do site no PR que
-trouxer o produto ao site (Q-038).
+Consequência: tudo o que o produto mandar para fora (DEC-009) entra na Política de Privacidade do site antes do
+primeiro cliente (DEC-015).
 
 ## DEC-011 — Preço, garantia, instalação e venda
 
@@ -41,31 +127,30 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-024 a Q
   instalação, as atualizações testadas e um check-up por ano; o que fica fora vai escrito nos Termos.
 - **Quem instala (Q-026):** **parceiros credenciados**, com o papel "instalador", que só acessa a casa em obra.
 - **Onde o fluxograma começa (Q-027):** no **simulador do site**: a proposta e a venda entram no fluxograma.
-- **Cadastro de clientes (Q-028):** sem cadastro próprio na Fase 1; o formulário segue pelo workflow 41 do RXSync
-  (recurso compartilhado). Como a proposta e a venda entram no fluxograma sem cadastro próprio é a Q-045.
+- **Cadastro de clientes (Q-028):** ~~sem cadastro próprio na Fase 1~~ **substituída pela DEC-022** (o cadastro
+  próprio entra no fluxograma da Fase 1); o formulário segue pelo workflow 41 do RXSync (recurso compartilhado) até a
+  entrega que o substituir.
 
 ## DEC-010 — A frota: túnel que sai da Central, atualização em ondas, painel técnico
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-020 a Q-023.
 
 - **Acesso da AVX (Q-020):** sem Nabu Casa e sem abrir porta no roteador do cliente; então, **um túnel que sai da
-  Central**. O jeito exato vira ADR no `saas-standards`; a proposta para o orquestrador está em
-  [propostas/adr-acesso-frota.md](propostas/adr-acesso-frota.md).
+  Central**. O jeito exato virou o **ADR 0010** do `saas-standards` (Headscale), aplicado na DEC-023.
 - **Atualizações (Q-021):** a AVX testa numa casa de teste e libera em ondas.
 - **Saúde da frota (Q-022):** um painel da AVX com os sinais técnicos de cada Central.
-- **O cliente não pode cortar o acesso da AVX (Q-023).** Decisão do Jean. Ponto de atenção: os direitos do titular
-  pela LGPD, o CDC e o que dizem os Termos (Q-039).
+- **O cliente não pode cortar o acesso da AVX (Q-023).** Decisão do Jean. O risco (CDC e LGPD) ficou como tarefa
+  jurídica do Jean na DEC-016.
 
 ## DEC-009 — Casa e nuvem: a OpenAI, o que sai da casa e o banco
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-015, Q-016, Q-018, Q-019 e Q-034.
 
-- **A IA do mordomo (Q-015, Q-034):** por API, na nuvem, da **OpenAI**. É transferência internacional (Política do
-  site, no PR que trouxer o produto).
-- **O que sai da casa (Q-016):** tudo o que for preciso para o produto funcionar. Decisão do Jean. Ponto de atenção: a
-  promessa "processamento 100% local — a casa funciona com ou sem internet" e a Política de Privacidade (Q-038).
-- **Sem cópia do banco fora da casa (Q-018).** Ponto de atenção: se o SSD morrer, perdem-se o histórico, as cenas e o
-  gêmeo (Q-040).
+- **A IA do mordomo (Q-015, Q-034):** por API, na nuvem, da **OpenAI**. É transferência internacional: entra na Política
+  antes do primeiro cliente (DEC-015).
+- **O que sai da casa (Q-016):** tudo o que for preciso para o produto funcionar. Decisão do Jean. A lista fechada, a
+  promessa e a Política ficaram na DEC-015.
+- **Sem cópia do banco fora da casa (Q-018).** Se o SSD morrer, a casa volta como foi entregue (DEC-017).
 - **Um Postgres só (Q-019):** o histórico do Home Assistant e, em esquema próprio, o mordomo e o gêmeo.
 
 ## DEC-008 — O mordomo: o que faz sozinho, o nome e quando erra
@@ -75,8 +160,8 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-010, Q-
 - **Autonomia (Q-010):** o mordomo **avisa**, **sugere** e **age** só nas regras que o titular ligou. Porta, fechadura
   e alarme **sempre** pedem confirmação.
 - **Nome (Q-012):** o mordomo é **"a casa"**, sem nome. Os moradores podem dar um nome e trocar quando quiserem.
-- **Rotina (Q-013):** o mordomo **cria cenas sozinho** a partir da rotina, avisa e permite desfazer. Se a cena criada
-  também passa a rodar sozinha é a Q-042.
+- **Rotina (Q-013):** o mordomo **cria cenas sozinho** a partir da rotina, avisa e permite desfazer. A cena criada
+  só roda sozinha com o sim do titular (DEC-019).
 - **Quando erra ou cai (Q-014):** a casa segue normal; ele oferece as cenas mais próximas; toda ação dele se desfaz em
   1 toque.
 
@@ -87,16 +172,15 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-009 e Q
 - **Interruptor e keypad** (AVX-Touchpad) **sempre funcionam**.
 - **O App AVX** tem o gêmeo e o mordomo, por **texto e voz**.
 - **As assistentes de mercado** comandam cenas.
-- **O mordomo atende também pelo WhatsApp.** Decisão do Jean. Ponto de atenção: o canal (Evolution, não oficial, ou a
-  API oficial) e os dados da casa que passam por ele (Q-041). No site, o WhatsApp continua fora (padrão do
-  `avxautomacao`).
+- **O mordomo atende também pelo WhatsApp.** Decisão do Jean. O canal é a Evolution, e por lá ele não abre porta,
+  fechadura nem alarme (DEC-018). No site, o WhatsApp continua fora (padrão do `avxautomacao`).
 
 ## DEC-006 — O que a casa tem
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-005, Q-006, Q-007, Q-008 e Q-017.
 
 - **Aparelhos (Q-005):** de mercado, escolhidos e testados pela AVX, de preferência **Zigbee e Matter**, num
-  **catálogo fechado**. Como isso convive com o claim "2.500+ dispositivos compatíveis" é a Q-044.
+  **catálogo fechado**. O claim "2.500+ dispositivos compatíveis" saiu do site (DEC-021).
 - **A Central (Q-006):** a Central de Controle (AVX-Pro-Server) é o Raspberry com o Home Assistant.
 - **Câmeras (Q-007):** a AVX **não projeta nem instala** câmera. Se o cliente já tiver, ou instalar por conta própria,
   o produto se integra a elas.
