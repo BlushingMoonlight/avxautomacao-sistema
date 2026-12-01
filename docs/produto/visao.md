@@ -124,10 +124,12 @@ A meta de toques é a do Boora: o que é de todo dia a 1 ou 2 toques (ou frases)
 ## Como a Fase 1 anda
 
 O plano está na Issue "Fase 1 — índice" (#1). A estrutura (etapa 0), as respostas e esta visão (etapas 1 e 2) estão
-feitas, sem questão em aberto. Agora vem o fluxograma completo em [`docs/fluxo/`](../fluxo/LEIA-ME.md), um documento
-por vez, e a aprovação do Jean. Só depois vêm a pesquisa de design, o Figma e o código.
+feitas. O fluxograma completo em [`docs/fluxo/`](../fluxo/LEIA-ME.md) anda um documento por vez, a partir de
+[pessoas.md](../fluxo/pessoas.md); depois vem a aprovação do Jean. Só então começam a pesquisa de design, o Figma e o
+código.
 
 ## Questões abertas para o Jean
 
-Nenhuma (01/12/2026). As próximas nascem nos documentos do fluxograma e são juntadas em
-[questoes-abertas.md](../questoes-abertas.md).
+Nenhuma sobre a visão (as Q-001 a Q-045 estão respondidas). As do fluxograma nascem nos documentos de `docs/fluxo/` e
+são juntadas em [questoes-abertas.md](../questoes-abertas.md): as de [pessoas.md](../fluxo/pessoas.md) são as Q-046 a
+Q-057.
