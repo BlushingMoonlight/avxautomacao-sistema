@@ -48,12 +48,12 @@ nomes (DEC-007):
 
 ## Os documentos, na ordem em que serão escritos
 
-São escritos na etapa 3 da Fase 1 (Issue #1), um PR por documento, nesta ordem. As respostas do Jean às Q-001 a
+São escritos na etapa 3 da Fase 1 (Issue #1), um PR por documento, nesta ordem. Os que já existem têm link. As respostas do Jean às Q-001 a
 Q-045 estão nas DEC-005 a DEC-023 e na [visão](../produto/visao.md).
 
 | Documento | O que responde |
 | --- | --- |
-| `pessoas.md` | Quem compra (morador, incorporadora, arquiteto), quem usa (titular e morador), o instalador e o suporte da AVX, e o que cada um pode |
+| [pessoas.md](pessoas.md) | Quem compra (morador, incorporadora, arquiteto), quem usa (titular e morador), o instalador e o suporte da AVX, e o que cada um pode |
 | `dados.md` | O dicionário: que informações existem, de onde vêm, onde ficam (casa ou nuvem), quem usa e o que é sensível; e a lista fechada do que sai da casa, com destino e finalidade (DEC-015) |
 | `casa.md` | O modelo da casa: ambientes, aparelhos, cenas, automações e como o gêmeo 3D representa cada um |
 | `arvore.md` | As seções, telas e ações do App AVX, e a quantos toques cada uma fica do início |
@@ -80,4 +80,4 @@ Q-045 estão nas DEC-005 a DEC-023 e na [visão](../produto/visao.md).
 ## Questões abertas para o Jean
 
 Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e em
-[questoes-abertas.md](../questoes-abertas.md).
+[questoes-abertas.md](../questoes-abertas.md) (as de [pessoas.md](pessoas.md) são as Q-046 a Q-055).
