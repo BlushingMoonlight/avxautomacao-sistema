@@ -93,7 +93,8 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   o dos sensores de segurança (DEC-051). O morador também vê "A casa agiu", sem mostrar quem pediu (DEC-044).
 - **As regras:** a casa age sozinha nas regras que o titular liga e nas **automações da instalação, que rodam desde a
   entrega** (o titular desliga as que não quiser, DEC-046). Os "quando" incluem a **localização do celular** (chegar e
-  sair), com consentimento próprio (DEC-059) e só com a mensalidade (DEC-060), com o consentimento (DEC-045; risco registrado: mais um dado pessoal sai do aparelho).
+  sair), com consentimento próprio (DEC-059) e só com a mensalidade (DEC-060) (DEC-045; risco registrado: mais um
+  dado pessoal sai do aparelho).
 - **A foto da câmera pelo WhatsApp** vai na conversa e fica guardada na Evolution (DEC-052; risco registrado: imagem de
   dentro da casa guardada fora dela).
 
