@@ -45,7 +45,7 @@ Centrais mantêm o mesmo cliente; cada uma é apontada para o servidor novo e au
 - Cada Central entra com a etiqueta `central` e uma chave só dela; a regra de isolamento deixa só os aparelhos da AVX
   falarem com as Centrais.
 - O painel técnico (DEC-010) e as atualizações em ondas usam o mesmo túnel; o painel recebe **só sinais técnicos**.
-- Entrar numa Central para suporte fica registrado. (Não adotado: não há registro, DEC-041.)
+- ~~Entrar numa Central para suporte fica registrado.~~ Não adotado: não há registro (DEC-041).
 - A conta da AVX no serviço tem verificação em duas etapas e pouquíssimos administradores (o Jean), porque abre todas
   as casas.
 - O túnel é tratamento de dados pela AVX (DEC-012): entra na Política de Privacidade e nos Termos (DEC-015, DEC-016).

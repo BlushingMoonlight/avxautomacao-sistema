@@ -33,6 +33,7 @@ flowchart LR
   MOR -- convida --> MOR
   MOR -- convida --> CRI
   TIT -- tira --> MOR
+  TIT -- tira --> CRI
   EQ -. sinais técnicos e suporte, pelo túnel .-> Casa
   HOS[Hóspedes e funcionários] -. só presença percebida .-> Casa
 ```
@@ -60,7 +61,7 @@ Dentro da casa há só **dois papéis**: **titular** e **morador**. Não há con
 - **Titular:** responde pela casa no produto. É quem **liga as regras** em que o mordomo age sozinho (DEC-008) e quem
   dá o **sim** para uma cena criada pelo mordomo rodar sozinha (DEC-019, DEC-027). Uma casa tem **um ou mais
   titulares, sempre pelo menos um**, e um titular pode passar a titularidade a um morador (DEC-024). Assina e paga a
-  mensalidade (DEC-032), pede o "entregar a casa" (DEC-029), é o único que tira moradores (DEC-033), marca quem
+  mensalidade (DEC-032), pede o "entregar a casa" (DEC-029), é o único que tira moradores e outros titulares, desde que fique pelo menos um (DEC-024, DEC-033), marca quem
   é morador com limites e, depois da entrega, cria e muda ambientes (DEC-034). Quem passa a titularidade continua como
   morador, até o novo titular tirá-lo (DEC-033).
 - **Morador:** usa a casa no dia a dia, convida moradores (DEC-024), cria e muda cenas (DEC-027), lê as regras
@@ -72,7 +73,7 @@ Dentro da casa há só **dois papéis**: **titular** e **morador**. Não há con
   nem o histórico (DEC-034).
 
 Todos entram pelo **celular, com um código**; o titular entra na entrega da casa (DEC-024). Cada pessoa vê só a
-própria conversa com o mordomo; o titular vê o que o mordomo **fez** (DEC-034; os moradores, Q-072).
+própria conversa com o mordomo; o titular vê o que o mordomo **fez** (DEC-034; o morador, Q-072).
 
 Os moradores podem dar um nome ao mordomo e trocar quando quiserem (DEC-008).
 
@@ -111,7 +112,7 @@ entregue).
 | Falar com o mordomo pelo App AVX, por texto e voz (DEC-007, DEC-026, DEC-034) | sim | sim | sim | não | não |
 | Falar com o mordomo pelo WhatsApp (DEC-007, DEC-026, DEC-034) | sim | sim | não | não | não |
 | Ver a própria conversa com o mordomo; a dos outros, não (DEC-034) | sim | sim | sim | não | não |
-| Ver o que o mordomo fez ("A casa agiu") (DEC-034) | sim | Q-072 | Q-072 | não | não |
+| Ver o que o mordomo fez ("A casa agiu") (DEC-034, DEC-037) | sim | Q-072 | não | não | não |
 | Porta, fechadura e alarme, sempre com confirmação e nunca pelo WhatsApp (DEC-027, DEC-026, DEC-030) | sim | sim | não | testa, na casa em instalação | não |
 | Criar e mudar cenas (DEC-027, DEC-026, DEC-030) | sim | sim | não | só as cenas de entrega | não |
 | Dar o sim para uma cena criada pelo mordomo rodar sozinha (DEC-019, DEC-027) | sim | não | não | não | não |
@@ -119,7 +120,7 @@ entregue).
 | Ler as regras (DEC-034) | sim | sim | não | não | não |
 | Dar nome ao mordomo (DEC-008, DEC-034) | sim | sim | sim | não | não |
 | Convidar moradores (DEC-024, DEC-033) | sim | sim | não | não | não |
-| Tirar moradores (DEC-033) | sim | não | não | não | não |
+| Tirar moradores e outros titulares, desde que fique pelo menos um (DEC-024, DEC-033) | sim | não | não | não | não |
 | Marcar quem é morador com limites (DEC-034) | sim | não | não | não | não |
 | Passar a titularidade a um morador (DEC-024) | sim | não | não | não | não |
 | Criar e mudar ambientes (DEC-030, DEC-034) | sim, depois da entrega | não | não | sim, na casa em instalação | só a pedido do titular |
@@ -127,7 +128,7 @@ entregue).
 | Assinar e pagar a mensalidade (DEC-032) | sim | não | não | não | não |
 | Usar o acesso de fora de casa (DEC-032, DEC-042) | sim | sim | não | não | não |
 | Ver os sinais técnicos da Central (DEC-029, DEC-034) | um resumo simples | não | não | só da Central que instala, até a entrega | suporte e administrador; venda não |
-| Escolher quais avisos recebe e por onde (DEC-040) | sim | sim | sim | — | — |
+| Escolher quais avisos recebe e por onde (DEC-040) | sim | sim | sim, só pela notificação do App AVX (DEC-026) | — | — |
 
 Notas:
 
@@ -140,7 +141,8 @@ Notas:
   atende pelo WhatsApp) e DEC-005 (são os dois papéis que usam a casa). Todo morador sem limites conta como adulto
   (DEC-034).
 - **Morador com limites:** onde as DEC-026, DEC-033 e DEC-034 não tiram, vale o que as DECs dão aos moradores (o nome
-  do mordomo, DEC-008; escolher os avisos, DEC-040).
+  do mordomo, DEC-008; escolher os avisos, DEC-040, sem o WhatsApp). "O que o mordomo fez" está no histórico (DEC-037),
+  que ele não lê (DEC-034).
 
 ## 6. Como cada um entra e sai
 
@@ -180,4 +182,4 @@ túnel e deixa a Central pronta para o novo dono (DEC-012, DEC-023, DEC-038). O 
 As Q-046 a Q-059 viraram as DEC-024 a DEC-034 (a Q-059 também na DEC-041). Ficou uma, também em
 [questoes-abertas.md](../questoes-abertas.md):
 
-- **Q-072** Se o morador e o morador com limites veem o que o mordomo fez ("A casa agiu").
+- **Q-072** Se o morador vê o que o mordomo fez ("A casa agiu") e recebe esse aviso.
