@@ -10,86 +10,34 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-070**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-073**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-036 viraram as DEC-005 a DEC-013, e as Q-037 a Q-045, as DEC-014 a DEC-022. As de agora nascem no
-fluxograma (`docs/fluxo/`), no fim de cada documento.
+As Q-001 a Q-036 viraram as DEC-005 a DEC-013; as Q-037 a Q-045, as DEC-014 a DEC-022; as Q-046 a Q-057, as DEC-024
+a DEC-032; as Q-058 a Q-069, as DEC-033 a DEC-042. As de agora nascem no fluxograma (`docs/fluxo/`), no fim de cada
+documento.
 
-### Pessoas ([fluxo/pessoas.md](fluxo/pessoas.md))
+### Pessoas e dados
 
-As Q-046 a Q-057 viraram as DEC-024 a DEC-032. Ficaram duas, de partes que as respostas não cobriram:
+As Q-058 a Q-069 viraram as DEC-033 a DEC-042. Ficaram três: duas de riscos das respostas e uma célula da tabela de permissões.
 
-- **Q-058** (fluxo/pessoas, DEC-024) Quem pode **tirar** um morador da casa? O morador com limites pode convidar? E quem
-  passa a titularidade a um morador continua na casa como morador?
-  *Sugestão:* **só o titular** tira moradores (e outro titular); o morador com limites **não** convida (convidar dá
-  acesso à casa); quem passa a titularidade **continua como morador**, até o novo titular tirá-lo.
-- **Q-059** (fluxo/pessoas, DEC-026, DEC-029, DEC-030) As células da tabela de permissões que as respostas não
-  cobriram:
-  1. o **instalador** fala com o mordomo (no App AVX e no WhatsApp), dá nome a ele e vê os sinais técnicos da Central
-     que está instalando?
-  2. o **titular e o morador** veem os sinais técnicos da própria Central? E o **administrador** (a DEC-029 dá os
-     sinais técnicos ao suporte)?
-  3. o **morador** (adulto e com limites) vê o registro de quem da AVX entrou?
-  4. o **morador com limites** vê o gêmeo da casa toda ou só dos ambientes liberados?
-
-  *Sugestão:* (1) não fala com o mordomo nem dá nome a ele; vê os sinais técnicos só da Central que está instalando,
-  até a entrega. (2) o titular vê um resumo simples (ligada, com internet, atualizada); o morador não; o administrador
-  vê tudo o que o suporte vê. (3) não, só o titular. (4) só dos ambientes liberados.
-
-### Dados ([fluxo/dados.md](fluxo/dados.md))
-
-- **Q-060** (fluxo/dados) O que vai à OpenAI junto com o pedido (o "estado necessário" da DEC-009)?
-  *Sugestão:* só o estado dos ambientes e aparelhos do pedido, a hora e o papel de quem pede (titular, morador, com
-  limites), **sem nome nem histórico**; para entender "o de sempre", o resumo das cenas da casa, sem quem as usa.
-- **Q-061** (fluxo/dados) As mensagens do mordomo pelo WhatsApp passam pela Evolution, na VPS compartilhada com o RXSync
-  (DEC-018). Ficam guardadas lá? Por quanto tempo?
-  *Sugestão:* a Evolution **não guarda** o histórico das conversas do mordomo (ou apaga em 24 horas); o pedido fica só
-  na Central, como os do App AVX. Mexer na Evolution é recurso compartilhado: o passo a passo vem do orquestrador.
-- **Q-062** (fluxo/dados) Por quanto tempo a Central guarda o histórico (estados, presença, o que o mordomo fez, o
-  consumo de energia), os pedidos e as respostas do mordomo e as tentativas de número desconhecido?
-  *Sugestão:* estados e presença por **30 dias**; o que o mordomo fez ("A casa agiu") e o consumo de energia por **1
-  ano**; os pedidos, as respostas e as tentativas por **30 dias**; o titular apaga quando quiser, e cada pessoa apaga
-  os próprios pedidos.
-- **Q-063** (fluxo/dados) As câmeras do cliente (DEC-006): o produto mostra a imagem, guarda, manda ao mordomo?
-  *Sugestão:* o App AVX **mostra ao vivo** a quem pode ver a casa; o produto **não guarda** imagem (a gravação fica na
-  própria câmera) e **nunca** a manda à OpenAI.
-- **Q-064** (fluxo/dados) O que fica e o que sai no "entregar a casa", além do que a DEC-012 diz (as contas, o
-  histórico, as vozes e o gêmeo pessoal)? E o projeto da casa guardado pela AVX (DEC-017)?
-  *Sugestão:* **saem** também os pedidos, as respostas, as ações do mordomo, os consentimentos, as tentativas, as cenas
-  criadas pela família e as regras; **ficam** a Central, os aparelhos, os ambientes e as cenas de entrega; o projeto da
-  casa na AVX **fica**, porque é da casa e não da família (sem nomes), e serve ao novo dono.
-- **Q-065** (fluxo/dados) Quais consentimentos o produto pede, a quem e quando?
-  *Sugestão:* um por finalidade, pedido a cada pessoa na primeira vez que usa: o **mordomo na nuvem** (OpenAI, com a
-  voz) e o **WhatsApp**. Sem o consentimento, a casa funciona igual e o mordomo fica desligado para aquela pessoa.
-- **Q-066** (fluxo/dados) Por onde chegam os avisos ao titular (a tentativa de número desconhecido, o que o mordomo
-  fez, uma cena nova para aprovar)?
-  *Sugestão:* pela **notificação do App AVX** (que passa pelo serviço de notificações da Apple ou do Google e entra
-  na lista do que sai da casa, só com o texto do aviso); pelo WhatsApp só se o titular escolher.
-- **Q-067** (fluxo/dados) Por quanto tempo fica o registro de quem da AVX entrou numa Central (DEC-029)? E no "entregar
-  a casa"?
-  *Sugestão:* **2 anos** na AVX (para responder a um titular ou a um problema), sem nada do que aconteceu na casa; o
-  novo titular não vê o registro do anterior.
-- **Q-068** (fluxo/dados) As leituras e gravações que as DECs não cobrem:
-  1. o **administrador** lê o cadastro de clientes (a DEC-029 dá o cadastro à venda)? E o **instalador** lê o
-     `morador_final` da casa que instala?
-  2. **quem marca** um morador como "com limites"? E todo morador sem limites conta como **adulto** (DEC-027,
-     DEC-032)?
-  3. **depois da entrega**, quem cria e muda ambientes?
-  4. o **morador com limites** lê as regras, o consumo de energia e o histórico? O **morador** lê as regras?
-  5. o **titular** lê os pedidos e as respostas do mordomo para os outros moradores?
-
-  *Sugestão:* (1) sim, os dois (o instalador só o nome e o celular, para a entrega). (2) o titular marca, no convite
-  ou depois; sim, todo morador sem limites conta como adulto. (3) o titular, e a equipe da AVX a pedido dele. (4) o
-  morador com limites não lê nenhum dos três; o morador lê as regras. (5) não: cada pessoa vê só a própria conversa;
-  o titular vê o que o mordomo **fez** ("A casa agiu"), não o que cada um pediu.
-- **Q-069** (fluxo/dados) Quais dados passam pelo acesso de fora (DEC-032)?
-  *Sugestão:* os mesmos que o App AVX mostra e comanda dentro de casa a quem pode, **só na hora do uso**, sem guardar
-  nada fora da casa; o caminho é desenhado no `arquitetura.md`.
+- **Q-070** (decisoes, DEC-036, DEC-038) Por quanto tempo a Evolution guarda as conversas do mordomo pelo WhatsApp? E
+  o "entregar a casa" as apaga?
+  *Sugestão:* **90 dias**, apagadas sozinhas; e o "entregar a casa" apaga as conversas daquela casa no mesmo dia (é um
+  reset total, DEC-038).
+- **Q-071** (decisoes, DEC-036) As conversas guardadas pela Evolution incluem os **áudios** do WhatsApp? A DEC-012 diz
+  que a voz não é guardada de ninguém, e a DEC-020 manda a voz à OpenAI sem guardar.
+  *Sugestão:* a Evolution guarda **só o texto** (o pedido transcrito e a resposta); o áudio é apagado logo depois de
+  virar texto.
+- **Q-072** (fluxo/pessoas, DEC-034) O morador vê o que o mordomo fez ("A casa agiu") e pode receber esse aviso
+  (DEC-040)? A DEC-034 só diz que o titular vê. (O morador com limites não vê: "o que o mordomo fez" está no histórico,
+  DEC-037, que ele não lê, DEC-034.)
+  *Sugestão:* o morador **vê** e pode escolher receber o aviso, porque a ação mudou a casa em que ele mora (sem o pedido
+  de quem pediu).
 
 ## Respondidas
 
@@ -153,3 +101,15 @@ reusado.
 - Q-055 → DEC-027
 - Q-056 → DEC-031
 - Q-057 → DEC-032
+- Q-058 → DEC-033
+- Q-059 → DEC-034
+- Q-060 → DEC-035
+- Q-061 → DEC-036
+- Q-062 → DEC-037
+- Q-063 → DEC-035
+- Q-064 → DEC-038
+- Q-065 → DEC-039
+- Q-066 → DEC-040
+- Q-067 → DEC-041
+- Q-068 → DEC-034
+- Q-069 → DEC-042

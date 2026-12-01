@@ -55,13 +55,14 @@ Issue "Fase 1 — índice" (#1).
   resposta vira `DEC-NNN` e a questão sai da lista, no mesmo PR.
 - **Issues só neste repositório.** O `avxautomacao` é público.
 
-## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-023)
+## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-042)
 
 - **Local-first.** A casa funciona com ou sem internet. Cada cliente tem um Raspberry com o Home Assistant e um
   **Postgres local**: o próprio ADR 0002, que a linha "Banco" do bloco cita, deixa a AVX só com o Postgres local no
   Raspberry, sem Supabase. Não crie banco em nuvem para dado da casa.
-- O "mordomo" (a IA) e o gêmeo digital 3D ficam em cima disso. A IA do mordomo é a OpenAI, por API (DEC-009), e a voz
-  vira texto lá (DEC-020). Sai da casa o que for preciso, numa lista fechada no [`docs/fluxo/dados.md`](docs/fluxo/dados.md) (DEC-015); sem
+- O "mordomo" (a IA) e o gêmeo digital 3D ficam em cima disso. A IA do mordomo é a OpenAI, por API (DEC-009): a voz
+  vira texto lá (DEC-020), e vão junto o contexto completo (nomes e histórico) e, quando o morador pergunta, a foto da
+  câmera, sem guardar (DEC-035). Sai da casa o que for preciso, numa lista fechada no [`docs/fluxo/dados.md`](docs/fluxo/dados.md) (DEC-015); sem
   internet, param só o mordomo e o acesso de fora. Sem cópia do banco fora da casa (DEC-017).
 - **Acesso remoto à frota** de Raspberrys: o **ADR 0010** do `saas-standards` (DEC-023): o Headscale no Dokploy da VPS
   e o cliente do Tailscale em cada Central, uma chave por Central, sem porta aberta no roteador. O Headscale e o
