@@ -174,4 +174,4 @@ código.
 
 Nenhuma sobre a visão; as Q-001 a Q-080 estão respondidas. Em aberto, em
 [questoes-abertas.md](../questoes-abertas.md): as Q-081 a Q-085, do [plano do projeto
-próprio](../planos/projeto-proprio.md).
+próprio](../planos/projeto-proprio.md), e as Q-086 a Q-089, que as respostas de 01/12/2026 abriram.

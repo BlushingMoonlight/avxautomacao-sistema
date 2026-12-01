@@ -164,4 +164,6 @@ A conta no App AVX entra quando a árvore for escrita.
 
 ## Questões abertas para o Jean
 
-Nenhuma. As Q-073 a Q-080 viraram as DEC-045 a DEC-052.
+As Q-073 a Q-080 viraram as DEC-045 a DEC-052. Ficou, também em [questoes-abertas.md](../questoes-abertas.md):
+
+- **Q-089** Se o titular pode desligar a sirene dos sensores de segurança, ou só o aviso é que não se desliga.
