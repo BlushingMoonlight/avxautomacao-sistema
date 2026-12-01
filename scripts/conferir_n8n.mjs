@@ -51,13 +51,18 @@ for (const f of arquivos) {
   }
 }
 
-// DEC-077: sem banco no servidor, o token do deploy saiu. Se voltar sem sql/, é erro.
-if (!fs.existsSync('sql')) {
+// DEC-077: sem banco no servidor, o token do deploy saiu. Se voltar sem nenhum arquivo .sql em sql/, é erro: nos
+// workflows, nos scripts, nas Actions e nos documentos (menos o docs/decisoes.md, que guarda a própria decisão).
+const temSql = fs.existsSync('sql') && fs.readdirSync('sql').some(f => f.endsWith('.sql'));
+if (!temSql) {
   const TOKEN = /DEPLOY_TOKEN|X-Deploy-Token|Token do deploy/i;
+  const andar = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? andar(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
   const onde = [
     ...arquivos.map(f => path.join('n8n', f)),
-    ...(fs.existsSync('scripts') ? fs.readdirSync('scripts').filter(f => f.endsWith('.mjs') && f !== 'conferir_n8n.mjs').map(f => path.join('scripts', f)) : []),
-    ...(fs.existsSync('.github/workflows') ? fs.readdirSync('.github/workflows').filter(f => /\.ya?ml$/.test(f)).map(f => path.join('.github/workflows', f)) : []),
+    ...andar('scripts').filter(f => f.endsWith('.mjs') && path.basename(f) !== 'conferir_n8n.mjs'),
+    ...andar('.github').filter(f => /\.(ya?ml|md)$/.test(f)),
+    ...andar('docs').filter(f => f.endsWith('.md') && f !== path.join('docs', 'decisoes.md')),
+    ...['README.md', 'CLAUDE.md', path.join('n8n', 'LEIA-ME.md')].filter(f => fs.existsSync(f)),
   ];
   for (const f of onde) if (TOKEN.test(fs.readFileSync(f, 'utf8'))) erro(f, 'cita o token do deploy, que saiu da AVX (DEC-077); ele só volta com banco no servidor (sql/) e decisão nova');
 }

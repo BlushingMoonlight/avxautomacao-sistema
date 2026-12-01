@@ -71,7 +71,7 @@ flowchart TD
 | **Segredos do `avxautomacao-sistema`** | `N8N_URL` e `N8N_API_KEY` |
 | **Resend** | O domínio `avxautomacao.com.br` verificado, envio pela região São Paulo (DEC-063, DEC-065), e a chave da API da AVX, só de envio e restrita ao domínio |
 
-Sem banco no servidor, a AVX não tem SQL para publicar nem token do deploy: o segredo e a credencial que existiam
+Sem banco no servidor, a AVX não tem SQL para publicar nem chave de publicação de SQL: o segredo e a credencial que existiam
 saíram (DEC-077), e o `scripts/conferir_n8n.mjs` recusa se o token voltar sem `sql/`.
 
 **Falta:**
@@ -130,7 +130,7 @@ sem citar o workflow 41.
 - Conferir no `sac@` o primeiro aviso de teste, antes do PR 2.
 - Dar o ok ao PR 3, que apaga os avisos da AVX da Central RXSync.
 - **Conta própria da OpenAI** (ADR 0011, item 3), para o mordomo, antes da entrega que construir o mordomo.
-- Apagar o segredo e a credencial do token do deploy no GitHub e no n8n (DEC-077).
+- Apagar o segredo e a credencial de publicação de SQL no GitHub e no n8n (DEC-077).
 
 ## Questões abertas para o Jean
 

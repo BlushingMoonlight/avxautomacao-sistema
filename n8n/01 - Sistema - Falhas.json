@@ -14,7 +14,7 @@
       "parameters": {
         "width": 560,
         "height": 200,
-        "content": "## 01 - Sistema - Falhas\n\nO workflow de erro de todos os outros. Manda ao sac@avxautomacao.com.br, pelo domínio da AVX no Resend, o nome do workflow, o nó e só o tipo do erro, nunca os dados de quem escreveu. Sem Telegram (DEC-055). Para onde vai a falha é a Q-104."
+        "content": "## 01 - Sistema - Falhas\n\nO workflow de erro de todos os outros. Manda ao sac@avxautomacao.com.br, pelo domínio da AVX no Resend, o nome do workflow, o nó e só o tipo do erro, nunca os dados de quem escreveu. Sem Telegram (DEC-055). O destino e os endereços estão na DEC-076."
       }
     },
     {

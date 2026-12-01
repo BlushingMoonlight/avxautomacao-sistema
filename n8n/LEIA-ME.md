@@ -12,7 +12,7 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
 - **Credenciais:** pelo nome e pelo id do n8n, nunca o valor. O id se lê pelo conector `n8n AVX` (só leitura). Sem o id (ou
   com o lugar marcado `PREENCHER-ID-DA-CREDENCIAL`), a "Conferir n8n" avisa e a "Publicar no n8n" para sem publicar
   nada.
-- Nenhum token, senha nem dado de cliente nos arquivos. Sem banco no servidor, não há token do deploy (DEC-077): o
+- Nenhum token, senha nem dado de cliente nos arquivos. Sem banco no servidor, não há chave de publicação de SQL (DEC-077): o
   conferidor recusa se ele voltar.
 
 ## Como entra no n8n

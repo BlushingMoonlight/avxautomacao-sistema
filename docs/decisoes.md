@@ -61,7 +61,7 @@ Registrada em 01/12/2026, com o pedido do Jean de trocar o formulário (plano em
   pode ocupar os 30 da hora e barrar contatos de verdade por até uma hora. Se acontecer, o limite passa a contar por
   endereço de origem (só um resumo dele, sem guardar o endereço).
 - Os e-mails saem de `site@avxautomacao.com.br` (o formulário) e `sistema@avxautomacao.com.br` (as falhas), pelo
-  domínio verificado no Resend (DEC-063, DEC-065) (DEC-076).
+  domínio verificado no Resend (DEC-063, DEC-065, DEC-076).
 - A credencial do Resend no n8n se chama **`Resend (envio AVX)`** (Header Auth, `Authorization: Bearer` + a chave só
   de envio). Sem banco no servidor, não há token do deploy (DEC-077).
 
