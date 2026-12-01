@@ -30,6 +30,8 @@ DEC-053) e o que as respostas de 01/12/2026 abriram.
   à Central RXSync (com os dados, 90 dias), e não ao Telegram (o 02 do RXSync tirou o Telegram no `sql/083`).
   *Sugestão:* um **e-mail para `sac@avxautomacao.com.br`**, sem guardar o contato em tabela (é o que a Política promete,
   e o e-mail já é o canal público); o Bot AVX do Telegram é a outra opção, com o token numa credencial do n8n da AVX.
+  Qualquer que seja o canal, a Política nova (PR 2 do plano) diz qual serviço recebe o contato e por quanto tempo ele
+  fica guardado lá.
 - **Q-083** (planos/projeto-proprio) O repositório segue o pipeline do ADR 0003 (a Cópia diária do n8n e o Publicar no
   Merge, pelas Actions) desde o primeiro workflow?
   *Sugestão:* **sim**, como o RXSync e o Toada: o workflow do formulário entra por PR e é publicado pela Action, e a
