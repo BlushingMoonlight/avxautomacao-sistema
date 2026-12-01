@@ -97,7 +97,7 @@ Os moradores podem dar um nome ao mordomo e trocar quando quiserem (DEC-008).
 | Ver quem da AVX entrou na Central | Q-052 | Q-052 | Q-052 | Q-052 | Q-052 |
 | Pedir e fazer o "entregar a casa" (DEC-012) | Q-052 | Q-052 | Q-052 | Q-052 | Q-052 |
 | Assinar e pagar a mensalidade (DEC-011) | Q-057 | Q-057 | Q-057 | Q-057 | Q-057 |
-| Usar o acesso de fora de casa (DEC-011) | Q-057 | Q-057 | Q-049 | não | não |
+| Usar o acesso de fora de casa (DEC-011) | Q-057 | Q-057 | Q-049 | Q-053 | Q-052 |
 | Ver os sinais técnicos da Central (DEC-010, DEC-023) | Q-052 | Q-052 | Q-052 | Q-053 | sim |
 
 Nas linhas de ação na casa, "sim" para titular e morador vem da DEC-007 (o App AVX tem o gêmeo e o mordomo, por texto
