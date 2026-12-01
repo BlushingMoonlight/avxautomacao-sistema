@@ -27,7 +27,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | **Risco:** o pedido vai à OpenAI com o **contexto completo, inclusive nomes e histórico** | DEC-035 |
 | A voz vira texto na OpenAI (só o áudio do pedido, sem nome), e por quanto tempo a OpenAI guarda o áudio | DEC-020 |
 | **Risco:** a foto da câmera vai à OpenAI na hora em que o morador pergunta; pelo App AVX, não é guardada; **pelo WhatsApp, a imagem fica guardada na Evolution, para sempre** | DEC-035, DEC-052 |
-| **Risco:** a **localização do celular** (chegar e sair) é usada nas regras e, pelo contexto completo, pode ir à OpenAI; tem consentimento próprio, pedido na primeira regra de chegar e sair | DEC-035, DEC-045, DEC-059 |
+| **Risco:** a **localização do celular** (chegar e sair) é usada nas regras e, pelo contexto completo, pode ir à OpenAI; tem consentimento próprio de cada pessoa cujo celular a regra usa; sem ele, a regra ignora o celular dela | DEC-035, DEC-045, DEC-059, DEC-064 |
 | **Risco:** as conversas do mordomo pelo WhatsApp ficam na **Evolution da AVX, para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) (só o texto; o áudio é apagado depois de virar texto); o "entregar a casa" apaga as daquela casa | DEC-043, DEC-053 |
 | O WhatsApp (Meta) recebe as mensagens; a Evolution não é oficial. As conversas e as fotos também ficam no WhatsApp e no celular de quem conversou, fora do alcance do "entregar a casa" | DEC-018, DEC-043, DEC-052 |
 | Quando um morador sai da casa ou retira o consentimento do WhatsApp, as conversas e as fotos dele na Evolution **são apagadas**; o que está no WhatsApp do próprio celular fica com ele | DEC-033, DEC-039, DEC-043, DEC-061 |
@@ -35,7 +35,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | O acesso de fora passa o mesmo que o App AVX dentro de casa, só na hora do uso, sem guardar nada fora | DEC-042 |
 | Os sinais técnicos da Central vão ao painel da AVX pelo túnel da frota (Headscale, no Dokploy da AVX) | DEC-010, DEC-023 |
 | O projeto da casa (aparelhos, ambientes, cenas de entrega e o gêmeo) fica com a AVX, também depois do "entregar a casa" | DEC-017, DEC-038 |
-| A transferência internacional (OpenAI, WhatsApp, Apple ou Google) | DEC-009, DEC-015 |
+| A transferência internacional (OpenAI, WhatsApp, Apple ou Google, e o Resend da AVX) | DEC-009, DEC-015, DEC-063 |
 | Onde ficam os serviços da AVX: o n8n e a Evolution próprios, na Hostinger, no Brasil | DEC-053 |
 
 ### Por quanto tempo
@@ -70,4 +70,5 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 A Política do site foi corrigida na versão **2026-12-v1** (DEC-058): o contato do formulário vai ao sistema da RXSync e
 fica na área de administração dela por 90 dias. A troca do formulário para o n8n da AVX (DEC-053,
 [plano](../planos/projeto-proprio.md)) muda a Política de novo, no PR 2 do plano: sai a RXSync, entra o n8n da AVX e o
-e-mail ao `sac@` (DEC-055), com o serviço de envio e o prazo de guarda dele (Q-090).
+e-mail ao `sac@` (DEC-055), enviado pelo **Resend, numa conta própria da AVX**, nos Estados Unidos, com o prazo de
+guarda dessa conta (DEC-063).

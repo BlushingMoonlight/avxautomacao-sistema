@@ -84,7 +84,7 @@ veem nada da casa (DEC-025).
 | `pessoa_celular` | O celular da entrada com código e do WhatsApp (DEC-018, DEC-024) | Central | Pessoa | T, Mo | a própria pessoa | P |
 | `convidado_por` | Quem convidou o morador: o titular ou um morador adulto (DEC-024, DEC-033) | Central | Sistema | T | Sis | — |
 | `nome_mordomo` | O nome que os moradores deram ao mordomo, se deram (DEC-008) | Central | Pessoa | T, M, L, Mo | T, M, L | — |
-| `consentimentos` | O que cada pessoa autorizou, com data e versão do texto: um por finalidade, no primeiro uso: o mordomo na nuvem (OpenAI, com a voz, o contexto completo e as fotos das câmeras) e o WhatsApp (DEC-039); e a localização do celular, pedido na primeira regra de chegar e sair (DEC-059; de quem, Q-091) | Central | Pessoa | T, a própria pessoa | a própria pessoa | P |
+| `consentimentos` | O que cada pessoa autorizou, com data e versão do texto: um por finalidade, no primeiro uso: o mordomo na nuvem (OpenAI, com a voz, o contexto completo e as fotos das câmeras) e o WhatsApp (DEC-039); e a localização do celular, de cada pessoa cujo celular a regra de chegar e sair usa (DEC-059, DEC-064) | Central | Pessoa | T, a própria pessoa | a própria pessoa | P |
 | `preferencias_avisos` | Quais avisos a pessoa recebe e por onde: notificação do App AVX, WhatsApp ou os dois (DEC-040); o aviso dos sensores de segurança aos adultos não pode ser desligado (DEC-051) | Central | Pessoa | a própria pessoa, Sis | a própria pessoa | — |
 | `localizacao_celular` | Se o celular da pessoa chegou ou saiu de casa, para as regras (DEC-045); vem do celular, com o consentimento próprio, pedido na primeira regra de chegar e sair (DEC-059) | Central | Aparelho (o celular) | Mo, Sis | Sis | P |
 
@@ -189,8 +189,4 @@ o `frota.md`.
 
 ## Questões abertas para o Jean
 
-As Q-060 a Q-072 viraram as DEC-034 a DEC-044, e as Q-086 e Q-087, as DEC-059 e DEC-060.
-
-Ficou, também em [questoes-abertas.md](../questoes-abertas.md):
-
-- **Q-091** De quem é o consentimento da localização do celular.
+As Q-060 a Q-072 viraram as DEC-034 a DEC-044, as Q-086 e Q-087, as DEC-059 e DEC-060, e a Q-091, a DEC-064.

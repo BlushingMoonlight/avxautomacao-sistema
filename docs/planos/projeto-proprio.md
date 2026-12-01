@@ -2,7 +2,7 @@
 
 O plano para aplicar o ADR 0011 do `saas-standards` na AVX (DEC-053): o projeto da AVX no Dokploy, com n8n e
 Evolution próprios, e a troca do formulário do site, que hoje passa pelo workflow 41 do RXSync. Escrito em 01/12/2026,
-com as respostas do Jean às Q-081 a Q-085 (DEC-054 a DEC-058), para o orquestrador montar o passo a passo do Jean e
+com as respostas do Jean às Q-081 a Q-085 e Q-090 (DEC-054 a DEC-058 e DEC-063), para o orquestrador montar o passo a passo do Jean e
 para as sessões do Claude seguirem. A Política do site já foi corrigida (DEC-058); o resto do plano **ainda não foi
 executado**: cada passo é um PR ou uma tarefa do Jean, na ordem abaixo.
 
@@ -60,7 +60,9 @@ E, para o formulário:
 
 - a **chave da API do n8n da AVX** e os segredos das Actions do ADR 0003 (`N8N_URL`, `N8N_API_KEY`), porque o
   repositório segue a cópia diária e o publicar no Merge desde o primeiro workflow (DEC-056);
-- a credencial do **e-mail de envio** da conta própria da AVX (seção 5, Q-090).
+- a **conta própria da AVX no Resend**, com o domínio `avxautomacao.com.br` verificado nela (os registros no DNS do
+  domínio), e uma **chave da API só de envio, restrita ao domínio**, guardada numa credencial do n8n da AVX (DEC-063).
+  O Jean cria a conta e o DNS com o passo a passo do orquestrador.
 
 ## 4. A troca do formulário, em PRs
 
@@ -81,7 +83,8 @@ flowchart TD
 2. **PR 2, `avxautomacao` (público):** o `index.html` (o `action` do formulário e o `fetch`) e o `verificar_site.mjs`
    (a constante do n8n e a conferência do endereço, ainda `sslip.io`) passam para o n8n da AVX; o cabeçalho
    `x-avx-origem` continua. A **Política** ganha versão nova: sai a RXSync como quem recebe o formulário, entra o n8n da
-   própria AVX (Hostinger, Brasil) e o e-mail ao `sac@`, com o serviço de envio e o prazo de guarda dele (Q-090). O
+   própria AVX (Hostinger, Brasil) e o e-mail ao `sac@` pelo Resend da AVX (Estados Unidos), com o prazo de guarda da
+   conta (DEC-063). O
    `lastmod` do sitemap acompanha. **Ordem do Merge:** o PR 1 entra e é publicado antes; depois o PR 2.
 3. **PR 3, `rxsync-sistema`:** depois de uma semana sem nenhum envio no `/formulario-avx` do RXSync (conferido pelos
    avisos da categoria `avx` na Central RXSync, porque o n8n não guarda as execuções que dão certo), saem do 41 os nós
@@ -98,14 +101,12 @@ sem citar o workflow 41.
 
 - Montar o projeto `avx` no Dokploy (seção 3), pelo passo a passo do orquestrador.
 - **Contas próprias da AVX** (ADR 0011, item 3), que ainda não existem:
-  - **o e-mail de envio**, para o aviso do formulário (qual serviço é a Q-090) e, depois, os e-mails do produto;
+  - **o e-mail de envio**: a conta própria da AVX no Resend, com o domínio verificado e a chave só de envio (DEC-063),
+    para o aviso do formulário e, depois, os e-mails do produto;
   - **a OpenAI**, para o mordomo (DEC-009), antes da entrega que construir o mordomo.
-- Responder à Q-090.
 - Conferir no `sac@` o primeiro aviso de teste, antes do PR 2.
 - Dar o ok ao PR 3, que apaga os avisos da AVX da Central RXSync.
 
 ## Questões abertas para o Jean
 
-As Q-081 a Q-085 viraram as DEC-054 a DEC-058. Ficou, também em [questoes-abertas.md](../questoes-abertas.md):
-
-- **Q-090** Qual serviço manda o e-mail do aviso do formulário, numa conta própria da AVX.
+Nenhuma. As Q-081 a Q-085 viraram as DEC-054 a DEC-058, e a Q-090, a DEC-063.

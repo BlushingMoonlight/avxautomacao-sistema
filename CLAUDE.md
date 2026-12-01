@@ -55,7 +55,7 @@ Issue "Fase 1 — índice" (#1).
   resposta vira `DEC-NNN` e a questão sai da lista, no mesmo PR.
 - **Issues só neste repositório.** O `avxautomacao` é público.
 
-## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-062)
+## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-064)
 
 - **Local-first.** A casa funciona com ou sem internet. Cada cliente tem um Raspberry com o Home Assistant e um
   **Postgres local**: o próprio ADR 0002, que a linha "Banco" do bloco cita, deixa a AVX só com o Postgres local no
