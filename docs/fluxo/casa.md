@@ -62,7 +62,8 @@ Fora do catálogo do site, mas no produto:
   AVX; os do catálogo comprados depois da entrega, por um instalador credenciado, com o acesso reaberto pelo
   administrador só para a visita (DEC-049).
 - **Os sensores de segurança** (fumaça, gás, inundação, abertura, sirene, alarme disparado): a Central dispara a
-  sirene local na hora, sem internet; avisa todos os moradores adultos assim que houver internet, e esse aviso não pode
+  sirene local na hora, sem internet (o titular pode desligar a sirene, DEC-062); avisa todos os moradores adultos
+  assim que houver internet, e esse aviso não pode
   ser desligado; a regra vem pronta e roda desde a entrega (DEC-051).
 
 ## 3. As cenas
@@ -99,10 +100,15 @@ Quem liga é **só o titular** (DEC-008, DEC-027); as da instalação já vêm l
 - Os "quando" que a casa entende (DEC-045): horário; nascer e pôr do sol; presença ou ausência num ambiente; o valor
   de um sensor; o estado de outro aparelho; a casa vazia; e a localização do celular (chegar e sair), com o
   consentimento (DEC-039).
+- **A regra de chegar e sair** tem um consentimento próprio, pedido na primeira vez que alguém a cria (DEC-059), e usa o
+  acesso de fora: **sem a mensalidade, ela não funciona** (DEC-060). A pessoa vê isso na própria regra, no App AVX: sem
+  mensalidade, a regra fica parada, com o motivo escrito ("precisa da mensalidade") e, para o titular, o caminho para
+  assinar. As outras regras funcionam sem mensalidade.
 - As automações montadas na instalação (como as do site) **rodam sozinhas desde a entrega** (DEC-046). A cena criada
   pelo mordomo continua precisando do sim do titular (DEC-019).
 - Porta, fechadura e alarme **nunca** mudam sozinhos por regra sem confirmação de uma pessoa (DEC-008). A exceção é a
-  dos sensores de segurança: a sirene dispara sozinha (DEC-051); armar e desarmar o alarme continuam com confirmação.
+  dos sensores de segurança: a sirene dispara sozinha (DEC-051), e o titular pode desligá-la (DEC-062; risco: ninguém
+  ouve o alerta dentro de casa numa emergência); armar e desarmar o alarme continuam com confirmação.
 
 ## 5. O gêmeo
 
@@ -164,6 +170,4 @@ A conta no App AVX entra quando a árvore for escrita.
 
 ## Questões abertas para o Jean
 
-As Q-073 a Q-080 viraram as DEC-045 a DEC-052. Ficou, também em [questoes-abertas.md](../questoes-abertas.md):
-
-- **Q-089** Se o titular pode desligar a sirene dos sensores de segurança, ou só o aviso é que não se desliga.
+Nenhuma. As Q-073 a Q-080 viraram as DEC-045 a DEC-052, e a Q-089, a DEC-062.

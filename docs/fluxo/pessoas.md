@@ -119,6 +119,7 @@ entregue).
 | Dar o sim para uma cena criada pelo mordomo rodar sozinha (DEC-019, DEC-027) | sim | não | não | não | não |
 | Ligar as regras em que o mordomo age sozinho (DEC-008, DEC-027) | sim | não | não | não | não |
 | Desligar as automações da instalação, que rodam desde a entrega (DEC-046) | sim | não | não | monta, na casa em instalação | não |
+| Desligar a sirene dos sensores de segurança; o aviso não se desliga (DEC-062) | sim | não | não | não | não |
 | Pedir a foto de uma câmera ao mordomo (DEC-035, DEC-052) | sim | sim | só das câmeras dos ambientes liberados | não | não |
 | Ler as regras (DEC-034) | sim | sim | não | não | não |
 | Dar nome ao mordomo (DEC-008, DEC-034) | sim | sim | sim | não | não |

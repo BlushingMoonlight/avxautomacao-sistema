@@ -1,8 +1,8 @@
 # Visão do produto
 
 O que é o produto AVX e para que serve: a referência do fluxograma (`docs/fluxo/`), para o Jean e para as sessões do
-Claude. Escrita em 01/12/2026 a partir do site público (avxautomacao.com.br) e das respostas do Jean às Q-001 a Q-080
-(DEC-005 a DEC-022 e DEC-024 a DEC-052) e dos ADR 0010 e 0011 do `saas-standards` (DEC-023, DEC-053). O que ainda não está decidido fica nas questões do fim.
+Claude. Escrita em 01/12/2026 a partir do site público (avxautomacao.com.br) e das respostas do Jean às Q-001 a Q-089
+(DEC-005 a DEC-022, DEC-024 a DEC-052 e DEC-054 a DEC-062) e dos ADR 0010 e 0011 do `saas-standards` (DEC-023, DEC-053). O que ainda não está decidido fica nas questões do fim.
 
 ## Em uma frase
 
@@ -57,7 +57,8 @@ Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md
   integra a elas.
 - **Aparelhos do cliente** que não são do catálogo entram sem garantia da AVX, se o Home Assistant os aceitar; os do
   catálogo comprados depois, por um instalador credenciado, numa visita (DEC-049).
-- **Sensores de segurança** (fumaça, gás, inundação, abertura, alarme): a sirene toca na hora, sem internet, e todos
+- **Sensores de segurança** (fumaça, gás, inundação, abertura, alarme): a sirene toca na hora, sem internet (o titular
+  pode desligá-la, DEC-062; risco registrado), e todos
   os moradores adultos são avisados, sem poder desligar esse aviso (DEC-051).
 - **O gêmeo digital 3D:** a casa em 3D, com cada ambiente, luz, cortina e sensor no lugar, o estado de agora e os
   comandos. Nasce de cada caso, com prioridade para a planta.
@@ -92,7 +93,7 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   o dos sensores de segurança (DEC-051). O morador também vê "A casa agiu", sem mostrar quem pediu (DEC-044).
 - **As regras:** a casa age sozinha nas regras que o titular liga e nas **automações da instalação, que rodam desde a
   entrega** (o titular desliga as que não quiser, DEC-046). Os "quando" incluem a **localização do celular** (chegar e
-  sair), com o consentimento (DEC-045; risco registrado: mais um dado pessoal sai do aparelho).
+  sair), com consentimento próprio (DEC-059) e só com a mensalidade (DEC-060), com o consentimento (DEC-045; risco registrado: mais um dado pessoal sai do aparelho).
 - **A foto da câmera pelo WhatsApp** vai na conversa e fica guardada na Evolution (DEC-052; risco registrado: imagem de
   dentro da casa guardada fora dela).
 
@@ -172,6 +173,5 @@ código.
 
 ## Questões abertas para o Jean
 
-Nenhuma sobre a visão; as Q-001 a Q-080 estão respondidas. Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-081 a Q-085, do [plano do projeto
-próprio](../planos/projeto-proprio.md), e as Q-086 a Q-089, que as respostas de 01/12/2026 abriram.
+Nenhuma sobre a visão; as Q-001 a Q-089 estão respondidas. Em aberto, em
+[questoes-abertas.md](../questoes-abertas.md): a Q-090 (o serviço do e-mail de envio da AVX).

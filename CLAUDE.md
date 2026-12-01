@@ -55,7 +55,7 @@ Issue "Fase 1 — índice" (#1).
   resposta vira `DEC-NNN` e a questão sai da lista, no mesmo PR.
 - **Issues só neste repositório.** O `avxautomacao` é público.
 
-## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-053)
+## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-062)
 
 - **Local-first.** A casa funciona com ou sem internet. Cada cliente tem um Raspberry com o Home Assistant e um
   **Postgres local**: o próprio ADR 0002, que a linha "Banco" do bloco cita, deixa a AVX só com o Postgres local no
@@ -66,7 +66,8 @@ Issue "Fase 1 — índice" (#1).
   internet, param só o mordomo e o acesso de fora. Sem cópia do banco fora da casa (DEC-017).
 - **Projeto próprio** (ADR 0011, DEC-053): a AVX tem **n8n e Evolution próprios**, num projeto só dela do Dokploy;
   nada da AVX usa o RXSync (nenhum workflow, instância, banco ou credencial de lá), menos o formulário do site, até a
-  troca do plano. O plano está em
+  troca do plano. O n8n fica no endereço automático do Dokploy (DEC-054), os workflows seguem as faixas da DEC-057 e
+  as Actions do ADR 0003 (DEC-056), e nada da AVX usa o Telegram (DEC-055, ADR 0011). O plano está em
   [`docs/planos/projeto-proprio.md`](docs/planos/projeto-proprio.md).
 - **Acesso remoto à frota** de Raspberrys: o **ADR 0010** do `saas-standards` (DEC-023): o Headscale no projeto da AVX
   do Dokploy e o cliente do Tailscale em cada Central, uma chave por Central, sem porta aberta no roteador. Quem monta
@@ -78,7 +79,7 @@ Issue "Fase 1 — índice" (#1).
   compartilhado. O que fica **dentro** do projeto da AVX (o n8n, a Evolution e o Headscale dela) é da AVX, mas quem
   monta e muda pelo painel é o Jean, com o passo a passo do orquestrador.
 - **Até a troca do plano terminar**, o **formulário do site** ainda passa pelo **workflow 41 do RXSync** (repositório
-  `rxsync-sistema`), que guarda o aviso na Central RXSync (Q-085). Não mexa nele daqui: a troca segue o
+  `rxsync-sistema`), que guarda o aviso na Central RXSync por 90 dias (a Política 2026-12-v1 diz isso, DEC-058). Não mexa nele daqui: a troca segue o
   [plano](docs/planos/projeto-proprio.md), um PR em cada repositório, na ordem escrita lá.
 
 ## Marca e site
