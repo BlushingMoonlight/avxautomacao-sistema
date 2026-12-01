@@ -62,7 +62,9 @@ E, para o formulário:
   repositório segue a cópia diária e o publicar no Merge desde o primeiro workflow (DEC-056);
 - a **conta própria da AVX no Resend**, com o domínio `avxautomacao.com.br` verificado nela (os registros no DNS do
   domínio), e uma **chave da API só de envio, restrita ao domínio**, guardada numa credencial do n8n da AVX (DEC-063).
-  O Jean cria a conta e o DNS com o passo a passo do orquestrador.
+  O Jean cria a conta e o DNS com o passo a passo do orquestrador. A Política de hoje já cita o Resend para os e-mails
+  `@avxautomacao.com.br`: se o domínio já estiver verificado em outra conta, o passo a passo o tira de lá antes de
+  verificar na conta nova. A região do domínio é a Q-092.
 
 ## 4. A troca do formulário, em PRs
 
@@ -83,8 +85,8 @@ flowchart TD
 2. **PR 2, `avxautomacao` (público):** o `index.html` (o `action` do formulário e o `fetch`) e o `verificar_site.mjs`
    (a constante do n8n e a conferência do endereço, ainda `sslip.io`) passam para o n8n da AVX; o cabeçalho
    `x-avx-origem` continua. A **Política** ganha versão nova: sai a RXSync como quem recebe o formulário, entra o n8n da
-   própria AVX (Hostinger, Brasil) e o e-mail ao `sac@` pelo Resend da AVX (Estados Unidos), com o prazo de guarda da
-   conta (DEC-063). O
+   própria AVX (Hostinger, Brasil) e o e-mail ao `sac@` pelo Resend da AVX, com a região do domínio (Q-092) e o prazo
+   de guarda do plano contratado (DEC-063). O
    `lastmod` do sitemap acompanha. **Ordem do Merge:** o PR 1 entra e é publicado antes; depois o PR 2.
 3. **PR 3, `rxsync-sistema`:** depois de uma semana sem nenhum envio no `/formulario-avx` do RXSync (conferido pelos
    avisos da categoria `avx` na Central RXSync, porque o n8n não guarda as execuções que dão certo), saem do 41 os nós
@@ -109,4 +111,7 @@ sem citar o workflow 41.
 
 ## Questões abertas para o Jean
 
-Nenhuma. As Q-081 a Q-085 viraram as DEC-054 a DEC-058, e a Q-090, a DEC-063.
+As Q-081 a Q-085 viraram as DEC-054 a DEC-058, e a Q-090, a DEC-063. Ficou, também em
+[questoes-abertas.md](../questoes-abertas.md):
+
+- **Q-092** Em que região o domínio fica na conta própria da AVX no Resend.

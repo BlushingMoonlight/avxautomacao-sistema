@@ -22,8 +22,9 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-090.
 - A **chave da API do Resend é só de envio, restrita ao domínio**, e fica numa **credencial do n8n da AVX**; nunca no
   repositório.
 
-Consequência: o Resend guarda o e-mail do aviso pelo prazo da conta da AVX e nos Estados Unidos; a Política diz isso
-no PR 2 do [plano](planos/projeto-proprio.md).
+Consequência: o Resend guarda o e-mail do aviso pelo prazo do plano contratado na conta da AVX (conferido quando a
+conta for criada), na região escolhida para o domínio (a Q-092); a Política diz as duas coisas no PR 2 do
+[plano](planos/projeto-proprio.md).
 
 ## DEC-062 — O titular pode desligar a sirene; o aviso não se desliga
 
@@ -50,7 +51,8 @@ titular, o caminho para assinar (`fluxo/casa.md`, seção 4). As outras regras f
 ## DEC-059 — A localização do celular tem consentimento próprio
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-086. A localização do celular (DEC-045) tem um
-**consentimento próprio**, o terceiro da DEC-039, pedido **na primeira regra de chegar e sair**. Sem ele, as outras
+**consentimento próprio**, o terceiro da DEC-039, pedido **na primeira regra de chegar e sair** (a quem, a DEC-064:
+a cada pessoa cujo celular a regra usa). Sem ele, as outras
 regras funcionam. ~~De quem é o consentimento, já que a regra é do titular e o celular pode ser de outro morador, é a
 Q-091.~~ (Decidido na DEC-064: de cada pessoa cujo celular a regra usa.)
 

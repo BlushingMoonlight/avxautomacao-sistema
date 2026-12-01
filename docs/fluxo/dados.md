@@ -86,7 +86,7 @@ veem nada da casa (DEC-025).
 | `nome_mordomo` | O nome que os moradores deram ao mordomo, se deram (DEC-008) | Central | Pessoa | T, M, L, Mo | T, M, L | — |
 | `consentimentos` | O que cada pessoa autorizou, com data e versão do texto: um por finalidade, no primeiro uso: o mordomo na nuvem (OpenAI, com a voz, o contexto completo e as fotos das câmeras) e o WhatsApp (DEC-039); e a localização do celular, de cada pessoa cujo celular a regra de chegar e sair usa (DEC-059, DEC-064) | Central | Pessoa | T, a própria pessoa | a própria pessoa | P |
 | `preferencias_avisos` | Quais avisos a pessoa recebe e por onde: notificação do App AVX, WhatsApp ou os dois (DEC-040); o aviso dos sensores de segurança aos adultos não pode ser desligado (DEC-051) | Central | Pessoa | a própria pessoa, Sis | a própria pessoa | — |
-| `localizacao_celular` | Se o celular da pessoa chegou ou saiu de casa, para as regras (DEC-045); vem do celular, com o consentimento próprio, pedido na primeira regra de chegar e sair (DEC-059) | Central | Aparelho (o celular) | Mo, Sis | Sis | P |
+| `localizacao_celular` | Se o celular da pessoa chegou ou saiu de casa, para as regras (DEC-045); vem do celular, com o consentimento próprio de cada pessoa cujo celular a regra usa; sem ele, a regra ignora aquele celular (DEC-059, DEC-064) | Central | Aparelho (o celular) | Mo, Sis | Sis | P |
 
 ## 4. A casa (fica na Central)
 

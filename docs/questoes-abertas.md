@@ -10,15 +10,21 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-092**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-093**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-**Nenhuma questão em aberto** (01/12/2026). As Q-001 a Q-091 estão respondidas (DEC-005 a DEC-064). As próximas
-nascem no fluxograma (`docs/fluxo/`), no fim de cada documento.
+As Q-001 a Q-091 estão respondidas (DEC-005 a DEC-064). As próximas nascem no fluxograma (`docs/fluxo/`), no fim de
+cada documento.
+
+- **Q-092** (decisoes, DEC-063) Em que região o domínio `avxautomacao.com.br` fica na conta própria da AVX no Resend? A
+  região é escolhida quando o domínio é criado e diz onde os e-mails ficam guardados (a Política de hoje cita os
+  Estados Unidos para a conta que existe hoje).
+  *Sugestão:* a região mais próxima do Brasil que o Resend oferecer na hora (conferir se há São Paulo); se só houver
+  fora do Brasil, a Política diz qual, como transferência internacional.
 
 ## Respondidas
 

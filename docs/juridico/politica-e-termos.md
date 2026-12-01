@@ -35,7 +35,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | O acesso de fora passa o mesmo que o App AVX dentro de casa, só na hora do uso, sem guardar nada fora | DEC-042 |
 | Os sinais técnicos da Central vão ao painel da AVX pelo túnel da frota (Headscale, no Dokploy da AVX) | DEC-010, DEC-023 |
 | O projeto da casa (aparelhos, ambientes, cenas de entrega e o gêmeo) fica com a AVX, também depois do "entregar a casa" | DEC-017, DEC-038 |
-| A transferência internacional (OpenAI, WhatsApp, Apple ou Google, e o Resend da AVX) | DEC-009, DEC-015, DEC-063 |
+| A transferência internacional (OpenAI, WhatsApp, Apple ou Google, e o Resend da AVX, conforme a região do domínio, Q-092) | DEC-009, DEC-015, DEC-063 |
 | Onde ficam os serviços da AVX: o n8n e a Evolution próprios, na Hostinger, no Brasil | DEC-053 |
 
 ### Por quanto tempo
@@ -70,5 +70,5 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 A Política do site foi corrigida na versão **2026-12-v1** (DEC-058): o contato do formulário vai ao sistema da RXSync e
 fica na área de administração dela por 90 dias. A troca do formulário para o n8n da AVX (DEC-053,
 [plano](../planos/projeto-proprio.md)) muda a Política de novo, no PR 2 do plano: sai a RXSync, entra o n8n da AVX e o
-e-mail ao `sac@` (DEC-055), enviado pelo **Resend, numa conta própria da AVX**, nos Estados Unidos, com o prazo de
-guarda dessa conta (DEC-063).
+e-mail ao `sac@` (DEC-055), enviado pelo **Resend, numa conta própria da AVX**, com a região do domínio (Q-092) e o
+prazo de guarda do plano contratado (DEC-063).

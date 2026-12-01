@@ -174,4 +174,5 @@ código.
 
 ## Questões abertas para o Jean
 
-Nenhuma; as Q-001 a Q-091 estão respondidas (DEC-005 a DEC-064).
+As Q-001 a Q-091 estão respondidas (DEC-005 a DEC-064). Em aberto, em [questoes-abertas.md](../questoes-abertas.md):
+a Q-092 (a região do domínio no Resend da AVX).
