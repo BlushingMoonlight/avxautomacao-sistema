@@ -4,7 +4,77 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-065**.
+Próximo número livre: **DEC-074**.
+
+## DEC-073 — O instalador não testa os sensores de segurança
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-102. O instalador **não testa** os sensores de
+segurança (fumaça, gás, inundação, sirene); testa só porta, fechadura e alarme (DEC-030).
+
+**Risco registrado:** a sirene e o aviso dos sensores podem não funcionar no primeiro dia, sem ninguém saber. Como a
+casa confere isso sozinha é a Q-103.
+
+## DEC-072 — Os consentimentos do morador com limites são do titular
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-101. O **titular**, como responsável, **dá e
+retira** os consentimentos do morador com limites (a criança; LGPD, art. 14), em **Ajustes › Pessoas**. A criança
+**vê** o que está autorizado, mas **não muda**.
+
+## DEC-071 — As três exceções de 4 toques, e o mordomo faz pela voz
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-100. Ficam aceitas as **três exceções** à meta
+de toques (DEC-013), todas com 4: **convidar** um morador, **renomear** um ambiente e o **"entregar a casa"**. O
+**mordomo pode fazer o convite e o renomear pela voz** (entra no `fluxo/mordomo.md`).
+
+## DEC-070 — A foto da câmera também pela Segurança
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-099. A foto da câmera também é pedida pela
+**Segurança › Câmeras**, a **3 toques**, além da conversa com o mordomo (DEC-035).
+
+## DEC-069 — Os avisos no início e o morador com limites
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-098.
+
+- O aviso que pede ação vem **primeiro no início, um por vez**, nesta ordem: **segurança**, **cena nova do mordomo**
+  para aprovar, **regra parada** por falta da mensalidade.
+- O **morador com limites vê na tela o alerta de segurança que está acontecendo**, **sem aviso no celular** e **sem
+  mexer na sirene**.
+
+## DEC-068 — O gêmeo 3D é uma tela à parte; o início é a lista dos ambientes
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-096. O **gêmeo 3D é uma tela à parte**, não o
+início. O **início (Casa)** é a **lista dos ambientes**, com as **cenas favoritas** e os **avisos**; o **gêmeo abre a 1
+toque**. A árvore e a conta dos toques foram refeitas com isso (`fluxo/arvore.md`).
+
+## DEC-067 — As cenas favoritas no início
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-095. **Até 4 cenas favoritas** no início;
+**cada pessoa escolhe as suas**; até escolher, aparecem as **cenas de entrega mais usadas**.
+
+## DEC-066 — As quatro seções do App AVX, o mordomo a 1 toque e as regras em Ajustes
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-094 e Q-097.
+
+- **Quatro seções** no primeiro nível: **Casa** (o início), **Cenas**, **Segurança** e **Ajustes** (Q-094).
+- O **mordomo** fica a **1 toque de qualquer tela** (Q-094).
+- As **regras** (as do titular e as automações da instalação) ficam em **Ajustes** (Q-097).
+
+As regras da árvore que vêm do método (uma ação principal por tela, no máximo 2 níveis, o que pede ação primeiro, o
+perigoso no fim) foram aprovadas junto (`fluxo/arvore.md`).
+
+## DEC-065 — Os e-mails recebidos no Resend: quem lê, o prazo e onde ficam
+
+Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-093 (a sugestão).
+
+- **Quem lê** os e-mails recebidos no `sac@` e no `privacidade@` é o **Jean** (o encarregado, DEC-012), no **painel do
+  Resend**.
+- **O prazo** é o do plano do Resend: **30 dias** para os e-mails e os registros (planos Free, Pro e Scale; conferido na
+  página de preços do Resend em 01/12/2026).
+- **Onde ficam** (conferido na documentação do Resend em 01/12/2026): a região **São Paulo (`sa-east-1`)** define só
+  **por onde os e-mails saem**; os **dados** (e-mails, metadados e registros) ficam **nos Estados Unidos**, qualquer que
+  seja a região. Isso corrige a consequência da DEC-063.
+- A **Política** diz o prazo, a saída por São Paulo, a guarda nos Estados Unidos e quem lê: versão **2026-12-v2** do
+  `avxautomacao`.
 
 ## DEC-064 — O consentimento da localização é de cada pessoa localizada
 
@@ -29,8 +99,10 @@ Q-092 (a região), pelo fato.
 na Política, **não recebiam e-mail**. Agora recebem no Resend. Por quanto tempo os e-mails recebidos ficam no Resend e
 quem os lê é a Q-093.
 
-Consequência: a Política do site diz, no PR 2 do [plano](planos/projeto-proprio.md), que os e-mails da AVX passam
-pelo Resend na região São Paulo, com o prazo de guarda da Q-093.
+~~Consequência: a Política do site diz, no PR 2 do [plano](planos/projeto-proprio.md), que os e-mails da AVX passam
+pelo Resend na região São Paulo, com o prazo de guarda da Q-093.~~ (**Substituída em parte pela DEC-065**: a região
+São Paulo só define por onde os e-mails saem; os dados ficam nos Estados Unidos; e a Política já foi corrigida, versão
+2026-12-v2.)
 
 ## DEC-062 — O titular pode desligar a sirene; o aviso não se desliga
 

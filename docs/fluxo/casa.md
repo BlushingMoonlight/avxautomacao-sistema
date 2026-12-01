@@ -63,8 +63,9 @@ Fora do catálogo do site, mas no produto:
   administrador só para a visita (DEC-049).
 - **Os sensores de segurança** (fumaça, gás, inundação, abertura, sirene, alarme disparado): a Central dispara a
   sirene local na hora, sem internet (o titular pode desligar a sirene, DEC-062); avisa todos os moradores adultos
-  assim que houver internet, e esse aviso não pode
-  ser desligado; a regra vem pronta e roda desde a entrega (DEC-051).
+  assim que houver internet, e esse aviso não pode ser desligado; a regra vem pronta e roda desde a entrega (DEC-051).
+  O instalador **não testa** esses sensores (só porta, fechadura e alarme, DEC-073; risco: a sirene e o aviso podem não
+  funcionar no primeiro dia sem ninguém saber); como a casa confere sozinha é a Q-103.
 
 ## 3. As cenas
 
@@ -113,7 +114,8 @@ Quem liga é **só o titular** (DEC-008, DEC-027); as da instalação já vêm l
 ## 5. O gêmeo
 
 - Cada caso é um caso, **com prioridade para a planta** (DEC-006); quem monta é o instalador (DEC-030).
-- Mostra os ambientes, os aparelhos no lugar e o estado de agora, e aceita comandos.
+- É **uma tela à parte**, a 1 toque do início (que é a lista dos ambientes, DEC-068); mostra os ambientes, os
+  aparelhos no lugar e o estado de agora, e tocar num ambiente abre o ambiente.
 - Quem vê: o titular e o morador, a casa toda; o morador com limites, só os ambientes liberados (DEC-034); o instalador,
   a casa em instalação (DEC-030).
 - O titular renomeia ambientes e aparelhos; a planta e o lugar dos aparelhos mudam só com a equipe da AVX, a pedido
@@ -166,8 +168,11 @@ todo dia é ligar uma cena, acender ou apagar uma luz, mudar o clima e abrir ou 
 | Abrir ou fechar uma cortina (todo dia) | Depende do projeto | 1 frase (mordomo) | 2 |
 | Abrir a porta (o resto: até 3) | — | 2 frases (o pedido e a confirmação), nunca pelo WhatsApp (DEC-008, DEC-018) | 3, com a confirmação |
 
-A conta no App AVX é a da [árvore](arvore.md) (proposta, Q-094 a Q-102).
+A conta no App AVX é a da [árvore](arvore.md) (DEC-066 a DEC-071).
 
 ## Questões abertas para o Jean
 
-As Q-073 a Q-080 viraram as DEC-045 a DEC-052, e a Q-089, a DEC-062; a Q-091 (de [dados.md](dados.md)), a DEC-064.
+As Q-073 a Q-080 viraram as DEC-045 a DEC-052; a Q-089, a DEC-062; a Q-091, a DEC-064. Ficou, também em
+[questoes-abertas.md](../questoes-abertas.md):
+
+- **Q-103** Como a casa confere sozinha que os sensores de segurança, a sirene e o aviso funcionam.

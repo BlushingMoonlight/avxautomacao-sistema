@@ -126,6 +126,7 @@ entregue).
 | Convidar moradores (DEC-024, DEC-033) | sim | sim | não | não | não |
 | Tirar moradores e outros titulares, desde que fique pelo menos um (DEC-024, DEC-033) | sim | não | não | não | não |
 | Marcar quem é morador com limites (DEC-034) | sim | não | não | não | não |
+| Dar e retirar os consentimentos (DEC-039); os do morador com limites, o titular por ele (DEC-072) | sim, os seus e os do morador com limites | sim, os seus | vê o que está autorizado, não muda | não | não |
 | Passar a titularidade a um morador (DEC-024) | sim | não | não | não | não |
 | Criar e mudar ambientes (DEC-030, DEC-034) | sim, depois da entrega | não | não | sim, na casa em instalação | só a pedido do titular |
 | O "entregar a casa" (DEC-029, DEC-038) | pede | não | não | não | o administrador faz |

@@ -10,59 +10,22 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-103**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-104**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-091 estão respondidas (DEC-005 a DEC-064). As próximas nascem no fluxograma (`docs/fluxo/`), no fim de
+As Q-001 a Q-102 estão respondidas (DEC-005 a DEC-073). As próximas nascem no fluxograma (`docs/fluxo/`), no fim de
 cada documento.
 
-- **Q-093** (decisoes, DEC-063; juridico) Os e-mails **recebidos** no `sac@` e no `privacidade@` (desde 01/12/2026, no
-  Resend): por quanto tempo ficam lá, e quem os lê?
-  *Sugestão:* **quem lê é o Jean** (o encarregado, DEC-012), no painel do Resend; ficam pelo prazo de guarda do plano do
-  Resend (conferir no painel) e, se for preciso guardar mais, o Jean copia só o necessário para o atendimento; a
-  Política diz o prazo, a região São Paulo e quem lê.
-
-### A árvore ([fluxo/arvore.md](fluxo/arvore.md))
-
-A árvore é uma proposta; cada questão tem como sugestão o que está nela.
-
-- **Q-094** (fluxo/arvore) O App AVX tem quatro seções no primeiro nível (Casa, que é o início; Cenas; Segurança;
-  Ajustes) e o mordomo a 1 toque de qualquer tela?
-  *Sugestão:* **sim**: o de todo dia (cenas, luz, clima, cortina) fica na Casa e em Cenas; o que pede confirmação fica
-  junto, na Segurança; o raro, em Ajustes; o mordomo acompanha a pessoa em qualquer tela.
-- **Q-095** (fluxo/arvore) As cenas favoritas no início: quantas, e quem escolhe?
-  *Sugestão:* **até 4**, e **cada pessoa escolhe as suas**; até ela escolher, aparecem as cenas de entrega mais usadas.
-- **Q-096** (fluxo/arvore) O gêmeo é o próprio início (a casa em 3D é o mapa para abrir cada ambiente), ou uma tela à
-  parte?
-  *Sugestão:* **o próprio início**: a pessoa toca no ambiente dentro da casa e ele abre; a lista dos ambientes vem
-  logo depois, para quem prefere a lista.
-- **Q-097** (fluxo/arvore) As regras (as do titular e as automações da instalação) ficam em Ajustes, e não numa seção
-  própria?
-  *Sugestão:* **em Ajustes**: só o titular mexe, e não é de todo dia; desligar uma automação fica a 3 toques.
-- **Q-098** (fluxo/arvore) O aviso que pede ação aparece primeiro no início, antes de tudo, um por vez, na ordem: segurança, cena nova
-  do mordomo para aprovar, regra parada por falta da mensalidade? E o morador com limites vê o aviso e os sensores de
-  segurança (a DEC-051 avisa os adultos)?
-  *Sugestão:* **sim** à ordem; o morador com limites **vê** o alerta de segurança que está acontecendo (fumaça, gás,
-  inundação), para sair de casa, mas não recebe o aviso no celular nem mexe na sirene.
-- **Q-099** (fluxo/arvore) A foto da câmera também é pedida pela Segurança (Câmeras › pedir a foto, que chama o
-  mordomo), e não só pela conversa?
-  *Sugestão:* **sim**: é o caminho de quem não quer conversar, a 3 toques.
-- **Q-100** (fluxo/arvore) Três ações raras passam da meta de 3 toques (DEC-013): convidar um morador (4: Ajustes ›
-  Convidar alguém › o celular › enviar), renomear um ambiente (4) e o "entregar a casa" (4, com a confirmação). Aceitar
-  como exceção?
-  *Sugestão:* **sim**: as três acontecem poucas vezes na vida da casa, e o celular, o nome novo e a confirmação não
-  dá para tirar; se o mordomo também puder fazer o convite e o renomear pela voz, fica para o `mordomo.md`.
-- **Q-101** (fluxo/arvore) Quem dá e retira os consentimentos do morador com limites (a criança, DEC-026)? Pela LGPD
-  (art. 14), o consentimento de criança é de um dos pais ou do responsável.
-  *Sugestão:* **o titular**, como responsável, dá e retira por ele, em Ajustes › Pessoas › aquela pessoa; o morador
-  com limites vê o que está autorizado, mas não muda.
-- **Q-102** (fluxo/arvore) O instalador testa os sensores de segurança (fumaça, gás, inundação, sirene) na casa em
-  instalação? A DEC-030 fala de porta, fechadura e alarme.
-  *Sugestão:* **sim**, até a entrega, porque a sirene e o aviso precisam funcionar no primeiro dia.
+- **Q-103** (decisoes, DEC-073; fluxo/casa) Como a casa confere sozinha que os sensores de segurança, a sirene e o
+  aviso funcionam, já que o instalador não os testa?
+  *Sugestão:* a Central faz um **teste silencioso** na entrega e uma vez por mês: confere que cada sensor responde e
+  que a sirene aceita o comando (sem tocar); no dia da entrega, manda um **aviso de teste** aos moradores adultos; o
+  que falhar vira um aviso que pede ação no início do titular (DEC-069) e um sinal técnico para o suporte da AVX
+  (DEC-010).
 
 ## Respondidas
 
@@ -161,3 +124,13 @@ reusado.
 - Q-090 → DEC-063
 - Q-091 → DEC-064
 - Q-092 → DEC-063
+- Q-093 → DEC-065
+- Q-094 → DEC-066
+- Q-095 → DEC-067
+- Q-096 → DEC-068
+- Q-097 → DEC-066
+- Q-098 → DEC-069
+- Q-099 → DEC-070
+- Q-100 → DEC-071
+- Q-101 → DEC-072
+- Q-102 → DEC-073
