@@ -36,7 +36,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | Os sinais técnicos da Central vão ao painel da AVX pelo túnel da frota (Headscale, no Dokploy da AVX) | DEC-010, DEC-023 |
 | O projeto da casa (aparelhos, ambientes, cenas de entrega e o gêmeo) fica com a AVX, também depois do "entregar a casa" | DEC-017, DEC-038 |
 | A transferência internacional (OpenAI, WhatsApp, Apple ou Google) | DEC-009, DEC-015 |
-| Os e-mails `@avxautomacao.com.br` (envio e recebimento, como o `sac@` e o `privacidade@`) passam pelo Resend, no domínio da AVX, região São Paulo | DEC-063 |
+| Os e-mails `@avxautomacao.com.br` (envio e recebimento, como o `sac@` e o `privacidade@`) passam pelo Resend, no domínio da AVX: saem pela região São Paulo, e os dados ficam nos Estados Unidos (transferência internacional); quem lê os recebidos é o Jean, no painel do Resend (feito na Política 2026-12-v2) | DEC-063, DEC-065 |
 | Onde ficam os serviços da AVX: o n8n e a Evolution próprios, na Hostinger, no Brasil | DEC-053 |
 
 ### Por quanto tempo
@@ -47,7 +47,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | **Risco:** as conversas na Evolution ficam **para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) | DEC-043 |
 | O cadastro de clientes: quem não comprou, até 2 anos depois do último contato; quem comprou, enquanto houver contrato e garantia, mais o prazo fiscal | DEC-031 |
 | O "entregar a casa" apaga tudo da Central, inclusive as cenas de entrega, e as conversas daquela casa na Evolution | DEC-038, DEC-043 |
-| Os e-mails recebidos no `sac@` e no `privacidade@` (no Resend): por quanto tempo ficam e quem os lê é a Q-093 | DEC-063 |
+| Os e-mails enviados e recebidos no Resend ficam 30 dias (o prazo do plano, conferido em 01/12/2026) e quem os lê é o Jean (feito na Política 2026-12-v2) | DEC-065 |
 
 ## 2. Termos de Uso
 
@@ -72,9 +72,9 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 A Política do site foi corrigida na versão **2026-12-v1** (DEC-058): o contato do formulário vai ao sistema da RXSync e
 fica na área de administração dela por 90 dias. A troca do formulário para o n8n da AVX (DEC-053,
 [plano](../planos/projeto-proprio.md)) muda a Política de novo, no PR 2 do plano: sai a RXSync, entra o n8n da AVX e o
-e-mail ao `sac@` (DEC-055), enviado pelo domínio da AVX no **Resend, região São Paulo** (DEC-063).
+e-mail ao `sac@` (DEC-055), enviado pelo domínio da AVX no **Resend** (DEC-063).
 
 **Achado de 01/12/2026 (DEC-063):** até esse dia, o domínio não tinha MX, e o `sac@` e o `privacidade@`, publicados no
-site e na Política, não recebiam e-mail; agora recebem no Resend, região São Paulo. A Política de hoje diz que o Resend
-"recebe e envia" esses e-mails e guarda nos Estados Unidos por 30 dias: a Política nova diz a região São Paulo, o
-prazo de guarda dos e-mails recebidos e quem os lê (Q-093).
+site e na Política, não recebiam e-mail; agora recebem no Resend. A Política **2026-12-v2** diz que os e-mails saem pela
+região São Paulo, que os dados ficam nos Estados Unidos por 30 dias e que quem lê os recebidos é o encarregado, no
+painel do Resend (DEC-065).

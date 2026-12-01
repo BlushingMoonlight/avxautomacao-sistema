@@ -1,8 +1,8 @@
 # Visão do produto
 
 O que é o produto AVX e para que serve: a referência do fluxograma (`docs/fluxo/`), para o Jean e para as sessões do
-Claude. Escrita em 01/12/2026 a partir do site público (avxautomacao.com.br) e das respostas do Jean às Q-001 a Q-091
-(DEC-005 a DEC-022, DEC-024 a DEC-052 e DEC-054 a DEC-064) e dos ADR 0010 e 0011 do `saas-standards` (DEC-023, DEC-053). O que ainda não está decidido fica nas questões do fim.
+Claude. Escrita em 01/12/2026 a partir do site público (avxautomacao.com.br) e das respostas do Jean às Q-001 a Q-102
+(DEC-005 a DEC-022, DEC-024 a DEC-052 e DEC-054 a DEC-073) e dos ADR 0010 e 0011 do `saas-standards` (DEC-023, DEC-053). O que ainda não está decidido fica nas questões do fim.
 
 ## Em uma frase
 
@@ -66,7 +66,9 @@ Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md
 ## Os jeitos de comandar (DEC-007, DEC-018)
 
 1. **Interruptor e keypad** (AVX-Touchpad): sempre funcionam.
-2. **O App AVX:** o gêmeo e o mordomo, por texto e por voz.
+2. **O App AVX:** quatro seções (Casa, que é o início com os avisos, as cenas favoritas e a lista dos ambientes;
+   Cenas; Segurança; Ajustes), o gêmeo 3D a 1 toque do início e o mordomo, por texto e por voz, a 1 toque de qualquer
+   tela (DEC-066 a DEC-068; a árvore está em [fluxo/arvore.md](../fluxo/arvore.md)).
 3. **As assistentes de mercado:** comandam as cenas.
 4. **O WhatsApp:** o mordomo atende também por lá, pela Evolution, e por lá não abre porta, fechadura nem alarme
    (DEC-018). No site, o WhatsApp continua fora.
@@ -174,6 +176,5 @@ código.
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-091 estão respondidas (DEC-005 a DEC-064). Em aberto, em [questoes-abertas.md](../questoes-abertas.md):
-a Q-093 (os e-mails recebidos no Resend: prazo e quem lê) e as Q-094 a Q-102, da
-[árvore do App AVX](../fluxo/arvore.md).
+As Q-001 a Q-102 estão respondidas (DEC-005 a DEC-073). Em aberto, em [questoes-abertas.md](../questoes-abertas.md):
+a Q-103 (como a casa confere sozinha os sensores de segurança).
