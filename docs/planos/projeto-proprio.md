@@ -96,7 +96,7 @@ flowchart TD
   V --> P3[PR 3 · rxsync-sistema<br/>sai a parte da AVX do 41 e do 02<br/>e os avisos da AVX da Central RXSync]
 ```
 
-1. **PR 1, `avxautomacao-sistema`** (entrou em 01/12/2026): o pipeline do ADR 0003 (DEC-056), adaptado do
+1. **PR 1, `avxautomacao-sistema`** (DEC-074): o pipeline do ADR 0003 (DEC-056), adaptado do
    `toada-sistema` sem a parte do SQL: as Actions **"Publicar no n8n"** (no Merge que muda `n8n/`), **"Cópia diária do
    n8n"** (todo dia e quando o `.github/backup-agora` muda) e **"Conferir n8n"** (em todo PR que mexe em `n8n/`), e os
    scripts `conferir_n8n.mjs`, `publicar_n8n.mjs`, `backup_n8n.mjs`, `conferir_publicacao.mjs` e `n8n_api.mjs`; e os
@@ -117,7 +117,9 @@ flowchart TD
    - o mesmo SQL **apaga os avisos de assunto AVX** guardados na Central RXSync (DEC-058): o PR apaga dado em produção
      e precisa do **ok do Jean** (e do snapshot da Hostinger do dia, pela regra do RXSync) antes do Merge;
    - o mapa do RXSync (`site.md`, `sistema.md`, `funcionalidades.md`) e a decisão de lá sobre o formulário da AVX (a 128
-     do `rxsync-sistema`) são atualizados.
+     do `rxsync-sistema`) são atualizados;
+   - junto, um PR de fechamento aqui no `avxautomacao-sistema` tira o workflow 41 do `fluxo/dados.md`, da
+     `produto/visao.md` e deste plano, que passa a dizer "concluído".
 
 Quando o PR 3 entrar, o bloco dos `CLAUDE.md` muda de versão no `saas-standards` (ADR 0011, item 4): a VPS é única,
 sem citar o workflow 41.

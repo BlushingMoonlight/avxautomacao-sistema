@@ -35,7 +35,9 @@ for (const f of arquivos) {
   if (s.timezone !== 'America/Sao_Paulo') erro(f, 'o fuso precisa ser o de Brasília (timezone: America/Sao_Paulo)');
   if (s.availableInMCP === true) erro(f, 'não pode ter "Available in MCP"');
   const ehErro = /^01 - /.test(nome);
-  if (!ehErro && s.errorWorkflow !== ERRO_DE_TODOS) erro(f, `sem o workflow de erro (errorWorkflow: "${ERRO_DE_TODOS}")`);
+  // Escrito à mão é "nome:01 - Sistema - Falhas"; a cópia diária grava o código real do n8n. Os dois valem.
+  if (!ehErro && !(typeof s.errorWorkflow === 'string' && s.errorWorkflow.trim())) erro(f, `sem o workflow de erro (errorWorkflow: "${ERRO_DE_TODOS}")`);
+  else if (!ehErro && s.errorWorkflow.startsWith('nome:') && s.errorWorkflow !== ERRO_DE_TODOS) erro(f, `o workflow de erro precisa ser o 01 ("${ERRO_DE_TODOS}")`);
   if (ehErro && s.errorWorkflow) erro(f, 'o 01 não aponta para si mesmo como workflow de erro');
   for (const n of w.nodes || []) {
     if (/telegram/i.test(n.type || '') || /api\.telegram\.org/i.test(JSON.stringify(n.parameters || {}))) erro(f, `o nó "${n.name}" usa o Telegram (DEC-055)`);

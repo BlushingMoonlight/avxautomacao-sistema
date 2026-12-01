@@ -22,6 +22,9 @@ Registrada em 01/12/2026, com o pedido do Jean de trocar o formulário (plano em
   com o e-mail da pessoa no "responder para"; **não guarda o contato**. Acrescenta um **limite de 30 contatos por
   hora**, contado só pelos horários dos envios nos dados do próprio workflow. Se o e-mail não sair, a pessoa vê o erro e
   tenta de novo, e o 01 avisa.
+  **Risco registrado:** o limite vale para o formulário inteiro, não por pessoa; um robô que mande contatos válidos
+  pode ocupar os 30 da hora e barrar contatos de verdade por até uma hora. Se acontecer, o limite passa a contar por
+  endereço de origem (só um resumo dele, sem guardar o endereço).
 - Os e-mails saem de `site@avxautomacao.com.br` (o formulário) e `sistema@avxautomacao.com.br` (as falhas), pelo
   domínio verificado no Resend (DEC-063, DEC-065); trocar os endereços é parte da Q-104.
 - A credencial do Resend no n8n se chama **`Resend (envio AVX)`** (Header Auth, `Authorization: Bearer` + a chave só
