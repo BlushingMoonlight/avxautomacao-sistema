@@ -1,0 +1,445 @@
+{
+  "name": "03 - Sistema - Pedido do titular",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 03 - Sistema - Pedido do titular\n\nO pedido de uma pessoa sobre o próprio cadastro (LGPD, art. 18): **ver**, **corrigir** (nome, celular, UF ou cidade) ou **apagar** (só quem não comprou; quem comprou fica pelo prazo do contrato e fiscal, DEC-031, DEC-108). Quem usa é o Jean, o encarregado, quando a pessoa pede pelo privacidade@ (DEC-119).\n\nAbre pelo endereço do formulário (o caminho `/form/pedido-titular`) e só para quem está logado no n8n da AVX. As regras ficam nas funções avx.ver_cliente, avx.corrigir_cliente e avx.apagar_cliente. A execução não fica guardada.",
+        "height": 300,
+        "width": 520
+      },
+      "id": "575d49ca-a84e-57fe-a800-f535e4abee05",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "n8nUserAuth",
+        "requireExecuteAccess": true,
+        "formTitle": "Pedido do titular (LGPD)",
+        "formDescription": "Ver, corrigir ou apagar o cadastro de uma pessoa, pelo e-mail dela.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "E-mail da pessoa",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Pedido",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Ver o que temos"
+                  },
+                  {
+                    "option": "Corrigir um dado"
+                  },
+                  {
+                    "option": "Apagar (quem não comprou)"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Campo a corrigir",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Nome"
+                  },
+                  {
+                    "option": "Celular"
+                  },
+                  {
+                    "option": "UF"
+                  },
+                  {
+                    "option": "Cidade"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Valor novo",
+              "fieldType": "text"
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "path": "pedido-titular",
+          "appendAttribution": false,
+          "buttonLabel": "Fazer o pedido"
+        }
+      },
+      "id": "5639120a-db33-57cf-8f3a-d26f26c52e3e",
+      "name": "Formulário do pedido",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "20bc47e3-57c3-50be-b7ba-7d6b467b718a"
+    },
+    {
+      "parameters": {
+        "jsCode": "// O pedido do titular (LGPD, art. 18), feito pelo Jean, o encarregado, logado no n8n (DEC-119). Só o e-mail identifica\n// a pessoa. Nada daqui fica guardado: a execução não é salva.\nconst b = $json || {};\nconst t = v => String(v == null ? '' : v).trim();\nconst PEDIDOS = { 'Ver o que temos': 'ver', 'Corrigir um dado': 'corrigir', 'Apagar (quem não comprou)': 'apagar' };\nconst CAMPOS = { 'Nome': 'nome', 'Celular': 'celular', 'UF': 'uf', 'Cidade': 'cidade' };\nreturn [{ json: { pedido: PEDIDOS[t(b['Pedido'])] || '', email: t(b['E-mail da pessoa']).toLowerCase(),\n  campo: CAMPOS[t(b['Campo a corrigir'])] || '', valor: t(b['Valor novo']).slice(0, 300) } }];"
+      },
+      "id": "4b4a71c7-a0fa-595d-82ad-0c21e6501123",
+      "name": "Conferir o pedido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "59f493c8-1a21-597b-b8c7-386e03c30439",
+                    "leftValue": "={{ $json.pedido }}",
+                    "rightValue": "ver",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Ver"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "df40592a-f9a5-59e5-abec-23f6479f9111",
+                    "leftValue": "={{ $json.pedido }}",
+                    "rightValue": "corrigir",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Corrigir"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "48fc1cbe-0ab8-54b7-a98e-0bc63f45e005",
+                    "leftValue": "={{ $json.pedido }}",
+                    "rightValue": "apagar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Apagar"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d8e6715e-2b92-59e8-b494-5941d7bdcc4d",
+      "name": "Qual pedido?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O que o cadastro tem da pessoa, pelo e-mail.\nSELECT avx.ver_cliente($1) AS dados;",
+        "options": {
+          "queryReplacement": "={{ [ $json.email ] }}"
+        }
+      },
+      "id": "cbe335d5-270f-5956-8ee6-ce5dee6e44ca",
+      "name": "Ver o cadastro",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        720,
+        -200
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "PREENCHER",
+          "name": "Postgres (cadastro AVX)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Corrige um campo (nome, celular, uf ou cidade).\nSELECT avx.corrigir_cliente($1, $2, $3) AS linhas;",
+        "options": {
+          "queryReplacement": "={{ [ $json.email, $json.campo, $json.valor ] }}"
+        }
+      },
+      "id": "035db305-1c6f-5d25-a2e3-279e6a38d43f",
+      "name": "Corrigir o cadastro",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        720,
+        0
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "PREENCHER",
+          "name": "Postgres (cadastro AVX)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Apaga quem não comprou, com os contatos e as propostas.\nSELECT avx.apagar_cliente($1) AS apagados;",
+        "options": {
+          "queryReplacement": "={{ [ $json.email ] }}"
+        }
+      },
+      "id": "4158bb62-5968-52d5-b652-79777899adab",
+      "name": "Apagar do cadastro",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        720,
+        200
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "PREENCHER",
+          "name": "Postgres (cadastro AVX)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Monta a página de resposta. Ver: o que o cadastro tem, para responder à pessoa. Corrigir e apagar: quantas linhas.\nconst p = $('Conferir o pedido').first().json;\nconst j = $input.first().json || {};\nconst esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nlet corpo;\nif (p.pedido === 'ver') corpo = j.dados ? '<pre>' + esc(JSON.stringify(j.dados, null, 2)) + '</pre>' : '<p>Nada no cadastro com este e-mail.</p>';\nelse if (p.pedido === 'corrigir') corpo = '<p>Linhas corrigidas: ' + Number(j.linhas || 0) + '.</p>';\nelse corpo = '<p>Pessoas apagadas: ' + Number(j.apagados || 0) + ' (com os contatos e as propostas).</p>';\nreturn [{ json: { html: '<h2>Pedido do titular</h2>' + corpo } }];"
+      },
+      "id": "5d49084b-7a7e-5777-abbb-7c6c58e70f47",
+      "name": "Montar a resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// O erro vem das mensagens da própria função (\\\"cadastro: ...\\\"), sem dado da pessoa; o resto vira um texto genérico.\nconst e = $input.first().json.error || {};\nconst m = String((e && (e.message || e.description)) || e || '');\nconst texto = m.includes('cadastro:') ? m.slice(m.indexOf('cadastro:')) : 'não deu certo; tente de novo ou chame a sessão.';\nreturn [{ json: { html: '<h2>Pedido do titular</h2><p>' + texto.replace(/</g, '&lt;') + '</p>' } }];"
+      },
+      "id": "f157fa33-c9ea-5c46-8e38-08387bdf5425",
+      "name": "Montar o erro",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "={{ $json.html }}"
+      },
+      "id": "38e6e882-4425-5ade-b4a8-bff8d13fa144",
+      "name": "Mostrar o resultado",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1220,
+        0
+      ],
+      "webhookId": "d04f63d5-6df5-5c71-b1b6-4232e1324acb"
+    }
+  ],
+  "connections": {
+    "Formulário do pedido": {
+      "main": [
+        [
+          {
+            "node": "Conferir o pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir o pedido": {
+      "main": [
+        [
+          {
+            "node": "Qual pedido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qual pedido?": {
+      "main": [
+        [
+          {
+            "node": "Ver o cadastro",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Corrigir o cadastro",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Apagar do cadastro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver o cadastro": {
+      "main": [
+        [
+          {
+            "node": "Montar a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Corrigir o cadastro": {
+      "main": [
+        [
+          {
+            "node": "Montar a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apagar do cadastro": {
+      "main": [
+        [
+          {
+            "node": "Montar a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar a resposta": {
+      "main": [
+        [
+          {
+            "node": "Mostrar o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o erro": {
+      "main": [
+        [
+          {
+            "node": "Mostrar o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false,
+    "errorWorkflow": "nome:01 - Sistema - Falhas"
+  }
+}
