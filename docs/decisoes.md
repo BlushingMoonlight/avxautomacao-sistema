@@ -59,8 +59,7 @@ Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-124. **S
 **usuário próprio** (ADR 0012). Antes de qualquer coisa, o **plano** em
 [planos/cadastro-clientes.md](planos/cadastro-clientes.md): o banco, o usuário, as tabelas, quem lê e quem grava, o que
 guarda, por quanto tempo e a Política. **Nada é criado antes de o Jean aprovar o plano.** A DEC-077 continua valendo e
-só muda, por DEC nova, quando o plano for aprovado. Onde a venda trabalha (a seção "Clientes" do painel da AVX) entra
-no `frota.md`.
+só muda, por DEC nova, quando o plano for aprovado.
 
 ## DEC-097 — O aviso da cena que espera confirmação, junto do aviso da casa vazia
 

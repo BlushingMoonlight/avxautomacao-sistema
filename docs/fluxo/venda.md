@@ -114,7 +114,7 @@ stateDiagram-v2
   EmConversa --> Proposta: depois da visita ou da planta (DEC-099)
   Proposta --> Proposta: ajuste (nova versão)
   Proposta --> Vendida: contrato pelo gov.br (DEC-100) e sinal (DEC-101)
-  Proposta --> SemVenda: 15 dias sem aceite (DEC-100)
+  Proposta --> Proposta: vencida em 15 dias, nova versão (DEC-100)
   Proposta --> SemVenda: recusa ou sem resposta
   SemVenda --> Apagado: 2 anos sem contato (DEC-031)
   Vendida --> [*]
@@ -144,8 +144,8 @@ stateDiagram-v2
   É **uma proposta por empreendimento**, com as unidades listadas, e **cada unidade vira uma casa**, com a própria
   Central e o próprio morador final (DEC-103).
 - **Depois da venda,** a incorporadora e o arquiteto não veem nada, nem o andamento da instalação (DEC-025).
-- A casa passa a **vendida** ([casa.md](casa.md), seção 7). A venda grava o **endereço da obra** (`endereco_obra`), só
-  depois do aceite (DEC-105). O **administrador**, ao registrar a venda, escolhe um instalador credenciado e abre o
+- A casa passa a **vendida** ([casa.md](casa.md), seção 7). A venda grava o **endereço da obra** (`endereco_obra`)
+  depois do aceite, ou antes, só para a visita técnica; sem venda, ele sai pelo prazo de quem não comprou (DEC-105). O **administrador**, ao registrar a venda, escolhe um instalador credenciado e abre o
   acesso dele só àquela casa, pelo **painel da AVX** (DEC-030, DEC-104). O instalador lê o nome e o celular do morador
   final e o endereço da obra, até a entrega (DEC-034, DEC-105); o projeto do simulador não vai a ele.
 

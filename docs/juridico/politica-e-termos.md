@@ -50,7 +50,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | **Risco:** as conversas na Evolution ficam **para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) | DEC-043 |
 | A lista do que a pessoa contou ao mordomo (`lembranca`) fica na Central até ela apagar, até ela sair da casa ou até o "entregar a casa" | DEC-038, DEC-087, DEC-090 |
 | O cadastro de clientes: quem não comprou, até 2 anos depois do último contato; quem comprou, enquanto houver contrato e garantia, mais o prazo fiscal (quantos anos é a Q-133). Ele fica num banco do projeto `avx` (Hostinger, Brasil), e a Política do site muda no mesmo par de PRs que liga a gravação ([plano](../planos/cadastro-clientes.md), seção 5) | DEC-031, DEC-098 |
-| O endereço da obra entra no cadastro só depois do aceite da proposta, e o instalador o lê só até a entrega | DEC-105 |
+| O endereço da obra entra no cadastro depois do aceite da proposta, ou antes, só para a visita técnica (sem venda, sai pelo prazo de quem não comprou); o instalador o lê só até a entrega | DEC-099, DEC-105 |
 | O "entregar a casa" apaga tudo da Central, inclusive as cenas de entrega, e as conversas daquela casa na Evolution | DEC-038, DEC-043 |
 | Os e-mails enviados e recebidos no Resend ficam 30 dias (o prazo do plano, conferido em 01/12/2026) e quem os lê é o Jean (feito na Política 2026-12-v2) | DEC-065 |
 

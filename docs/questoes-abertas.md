@@ -21,7 +21,8 @@ As Q-001 a Q-131 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-105). As 
 (`docs/fluxo/`) e nos planos (`docs/planos/`), no fim de cada documento.
 
 - **Q-132** (planos/cadastro-clientes) Quando o plano é executado: agora, durante a Fase 1, ou só na Fase 2?
-  *Sugestão:* agora, só a parte do formulário (as partes 1, 2 e 5: o banco, o workflow 10 gravando, a limpeza e a
+  *Sugestão:* agora (o que muda a regra do `CLAUDE.md` de que a Fase 1 é só documentos, sem servidor nem banco, para
+  esta exceção), só a parte do formulário (as partes 1, 2 e 5: o banco, o workflow 10 gravando, a limpeza e a
   Política), porque o site já recebe contatos e hoje nada fica guardado. As propostas, as vendas e as casas vendidas
   entram com o painel, na Fase 2. Até lá, a venda segue pelo e-mail do `sac@`.
 - **Q-133** (planos/cadastro-clientes) Quantos anos é o prazo fiscal que vem depois do contrato e da garantia (DEC-031)?

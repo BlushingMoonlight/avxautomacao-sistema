@@ -42,11 +42,12 @@ as chama.
 
 | Tabela | O que guarda | Nomes do `dados.md` |
 | --- | --- | --- |
-| `clientes` | Uma pessoa ou empresa: o nome, o tipo, o celular, o e-mail, o estado e a cidade, quem indicou e o último contato | `cliente_nome`, `cliente_tipo`, `cliente_contato`, `cliente_local`, `indicado_por`, `ultimo_contato` |
+| `clientes` | Uma pessoa ou empresa: o nome, o tipo, o celular, o e-mail, o estado e a cidade, quem indicou, o último contato e, só quando há visita técnica antes da venda, o endereço da casa a visitar (DEC-099, DEC-105) | `cliente_nome`, `cliente_tipo`, `cliente_contato`, `cliente_local`, `indicado_por`, `ultimo_contato`, `endereco_obra` |
 | `contatos` | Cada envio do formulário: a data, o tipo de projeto, a mensagem e o projeto do simulador | `projeto_simulador` |
 | `propostas` | Cada versão: a data, a validade de 15 dias, os valores e o que entra (DEC-100) | `proposta` |
 | `vendas` | A proposta aceita: a data do contrato, quem comprou, o sinal e o restante, com as datas de pagamento (DEC-101) | `venda` |
-| `casas_vendidas` | Cada casa (uma por unidade da incorporadora, DEC-103): o morador final, o endereço da obra (só depois do aceite, DEC-105) e o instalador (DEC-104) | `morador_final`, `endereco_obra` |
+| `casas_vendidas` | Cada casa (uma por unidade da incorporadora, DEC-103): o morador final, o endereço da obra (depois do aceite, ou o da visita, que passa de `clientes` para cá, DEC-105) e o
+instalador (DEC-104) | `morador_final`, `endereco_obra` |
 
 O PDF da proposta e o contrato assinado não entram no banco: onde ficam é a Q-134.
 
@@ -55,7 +56,7 @@ O PDF da proposta e o contrato assinado não entram no banco: onde ficam é a Q-
 | Quem | Lê | Grava | Base |
 | --- | --- | --- | --- |
 | Workflow 10 (o formulário) | — | `clientes` e `contatos` (novos ou o `ultimo_contato`) | DEC-098 |
-| Venda | tudo, menos nada das casas | `clientes`, `propostas`, `vendas` | DEC-029 |
+| Venda | o cadastro inteiro (nada da Central, DEC-029) | `clientes`, `propostas`, `vendas` e, em `casas_vendidas`, o morador final e o endereço da obra | DEC-025, DEC-029, DEC-105 |
 | Administrador (o Jean) | tudo | o instalador de cada casa vendida | DEC-034, DEC-104 |
 | Instalador | só o nome e o celular do morador final e o endereço da obra da casa que instala, até a entrega | — | DEC-034, DEC-105 |
 | Incorporadora e arquiteto | nada depois da venda | — | DEC-025 |
@@ -70,7 +71,8 @@ pelo e-mail do `sac@`, e o banco só recebe o que o workflow 10 grava (Q-132).
   contatos e as propostas vencidos.
 - **Quem comprou:** enquanto houver contrato e garantia ("5 anos de garantia com check-ups anuais inclusos"), mais o
   prazo fiscal. Quantos anos é o prazo fiscal é a Q-133.
-- **O endereço da obra** sai junto com a casa vendida, pelo mesmo prazo.
+- **O endereço da obra** sai junto com a casa vendida, pelo mesmo prazo; o da visita, se não houver venda, sai com o
+  cliente, pelo prazo de quem não comprou.
 - A cópia da VPS guarda o apagado até a cópia girar; a Política diz isso.
 
 ## 5. A Política
@@ -121,7 +123,8 @@ flowchart TD
 Também em [questoes-abertas.md](../questoes-abertas.md).
 
 - **Q-132** Quando o plano é executado: agora, durante a Fase 1, ou só na Fase 2?
-  *Sugestão:* agora, só a parte do formulário (as partes 1, 2 e 5: o banco, o workflow 10 gravando, a limpeza e a
+  *Sugestão:* agora (o que muda a regra do `CLAUDE.md` de que a Fase 1 é só documentos, sem servidor nem banco, para
+  esta exceção), só a parte do formulário (as partes 1, 2 e 5: o banco, o workflow 10 gravando, a limpeza e a
   Política), porque o site já recebe contatos e hoje nada fica guardado. As propostas, as vendas e as casas vendidas
   entram com o painel, na Fase 2. Até lá, a venda segue pelo e-mail do `sac@`.
 - **Q-133** Quantos anos é o prazo fiscal que vem depois do contrato e da garantia (DEC-031)?
