@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-118**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-123**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -35,6 +35,27 @@ cada documento.
   sempre que a lista de pessoas muda. Com a casa fora do ar, o n8n confere o resumo do número que escreveu; se não
   bate, segue a resposta neutra (DEC-028). A linha entra na lista fechada do que sai da casa (`fluxo/dados.md`,
   seção 9) e é desenhada no `arquitetura.md`.
+- **Q-118** (fluxo/jornadas) Como o convite chega à pessoa convidada?
+  *Sugestão:* por SMS ao celular do convite, com o código de entrada e quem convidou, sem nada da casa. O SMS sai do n8n
+  da AVX por um serviço de SMS da conta da AVX, e a linha entra na lista fechada do que sai da casa
+  (`fluxo/dados.md`, seção 9) e na Política. Não pelo WhatsApp, porque a pessoa ainda não deu o consentimento dele
+  (DEC-039).
+- **Q-119** (fluxo/jornadas) Onde a titular encontra o texto pronto de aviso para hóspedes e funcionários, e como manda?
+  *Sugestão:* em Ajustes › Pessoas, no fim da lista: "Aviso para hóspedes e funcionários", com o texto e o compartilhar
+  do celular (Ajustes › Pessoas › o aviso › compartilhar: 4 toques, porque é de vez em quando). Entra na árvore como
+  tela de J1. Só titular e morador adulto veem.
+- **Q-120** (fluxo/jornadas) Uma cena pode trancar a fechadura ou armar o alarme?
+  *Sugestão:* sim, só nas cenas do titular e do morador adulto, e a cena pede o sim antes dessa parte (DEC-008): no App
+  AVX e pelo mordomo, 1 toque ou 1 frase a mais; no keypad e pelas assistentes de mercado, a cena liga o resto e deixa a
+  porta e o alarme como estão, com um aviso no App AVX para confirmar. Nunca pelo WhatsApp (DEC-018).
+- **Q-121** (fluxo/jornadas) A casa avisa quando fica vazia com a porta destrancada ou o alarme desarmado?
+  *Sugestão:* sim, um aviso novo na lista da DEC-040, ao titular e aos moradores adultos, pelo que cada um escolheu,
+  com o trancar ou armar a 2 toques a partir do aviso (com a confirmação). A casa nunca tranca sozinha (DEC-008). Usa a
+  presença dos ambientes (DEC-012), não a localização do celular.
+- **Q-122** (fluxo/jornadas) Quanto tempo vale um convite, e tirar um morador pode ficar a 4 toques?
+  *Sugestão:* o convite vale 7 dias; depois, quem convidou reenvia em Ajustes › Pessoas (o convite pendente aparece lá,
+  e o titular pode cancelar). Tirar um morador fica a 4 toques (com a confirmação), como quarta exceção à meta da
+  DEC-013, porque não volta atrás e fica no fim e separado (regra 7 da árvore).
 
 ## Respondidas
 
