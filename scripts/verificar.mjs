@@ -6,13 +6,14 @@
 // O que confere (sai com erro se algo falhar):
 //   1. Todo .md começa com um título "# ...".
 //   2. Links relativos dos .md apontam para arquivos que existem (e, com "#âncora", para um título que existe).
-//   3. O CLAUDE.md começa pelo bloco v6 do saas-standards (as marcas de início e de fim).
+//   3. O CLAUDE.md começa pelo bloco v9 do saas-standards (as marcas de início e de fim).
 //   4. docs/decisoes.md: DECs sem repetição, da mais nova para a mais antiga, e o "Próximo número livre" certo.
 //   5. docs/questoes-abertas.md: Q-NNN sem repetição, em ordem, e o "Próximo número livre" certo (contando as
 //      respondidas, que ficam na seção "Respondidas" como "- Q-NNN → DEC-NNN" e nunca têm o número reusado); toda
 //      Q-NNN citada em outro documento existe (aberta ou respondida) e toda DEC-NNN citada existe em decisoes.md.
 //   6. docs/fluxo/ (menos o LEIA-ME.md, que explica a regra): nenhuma palavra de visual (cor, fonte, ícone, cartão...).
 //   7. Nada parecido com token, chave ou senha em nenhum arquivo de texto.
+//   8. Nenhum arquivo cita a ferramenta de design de terceiros: o design é em HTML (ADR 0004, DEC-079).
 // Sem dependências: só Node 18 ou mais novo.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -74,7 +75,7 @@ for (const arquivo of markdowns) {
   const nome = rel(arquivo);
   const texto = ler(arquivo);
   // No CLAUDE.md, o título vem logo depois do bloco do saas-standards.
-  const FIM = '<!-- bloco-saas-standards v6 — fim -->';
+  const FIM = '<!-- bloco-saas-standards v9 — fim -->';
   const corpo = nome === 'CLAUDE.md' && texto.includes(FIM) ? texto.slice(texto.indexOf(FIM) + FIM.length) : texto;
   const primeira = corpo.split('\n').find((l) => l.trim() !== '' && !l.startsWith('<!--'));
   const ehModelo = nome.startsWith('.github/');
@@ -97,26 +98,26 @@ for (const arquivo of markdowns) {
 }
 
 // 3: o bloco do saas-standards no topo do CLAUDE.md. Quando o saas-standards mudar o bloco, atualize esta lista.
-const BLOCO_V6 = [
+const BLOCO_V9 = [
   'Este repositório segue os padrões de `saas-standards` (fonte única da verdade).',
   '**Em conflito entre este bloco e o conteúdo local abaixo, o bloco vence** (ex.: fluxo, PR, revisão, merge).',
-  '- **Fluxograma primeiro:** toda feature nova **ou mudança de comportamento** passa pelo fluxograma antes do design. Depois: pesquisa → Figma → código. O fluxograma é fluxo/dados/conexões/toques, não visual.',
+  '- **Fluxograma primeiro:** toda feature nova **ou mudança de comportamento** passa pelo fluxograma antes do design. Depois: pesquisa → protótipo em HTML → código. O fluxograma é fluxo/dados/conexões/toques, não visual.',
   '- **Git é a única via de escrita em produção;** MCP é leitura/rascunho.',
   '- **Tudo por PR em português, com revisor independente; nunca push na `main`.** Quem dá o merge é o **orquestrador** (sessão do `saas-standards`), com a CI verde; PR que apaga dado em produção precisa do ok do Jean antes. Esta sessão abre o PR e para; não mergeia.',
   '- **Alinhamento perfeito:** o PR escreve a doc no estado de **depois do merge** ("saiu", "concluída", nunca "aberto" sobre si mesmo); o último PR de um trabalho fecha tudo; Issues e índice são atualizados logo depois do merge.',
   '- **Transversal é ADR; local é DEC; ADR vence DEC.**',
-  '- **Banco:** o **destino** é Supabase (ADR 0002). **Até a migração deste repo acontecer por plano aprovado, o banco atual segue valendo** — não migre nem adapte por conta própria.',
-  '- **Recurso compartilhado: pare e pergunte.** A VPS é única (n8n, Postgres, Chatwoot, Evolution juntos) e o formulário da AVX passa pelo workflow 41 do RXSync. A "Central RXSync" é o painel admin do RXSync e **fica** (a antiga Central pessoal já foi apagada).',
+  '- **Banco:** mora no projeto de cada um no Dokploy, no Postgres do modelo "n8n with Postgres", num banco separado do banco do n8n (ADR 0012). **Sem Supabase.** Mudança de banco só por plano aprovado — não migre nem adapte por conta própria.',
+  '- **Recurso compartilhado: pare e pergunte.** A VPS da Hostinger e o Dokploy são de todos os projetos (ADR 0011); dentro deles, cada projeto tem o seu n8n, banco e Evolution, sem nada dividido entre projetos. A "Central RXSync" é o painel admin do RXSync e **fica**.',
 ];
 {
   const c = join(RAIZ, 'CLAUDE.md');
   if (!existsSync(c)) erro('CLAUDE.md', 'não existe');
   else {
     const t = ler(c);
-    if (!t.startsWith('<!-- bloco-saas-standards v6 — início')) erro('CLAUDE.md', 'não começa pelo bloco v6 do saas-standards');
-    if (!t.includes('<!-- bloco-saas-standards v6 — fim -->')) erro('CLAUDE.md', 'falta a marca de fim do bloco v6');
-    // As linhas do bloco v6 (variante privada), como no templates/CLAUDE.md do saas-standards.
-    for (const trecho of BLOCO_V6) if (!t.includes(trecho)) erro('CLAUDE.md', `o bloco v6 foi mudado: falta "${trecho.slice(0, 60)}…"`);
+    if (!t.startsWith('<!-- bloco-saas-standards v9 — início')) erro('CLAUDE.md', 'não começa pelo bloco v9 do saas-standards');
+    if (!t.includes('<!-- bloco-saas-standards v9 — fim -->')) erro('CLAUDE.md', 'falta a marca de fim do bloco v9');
+    // As linhas do bloco v9 (variante privada), como no templates/CLAUDE.md do saas-standards.
+    for (const trecho of BLOCO_V9) if (!t.includes(trecho)) erro('CLAUDE.md', `o bloco v9 foi mudado: falta "${trecho.slice(0, 60)}…"`);
   }
 }
 
@@ -206,9 +207,17 @@ for (const arquivo of todos) {
   });
 }
 
+// 8: o design é em HTML (ADR 0004, DEC-079); nenhum arquivo cita a ferramenta de design de terceiros.
+{
+  const ferramenta = new RegExp('fig' + 'ma', 'i'); // montado em pedaços para este arquivo não se acusar
+  for (const arquivo of todos) {
+    if (ferramenta.test(readFileSync(arquivo, 'latin1'))) erro(rel(arquivo), 'cita a ferramenta de design de terceiros; o design é em HTML (DEC-079)');
+  }
+}
+
 if (erros.length) {
   console.error(`✗ ${erros.length} problema(s):`);
   for (const e of erros) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`✓ Conferência ok: ${markdowns.length} documentos, links, numeração, fluxo sem visual e nenhum segredo.`);
+console.log(`✓ Conferência ok: ${markdowns.length} documentos, links, numeração, fluxo sem visual, nenhum segredo e o design em HTML.`);

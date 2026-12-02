@@ -1,15 +1,15 @@
-<!-- bloco-saas-standards v6 — início (copiado do saas-standards; não editar à mão). ADICIONADO no topo do CLAUDE.md do repo; o conteúdo local continua abaixo. -->
+<!-- bloco-saas-standards v9 — início (copiado do saas-standards; não editar à mão). ADICIONADO no topo do CLAUDE.md do repo; o conteúdo local continua abaixo. -->
 Este repositório segue os padrões de `saas-standards` (fonte única da verdade).
 **Em conflito entre este bloco e o conteúdo local abaixo, o bloco vence** (ex.: fluxo, PR, revisão, merge).
 
-- **Fluxograma primeiro:** toda feature nova **ou mudança de comportamento** passa pelo fluxograma antes do design. Depois: pesquisa → Figma → código. O fluxograma é fluxo/dados/conexões/toques, não visual.
+- **Fluxograma primeiro:** toda feature nova **ou mudança de comportamento** passa pelo fluxograma antes do design. Depois: pesquisa → protótipo em HTML → código. O fluxograma é fluxo/dados/conexões/toques, não visual.
 - **Git é a única via de escrita em produção;** MCP é leitura/rascunho.
 - **Tudo por PR em português, com revisor independente; nunca push na `main`.** Quem dá o merge é o **orquestrador** (sessão do `saas-standards`), com a CI verde; PR que apaga dado em produção precisa do ok do Jean antes. Esta sessão abre o PR e para; não mergeia.
 - **Alinhamento perfeito:** o PR escreve a doc no estado de **depois do merge** ("saiu", "concluída", nunca "aberto" sobre si mesmo); o último PR de um trabalho fecha tudo; Issues e índice são atualizados logo depois do merge.
 - **Transversal é ADR; local é DEC; ADR vence DEC.**
-- **Banco:** o **destino** é Supabase (ADR 0002). **Até a migração deste repo acontecer por plano aprovado, o banco atual segue valendo** — não migre nem adapte por conta própria.
-- **Recurso compartilhado: pare e pergunte.** A VPS é única (n8n, Postgres, Chatwoot, Evolution juntos) e o formulário da AVX passa pelo workflow 41 do RXSync. A "Central RXSync" é o painel admin do RXSync e **fica** (a antiga Central pessoal já foi apagada).
-<!-- bloco-saas-standards v6 — fim -->
+- **Banco:** mora no projeto de cada um no Dokploy, no Postgres do modelo "n8n with Postgres", num banco separado do banco do n8n (ADR 0012). **Sem Supabase.** Mudança de banco só por plano aprovado — não migre nem adapte por conta própria.
+- **Recurso compartilhado: pare e pergunte.** A VPS da Hostinger e o Dokploy são de todos os projetos (ADR 0011); dentro deles, cada projeto tem o seu n8n, banco e Evolution, sem nada dividido entre projetos. A "Central RXSync" é o painel admin do RXSync e **fica**.
+<!-- bloco-saas-standards v9 — fim -->
 
 # Instruções para o Claude neste repositório
 
@@ -41,10 +41,10 @@ O método está em [`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.md) (DEC-003):
    frases, na voz). Nos documentos de `docs/fluxo/` **não** se escreve cor, fonte, tamanho, ícone nem nome de
    componente visual.
 2. **O encaixe:** em que ponto da árvore a tela ou a ação entra, com os nomes do dicionário.
-3. **Só então o visual:** pesquisa de design profunda (com fontes e datas) → Figma (o arquivo da AVX, o site atual
-   como "antes", o padrão de marca do `avxautomacao` mandando nos valores) → código (ADR 0004 do `saas-standards`, sem
-   exceção: o site novo, o App AVX e o painel técnico; DEC-078). É a Fase 2, depois que o Jean aprovar o fluxo
-   ([plano](docs/planos/fase-2.md)).
+3. **Só então o visual:** pesquisa de design profunda (com fontes e datas) → protótipo em HTML (o padrão de marca do
+   `avxautomacao` mandando nos valores, com capturas para o Jean aprovar no iPad) → código (ADR 0004 do
+   `saas-standards`, sem exceção: o site novo, o App AVX e o painel técnico; DEC-079). É a Fase 2, depois que o Jean
+   aprovar o fluxo ([plano](docs/planos/fase-2.md)).
 
 **Fase 1 (a atual; é a Fase 1 do produto, dentro da "Fase 3 — Produtos" do `BACKLOG.md` do `saas-standards`): só
 documentos.** Nenhum código do produto, nenhum servidor, nenhum banco. O plano da fase está na
@@ -61,16 +61,18 @@ Issue "Fase 1 — índice" (#1).
 ## Arquitetura de partida (DEC-004, detalhada nas DEC-005 a DEC-064)
 
 - **Local-first.** A casa funciona com ou sem internet. Cada cliente tem um Raspberry com o Home Assistant e um
-  **Postgres local**: o próprio ADR 0002, que a linha "Banco" do bloco cita, deixa a AVX só com o Postgres local no
-  Raspberry, sem Supabase. Não crie banco em nuvem para dado da casa.
+  **Postgres local**: o dado da casa fica nesse Postgres, na própria casa (ADR 0002, mantido para a AVX pelo item 6 do
+  ADR 0012). A linha "Banco" do bloco (o Postgres do projeto no Dokploy) vale só para o servidor da AVX, que hoje não
+  tem banco (DEC-077). Não crie banco em nuvem para dado da casa.
 - O "mordomo" (a IA) e o gêmeo digital 3D ficam em cima disso. A IA do mordomo é a OpenAI, por API (DEC-009): a voz
   vira texto lá (DEC-020), e vão junto o contexto completo (nomes e histórico) e, quando o morador pergunta, a foto da
   câmera, sem guardar no App AVX; pelo WhatsApp, a foto fica na conversa (DEC-035, DEC-052). Sai da casa o que for preciso, numa lista fechada no [`docs/fluxo/dados.md`](docs/fluxo/dados.md) (DEC-015); sem
   internet, param só o mordomo e o acesso de fora. Sem cópia do banco fora da casa (DEC-017).
 - **Projeto próprio** (ADR 0011, DEC-053): a AVX tem **n8n e Evolution próprios**, num projeto só dela do Dokploy;
-  nada da AVX usa o RXSync (nenhum workflow, instância, banco ou credencial de lá), menos o formulário do site, até a
-  troca do plano. O n8n fica no endereço automático do Dokploy (DEC-054), os workflows seguem as faixas da DEC-057 e
-  as Actions do ADR 0003 (DEC-056), e nada da AVX usa o Telegram (DEC-055, ADR 0011). O plano está em
+  nada da AVX usa o RXSync (nenhum workflow, instância, banco ou credencial de lá); o formulário do site passa pelo
+  workflow 10 do n8n da AVX (DEC-074). O n8n fica no endereço automático do Dokploy (DEC-054), os workflows seguem
+  as faixas da DEC-057 e as Actions do ADR 0003 (DEC-056), e nada da AVX usa o Telegram (DEC-055, ADR 0011). O plano
+  está em
   [`docs/planos/projeto-proprio.md`](docs/planos/projeto-proprio.md).
 - **Acesso remoto à frota** de Raspberrys: o **ADR 0010** do `saas-standards` (DEC-023): o Headscale no projeto da AVX
   do Dokploy e o cliente do Tailscale em cada Central, uma chave por Central, sem porta aberta no roteador. Quem monta
@@ -81,9 +83,6 @@ Issue "Fase 1 — índice" (#1).
 - A **VPS da Hostinger e o Dokploy** são de todos os projetos (ADR 0011): mexer neles fora do projeto da AVX é recurso
   compartilhado. O que fica **dentro** do projeto da AVX (o n8n, a Evolution e o Headscale dela) é da AVX, mas quem
   monta e muda pelo painel é o Jean, com o passo a passo do orquestrador.
-- **Até a troca do plano terminar**, o **formulário do site** ainda passa pelo **workflow 41 do RXSync** (repositório
-  `rxsync-sistema`), que guarda o aviso na Central RXSync por 90 dias (a Política 2026-12-v1 diz isso, DEC-058). Não mexa nele daqui: a troca segue o
-  [plano](docs/planos/projeto-proprio.md), um PR em cada repositório, na ordem escrita lá.
 
 ## Marca e site
 

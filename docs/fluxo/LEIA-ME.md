@@ -1,8 +1,8 @@
 # Fluxo: o esqueleto do produto AVX
 
 Esta pasta descreve **o que** o produto tem e **como** cada pessoa usa, sem nenhum visual. É o passo 1 do método
-(DEC-003, `standards/fluxograma.md` do `saas-standards`): primeiro o fluxo, depois a pesquisa de design, o Figma e o
-código.
+(DEC-003, `standards/fluxograma.md` do `saas-standards`): primeiro o fluxo, depois a pesquisa de design, o protótipo em
+HTML e o código (ADR 0004, DEC-079).
 
 O fluxograma é o mapa **completo e vivo** do produto: cada tela, ação, aviso e comando tem registrado de onde nasce,
 para onde vai, que dado lê, que dado grava, com o que se conecta e a quantos toques (ou frases) fica.
@@ -17,7 +17,7 @@ onde vai. Aqui **não** entram:
 - posição na tela ("no canto", "embaixo") além da ordem em que as coisas aparecem.
 
 Em vez de "um cartão com a temperatura da sala", escreva "a sala: temperatura, umidade e quem está nela, nesta
-ordem". O jeito de mostrar vem depois, na pesquisa de design e no Figma. O `scripts/verificar.mjs` acusa as palavras de
+ordem". O jeito de mostrar vem depois, na pesquisa de design e no protótipo em HTML. O `scripts/verificar.mjs` acusa as palavras de
 visual nos outros documentos desta pasta.
 
 Também valem as regras do `saas-standards`: o esqueleto é completo (nada de "fica para depois": o que não entra na

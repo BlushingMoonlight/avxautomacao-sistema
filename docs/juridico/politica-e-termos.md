@@ -70,10 +70,10 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 
 ## 3. Antes, só do site
 
-A Política do site foi corrigida na versão **2026-12-v1** (DEC-058): o contato do formulário vai ao sistema da RXSync e
-fica na área de administração dela por 90 dias. A troca do formulário para o n8n da AVX (DEC-053,
-[plano](../planos/projeto-proprio.md)) muda a Política de novo, no PR 2 do plano: sai a RXSync, entra o n8n da AVX e o
-e-mail ao `sac@` (DEC-055), enviado pelo domínio da AVX no **Resend** (DEC-063).
+A Política do site foi corrigida na versão **2026-12-v1** (DEC-058), quando o contato do formulário ia ao sistema da
+RXSync. A troca do formulário para o n8n da AVX (DEC-053, [plano](../planos/projeto-proprio.md)) mudou a Política de
+novo na versão **2026-12-v3** (avxautomacao#9): sai a RXSync, entra o n8n da AVX e o e-mail ao `sac@` (DEC-055), enviado
+pelo domínio da AVX no **Resend** (DEC-063). Os avisos antigos da AVX saíram da Central RXSync (DEC-079).
 
 **Achado de 01/12/2026 (DEC-063):** até esse dia, o domínio não tinha MX, e o `sac@` e o `privacidade@`, publicados no
 site e na Política, não recebiam e-mail; agora recebem no Resend. A Política **2026-12-v2** diz que os e-mails saem pela

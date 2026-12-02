@@ -33,7 +33,7 @@ Tudo entra por pull request em português, lido por um revisor independente. O M
 1. **Fase 1** (a atual; a Fase 1 do produto, dentro da "Fase 3 — Produtos" do `saas-standards`): estrutura, visão e
    o fluxograma completo em `docs/fluxo/`, até a aprovação do Jean. O plano está na Issue "Fase 1 — índice" (#1).
 2. **Fase 2** (depois da aprovação da Fase 1): o site novo, o App AVX e o painel técnico, por pesquisa de design
-   profunda → Figma → código, sem exceção (ADR 0004, DEC-078; [plano](docs/planos/fase-2.md)).
+   profunda → protótipo em HTML → código, sem exceção (ADR 0004, DEC-079; [plano](docs/planos/fase-2.md)).
 
 ## Padrões
 

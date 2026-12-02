@@ -24,9 +24,9 @@ funciona com ou sem internet.
 - **O App AVX**, hoje só como demonstração no site (`app.html`): uma casa simulada com ambientes, cenas e a lista do
   que a casa fez sozinha ("A casa agiu").
 - **O simulador de projeto** (`catalogo.html`): o visitante cria ambientes, escolhe dispositivos e pede a proposta.
-- **A entrada de clientes:** o formulário do site, que hoje passa pelo workflow 41 do RXSync e avisa a equipe. Pelo
-  ADR 0011, ele passa para o workflow 10 do n8n da própria AVX, que avisa por e-mail ao `sac@` ([plano](../planos/projeto-proprio.md),
-  DEC-053, DEC-074).
+- **A entrada de clientes:** o formulário do site, que vai ao workflow 10 do n8n da própria AVX e avisa por e-mail ao
+  `sac@`, sem guardar o contato (ADR 0011, DEC-053, DEC-074; [plano](../planos/projeto-proprio.md)). Nada passa pelo
+  RXSync (DEC-079).
 
 ## Para quem é (DEC-005, DEC-024 a DEC-032)
 
@@ -51,7 +51,7 @@ Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md
 ## O que a casa tem (DEC-006)
 
 - **A Central:** a Central de Controle (AVX-Pro-Server) é um **Raspberry Pi 5 de 8 GB**, com SSD, nobreak pequeno e
-  rádio Zigbee dedicado, rodando o **Home Assistant** e um **Postgres local** (ADR 0002 do `saas-standards`).
+  rádio Zigbee dedicado, rodando o **Home Assistant** e um **Postgres local** (ADR 0002 do `saas-standards`, mantido para a AVX pelo item 6 do ADR 0012).
 - **Os aparelhos:** de mercado, escolhidos e testados pela AVX, de preferência **Zigbee e Matter**, num **catálogo
   fechado**: o que a AVX instala e garante.
 - **Câmeras:** a AVX não projeta nem instala. Se o cliente já tiver, ou instalar por conta própria, o produto se
@@ -114,7 +114,7 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   do uso, DEC-042) e o projeto da casa.
 - **A casa funciona inteira sem internet:** param só o mordomo e o acesso de fora (o do morador e o da AVX) (DEC-015).
 - **O projeto próprio da AVX** (ADR 0011, DEC-053): o n8n e a Evolution da AVX ficam num projeto só dela no Dokploy;
-  nada usa o RXSync, menos o formulário do site, até a troca do plano. A VPS e o Dokploy continuam sendo de todos.
+  nada usa o RXSync, nem o formulário do site (DEC-079). A VPS e o Dokploy continuam sendo de todos.
 - **Sem cópia do banco fora da casa.** Se o SSD morrer, a AVX reinstala a casa como foi entregue, a partir do projeto
   que ela guarda; o que a família criou depois e o histórico se perdem, e os Termos dizem isso (DEC-017).
 
@@ -139,8 +139,8 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   instalação, as atualizações testadas e um check-up por ano; o que fica fora vai nos Termos.
 - **A instalação** é feita por **parceiros credenciados**.
 - **O fluxograma começa no simulador do site:** a proposta, a venda e o **cadastro próprio de clientes** entram
-  (DEC-022). O formulário do site passa do workflow 41 do RXSync para o n8n da AVX, pelo
-  [plano](../planos/projeto-proprio.md) (DEC-053).
+  (DEC-022). O formulário do site já vai ao n8n da AVX, pelo [plano](../planos/projeto-proprio.md) (DEC-053,
+  DEC-079).
 
 ## Dados e LGPD (DEC-012, DEC-014, DEC-020, DEC-028, DEC-031, DEC-038, DEC-039)
 
@@ -172,8 +172,8 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
 
 O plano está na Issue "Fase 1 — índice" (#1). A estrutura (etapa 0), as respostas e esta visão (etapas 1 e 2) estão
 feitas. O fluxograma completo em [`docs/fluxo/`](../fluxo/LEIA-ME.md) anda um documento por vez, a partir de
-[pessoas.md](../fluxo/pessoas.md); depois vem a aprovação do Jean. Só então começam a pesquisa de design, o Figma e o
-código.
+[pessoas.md](../fluxo/pessoas.md); depois vem a aprovação do Jean. Só então começam a pesquisa de design, o protótipo em
+HTML e o código (DEC-079).
 
 ## Questões abertas para o Jean
 
