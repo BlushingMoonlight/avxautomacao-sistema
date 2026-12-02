@@ -90,7 +90,7 @@ flowchart TD
 | **C3** | Cenas que o mordomo criou | As que esperam o sim do titular | Dar o sim (titular) | DEC-008, DEC-019 |
 | **S** | Segurança | As portas, cada uma com o estado e o abrir ou fechar ali mesmo (com confirmação); o alarme, com o estado e o armar ou desarmar ali mesmo (com confirmação); as câmeras; os sensores | Abrir ou fechar uma porta, **com confirmação** | DEC-008, DEC-027, DEC-096 |
 | **S1** | Uma porta | Aberta ou fechada, o último "abriu" e "não abriu" | Abrir ou fechar, **com confirmação** | DEC-008, DEC-014, DEC-027 |
-| **S2** | Alarme | Ligado, desligado ou disparado, e quando mudou | Armar ou desarmar, **com confirmação** (também ali mesmo, em S) | DEC-008, DEC-027, DEC-096 |
+| **S2** | Alarme | Ligado, desligado ou disparado | Armar ou desarmar, **com confirmação** (também ali mesmo, em S) | DEC-008, DEC-027, DEC-096 |
 | **S3** | Câmeras | As câmeras do cliente; sem vídeo ao vivo | Pedir a foto de agora ao mordomo (DEC-070) | DEC-035, DEC-052 |
 | **S4** | Sensores de segurança | Fumaça, gás, inundação, abertura; a sirene (o titular pode desligar) | Ver o que disparou | DEC-051, DEC-062 |
 | **M** | Conversa com o mordomo | A conversa da própria pessoa (só a dela) | Falar ou escrever | DEC-007, DEC-034 |
@@ -117,7 +117,7 @@ vai para o `instalacao.md` (o titular, na entrega) e para o [jornadas.md](jornad
 | --- | --- | --- | --- | --- |
 | I, G, A1, A2 | tudo | tudo | só os ambientes liberados (DEC-026, DEC-034) | tudo, até a entrega |
 | H (A casa agiu) | sim | sim (DEC-044) | não (DEC-034) | não |
-| AV | todos os avisos | os de segurança (DEC-051) e o da casa vazia (DEC-095); a parte da própria cena que espera confirmação (DEC-094) | vê na tela o alerta de segurança que está acontecendo, sem aviso no celular (DEC-069) | não |
+| AV | todos os avisos | os de segurança (DEC-051) e o da casa vazia (DEC-095); a parte de uma cena que espera confirmação (DEC-094; a quem vai é a Q-123) | vê na tela o alerta de segurança que está acontecendo, sem aviso no celular (DEC-069) | não |
 | C, C1 | sim | sim | só as cenas dos ambientes liberados, sem mudar | só as cenas de entrega |
 | C2 | sim | sim | não | sim (cenas de entrega) |
 | C3 | sim | não | não | não |
@@ -160,7 +160,7 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Trancar ou armar a partir do aviso da casa vazia | I › o aviso › confirmar | 2 | ✓ (DEC-095) |
 | Pedir a foto de uma câmera | Segurança › Câmeras › pedir a foto | 3 | resto ✓ |
 | Desligar uma automação da instalação | Ajustes › Regras › desligar na lista | 3 | resto ✓ |
-| Convidar um morador | Ajustes › Convidar alguém › o celular › enviar (abre o compartilhar do celular, DEC-092) | 4 | exceção (DEC-071) |
+| Convidar um morador | Ajustes › Convidar alguém › o celular › enviar (abre o compartilhar do celular, DEC-092; os toques dentro dele ficam fora da conta) | 4 | exceção (DEC-071) |
 | Compartilhar o aviso para hóspedes e funcionários | Ajustes › Pessoas › compartilhar | 3 | resto ✓ (DEC-093) |
 | Tirar um morador | Ajustes › Pessoas › a pessoa › tirar › confirmar | 5 | exceção (DEC-096) |
 | Escolher os avisos | Ajustes › Avisos › escolher | 3 | resto ✓ |

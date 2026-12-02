@@ -126,6 +126,7 @@ entregue).
 | Dar nome ao mordomo (DEC-008, DEC-034) | sim | sim | sim | não | não |
 | Ver, corrigir e apagar o que o mordomo lembra de si (DEC-087) | sim, a sua e a do morador com limites | sim, a sua | vê a sua, não muda | não | não |
 | Convidar moradores (DEC-024, DEC-033); o convite vale 7 dias e chega pelo compartilhar do celular de quem convida (DEC-092, DEC-096) | sim | sim | não | não | não |
+| Reenviar o próprio convite pendente (DEC-096) | sim | sim | não | não | não |
 | Cancelar um convite pendente (DEC-096) | sim | não | não | não | não |
 | Compartilhar o aviso para hóspedes e funcionários (DEC-093) | sim | sim | não | não | não |
 | Tirar moradores e outros titulares, desde que fique pelo menos um (DEC-024, DEC-033) | sim | não | não | não | não |

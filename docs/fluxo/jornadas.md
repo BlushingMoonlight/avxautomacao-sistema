@@ -90,8 +90,8 @@ sequenceDiagram
   localização) são pedidos **no primeiro uso** de cada um, não todos na entrada (DEC-039, DEC-059). Sem eles, a casa
   funciona para ela e o mordomo fica parado só para ela.
 - O convite chega pelo **compartilhar do celular do Rafael**: ao enviar, o App AVX abre o compartilhar com a mensagem
-  pronta (quem convidou e o código de entrada, sem nada da casa), e ele escolhe por onde manda. Nada sai da casa pela
-  AVX (DEC-092).
+  pronta (quem convidou e o código de entrada, sem nada da casa), e ele escolhe por onde manda; os toques dentro do
+  compartilhar ficam fora da conta. Nada sai da casa pela AVX (DEC-092).
 - O convite **vale 7 dias**. Depois, o Rafael reenvia em Ajustes › Pessoas, onde o convite pendente aparece; a Helena
   pode cancelar (DEC-096).
 
@@ -132,7 +132,7 @@ O Rafael sai para o trabalho.
   de trancar: **2 toques**. Pelo keypad, a cena apaga e desliga o resto e deixa a porta como está, com um aviso no App
   AVX para confirmar (onde esse aviso entra na ordem do início é a Q-123).
 - **Se ele esquecer a porta destrancada** e a casa ficar vazia, a Helena e o Rafael recebem o aviso da casa vazia
-  (DEC-095): I › o aviso › confirmar, **2 toques**, de onde estiverem (fora de casa, com a mensalidade). A casa nunca
+  (DEC-095): I › o aviso › confirmar, **2 toques**, de onde estiverem (fora de casa, com a mensalidade, DEC-032). A casa nunca
   tranca sozinha (DEC-008).
 
 ## 5. Conferir a casa de fora

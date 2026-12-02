@@ -16,7 +16,7 @@ Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-122 (com
   exceção** à meta da DEC-013 (as três primeiras são da DEC-071), porque não volta atrás e fica no fim e separado (regra 7
   da árvore).
 - **Armar e desarmar o alarme** vêm para a própria **Segurança**, ali mesmo, como as portas: Segurança › armar ›
-  confirmar, **3 toques**. A tela S da árvore muda; a S2 (Alarme) continua para ver o estado e o histórico.
+  confirmar, **3 toques**. A tela S da árvore muda.
 
 ## DEC-095 — A casa avisa quando fica vazia destrancada ou desarmada
 
@@ -74,7 +74,7 @@ Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-115 (com
 **serviço de previsão grátis e sem conta**, que o Home Assistant consulta mandando **só a cidade** da casa (nunca o
 endereço). A linha entra na lista fechada do que sai da casa (`fluxo/dados.md`, seção 9; DEC-015) e na lista jurídica
 da Política ([juridico/politica-e-termos.md](juridico/politica-e-termos.md)). Sem internet, o mordomo diz que não sabe
-o tempo agora. Qual serviço é escolhido na construção, e entra na Política antes do primeiro cliente.
+o tempo agora.
 
 ## DEC-088 — O WhatsApp quando a casa está sem internet ou a OpenAI está fora do ar
 
@@ -122,7 +122,7 @@ volta antes de 30 dias**.
 Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-110 (como sugerido). O mordomo responde **só o que serve à casa** (o tempo lá
 fora, para as cortinas e o clima). Para o resto (uma receita, uma conta, uma notícia), ele diz **em uma frase** que
 cuida só da casa. Isso evita mandar à OpenAI conversas que não são da casa e mantém o morador com limites longe de
-assuntos fora do controle do titular. De onde vem o tempo lá fora, e o que sai da casa para isso, é a Q-115.
+assuntos fora do controle do titular. De onde vem o tempo lá fora, e o que sai da casa para isso, é a Q-115. (A **DEC-089** responde.)
 
 ## DEC-083 — O horário de silêncio dos avisos
 
