@@ -4,7 +4,27 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-118**.
+Próximo número livre: **DEC-119**.
+
+## DEC-118 — O banco do cadastro e o pipeline de SQL; sai a DEC-077
+
+Registrada em 02/12/2026. Aplica a parte 1 do [plano do cadastro de clientes](planos/cadastro-clientes.md), aprovado
+na DEC-106. **Substitui a DEC-077** (sem banco no servidor, sem `sql/`, sem token de publicação de SQL).
+
+- **O `sql/` volta**, no padrão do `toada-sistema`: o `001_sistema.sql` (o aplicador, `avx.aplicar_sql`, e a
+  `avx.sql_aplicados`) e o `002_cadastro.sql` (as 5 tabelas do plano, a `avx.gravar_contato` e a `avx.limpeza_cadastro`).
+  Tudo no esquema `avx` do banco `avx`, com o `avx_n8n` como dono (ADR 0012).
+- **O workflow `00 - Sistema - Aplicar SQL (GitHub)`**, adaptado do 00 do Toada: aplica cada arquivo uma vez só,
+  inteiro ou nada, e só com o token de publicação (a credencial `Token do deploy (GitHub)` e o segredo `DEPLOY_TOKEN`)
+  e a prova do GitHub (OIDC) de que o pedido vem da Action na `main`. Diferenças da AVX: sem tabela de falhas, o
+  pedido recusado responde o motivo e para com erro, e o 01 avisa o `sac@` (DEC-076); sem o `crypto` do Node no n8n
+  (`NODE_FUNCTION_ALLOW_BUILTIN=crypto`), o 00 **recusa**, em vez de seguir só com o token.
+- **A Action "Publicar no banco e no n8n"** (ADR 0003): no Merge que muda `n8n/` ou `sql/`, publica o 00 e o 01,
+  manda os `sql/` novos ao 00 e publica o resto. O `scripts/conferir_n8n.mjs` passa a conferir também os SQL.
+- **O que o Jean faz à mão** (o usuário, o banco, o esquema, a variável do n8n, as duas credenciais e o segredo) está
+  em [`sql/LEIA-ME.md`](../sql/LEIA-ME.md). Os ids das credenciais entram no 00 quando elas existirem; sem eles, a
+  publicação para sem publicar nada.
+- O workflow 10 continua sem gravar nada até o PR seguinte do plano, que liga a gravação junto com a Política nova.
 
 ## DEC-117 — Mais duas exceções de toques: criar um ambiente e montar uma cena de entrega
 
@@ -328,6 +348,8 @@ AVX, e só começa quando o fluxograma da Fase 1 fechar e o Jean aprovar; até l
 plano está em [planos/fase-2.md](planos/fase-2.md).
 
 ## DEC-077 — Sai o token do deploy
+
+**Substituída pela DEC-118** (o banco do cadastro e o pipeline de SQL).
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-105. O segredo `DEPLOY_TOKEN` e a credencial
 `Token do deploy (GitHub)` **saem da AVX** (o Jean apagou os dois em 01/12/2026): sem banco no servidor, não há SQL para publicar nem o

@@ -102,8 +102,9 @@ flowchart TD
   P3 --> T[Teste: um contato de mentira<br/>chega ao sac@ e ao banco, e é apagado]
 ```
 
-1. **PR 1** traz de volta o que a DEC-077 tirou, por decisão nova: o `sql/` (`001_cadastro.sql`), o workflow
-   `00 - Sistema - Aplicar SQL` e o token de publicação, como no `toada-sistema`.
+1. **PR 1** (DEC-118) traz de volta o que a DEC-077 tirou: o `sql/` (`001_sistema.sql`, o aplicador, e
+   `002_cadastro.sql`, as tabelas e as funções), o workflow `00 - Sistema - Aplicar SQL (GitHub)` e o token de
+   publicação, como no `toada-sistema`. O passo a passo do Jean está em [`sql/LEIA-ME.md`](../../sql/LEIA-ME.md).
 2. **PR 2** muda o workflow 10 (a partir de uma cópia nova do n8n) para gravar o contato, além do e-mail, e cria o
    workflow de limpeza, na faixa 00 (DEC-057).
 3. **PR 3**, no site: a Política nova. **Ordem do Merge:** o PR 1, o PR 2 publicado, e então o PR 3, no mesmo dia em

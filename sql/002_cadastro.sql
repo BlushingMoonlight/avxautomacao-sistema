@@ -1,0 +1,219 @@
+-- 002_cadastro.sql — O cadastro de clientes: as tabelas, a gravação do contato do site e a limpeza pelos prazos.
+--
+-- O que é: as 5 tabelas do plano docs/planos/cadastro-clientes.md (seção 2) e as duas funções que os workflows chamam.
+--   As regras ficam aqui, no banco; os workflows só chamam as funções.
+-- Quem usa: o workflow 10 (avx.gravar_contato), a limpeza diária (avx.limpeza_cadastro) e, depois, o painel da AVX
+--   (a seção "Clientes", pela venda e pelo administrador, DEC-029, DEC-034).
+-- Pode rodar de novo: sim. Tudo é IF NOT EXISTS ou CREATE OR REPLACE.
+-- Banco: avx. Esquema: avx. Dono: avx_n8n (DEC-106, ADR 0012). Dados pessoais de clientes (LGPD): nada daqui sai em
+--   PR, Issue, commit nem log. Prazos da DEC-031 e da DEC-108.
+-- Sem BEGIN/COMMIT: o arquivo inteiro já roda numa transação.
+
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '60s';
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 1. Os clientes (uma pessoa ou empresa que pediu proposta, comprou ou indicou, DEC-022)
+-- ---------------------------------------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS avx.clientes (
+  id             bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  nome           text        NOT NULL CHECK (length(nome) BETWEEN 1 AND 120),
+  tipo           text        NOT NULL DEFAULT 'nao_definido'
+                             CHECK (tipo IN ('morador', 'incorporadora', 'arquiteto', 'nao_definido')),
+  email          text        NOT NULL CHECK (length(email) BETWEEN 3 AND 160 AND email LIKE '%@%'),
+  celular        text        CHECK (celular ~ '^[0-9]{10,13}$'),
+  uf             text        CHECK (uf ~ '^[A-Z]{2}$'),
+  cidade         text        CHECK (length(cidade) <= 80),
+  indicado_por   bigint      REFERENCES avx.clientes (id) ON DELETE SET NULL,
+  endereco_obra  text        CHECK (length(endereco_obra) <= 300),
+  ultimo_contato timestamptz NOT NULL DEFAULT now(),
+  criado_em      timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS clientes_email_unico ON avx.clientes (lower(email));
+COMMENT ON TABLE  avx.clientes IS 'O cadastro de clientes (DEC-022, DEC-098): quem pediu proposta, comprou ou indicou. Um por e-mail.';
+COMMENT ON COLUMN avx.clientes.id IS 'O número do cliente.';
+COMMENT ON COLUMN avx.clientes.nome IS 'cliente_nome: o nome da pessoa ou da empresa.';
+COMMENT ON COLUMN avx.clientes.tipo IS 'cliente_tipo: morador, incorporadora ou arquiteto (DEC-005); nao_definido até a venda confirmar.';
+COMMENT ON COLUMN avx.clientes.email IS 'cliente_contato: o e-mail, que identifica o cliente (sem diferenciar maiúsculas).';
+COMMENT ON COLUMN avx.clientes.celular IS 'cliente_contato: o celular, só os números (10 a 13).';
+COMMENT ON COLUMN avx.clientes.uf IS 'cliente_local: a sigla do estado do projeto.';
+COMMENT ON COLUMN avx.clientes.cidade IS 'cliente_local: a cidade do projeto.';
+COMMENT ON COLUMN avx.clientes.indicado_por IS 'indicado_por: o arquiteto que indicou, quando quem compra é o cliente dele (DEC-025).';
+COMMENT ON COLUMN avx.clientes.endereco_obra IS 'endereco_obra: só para a visita técnica antes da venda (DEC-099, DEC-105); depois da venda, passa à casa vendida.';
+COMMENT ON COLUMN avx.clientes.ultimo_contato IS 'ultimo_contato: o último contato, que conta o prazo de quem não comprou (DEC-031).';
+COMMENT ON COLUMN avx.clientes.criado_em IS 'Quando o cliente entrou no cadastro.';
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 2. Os contatos (cada envio do formulário do site)
+-- ---------------------------------------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS avx.contatos (
+  id                bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  cliente_id        bigint      NOT NULL REFERENCES avx.clientes (id) ON DELETE CASCADE,
+  recebido_em       timestamptz NOT NULL DEFAULT now(),
+  tipo_projeto      text        NOT NULL CHECK (length(tipo_projeto) BETWEEN 1 AND 60),
+  mensagem          text        CHECK (length(mensagem) <= 3000),
+  projeto_simulador jsonb
+);
+CREATE INDEX IF NOT EXISTS contatos_cliente ON avx.contatos (cliente_id);
+COMMENT ON TABLE  avx.contatos IS 'Cada envio do formulário do site (workflow 10). Sai com o cliente, pelos prazos da DEC-031.';
+COMMENT ON COLUMN avx.contatos.id IS 'O número do contato.';
+COMMENT ON COLUMN avx.contatos.cliente_id IS 'O cliente que mandou.';
+COMMENT ON COLUMN avx.contatos.recebido_em IS 'Quando chegou.';
+COMMENT ON COLUMN avx.contatos.tipo_projeto IS 'O tipo de projeto escolhido no formulário (só residencial, DEC-102).';
+COMMENT ON COLUMN avx.contatos.mensagem IS 'A mensagem, até 3.000 letras (o resumo do simulador vem nela, como texto).';
+COMMENT ON COLUMN avx.contatos.projeto_simulador IS 'projeto_simulador: os ambientes e os aparelhos, quando o site mandar como dado (venda.md).';
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 3. As propostas (cada versão; na incorporadora, uma por empreendimento, DEC-103)
+-- ---------------------------------------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS avx.propostas (
+  id               bigint        GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  cliente_id       bigint        NOT NULL REFERENCES avx.clientes (id) ON DELETE CASCADE,
+  versao           integer       NOT NULL CHECK (versao >= 1),
+  empreendimento   text          CHECK (length(empreendimento) <= 120),
+  enviada_em       date          NOT NULL DEFAULT current_date,
+  valida_ate       date          NOT NULL DEFAULT (current_date + 15),
+  valor_projeto    numeric(12,2) CHECK (valor_projeto >= 0),
+  valor_instalacao numeric(12,2) CHECK (valor_instalacao >= 0),
+  mensalidade      numeric(10,2) CHECK (mensalidade >= 0),
+  arquivo          text          CHECK (arquivo ~ '^[A-Za-z0-9._-]{1,120}$'),
+  UNIQUE (cliente_id, versao)
+);
+COMMENT ON TABLE  avx.propostas IS 'proposta: cada versão enviada, em PDF, válida por 15 dias (DEC-100).';
+COMMENT ON COLUMN avx.propostas.id IS 'O número da proposta.';
+COMMENT ON COLUMN avx.propostas.cliente_id IS 'Para quem.';
+COMMENT ON COLUMN avx.propostas.versao IS 'A versão (1, 2, 3...): o ajuste vira uma versão nova.';
+COMMENT ON COLUMN avx.propostas.empreendimento IS 'Na incorporadora, o empreendimento, com as unidades listadas no PDF (DEC-103).';
+COMMENT ON COLUMN avx.propostas.enviada_em IS 'Quando foi enviada.';
+COMMENT ON COLUMN avx.propostas.valida_ate IS 'Até quando vale: 15 dias depois do envio (DEC-100).';
+COMMENT ON COLUMN avx.propostas.valor_projeto IS 'O projeto, pago uma vez (DEC-011).';
+COMMENT ON COLUMN avx.propostas.valor_instalacao IS 'A instalação, paga uma vez (DEC-011).';
+COMMENT ON COLUMN avx.propostas.mensalidade IS 'A mensalidade opcional, se proposta (DEC-011).';
+COMMENT ON COLUMN avx.propostas.arquivo IS 'Só o nome do PDF, que fica num volume do projeto avx, fora do banco (DEC-109).';
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 4. As vendas (a proposta aceita pelo contrato assinado no gov.br, DEC-100, DEC-101)
+-- ---------------------------------------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS avx.vendas (
+  id               bigint        GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  proposta_id      bigint        NOT NULL UNIQUE REFERENCES avx.propostas (id) ON DELETE CASCADE,
+  contrato_em      date          NOT NULL,
+  contrato_arquivo text          CHECK (contrato_arquivo ~ '^[A-Za-z0-9._-]{1,120}$'),
+  sinal_valor      numeric(12,2) CHECK (sinal_valor >= 0),
+  sinal_pago_em    date,
+  restante_valor   numeric(12,2) CHECK (restante_valor >= 0),
+  restante_pago_em date
+);
+COMMENT ON TABLE  avx.vendas IS 'venda: a proposta aceita, com o sinal na assinatura e o restante na entrega, por Pix ou boleto (DEC-101).';
+COMMENT ON COLUMN avx.vendas.id IS 'O número da venda.';
+COMMENT ON COLUMN avx.vendas.proposta_id IS 'A proposta aceita.';
+COMMENT ON COLUMN avx.vendas.contrato_em IS 'A data do contrato assinado no gov.br (DEC-100).';
+COMMENT ON COLUMN avx.vendas.contrato_arquivo IS 'Só o nome do contrato assinado, que fica num volume do projeto avx (DEC-109).';
+COMMENT ON COLUMN avx.vendas.sinal_valor IS 'O sinal, pago na assinatura (DEC-101).';
+COMMENT ON COLUMN avx.vendas.sinal_pago_em IS 'Quando o sinal foi pago.';
+COMMENT ON COLUMN avx.vendas.restante_valor IS 'O restante, que vence na data do termo de entrega (DEC-101, DEC-112).';
+COMMENT ON COLUMN avx.vendas.restante_pago_em IS 'Quando o restante foi pago.';
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 5. As casas vendidas (uma por unidade da incorporadora, DEC-103)
+-- ---------------------------------------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS avx.casas_vendidas (
+  id                    bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  venda_id              bigint      NOT NULL REFERENCES avx.vendas (id) ON DELETE CASCADE,
+  unidade               text        CHECK (length(unidade) <= 60),
+  morador_final_nome    text        CHECK (length(morador_final_nome) <= 120),
+  morador_final_celular text        CHECK (morador_final_celular ~ '^[0-9]{10,13}$'),
+  endereco_obra         text        CHECK (length(endereco_obra) <= 300),
+  instalador            text        CHECK (length(instalador) <= 120),
+  termo_entrega_em      date
+);
+CREATE INDEX IF NOT EXISTS casas_vendidas_venda ON avx.casas_vendidas (venda_id);
+COMMENT ON TABLE  avx.casas_vendidas IS 'Cada casa vendida: o morador final, o endereço da obra e o instalador (DEC-025, DEC-104, DEC-105).';
+COMMENT ON COLUMN avx.casas_vendidas.id IS 'O número da casa vendida.';
+COMMENT ON COLUMN avx.casas_vendidas.venda_id IS 'A venda.';
+COMMENT ON COLUMN avx.casas_vendidas.unidade IS 'Na incorporadora, a unidade (DEC-103).';
+COMMENT ON COLUMN avx.casas_vendidas.morador_final_nome IS 'morador_final: o nome de quem será o titular, informado antes da entrega (DEC-025).';
+COMMENT ON COLUMN avx.casas_vendidas.morador_final_celular IS 'morador_final: o celular, só os números; o instalador lê até a entrega (DEC-034).';
+COMMENT ON COLUMN avx.casas_vendidas.endereco_obra IS 'endereco_obra: gravado depois do aceite; o instalador lê até a entrega (DEC-105).';
+COMMENT ON COLUMN avx.casas_vendidas.instalador IS 'O instalador credenciado que o administrador escolheu (DEC-104).';
+COMMENT ON COLUMN avx.casas_vendidas.termo_entrega_em IS 'termo_entrega: a data do termo assinado no gov.br, que começa a garantia (DEC-112).';
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 6. Gravar o contato do site (workflow 10): o cliente pelo e-mail, e o envio
+-- ---------------------------------------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION avx.gravar_contato(
+  p_nome text, p_email text, p_celular text, p_tipo_projeto text, p_uf text, p_cidade text, p_mensagem text)
+RETURNS bigint
+LANGUAGE plpgsql
+SET search_path = avx, public
+AS $fn$
+DECLARE
+  v_cliente bigint;
+  v_tipo    text := CASE p_tipo_projeto
+                      WHEN 'incorporadora' THEN 'incorporadora'
+                      WHEN 'parceria-arquiteto' THEN 'arquiteto'
+                      WHEN 'projeto-residencial' THEN 'morador'
+                      WHEN 'estudo-viabilidade' THEN 'morador'
+                      ELSE 'nao_definido' END;
+  v_celular text := nullif(regexp_replace(coalesce(p_celular, ''), '[^0-9]', '', 'g'), '');
+BEGIN
+  IF p_email IS NULL OR p_email !~ '^[^@[:space:]]+@[^@[:space:]]+$' THEN
+    RAISE EXCEPTION 'e-mail inválido';
+  END IF;
+  INSERT INTO avx.clientes (nome, tipo, email, celular, uf, cidade)
+  VALUES (left(p_nome, 120), v_tipo, lower(p_email), v_celular, nullif(upper(p_uf), ''), nullif(left(p_cidade, 80), ''))
+  ON CONFLICT (lower(email)) DO UPDATE
+    SET nome = EXCLUDED.nome,
+        celular = coalesce(EXCLUDED.celular, avx.clientes.celular),
+        uf = coalesce(EXCLUDED.uf, avx.clientes.uf),
+        cidade = coalesce(EXCLUDED.cidade, avx.clientes.cidade),
+        tipo = CASE WHEN avx.clientes.tipo = 'nao_definido' THEN EXCLUDED.tipo ELSE avx.clientes.tipo END,
+        ultimo_contato = now()
+  RETURNING id INTO v_cliente;
+  INSERT INTO avx.contatos (cliente_id, tipo_projeto, mensagem)
+  VALUES (v_cliente, left(coalesce(nullif(p_tipo_projeto, ''), 'outro'), 60), left(p_mensagem, 3000));
+  RETURN v_cliente;
+END
+$fn$;
+COMMENT ON FUNCTION avx.gravar_contato(text, text, text, text, text, text, text) IS 'Workflow 10: grava o contato do site no cadastro (um cliente por e-mail) e devolve o número do cliente.';
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 7. A limpeza pelos prazos (DEC-031, DEC-108), uma vez por dia
+-- ---------------------------------------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION avx.limpeza_cadastro()
+RETURNS integer
+LANGUAGE plpgsql
+SET search_path = avx, public
+AS $fn$
+DECLARE
+  v_apagados integer;
+BEGIN
+  DELETE FROM avx.clientes c
+  WHERE (
+    -- Quem não comprou: 2 anos depois do último contato (DEC-031).
+    NOT EXISTS (SELECT 1 FROM avx.propostas p JOIN avx.vendas v ON v.proposta_id = p.id WHERE p.cliente_id = c.id)
+    AND c.ultimo_contato < now() - interval '2 years'
+  ) OR (
+    -- Quem comprou: o contrato e a garantia (5 anos desde o termo de entrega, DEC-112) mais o prazo fiscal de 5 anos
+    -- (DEC-108). Enquanto alguma casa dele não tiver o termo, nada sai.
+    EXISTS (SELECT 1 FROM avx.propostas p JOIN avx.vendas v ON v.proposta_id = p.id WHERE p.cliente_id = c.id)
+    AND NOT EXISTS (
+      SELECT 1 FROM avx.propostas p
+      JOIN avx.vendas v ON v.proposta_id = p.id
+      LEFT JOIN avx.casas_vendidas k ON k.venda_id = v.id
+      WHERE p.cliente_id = c.id
+        AND (k.id IS NULL OR k.termo_entrega_em IS NULL OR k.termo_entrega_em > current_date - interval '10 years')
+    )
+  );
+  GET DIAGNOSTICS v_apagados = ROW_COUNT;
+  RETURN v_apagados;
+END
+$fn$;
+COMMENT ON FUNCTION avx.limpeza_cadastro() IS 'A limpeza diária: apaga o cliente (e, em cascata, os contatos, as propostas, as vendas e as casas vendidas) que passou do prazo (DEC-031, DEC-108). Devolve quantos saíram.';
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 8. Ninguém além do dono (avx_n8n)
+-- ---------------------------------------------------------------------------------------------------------------
+REVOKE ALL ON ALL TABLES IN SCHEMA avx FROM PUBLIC;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA avx FROM PUBLIC;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA avx FROM PUBLIC;

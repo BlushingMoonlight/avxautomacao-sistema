@@ -64,8 +64,8 @@ Fase 1 ser só documentos. O fluxograma continua vindo antes de cada peça: nada
 
 - **Local-first.** A casa funciona com ou sem internet. Cada cliente tem um Raspberry com o Home Assistant e um
   **Postgres local**: o dado da casa fica nesse Postgres, na própria casa (ADR 0002, mantido para a AVX pelo item 6 do
-  ADR 0012). A linha "Banco" do bloco (o Postgres do projeto no Dokploy) vale só para o servidor da AVX, que hoje não
-  tem banco (DEC-077). Não crie banco em nuvem para dado da casa.
+  ADR 0012). A linha "Banco" do bloco (o Postgres do projeto no Dokploy) vale só para o servidor da AVX: o banco `avx`,
+  com o cadastro de clientes (DEC-106, DEC-118). Não crie banco em nuvem para dado da casa.
 - O "mordomo" (a IA) e o gêmeo digital 3D ficam em cima disso. A IA do mordomo é a OpenAI, por API (DEC-009): a voz
   vira texto lá (DEC-020), e vão junto o contexto completo (nomes e histórico) e, quando o morador pergunta, a foto da
   câmera, sem guardar no App AVX; pelo WhatsApp, a foto fica na conversa (DEC-035, DEC-052). Sai da casa o que for preciso, numa lista fechada no [`docs/fluxo/dados.md`](docs/fluxo/dados.md) (DEC-015); sem
@@ -113,14 +113,15 @@ de quem mora ali (LGPD). Voz, imagem e biometria são sensíveis (DEC-012, DEC-0
   trabalho em vários PRs, como o do projeto próprio) e `juridico/` (o que a Política e os Termos precisam dizer).
 - `scripts/`: cada script explica no topo o que faz e como rodar. O `verificar.mjs` roda em todo PR (Action "Conferir").
 - `n8n/` (DEC-056, DEC-074): um arquivo por workflow, `NN - Área - Nome` nas faixas da DEC-057, com o mesmo nome no
-  arquivo; nós em português, começando pelo que fazem. A Action "Publicar no n8n" publica no Merge; a "Cópia diária do
+  arquivo; nós em português, começando pelo que fazem. A Action "Publicar no banco e no n8n" publica no Merge (e manda os
+  `sql/` novos ao workflow 00); a "Cópia diária do
   n8n" grava o que está no n8n (commit `[backup]` na `main`, feito pela própria Action, a exceção do `saas-standards`);
   a "Conferir n8n" roda o `scripts/conferir_n8n.mjs` em todo PR que mexe em `n8n/`. Antes de editar um workflow, peça
   uma cópia nova (rode a "Cópia diária do n8n" pelo "Run workflow", pela API do GitHub) e trabalhe em cima dela;
   nunca edite só na tela do n8n. Credencial entra no arquivo pelo nome e pelo id, nunca o valor; o id se lê pelo
   conector `n8n AVX` (só leitura). Mais em [`n8n/LEIA-ME.md`](n8n/LEIA-ME.md).
-- `sql/` ainda não existe (a AVX não tem banco no servidor): quando vier, `NNN_assunto.sql`, e um arquivo aplicado
-  nunca é editado.
+- `sql/` (DEC-118): o banco `avx` do servidor, em `NNN_assunto.sql`, sempre o próximo número; um arquivo aplicado nunca
+  é editado. Mais em [`sql/LEIA-ME.md`](sql/LEIA-ME.md).
 
 ## Antes de abrir o PR
 

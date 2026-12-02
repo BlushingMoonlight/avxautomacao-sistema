@@ -1,8 +1,7 @@
 // Publica no n8n da AVX os workflows da pasta n8n/ (Action "Publicar no n8n", DEC-056).
 // Uso: node scripts/publicar_n8n.mjs --lista arquivo.txt [--infra | --resto]   (só os arquivos listados, um por linha)
 //      node scripts/publicar_n8n.mjs --todos [--infra | --resto]
-// --infra: só o 01 (o workflow de erro de todos), que vai antes. --resto: os outros. (A AVX não tem banco no servidor
-// nem o 00 "Aplicar SQL" do Toada.)
+// --infra: o 00 (Aplicar SQL) e o 01 (o workflow de erro de todos), que vão antes. --resto: os outros (DEC-118).
 // Acha o workflow pelo id do arquivo; se não achar, pelo nome; se não existir, cria. Se o arquivo diz "active": true,
 // o workflow fica ativo (e é religado para valer a versão nova).
 // Cópia do scripts/publicar_n8n.mjs do toada-sistema. A diferença: antes de publicar qualquer coisa, para se algum nó
@@ -38,7 +37,7 @@ else if (args[0] === '--lista') {
   arquivos = linhas.filter(f => f.startsWith('n8n/') && f.endsWith('.json'));
 } else { console.log('Uso: node scripts/publicar_n8n.mjs --lista arquivo.txt | --todos [--infra | --resto]'); process.exit(1); }
 const filtro = args.includes('--infra') ? 'infra' : (args.includes('--resto') ? 'resto' : '');
-const ehInfra = f => /^01 - /.test(path.basename(f));
+const ehInfra = f => /^0[01] - /.test(path.basename(f));
 if (filtro) arquivos = arquivos.filter(f => (filtro === 'infra') === ehInfra(f));
 if (!arquivos.length) { console.log('Nenhum workflow para publicar.'); process.exit(0); }
 // Credencial sem id: o n8n não acharia a chave. Para tudo antes de publicar, para não deixar metade no ar.

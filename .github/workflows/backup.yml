@@ -18,7 +18,7 @@ on:
 
 permissions:
   contents: write
-  actions: read   # para conferir as execuções de "Publicar no n8n"
+  actions: read   # para conferir as execuções de "Publicar no banco e no n8n"
 
 concurrency:
   group: publicar

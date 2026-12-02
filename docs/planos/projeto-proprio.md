@@ -74,8 +74,9 @@ flowchart TD
 | **Resend** | O domínio `avxautomacao.com.br` verificado, envio pela região São Paulo (DEC-063, DEC-065), e a chave da API da AVX, só de envio e restrita ao domínio |
 | **Credencial `Resend (envio AVX)`** | No n8n da AVX: Header Auth, cabeçalho `Authorization`, valor `Bearer ` + a chave; o id dela está nos workflows 01 e 10 |
 
-Sem banco no servidor, a AVX não tem SQL para publicar nem chave de publicação de SQL: o segredo e a credencial que existiam
-foram apagados pelo Jean em 01/12/2026 (DEC-077), e o `scripts/conferir_n8n.mjs` recusa se o token voltar sem `sql/`.
+Até a DEC-118, sem banco no servidor, a AVX não tinha SQL para publicar nem chave de publicação de SQL: o segredo e a
+credencial que existiam foram apagados pelo Jean em 01/12/2026 (DEC-077). Com o cadastro de clientes, o banco `avx` e o
+pipeline de SQL voltaram (DEC-118).
 
 **Falta:**
 

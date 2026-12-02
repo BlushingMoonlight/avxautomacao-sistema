@@ -10,16 +10,16 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
   workflow de erro (menos no próprio 01), escrito `"errorWorkflow": "nome:01 - Sistema - Falhas"`; nunca "Available in
   MCP". Nada de Telegram (DEC-055).
 - **Credenciais:** pelo nome e pelo id do n8n, nunca o valor. O id se lê pelo conector `n8n AVX` (só leitura). Sem o id, a
-  "Conferir n8n" avisa e a "Publicar no n8n" para sem publicar
+  "Conferir n8n" avisa e a "Publicar no banco e no n8n" para sem publicar
   nada.
-- Nenhum token, senha nem dado de cliente nos arquivos. Sem banco no servidor, não há chave de publicação de SQL (DEC-077): o
-  conferidor recusa se ele voltar.
+- Nenhum token, senha nem dado de cliente nos arquivos. Nó Postgres: a consulta nunca por expressão; os valores vão nos
+  "Query Parameters" (DEC-118).
 
 ## Como entra no n8n
 
 - **Conferir:** a Action "Conferir n8n" roda o `scripts/conferir_n8n.mjs` em todo PR que mexe em `n8n/`.
-- **Publicar:** no Merge que muda `n8n/`, a Action "Publicar no n8n" publica os workflows alterados pela API do n8n
-  (segredos `N8N_URL` e `N8N_API_KEY`): primeiro o 01, depois o resto. Um workflow que falhou só volta com "Re-run jobs"
+- **Publicar:** no Merge que muda `n8n/`, a Action "Publicar no banco e no n8n" publica os workflows alterados pela API do n8n
+  (segredos `N8N_URL` e `N8N_API_KEY`): primeiro o 00 e o 01, depois os `sql/` novos (pelo 00), depois o resto. Um workflow que falhou só volta com "Re-run jobs"
   naquela execução ou com "Run workflow" marcando "Publicar TODOS". Enquanto uma publicação estiver vermelha, a cópia
   diária para e não grava por cima.
 - **Copiar:** a Action "Cópia diária do n8n" grava os workflows do n8n aqui, num commit `[backup]` na `main`, todo dia
@@ -29,6 +29,7 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
 
 | Workflow | Disparo | O que faz |
 | --- | --- | --- |
+| 00 - Sistema - Aplicar SQL (GitHub) | Webhook `POST /aplicar-sql`, só da Action na `main` (o token e a prova do GitHub) | Aplica cada arquivo de `sql/` uma vez, inteiro ou nada, no banco `avx` ([sql/LEIA-ME.md](../sql/LEIA-ME.md)) |
 | 01 - Sistema - Falhas | Erro em qualquer workflow | Manda ao `sac@`, pelo Resend, só o workflow, o nó e o tipo do erro (e-mails e números mascarados) |
 | 10 - Site - Formulário de contato | Webhook `POST /formulario-avx`, só do site da AVX | Confere o contato como o 41 do RXSync conferia, limita a 30 por hora e manda o aviso por e-mail ao `sac@` pelo Resend; não guarda o contato |
 
@@ -36,4 +37,6 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
 
 | Nome no n8n | Tipo | Quem usa | Quem cria |
 | --- | --- | --- | --- |
+| `Postgres (cadastro AVX)` | Postgres: o banco `avx`, o usuário `avx_n8n`, pelo nome interno do serviço, sem SSL | 00 | O Jean (DEC-106) |
+| `Token do deploy (GitHub)` | Header Auth: `X-Deploy-Token`, o mesmo valor do segredo `DEPLOY_TOKEN` | 00 | O Jean (DEC-118) |
 | `Resend (envio AVX)` | Header Auth: `Authorization`, valor `Bearer ` + a chave só de envio do domínio | 01 e 10 | O Jean (01/12/2026) |

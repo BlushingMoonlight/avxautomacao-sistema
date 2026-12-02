@@ -73,7 +73,7 @@ dizem a ordem do Merge.
 | # | PR | Repositório | Peça | Depende de |
 | --- | --- | --- | --- | --- |
 | 1 | Este plano, as respostas às Q-132 a Q-142 (DEC-106 a DEC-117) | sistema | — | — |
-| 2 | O pipeline de SQL e o `sql/001` do cadastro, no lugar da DEC-077 (o workflow 00, a Action, o conferidor) | sistema | 2 | O banco, o usuário e as credenciais (o Jean) |
+| 2 | O pipeline de SQL, o `sql/001` e o `sql/002` do cadastro, no lugar da DEC-077 (o workflow 00, a Action, o conferidor; DEC-118) | sistema | 2 | O banco, o usuário e as credenciais (o Jean) |
 | 3 | O workflow 10 gravando o contato e o workflow de limpeza | sistema | 2 | O PR 2 publicado |
 | 4 | A Política nova (o contato guardado) | site | 2 | Entra no mesmo dia do PR 3 |
 | 5 | O `frota.md` (com o painel técnico e a seção "Clientes") | sistema | 1 | — |

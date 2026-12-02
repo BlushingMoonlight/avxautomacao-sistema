@@ -1,7 +1,7 @@
 name: Conferir n8n
 
-# Em todo PR que mexe em n8n/, nos scripts ou nas Actions: o padrão dos workflows (scripts/conferir_n8n.mjs). A Action
-# "Publicar no n8n" roda o mesmo antes de publicar. Adaptado do conferir-n8n.yml do toada-sistema, sem o SQL.
+# Em todo PR que mexe em n8n/, sql/, nos scripts ou nas Actions: o padrão dos workflows e dos SQL (scripts/conferir_n8n.mjs). A Action
+# "Publicar no banco e no n8n" roda o mesmo antes de publicar. Adaptado do conferir-n8n.yml do toada-sistema (DEC-118).
 on:
   pull_request:
     paths:
