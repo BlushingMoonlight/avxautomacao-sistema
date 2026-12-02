@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-117**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-118**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -26,8 +26,15 @@ cada documento.
   Política. Sem internet, ele diz que não sabe o tempo agora.
 - **Q-116** (fluxo/mordomo) O que acontece com a lista do que a pessoa contou de si (`lembranca`, DEC-087) quando ela
   sai da casa ou retira o consentimento do mordomo na nuvem?
-  *Sugestão:* sai da casa, a lista é apagada junto, como as conversas na Evolution (DEC-061). Retirou o consentimento,
+  *Sugestão:* sai da casa, a lista é apagada junto, como as conversas na Evolution (DEC-061); no "entregar a casa", sai com
+  tudo da Central (DEC-038). Retirou o consentimento,
   a lista fica parada na Central (não vai à OpenAI), e a pessoa pode apagar em Ajustes › O que o mordomo lembra.
+- **Q-117** (fluxo/mordomo) Como o n8n da AVX sabe quais números são de titular e morador para mandar as frases prontas (DEC-088)
+  quando a casa está sem internet?
+  *Sugestão:* a Central manda ao n8n da AVX só um resumo de cada número de titular e morador (não o número nem o nome),
+  sempre que a lista de pessoas muda. Com a casa fora do ar, o n8n confere o resumo do número que escreveu; se não
+  bate, segue a resposta neutra (DEC-028). A linha entra na lista fechada do que sai da casa (`fluxo/dados.md`,
+  seção 9) e é desenhada no `arquitetura.md`.
 
 ## Respondidas
 

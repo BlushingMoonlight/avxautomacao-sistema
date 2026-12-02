@@ -194,4 +194,5 @@ o `frota.md`.
 
 As Q-060 a Q-072 viraram as DEC-034 a DEC-044, as Q-086 e Q-087, as DEC-059 e DEC-060, e a Q-091, a DEC-064. O dado
 novo `lembranca` veio da DEC-087. Em aberto, do [mordomo.md](mordomo.md): a Q-115 (o tempo lá fora, que pode pôr uma
-linha nova na seção 9) e a Q-116 (a `lembranca` de quem sai da casa).
+linha nova na seção 9), a Q-116 (a `lembranca` de quem sai da casa) e a Q-117 (o resumo dos números que o n8n
+confere).

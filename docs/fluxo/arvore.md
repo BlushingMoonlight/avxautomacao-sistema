@@ -77,7 +77,7 @@ flowchart TD
 
 | Código | Tela | O que tem, nesta ordem | Ação principal | Base |
 | --- | --- | --- | --- | --- |
-| **I** | Casa (início) | O aviso que pede ação, se houver (AV); os avisos que chegaram no horário de silêncio (DEC-083); as cenas favoritas (até 4, de cada pessoa); a lista dos ambientes, com o estado de agora; o gêmeo (G), a 1 toque; "A casa agiu" | Ligar uma cena favorita | DEC-007, DEC-044, DEC-067, DEC-068 |
+| **I** | Casa (início) | O aviso que pede ação, se houver (AV); os avisos que chegaram no horário de silêncio (DEC-083); as cenas favoritas (até 4, de cada pessoa); a lista dos ambientes, com o estado de agora; o gêmeo (G), a 1 toque; "A casa agiu" | Ligar uma cena favorita | DEC-007, DEC-044, DEC-067, DEC-068, DEC-083 |
 | **G** | O gêmeo 3D | A casa em 3D, com cada ambiente e aparelho no lugar e o estado de agora; tocar num ambiente abre A1 | Abrir um ambiente | DEC-006, DEC-068 |
 | **AV** | O aviso que pede ação | Um por vez, nesta ordem: sensor de segurança, cena nova do mordomo para aprovar (titular), regra parada por falta da mensalidade | A ação do aviso (ver, aprovar, assinar) | DEC-019, DEC-051, DEC-060, DEC-069 |
 | **A1** | Ambiente | O clima, a presença (sem identificar ninguém), os aparelhos, as cenas do ambiente | Ligar ou desligar um aparelho | DEC-012, DEC-034 |

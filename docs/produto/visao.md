@@ -184,4 +184,4 @@ HTML e o código (DEC-079).
 ## Questões abertas para o Jean
 
 As Q-001 a Q-114 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-088). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-115 e Q-116, do mordomo ([mordomo.md](../fluxo/mordomo.md)).
+[questoes-abertas.md](../questoes-abertas.md): as Q-115 a Q-117, do mordomo ([mordomo.md](../fluxo/mordomo.md)).

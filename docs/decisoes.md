@@ -25,7 +25,7 @@ Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-113 (com
 da sala a 23 graus") para usar depois, **na Central**, numa **lista da própria pessoa** (o dado novo `lembranca`,
 `fluxo/dados.md`). A pessoa **vê, corrige e apaga** a lista a qualquer momento, numa **tela nova de Ajustes** (J10,
 "O que o mordomo lembra", `fluxo/arvore.md`). A lista vai à OpenAI **dentro do contexto** (DEC-035). A do **morador com
-limites só o titular apaga** (por analogia com a DEC-072): a criança vê a dela, mas não muda.
+limites só o titular corrige e apaga** (por analogia com a DEC-072): o morador com limites vê a dele, mas não muda.
 
 ## DEC-086 — O que fica fora do mordomo
 
@@ -64,7 +64,7 @@ segurança nunca silencia** (DEC-051). O que chegar no silêncio **não vai ao c
 
 Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-108 (como sugerido). O mordomo **liga, muda ou desliga regras pela conversa**,
 **só para o titular** (DEC-027) e **só no App AVX**. Ele monta a regra (quando, se, faça), **repete em uma frase** e
-liga **com o sim**. A regra aparece em Ajustes › Regras como as outras, e o que ele fez fica em "A casa agiu".
+liga **com o sim**. A regra aparece em Ajustes › Regras como as outras.
 
 ## DEC-081 — O convite e o renomear pelo mordomo, só no App AVX
 
