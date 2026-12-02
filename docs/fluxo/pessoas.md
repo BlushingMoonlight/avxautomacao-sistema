@@ -170,7 +170,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | Cliente (os três compradores) | Pede a proposta pelo simulador (DEC-022) | Quem não comprou: 2 anos depois do último contato. Quem comprou: quando acabam o contrato e a garantia, mais o prazo fiscal (DEC-031) |
 | Instalador | O administrador credencia o parceiro e passa a casa vendida a ele (DEC-030) | A casa é entregue ao titular |
-| Titular | Na entrega da casa, pelo celular com um código (DEC-024; o passo a passo fica em `instalacao.md`) | "Entregar a casa" (DEC-012). Deixa de ser titular quando passa a titularidade a um morador, desde que fique pelo menos um titular (DEC-024), e continua como morador até o novo titular tirá-lo (DEC-033) |
+| Titular | Na entrega da casa, pelo celular com um código (DEC-024; o passo a passo fica em [instalacao.md](instalacao.md)) | "Entregar a casa" (DEC-012). Deixa de ser titular quando passa a titularidade a um morador, desde que fique pelo menos um titular (DEC-024), e continua como morador até o novo titular tirá-lo (DEC-033) |
 | Morador e morador com limites | Por convite do titular ou de um morador adulto, e entra pelo celular com um código (DEC-024, DEC-033) | O titular tira (DEC-033), ou "entregar a casa" |
 | Equipe da AVX | O administrador dá o acesso à frota (DEC-029) | O administrador tira o acesso (DEC-029) |
 

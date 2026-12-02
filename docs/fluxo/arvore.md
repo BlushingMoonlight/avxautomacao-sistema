@@ -109,7 +109,7 @@ flowchart TD
 | **J8** | Entregar a casa | O que o reset total apaga e o que fica | Pedir (titular), com confirmação | DEC-029, DEC-038 |
 
 **A entrada** fica fora da árvore: o celular e o código (DEC-024); o convite abre a entrada do morador. O passo a passo
-vai para o `instalacao.md` (o titular, na entrega) e para o [jornadas.md](jornadas.md) (o morador convidado, jornada 1).
+vai para o [instalacao.md](instalacao.md) (o titular, na entrega) e para o [jornadas.md](jornadas.md) (o morador convidado, jornada 1).
 
 ## O que cada papel encontra
 
