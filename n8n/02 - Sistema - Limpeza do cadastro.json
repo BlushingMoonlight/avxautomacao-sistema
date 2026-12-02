@@ -4,7 +4,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Limpeza do cadastro\n\nTodo dia às 3h37 (Brasília), chama **avx.limpeza_cadastro()** (DEC-118). A regra fica no banco: apaga o cliente que passou do prazo (quem não comprou, 2 anos depois do último contato; quem comprou, 10 anos depois do termo de entrega: a garantia de 5 anos e o prazo fiscal de 5, DEC-031, DEC-108), com os contatos, as propostas, as vendas e as casas vendidas dele. Devolve só quantos saíram. Se falhar, o 01 avisa o sac@.",
+        "content": "## Limpeza do cadastro\n\nTodo dia às 3h37 (Brasília), chama **avx.limpeza_cadastro()** (DEC-118, DEC-119). A regra fica no banco: apaga o cliente que passou do prazo (quem não comprou, 2 anos depois do último contato; quem comprou, 10 anos depois do termo de entrega: a garantia de 5 anos e o prazo fiscal de 5, DEC-031, DEC-108), com os contatos, as propostas, as vendas e as casas vendidas dele. Devolve só quantos saíram. Se falhar, o 01 avisa o sac@.",
         "height": 260,
         "width": 440
       },

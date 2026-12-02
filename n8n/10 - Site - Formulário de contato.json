@@ -15,7 +15,7 @@
       "parameters": {
         "width": 620,
         "height": 220,
-        "content": "## 10 - Site - Formulário de contato\n\nO formulário do site da AVX (avxautomacao.com.br) chega aqui (DEC-053). Confere os campos, barra robô e o excesso de envios (30 por hora) e manda o contato por e-mail ao sac@avxautomacao.com.br, pelo domínio da AVX no Resend (DEC-055, DEC-063). Depois que o e-mail sai, grava o contato no cadastro de clientes (avx.gravar_contato, DEC-118). A execução não fica guardada. Se o e-mail não sair, a pessoa vê o erro para tentar de novo, e a falha vai ao 01. Se só a gravação falhar, a pessoa vê o ok (o e-mail saiu) e a falha vai ao 01."
+        "content": "## 10 - Site - Formulário de contato\n\nO formulário do site da AVX (avxautomacao.com.br) chega aqui (DEC-053). Confere os campos, barra robô e o excesso de envios (30 por hora) e manda o contato por e-mail ao sac@avxautomacao.com.br, pelo domínio da AVX no Resend (DEC-055, DEC-063). Depois que o e-mail sai, grava o contato no cadastro de clientes (avx.gravar_contato, DEC-118, DEC-119). A execução não fica guardada. Se o e-mail não sair, a pessoa vê o erro para tentar de novo, e a falha vai ao 01. Se só a gravação falhar, a pessoa vê o ok (o e-mail saiu) e a falha vai ao 01."
       }
     },
     {
@@ -288,8 +288,8 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "position": [
-        912,
-        -280
+        952,
+        -400
       ],
       "credentials": {
         "postgres": {
@@ -297,7 +297,10 @@
           "name": "Postgres (cadastro AVX)"
         }
       },
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {

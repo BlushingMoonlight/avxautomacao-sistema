@@ -17,9 +17,14 @@ DEC-118).
   residencial (DEC-102).
 - **O workflow `02 - Sistema - Limpeza do cadastro`**, todo dia às 3h37, chama a `avx.limpeza_cadastro` (os prazos da
   DEC-031 e da DEC-108).
+- **O workflow `03 - Sistema - Pedido do titular`** (LGPD, art. 18): um formulário do n8n que só abre para quem está
+  logado no n8n da AVX (o Jean, com a verificação em duas etapas), para ver, corrigir ou apagar o cadastro de uma pessoa
+  pelo e-mail, quando ela pede pelo `privacidade@`. A resposta vai sempre ao e-mail do cadastro. Nada da execução fica
+  guardado.
 - **A Política do site 2026-12-v5** (`avxautomacao`) diz que o contato fica no cadastro, no banco da AVX na Hostinger,
   no Brasil, pelos prazos, e que as cópias de segurança guardam o apagado só até serem substituídas.
-- **A ordem:** o PR do `sql/` (DEC-118) entra e aplica os SQL; este PR e o da Política entram juntos, no mesmo dia.
+- **A ordem:** o PR do `sql/` (DEC-118) entra e aplica os SQL; o id da credencial `Postgres (cadastro AVX)` entra
+  neste PR antes do Merge; este PR entra e é publicado; logo depois, no mesmo dia, a Política entra.
 
 ## DEC-118 — O banco do cadastro e o pipeline de SQL; sai a DEC-077
 
