@@ -4,7 +4,81 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-080**.
+Próximo número livre: **DEC-089**.
+
+## DEC-088 — O WhatsApp quando a casa está sem internet ou a OpenAI está fora do ar
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-114 (como sugerido). Quando a casa está sem internet ou a OpenAI está fora
+do ar, quem escreve ao mordomo pelo WhatsApp recebe **uma frase pronta**, mandada pelo **n8n da AVX pela Evolution**,
+**uma vez por conversa** e **só aos números de titular e morador** (o número desconhecido segue com a resposta neutra,
+DEC-028):
+
+- **sem internet na casa:** "a casa está sem conexão agora; os interruptores e o App AVX dentro de casa seguem
+  funcionando";
+- **a OpenAI fora do ar:** "não consigo entender pedidos agora; tente em alguns minutos ou use o App AVX".
+
+Como o n8n sabe que a casa caiu é desenhado no `arquitetura.md`.
+
+## DEC-087 — O mordomo guarda o que a pessoa conta de si, numa lista dela
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-113 (como sugerido). O mordomo **guarda o que a pessoa conta de si** ("gosto
+da sala a 23 graus") para usar depois, **na Central**, numa **lista da própria pessoa** (o dado novo `lembranca`,
+`fluxo/dados.md`). A pessoa **vê, corrige e apaga** a lista a qualquer momento, numa **tela nova de Ajustes** (J10,
+"O que o mordomo lembra", `fluxo/arvore.md`). A lista vai à OpenAI **dentro do contexto** (DEC-035). A do **morador com
+limites só o titular corrige e apaga** (por analogia com a DEC-072): o morador com limites vê a dele, mas não muda.
+
+## DEC-086 — O que fica fora do mordomo
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-112 (como sugerido). O mordomo **nunca faz**:
+
+- o "entregar a casa";
+- tirar um morador;
+- passar a titularidade;
+- dar ou retirar consentimentos;
+- assinar ou cancelar a mensalidade;
+- desligar a sirene.
+
+Para essas, ele diz o caminho no App AVX (como Ajustes › Entregar a casa), porque são ações que não voltam atrás ou que
+a pessoa precisa fazer por si (LGPD).
+
+## DEC-085 — A cena da rotina: no máximo uma por semana
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-111 (como sugerido). O mordomo sugere **no máximo uma cena da rotina por
+semana**, e só quando a **mesma rotina se repetir em pelo menos 5 dias em 2 semanas**. Uma sugestão **recusada não
+volta antes de 30 dias**.
+
+## DEC-084 — O mordomo cuida só da casa
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-110 (como sugerido). O mordomo responde **só o que serve à casa** (o tempo lá
+fora, para as cortinas e o clima). Para o resto (uma receita, uma conta, uma notícia), ele diz **em uma frase** que
+cuida só da casa. Isso evita mandar à OpenAI conversas que não são da casa e mantém o morador com limites longe de
+assuntos fora do controle do titular. De onde vem o tempo lá fora, e o que sai da casa para isso, é a Q-115.
+
+## DEC-083 — O horário de silêncio dos avisos
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-109 (como sugerido). Os avisos que **não são de segurança** têm um **horário
+de silêncio**, **das 22h às 7h**, que **cada pessoa muda** em Ajustes › Avisos (`preferencias_avisos`). O **aviso de
+segurança nunca silencia** (DEC-051). O que chegar no silêncio **não vai ao celular e espera no início** do App AVX.
+
+## DEC-082 — As regras pela conversa: só o titular, só no App AVX
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-108 (como sugerido). O mordomo **liga, muda ou desliga regras pela conversa**,
+**só para o titular** (DEC-027) e **só no App AVX**. Ele monta a regra (quando, se, faça), **repete em uma frase** e
+liga **com o sim**. A regra aparece em Ajustes › Regras como as outras.
+
+## DEC-081 — O convite e o renomear pelo mordomo, só no App AVX
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-107 (como sugerido). O **convite** e o **renomear** pelo mordomo (DEC-071)
+são feitos **só no App AVX, nunca pelo WhatsApp**, porque o convite dá acesso à casa e o nome muda em todo lugar.
+**Quem pediu confirma** na mesma conversa, e o convite **diz o papel** (morador ou morador com limites). O **titular
+recebe um aviso de todo convite feito pelo mordomo**: um aviso novo, que entra na lista da DEC-040 (cada titular escolhe
+se recebe e por onde, como os outros).
+
+## DEC-080 — O jeito de falar do mordomo
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-106 (como sugerido). O mordomo trata por **"você"**, em **frases curtas**, em
+**português do Brasil** e **sem gíria**. Primeiro diz **o que fez ou vai fazer** e só depois o porquê. **Nunca promete
+o que a casa não faz**, e diz **"não sei"** quando não sabe. Usa o **mesmo jeito no App AVX e no WhatsApp**.
 
 ## DEC-079 — O bloco v9 e o design em HTML, sem ferramenta de terceiros
 
@@ -377,7 +451,8 @@ o que fez numa disputa. Entra nos Termos e na Política antes do primeiro client
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-066. Os avisos (a tentativa de número
 desconhecido, o que o mordomo fez, uma cena nova para aprovar) chegam pelos **dois canais**: a **notificação do App
 AVX** e o **WhatsApp**. **Cada usuário escolhe**, numa configuração, quais avisos recebe e por onde. (**Exceção da
-DEC-051**: o aviso dos sensores de segurança não pode ser desligado.)
+DEC-051**: o aviso dos sensores de segurança não pode ser desligado. A **DEC-081** acrescenta o aviso ao titular do
+**convite feito pelo mordomo**, e a **DEC-083**, o horário de silêncio dos avisos que não são de segurança.)
 
 Consequência técnica: a notificação passa pelo serviço de notificações da Apple ou do Google e entra na lista do que
 sai da casa (`fluxo/dados.md`, seção 9).

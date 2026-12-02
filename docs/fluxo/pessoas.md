@@ -123,6 +123,7 @@ entregue).
 | Pedir a foto de uma câmera ao mordomo (DEC-035, DEC-052) | sim | sim | só das câmeras dos ambientes liberados | não | não |
 | Ler as regras (DEC-034) | sim | sim | não | não | não |
 | Dar nome ao mordomo (DEC-008, DEC-034) | sim | sim | sim | não | não |
+| Ver, corrigir e apagar o que o mordomo lembra de si (DEC-087) | sim, a sua e a do morador com limites | sim, a sua | vê a sua, não muda | não | não |
 | Convidar moradores (DEC-024, DEC-033) | sim | sim | não | não | não |
 | Tirar moradores e outros titulares, desde que fique pelo menos um (DEC-024, DEC-033) | sim | não | não | não | não |
 | Marcar quem é morador com limites (DEC-034) | sim | não | não | não | não |

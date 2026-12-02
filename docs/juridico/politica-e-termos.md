@@ -24,14 +24,14 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 
 | O que dizer | Base |
 | --- | --- |
-| **Risco:** o pedido vai à OpenAI com o **contexto completo, inclusive nomes e histórico** | DEC-035 |
+| **Risco:** o pedido vai à OpenAI com o **contexto completo, inclusive nomes e histórico** e a lista do que a pessoa contou de si ao mordomo (`lembranca`), que fica na Central e ela vê, corrige e apaga | DEC-035, DEC-087 |
 | A voz vira texto na OpenAI (só o áudio do pedido, sem nome), e por quanto tempo a OpenAI guarda o áudio | DEC-020 |
 | **Risco:** a foto da câmera vai à OpenAI na hora em que o morador pergunta; pelo App AVX, não é guardada; **pelo WhatsApp, a imagem fica guardada na Evolution, para sempre** | DEC-035, DEC-052 |
 | **Risco:** a **localização do celular** (chegar e sair) é usada nas regras e, pelo contexto completo, pode ir à OpenAI; tem consentimento próprio de cada pessoa cujo celular a regra usa; sem ele, a regra ignora o celular dela | DEC-035, DEC-045, DEC-059, DEC-064 |
 | **Risco:** as conversas do mordomo pelo WhatsApp ficam na **Evolution da AVX, para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) (só o texto; o áudio é apagado depois de virar texto); o "entregar a casa" apaga as daquela casa | DEC-043, DEC-053 |
 | O WhatsApp (Meta) recebe as mensagens; a Evolution não é oficial. As conversas e as fotos também ficam no WhatsApp e no celular de quem conversou, fora do alcance do "entregar a casa" | DEC-018, DEC-043, DEC-052 |
 | Quando um morador sai da casa ou retira o consentimento do WhatsApp, as conversas e as fotos dele na Evolution **são apagadas**; o que está no WhatsApp do próprio celular fica com ele | DEC-033, DEC-039, DEC-043, DEC-061 |
-| Os avisos pela notificação do App AVX (serviço da Apple ou do Google) e pelo WhatsApp | DEC-040 |
+| Os avisos pela notificação do App AVX (serviço da Apple ou do Google) e pelo WhatsApp, com o horário de silêncio; e as frases prontas pelo WhatsApp, mandadas pelo n8n e pela Evolution da AVX quando a casa está sem internet ou a OpenAI fora do ar | DEC-040, DEC-083, DEC-088 |
 | O acesso de fora passa o mesmo que o App AVX dentro de casa, só na hora do uso, sem guardar nada fora | DEC-042 |
 | Os sinais técnicos da Central vão ao painel da AVX pelo túnel da frota (Headscale, no Dokploy da AVX) | DEC-010, DEC-023 |
 | O projeto da casa (aparelhos, ambientes, cenas de entrega e o gêmeo) fica com a AVX, também depois do "entregar a casa" | DEC-017, DEC-038 |
@@ -45,6 +45,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | --- | --- |
 | **Risco:** o histórico da casa fica na Central **até o disco encher**, e aí a Central apaga sozinha o mais antigo; o titular pode apagar antes | DEC-037, DEC-047 |
 | **Risco:** as conversas na Evolution ficam **para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) | DEC-043 |
+| A lista do que a pessoa contou ao mordomo (`lembranca`) fica na Central até ela apagar ou até o "entregar a casa"; quando ela sai da casa, é a Q-116 | DEC-087, DEC-038 |
 | O cadastro de clientes: quem não comprou, até 2 anos depois do último contato; quem comprou, enquanto houver contrato e garantia, mais o prazo fiscal | DEC-031 |
 | O "entregar a casa" apaga tudo da Central, inclusive as cenas de entrega, e as conversas daquela casa na Evolution | DEC-038, DEC-043 |
 | Os e-mails enviados e recebidos no Resend ficam 30 dias (o prazo do plano, conferido em 01/12/2026) e quem os lê é o Jean (feito na Política 2026-12-v2) | DEC-065 |
