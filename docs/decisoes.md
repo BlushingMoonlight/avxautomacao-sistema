@@ -262,7 +262,7 @@ do Dokploy** (`sslip.io`), como o do RXSync, **sem subdomínio nem mudança de D
   risco da DEC-036);
 - o formulário do site **sai do workflow 41 do RXSync** e passa para o n8n da AVX, pelo plano em
   [planos/projeto-proprio.md](planos/projeto-proprio.md) (substitui a parte da troca da DEC-022). Até a troca terminar,
-  o formulário segue pelo 41;
+  o formulário segue pelo 41 (a troca terminou: DEC-079);
 - a **VPS da Hostinger e o Dokploy** continuam sendo de todos: mexer neles fora do projeto da AVX é recurso
   compartilhado (pare e pergunte). Quem monta o projeto é o Jean, pelo painel, com o passo a passo do orquestrador;
 - contas de fora (OpenAI, e-mail, domínio): a AVX usa as suas quando existirem; onde ainda não existem, é pendência no
@@ -559,7 +559,7 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-045. **S
 DEC-011 (Q-028).**
 
 - O fluxograma desenha a **proposta**, a **venda** e o **cadastro próprio de clientes** já na Fase 1.
-- O formulário do site continua pelo **workflow 41 do RXSync** até a entrega que o substituir. ~~Essa troca é recurso
+- O formulário do site continua pelo **workflow 41 do RXSync** até a entrega que o substituir (a troca terminou: DEC-079). ~~Essa troca é recurso
   compartilhado: um par de PRs com o `rxsync-sistema`, mais tarde, com a ordem do Merge.~~ (**Substituída pela
   DEC-053**: a troca segue o ADR 0011 e o plano em `planos/projeto-proprio.md`, para o n8n próprio da AVX.)
 - Onde o cadastro fica guardado é desenhado no `fluxo/arquitetura.md`, com as questões que aparecerem lá.
@@ -663,7 +663,7 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-024 a Q
 - **Onde o fluxograma começa (Q-027):** no **simulador do site**: a proposta e a venda entram no fluxograma.
 - **Cadastro de clientes (Q-028):** ~~sem cadastro próprio na Fase 1~~ **substituída pela DEC-022** (o cadastro
   próprio entra no fluxograma da Fase 1); o formulário segue pelo workflow 41 do RXSync (recurso compartilhado) até a
-  entrega que o substituir.
+  entrega que o substituir (a troca terminou: DEC-079).
 
 ## DEC-010 — A frota: túnel que sai da Central, atualização em ondas, painel técnico
 
@@ -759,7 +759,7 @@ fluxograma completo, e fecha com a aprovação do Jean (Issue #1). Pedido do Jea
 
 ## DEC-002 — O repositório adota o `saas-standards`
 
-01/12/2026. O `CLAUDE.md` começa pelo bloco v6 do `saas-standards`, na variante privada, e o `.gitignore` é o do
+01/12/2026. O `CLAUDE.md` começa pelo bloco v6 do `saas-standards` (hoje o v9, DEC-079), na variante privada, e o `.gitignore` é o do
 modelo. Tudo entra por PR em português, com revisor independente; o Merge é do orquestrador (a sessão do
 `saas-standards`), com a CI verde (ADR 0008); PR que apaga dado em produção precisa antes do ok do Jean. Pedido do Jean.
 

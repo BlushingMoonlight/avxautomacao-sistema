@@ -70,8 +70,9 @@ Issue "Fase 1 — índice" (#1).
   internet, param só o mordomo e o acesso de fora. Sem cópia do banco fora da casa (DEC-017).
 - **Projeto próprio** (ADR 0011, DEC-053): a AVX tem **n8n e Evolution próprios**, num projeto só dela do Dokploy;
   nada da AVX usa o RXSync (nenhum workflow, instância, banco ou credencial de lá); o formulário do site passa pelo
-  workflow 10 do n8n da AVX (DEC-074). O n8n fica no endereço automático do Dokploy (DEC-054), os workflows seguem as faixas da DEC-057 e
-  as Actions do ADR 0003 (DEC-056), e nada da AVX usa o Telegram (DEC-055, ADR 0011). O plano está em
+  workflow 10 do n8n da AVX (DEC-074). O n8n fica no endereço automático do Dokploy (DEC-054), os workflows seguem
+  as faixas da DEC-057 e as Actions do ADR 0003 (DEC-056), e nada da AVX usa o Telegram (DEC-055, ADR 0011). O plano
+  está em
   [`docs/planos/projeto-proprio.md`](docs/planos/projeto-proprio.md).
 - **Acesso remoto à frota** de Raspberrys: o **ADR 0010** do `saas-standards` (DEC-023): o Headscale no projeto da AVX
   do Dokploy e o cliente do Tailscale em cada Central, uma chave por Central, sem porta aberta no roteador. Quem monta

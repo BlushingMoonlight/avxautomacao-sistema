@@ -118,8 +118,8 @@ flowchart TD
      e precisa do **ok do Jean** (e do snapshot da Hostinger do dia, pela regra do RXSync) antes do Merge;
    - o mapa do RXSync (`site.md`, `sistema.md`, `funcionalidades.md`) e a decisão de lá sobre o formulário da AVX (a 128
      do `rxsync-sistema`) são atualizados;
-   - junto, um PR de fechamento aqui no `avxautomacao-sistema` tira o workflow 41 do `fluxo/dados.md`, da
-     `produto/visao.md` e deste plano, que passa a dizer "concluído".
+   - junto, um PR de fechamento aqui no `avxautomacao-sistema` tirou o workflow 41 do `fluxo/dados.md`, da
+     `produto/visao.md` e deste plano, que passou a dizer "concluído" (DEC-079).
 
 Com o PR 3, o bloco dos `CLAUDE.md` passou à versão v9 do `saas-standards` (ADR 0011, item 4): a VPS é única, sem
 citar o workflow 41. Os dois `CLAUDE.md` da AVX estão no v9 (DEC-079), e o fechamento daqui (o 41 fora do
