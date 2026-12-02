@@ -55,7 +55,7 @@ Cortinas & Persianas · Multimídia · AI Security.
 Quem pediu proposta, comprou ou indicou (DEC-022). Hoje o formulário do site vai ao n8n da AVX
 ([plano](../planos/projeto-proprio.md), DEC-053) e não vira cadastro: o workflow 10 manda o aviso por e-mail ao `sac@`,
 sem guardar o contato (DEC-074). Nada passa pelo RXSync, e os avisos antigos da AVX saíram da Central RXSync (DEC-079).
-O cadastro próprio vem numa entrega futura.
+O cadastro próprio vem numa entrega futura; o caminho até ele está no [venda.md](venda.md).
 
 | Nome | O que é | Fica | Origem | Lê | Grava | Sens. |
 | --- | --- | --- | --- | --- | --- | --- |
