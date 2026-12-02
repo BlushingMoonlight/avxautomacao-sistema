@@ -4,7 +4,77 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-089**.
+Próximo número livre: **DEC-097**.
+
+## DEC-096 — O convite vale 7 dias; tirar um morador, a quarta exceção; o alarme na própria Segurança
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-122 (como sugerido).
+
+- **O convite vale 7 dias.** Depois, quem convidou reenvia em Ajustes › Pessoas, onde o convite pendente aparece; o
+  titular pode cancelar.
+- **Tirar um morador** fica como está (Ajustes › Pessoas › a pessoa › tirar › confirmar, **5 toques**), como **quarta
+  exceção** à meta da DEC-013 (as três primeiras são da DEC-071), porque não volta atrás e fica no fim e separado (regra 7
+  da árvore).
+- **Armar e desarmar o alarme** vêm para a própria **Segurança**, ali mesmo, como as portas: Segurança › armar ›
+  confirmar, **3 toques**. A tela S da árvore muda; a S2 (Alarme) continua para ver o estado e o histórico.
+
+## DEC-095 — A casa avisa quando fica vazia destrancada ou desarmada
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-121 (como sugerido). Quando a casa fica **vazia** com a **porta destrancada**
+ou o **alarme desarmado**, sai um **aviso novo**, na lista da DEC-040, ao **titular** e aos **moradores adultos**, pelo
+que cada um escolheu. A partir do aviso, trancar ou armar fica a **2 toques** (com a confirmação). No início, ele entra
+**logo depois do de segurança**, na ordem da DEC-069, e passa a ser, com os de segurança, o aviso que o morador vê em
+AV. A casa **nunca tranca sozinha** (DEC-008). Usa a "casa vazia" das regras (DEC-045), pela presença dos ambientes
+(DEC-012), não a localização do celular.
+
+## DEC-094 — Uma cena pode trancar a porta ou armar o alarme, com confirmação
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-120 (como sugerido). Uma cena **pode trancar a fechadura ou armar o alarme**,
+só nas cenas do **titular** e do **morador adulto**, e a cena **pede o sim antes dessa parte** (DEC-008):
+
+- no **App AVX** e pelo **mordomo**: 1 toque ou 1 frase a mais;
+- no **keypad** e pelas **assistentes de mercado**: a cena liga o resto e deixa a porta e o alarme como estão, com um
+  **aviso no App AVX para confirmar**;
+- **nunca pelo WhatsApp** (DEC-018).
+
+Onde esse aviso entra na ordem do início é a Q-123.
+
+## DEC-093 — O aviso para hóspedes e funcionários em Ajustes › Pessoas
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-119 (como sugerido). O texto pronto de aviso para hóspedes e funcionários
+(DEC-012) fica em **Ajustes › Pessoas**, no fim da lista: "compartilhar o aviso para hóspedes e funcionários", que abre
+o compartilhar do celular com o texto pronto. **Ajustes › Pessoas › compartilhar, 3 toques.** É uma ação de J1, sem
+tela nova. Só o **titular** e o **morador adulto** veem.
+
+## DEC-092 — O convite chega pelo compartilhar do celular de quem convida
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-118 (como sugerido). Ao enviar o convite, o App AVX abre o **compartilhar do
+celular de quem convida**, com a **mensagem pronta** (quem convidou e o código de entrada, sem nada da casa), e a pessoa
+escolhe por onde manda. **Nada novo sai da casa pela AVX** (DEC-015): sem SMS pelo n8n e sem o celular do convidado na
+lista do que sai.
+
+## DEC-091 — O n8n guarda só um resumo de cada número, para as frases prontas
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-117 (como sugerido). Para as frases prontas pelo WhatsApp (DEC-088), a
+Central manda ao **n8n da AVX** só um **resumo de cada número** de titular e morador (**não o número nem o nome**),
+sempre que a lista de pessoas muda. Com a casa fora do ar, o n8n confere o resumo do número que escreveu; se não bate,
+segue a resposta neutra (DEC-028). A linha entra na lista fechada do que sai da casa (`fluxo/dados.md`, seção 9), e o
+caminho é desenhado no `arquitetura.md`.
+
+## DEC-090 — A lista do que a pessoa contou ao mordomo sai com ela
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-116 (como sugerido). Quando a pessoa **sai da casa**, a lista do que ela
+contou ao mordomo (`lembranca`, DEC-087) é **apagada junto**, como as conversas na Evolution (DEC-061); no "entregar a
+casa", sai com tudo da Central (DEC-038). Se ela **retira o consentimento** do mordomo na nuvem, a lista **fica parada
+na Central** (não vai à OpenAI), e ela pode apagar em Ajustes › O que o mordomo lembra.
+
+## DEC-089 — O tempo lá fora vem de um serviço grátis, só com a cidade
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-115 (como sugerido). O tempo lá fora que o mordomo usa (DEC-084) vem de um
+**serviço de previsão grátis e sem conta**, que o Home Assistant consulta mandando **só a cidade** da casa (nunca o
+endereço). A linha entra na lista fechada do que sai da casa (`fluxo/dados.md`, seção 9; DEC-015) e na lista jurídica
+da Política ([juridico/politica-e-termos.md](juridico/politica-e-termos.md)). Sem internet, o mordomo diz que não sabe
+o tempo agora. Qual serviço é escolhido na construção, e entra na Política antes do primeiro cliente.
 
 ## DEC-088 — O WhatsApp quando a casa está sem internet ou a OpenAI está fora do ar
 
@@ -177,7 +247,8 @@ retira** os consentimentos do morador com limites (a criança; LGPD, art. 14), e
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-100. Ficam aceitas as **três exceções** à meta
 de toques (DEC-013), todas com 4: **convidar** um morador, **renomear** um ambiente e o **"entregar a casa"**. O
-**mordomo pode fazer o convite e o renomear pela voz** (entra no `fluxo/mordomo.md`).
+**mordomo pode fazer o convite e o renomear pela voz** (entra no `fluxo/mordomo.md`). (A **DEC-096** acrescenta a
+quarta exceção: tirar um morador, a 5 toques.)
 
 ## DEC-070 — A foto da câmera também pela Segurança
 
@@ -189,7 +260,8 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-099. A f
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-098.
 
 - O aviso que pede ação vem **primeiro no início, um por vez**, nesta ordem: **segurança**, **cena nova do mordomo**
-  para aprovar, **regra parada** por falta da mensalidade.
+  para aprovar, **regra parada** por falta da mensalidade. (A **DEC-095** põe o aviso da casa vazia destrancada ou
+  desarmada logo depois do de segurança.)
 - O **morador com limites vê na tela o alerta de segurança que está acontecendo**, **sem aviso no celular** e **sem
   mexer na sirene**.
 
@@ -452,7 +524,8 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-066. Os 
 desconhecido, o que o mordomo fez, uma cena nova para aprovar) chegam pelos **dois canais**: a **notificação do App
 AVX** e o **WhatsApp**. **Cada usuário escolhe**, numa configuração, quais avisos recebe e por onde. (**Exceção da
 DEC-051**: o aviso dos sensores de segurança não pode ser desligado. A **DEC-081** acrescenta o aviso ao titular do
-**convite feito pelo mordomo**, e a **DEC-083**, o horário de silêncio dos avisos que não são de segurança.)
+**convite feito pelo mordomo**, e a **DEC-083**, o horário de silêncio dos avisos que não são de segurança. A **DEC-095** acrescenta o aviso da
+**casa vazia destrancada ou desarmada**.)
 
 Consequência técnica: a notificação passa pelo serviço de notificações da Apple ou do Google e entra na lista do que
 sai da casa (`fluxo/dados.md`, seção 9).

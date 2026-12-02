@@ -11,8 +11,7 @@ nomes são os de [dados.md](dados.md), a casa é a de [casa.md](casa.md), as tel
 confirmação conta, e a meta é 1 ou 2 para o que é de todo dia e até 3 para o resto (DEC-013). Para o Jean aprovar e
 para as sessões do Claude seguirem.
 
-O que não está decidido vai para as questões, no fim (Q-118 a Q-122), cada uma com a sugestão. Este documento não
-trata nada disso como decidido.
+**Decidido em 02/12/2026:** as Q-115 a Q-122, que nasceram aqui e no mordomo, viraram as DEC-089 a DEC-096.
 
 ## A família de exemplo
 
@@ -43,14 +42,14 @@ flowchart TD
 
 | # | Jornada | Quem | Toques ou frases |
 | --- | --- | --- | --- |
-| 1 | O morador convidado entra pela primeira vez | Rafael convida, Ana entra | 4 toques ou 2 frases (o convite); a entrada da Ana, Q-118 |
+| 1 | O morador convidado entra pela primeira vez | Rafael convida, Ana entra | 4 toques ou 2 frases (o convite) |
 | 2 | Os avisos e o horário de silêncio | Rafael | 3 toques |
 | 3 | O bom dia | Helena | 1 aperto ou 1 toque |
 | 4 | Sair de casa | Rafael | 1 aperto, 1 toque ou 1 frase |
 | 5 | Conferir a casa de fora | Helena, pelo WhatsApp | 1 mensagem |
 | 6 | Chegar em casa | Rafael | 0 (a regra de chegar) |
 | 7 | O cinema e o clima | Helena | 1 toque e 1 frase |
-| 8 | Dormir e armar o alarme | Helena | 1 aperto e 4 toques (Q-122), ou 2 frases |
+| 8 | Dormir e armar o alarme | Helena | 1 aperto e 3 toques, ou 2 frases |
 | 9 | O mordomo sugere uma cena | Mordomo e Helena | 2 toques |
 | 10 | A casa agiu e não era isso | Rafael | 2 toques ou 1 frase |
 | 11 | Uma regra pela conversa e uma preferência guardada | Helena e Rafael | 2 frases e 1 frase |
@@ -60,9 +59,9 @@ flowchart TD
 | 15 | Um número desconhecido no WhatsApp | A casa e a Helena | 0 |
 | 16 | A mensalidade acaba | Helena | 3 toques para voltar |
 | 17 | Quem está na porta? | Rafael, de fora | 1 frase ou 1 mensagem |
-| 18 | A funcionária e os hóspedes | Helena | Q-119 |
+| 18 | A funcionária e os hóspedes | Helena | 3 toques |
 | 19 | Ver e apagar o que o mordomo lembra | Rafael | 2 a 3 toques |
-| 20 | Um morador sai da casa | Helena | 5 toques (Q-122) |
+| 20 | Um morador sai da casa | Helena | 5 toques (exceção, DEC-096) |
 
 ## 1. O morador convidado entra pela primeira vez
 
@@ -75,8 +74,9 @@ sequenceDiagram
   participant C as Central
   actor A as Ana
   R->>APP: Ajustes › Convidar alguém › o celular › enviar
-  APP->>C: o convite (pessoa_celular, pessoa_papel, convidado_por)
-  C-->>A: o convite chega (como, é a Q-118)
+  APP->>C: o convite (convite: o celular, o papel, quem convidou, o código)
+  APP-->>R: o compartilhar do celular, com a mensagem pronta (DEC-092)
+  R-->>A: a mensagem, por onde o Rafael escolher
   A->>APP: entra pelo celular, com o código (DEC-024)
   APP-->>A: o primeiro uso: os consentimentos, um por vez, quando ela usar cada coisa (DEC-039)
 ```
@@ -89,7 +89,11 @@ sequenceDiagram
 - A Ana entra **pelo celular, com um código** (DEC-024). Os consentimentos (o mordomo na nuvem, o WhatsApp e a
   localização) são pedidos **no primeiro uso** de cada um, não todos na entrada (DEC-039, DEC-059). Sem eles, a casa
   funciona para ela e o mordomo fica parado só para ela.
-- Como o convite chega à Ana e por quanto tempo ele vale são as Q-118 e Q-122.
+- O convite chega pelo **compartilhar do celular do Rafael**: ao enviar, o App AVX abre o compartilhar com a mensagem
+  pronta (quem convidou e o código de entrada, sem nada da casa), e ele escolhe por onde manda. Nada sai da casa pela
+  AVX (DEC-092).
+- O convite **vale 7 dias**. Depois, o Rafael reenvia em Ajustes › Pessoas, onde o convite pendente aparece; a Helena
+  pode cancelar (DEC-096).
 
 ## 2. Os avisos e o horário de silêncio
 
@@ -122,9 +126,14 @@ O Rafael sai para o trabalho.
 
 - **Keypad da entrada:** a tecla "Saindo": **1 aperto**. Apaga as luzes e desliga o clima.
 - **App AVX:** Início › a favorita "Saindo": **1 toque**. Ou pela voz: "saindo": **1 frase**.
-- **Trancar a porta** é à parte, sempre com confirmação: Segurança › trancar › confirmar (**3 toques**) ou 2 frases
-  pelo mordomo, no App AVX (DEC-008, DEC-018). Se uma cena pode trancar a porta ou armar o alarme é a Q-120.
-- Se ele esquecer a porta destrancada e a casa ficar vazia, hoje ninguém é avisado: é a Q-121.
+- **Trancar a porta**, sempre com confirmação: Segurança › trancar › confirmar (**3 toques**) ou 2 frases pelo
+  mordomo, no App AVX (DEC-008, DEC-018).
+- **A cena pode trancar** (DEC-094), se o Rafael ou a Helena puserem isso nela. Pelo App AVX, "Saindo" pede o sim antes
+  de trancar: **2 toques**. Pelo keypad, a cena apaga e desliga o resto e deixa a porta como está, com um aviso no App
+  AVX para confirmar (onde esse aviso entra na ordem do início é a Q-123).
+- **Se ele esquecer a porta destrancada** e a casa ficar vazia, a Helena e o Rafael recebem o aviso da casa vazia
+  (DEC-095): I › o aviso › confirmar, **2 toques**, de onde estiverem (fora de casa, com a mensalidade). A casa nunca
+  tranca sozinha (DEC-008).
 
 ## 5. Conferir a casa de fora
 
@@ -160,9 +169,8 @@ O Rafael chega do trabalho.
 ## 8. Dormir e armar o alarme
 
 - **Keypad da suíte:** a tecla "Dormir": **1 aperto**. Apaga tudo, menos a luz baixa do corredor.
-- **Armar o alarme**, sempre com confirmação (DEC-008): Segurança › Alarme › armar › confirmar: **4 toques** pela árvore
-  de hoje (S2), um a mais que a meta; a sugestão de trazer o armar para a própria Segurança, como as portas, é a Q-122.
-  Pelo mordomo, no App AVX, "arma o alarme" → "sim": **2 frases**. Nunca pelo WhatsApp (DEC-018).
+- **Armar o alarme**, sempre com confirmação (DEC-008), na própria Segurança: Segurança › armar › confirmar: **3
+  toques** (DEC-096). Pelo mordomo, no App AVX, "arma o alarme" → "sim": **2 frases**. Nunca pelo WhatsApp (DEC-018).
 - Depois das 22h, os avisos que não são de segurança **esperam no início** (DEC-083).
 
 ## 9. O mordomo sugere uma cena
@@ -202,7 +210,8 @@ A cena nova rodou às 21h num dia em que o Rafael estava de férias.
 - **A preferência:** na noite seguinte, "Cinema, do jeito que eu gosto" → o mordomo usa a lista da Helena (22 graus):
   **1 frase**. A lista vai à OpenAI dentro do contexto (DEC-087, DEC-035).
 - Assunto fora da casa ("me passa uma receita de bolo"): o mordomo diz, em uma frase, que cuida só da casa (DEC-084).
-  "Vai chover amanhã?" serve à casa e ele responde (de onde vem a previsão é a Q-115).
+  "Vai chover amanhã?" serve à casa e ele responde: a previsão vem de um serviço grátis, que recebe só a cidade da
+  casa (DEC-089).
 
 ## 12. A criança usa a casa
 
@@ -290,7 +299,8 @@ A Sônia trabalha na casa, e os pais da Helena passam o fim de semana lá.
 - Eles **não têm conta nem papel** (DEC-005). A casa **percebe presença**, sem identificar ninguém (DEC-012).
 - A Helena recebe um **texto pronto de aviso** para eles ([pessoas.md](pessoas.md), seção 4), que também diz que a foto
   de uma câmera pedida pelo WhatsApp pode mostrá-los e fica guardada (DEC-012, DEC-052;
-  [politica-e-termos.md](../juridico/politica-e-termos.md)). Onde ela encontra esse texto no App AVX e como manda é a Q-119.
+  [politica-e-termos.md](../juridico/politica-e-termos.md)). Ela manda o texto por Ajustes › Pessoas › compartilhar
+  (**3 toques**), que abre o compartilhar do celular (DEC-093). O Rafael também pode.
 - Se os hóspedes precisarem acender uma luz, o interruptor e o keypad funcionam para qualquer um (DEC-007).
 
 ## 19. Ver e apagar o que o mordomo lembra
@@ -309,9 +319,10 @@ A Ana se muda, e a Helena tira ela da casa.
 - Ajustes › Pessoas › a Ana › tirar › confirmar: **5 toques**. Só a titular tira (DEC-033).
 - As **conversas e as fotos da Ana na Evolution são apagadas**; o que já está no WhatsApp do celular dela fica com ela
   (DEC-061).
-- O que acontece com a lista do que ela contou ao mordomo é a Q-116.
+- A **lista do que ela contou ao mordomo** é apagada junto (DEC-090).
 
-**Esta conta passa da meta** (até 3 para o resto), e não é uma das três exceções da DEC-071. Se ela fica assim é a Q-122.
+**Esta conta passa da meta** (até 3 para o resto): é a **quarta exceção** aceita, porque não volta atrás e fica no fim
+e separado (DEC-096).
 
 ## Os toques, juntos
 
@@ -321,8 +332,9 @@ A Ana se muda, e a Helena tira ela da casa.
 | Acender uma luz (App AVX; voz) | 2; 1 frase | todo dia ✓ |
 | Mudar o clima (App AVX; voz) | 2 para 1 grau; 1 frase | todo dia ✓ |
 | Conferir a casa pelo WhatsApp | 1 mensagem | ✓ |
-| Trancar a porta | 3; 2 frases | resto ✓ |
-| Armar o alarme | 4; 2 frases | passa da meta: Q-122 |
+| Trancar a porta, armar o alarme | 3; 2 frases | resto ✓ |
+| Trancar pelo aviso da casa vazia | 2 | ✓ |
+| Compartilhar o aviso para hóspedes | 3 | resto ✓ |
 | Aprovar a cena do mordomo | 2 | ✓ |
 | Desfazer o que a casa fez | 2; 1 frase | ✓ |
 | Uma regra pela conversa (titular) | 2 frases | ✓ |
@@ -331,37 +343,9 @@ A Ana se muda, e a Helena tira ela da casa.
 | Ver, apagar o que o mordomo lembra | 2, 3 | ✓ |
 | Voltar a assinar a mensalidade | 2 pelo aviso, 3 por Ajustes | resto ✓ |
 | Convidar um morador | 4; 2 frases | exceção (DEC-071) |
-| Tirar um morador | 5 | passa da meta: Q-122 |
+| Tirar um morador | 5 | exceção (DEC-096) |
 
 ## Questões abertas para o Jean
 
-Também em [questoes-abertas.md](../questoes-abertas.md).
-
-- **Q-118** Como o convite chega à pessoa convidada?
-  *Sugestão:* pelo próprio celular de quem convida: ao enviar, o App AVX abre o compartilhar do celular com a mensagem
-  pronta (quem convidou e o código de entrada, sem nada da casa), e a pessoa escolhe por onde manda. Nada novo sai da
-  casa pela AVX (DEC-015). A outra opção, um SMS mandado pelo n8n da AVX, poria o celular do convidado na lista do que
-  sai da casa ([dados.md](dados.md), seção 9) e pediria um serviço de SMS.
-- **Q-119** Onde a titular encontra o texto pronto de aviso para hóspedes e funcionários, e como manda?
-  *Sugestão:* em Ajustes › Pessoas, no fim da lista, "compartilhar o aviso para hóspedes e funcionários", que abre o
-  compartilhar do celular com o texto pronto: Ajustes › Pessoas › compartilhar, **3 toques**. É uma ação de J1, sem
-  tela nova. Só titular e morador adulto veem.
-- **Q-120** Uma cena pode trancar a fechadura ou armar o alarme?
-  *Sugestão:* sim, só nas cenas do titular e do morador adulto, e a cena pede o sim antes dessa parte (DEC-008): no App
-  AVX e pelo mordomo, 1 toque ou 1 frase a mais; no keypad e pelas assistentes de mercado, a cena liga o resto e deixa a
-  porta e o alarme como estão, com um aviso no App AVX para confirmar. Nunca pelo WhatsApp (DEC-018).
-- **Q-121** A casa avisa quando fica vazia com a porta destrancada ou o alarme desarmado?
-  *Sugestão:* sim, um aviso novo na lista da DEC-040, ao titular e aos moradores adultos, pelo que cada um escolheu,
-  com o trancar ou armar a 2 toques a partir do aviso (com a confirmação). No início, entra logo depois do de segurança,
-  na ordem da DEC-069, e passa a ser, com os de segurança, o aviso que o morador vê em AV. A casa nunca tranca sozinha
-  (DEC-008). Usa a "casa vazia" das regras (DEC-045), pela presença dos ambientes (DEC-012), não a localização do
-  celular.
-- **Q-122** Quanto tempo vale um convite, e as duas contas que passam da meta: tirar um morador (5 toques) e armar o
-  alarme (4)?
-  *Sugestão:*
-  - o convite vale 7 dias; depois, quem convidou reenvia em Ajustes › Pessoas (o convite pendente aparece lá, e o
-    titular pode cancelar);
-  - tirar um morador fica como está (Ajustes › Pessoas › a pessoa › tirar › confirmar, 5 toques), como quarta exceção
-    à meta da DEC-013, porque não volta atrás e fica no fim e separado (regra 7 da árvore);
-  - o armar e o desarmar do alarme vêm para a própria Segurança, ali mesmo, como as portas: Segurança › armar ›
-    confirmar, **3 toques** (muda a tela S da árvore).
+Nenhuma neste documento. As Q-118 a Q-122 viraram as DEC-092 a DEC-096; a que nasceu da DEC-094 (a Q-123) está na
+[arvore.md](arvore.md).

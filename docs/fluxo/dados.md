@@ -84,6 +84,7 @@ veem nada da casa (DEC-025).
 | `ambientes_liberados` | Os ambientes que o morador com limites comanda (DEC-026) | Central | Pessoa | T, L, Mo | T | — |
 | `pessoa_celular` | O celular da entrada com código e do WhatsApp (DEC-018, DEC-024) | Central | Pessoa | T, Mo | a própria pessoa | P |
 | `convidado_por` | Quem convidou o morador: o titular ou um morador adulto (DEC-024, DEC-033) | Central | Sistema | T | Sis | — |
+| `convite` | O convite pendente: o celular, o papel, quem convidou e o código de entrada; vale 7 dias, quem convidou reenvia e o titular cancela (DEC-096). Chega à pessoa pelo compartilhar do celular de quem convida, sem sair da casa pela AVX (DEC-092) | Central | Pessoa | T, quem convidou | quem convidou; T cancela | P |
 | `nome_mordomo` | O nome que os moradores deram ao mordomo, se deram (DEC-008) | Central | Pessoa | T, M, L, Mo | T, M, L | — |
 | `consentimentos` | O que cada pessoa autorizou (o do morador com limites, o titular dá e retira por ele, DEC-072), com data e versão do texto: um por finalidade, no primeiro uso: o mordomo na nuvem (OpenAI, com a voz, o contexto completo e as fotos das câmeras) e o WhatsApp (DEC-039); e a localização do celular, de cada pessoa cujo celular a regra de chegar e sair usa (DEC-059, DEC-064) | Central | Pessoa | T, a própria pessoa | a própria pessoa; o do morador com limites, T (DEC-072) | P |
 | `preferencias_avisos` | Quais avisos a pessoa recebe e por onde: notificação do App AVX, WhatsApp ou os dois (DEC-040); o aviso dos sensores de segurança aos adultos não pode ser desligado (DEC-051); o horário de silêncio dos outros avisos, das 22h às 7h até a pessoa mudar (DEC-083) | Central | Pessoa | a própria pessoa, Sis | a própria pessoa | — |
@@ -122,7 +123,7 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 | `confirmacao` | O "sim" de quem pediu porta, fechadura ou alarme (DEC-008) | Central | Pessoa | T, Mo | a própria pessoa | P |
 | `sugestao_cena` | A cena que o mordomo criou da rotina, avisada aos moradores (DEC-008) | Central | Mordomo | T, M, Mo | Mo | P |
 | `tentativa_desconhecida` | Uma mensagem de um número que não é de titular nem de morador, para avisar o titular (DEC-028) | Central | Sistema | T | Sis | P |
-| `lembranca` | O que a pessoa contou de si ao mordomo ("gosto da sala a 23 graus"), numa lista dela, com a data de cada item; vai à OpenAI no contexto (DEC-087). O que acontece quando a pessoa sai da casa é a Q-116 | Central | Pessoa, Mordomo | a própria pessoa, Mo; a do L, também T | Mo; a própria pessoa corrige e apaga; a do L, só T (DEC-087) | P |
+| `lembranca` | O que a pessoa contou de si ao mordomo ("gosto da sala a 23 graus"), numa lista dela, com a data de cada item; vai à OpenAI no contexto (DEC-087). Apagada quando a pessoa sai da casa; se ela retira o consentimento do mordomo, fica parada na Central (DEC-090) | Central | Pessoa, Mordomo | a própria pessoa, Mo; a do L, também T | Mo; a própria pessoa corrige e apaga; a do L, só T (DEC-087) | P |
 | `conversa_whatsapp` | As conversas do mordomo pelo WhatsApp: só o texto (o áudio é apagado depois de virar texto) e as fotos das câmeras pedidas por lá; para sempre, até o "entregar a casa" ou até a pessoa sair da casa ou retirar o consentimento do WhatsApp (DEC-043, DEC-052, DEC-061) | Evolution da AVX (DEC-053) | Pessoa, Mordomo | a própria pessoa (no WhatsApp) | Sis | S |
 
 ## 6. A frota (fica na AVX)
@@ -174,6 +175,8 @@ consentimento (DEC-039).
 | Os avisos (tentativa desconhecida, o que o mordomo fez, cena nova, convite feito pelo mordomo, e os dos sensores de segurança, que não se desligam nem silenciam), conforme as `preferencias_avisos` | O celular de quem escolheu: pela notificação do App AVX (o serviço de notificações da Apple ou do Google) e pelo WhatsApp | Avisar | DEC-028, DEC-040, DEC-044, DEC-051, DEC-081, DEC-083 |
 | O mesmo que o App AVX mostra e comanda dentro de casa, só na hora do uso, sem guardar nada fora | O caminho do acesso de fora (desenhado em `arquitetura.md`) | O acesso de fora | DEC-032, DEC-042 |
 | As frases prontas do mordomo quando a casa está sem internet ou a OpenAI está fora do ar (sem nada da casa) | O WhatsApp de titulares e moradores, pelo n8n e pela Evolution da AVX | Dizer que o mordomo está parado | DEC-088 |
+| O resumo de cada número de titular e morador (não o número nem o nome), mandado sempre que a lista de pessoas muda | O n8n da AVX | Saber, com a casa fora do ar, a quem mandar as frases prontas | DEC-091 |
+| A cidade da casa (nunca o endereço) | Um serviço de previsão grátis e sem conta, consultado pelo Home Assistant | O tempo lá fora, para o mordomo, as cortinas e o clima | DEC-089 |
 | `sinais_tecnicos` | Painel técnico da AVX, pelo túnel da frota | Saúde da frota e atualizações | DEC-010, DEC-023 |
 | O `projeto_casa` (aparelhos, ambientes, cenas de entrega e o gêmeo) | AVX, na instalação | Reinstalar a casa se precisar | DEC-017 |
 
@@ -193,6 +196,5 @@ o `frota.md`.
 ## Questões abertas para o Jean
 
 As Q-060 a Q-072 viraram as DEC-034 a DEC-044, as Q-086 e Q-087, as DEC-059 e DEC-060, e a Q-091, a DEC-064. O dado
-novo `lembranca` veio da DEC-087. Em aberto, do [mordomo.md](mordomo.md): a Q-115 (o tempo lá fora, que pode pôr uma
-linha nova na seção 9), a Q-116 (a `lembranca` de quem sai da casa) e a Q-117 (o resumo dos números que o n8n
-confere).
+novo `lembranca` veio da DEC-087, e o `convite`, da DEC-096; as linhas novas da seção 9 vieram das DEC-089 e DEC-091.
+Nenhuma em aberto.

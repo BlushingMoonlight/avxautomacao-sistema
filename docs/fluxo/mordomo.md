@@ -14,8 +14,7 @@ Não diz **como** ele aparece no App AVX (regra de [LEIA-ME.md](LEIA-ME.md)). Os
 [casa.md](casa.md) e as telas são as de [arvore.md](arvore.md). Para o Jean aprovar e para as sessões do Claude
 seguirem.
 
-**Decidido em 02/12/2026** (DEC-080 a DEC-088, respostas às Q-106 a Q-114). O que ainda não está decidido vai para as
-questões, no fim (Q-115 a Q-117), cada uma com a sugestão.
+**Decidido em 02/12/2026** (DEC-080 a DEC-091, respostas às Q-106 a Q-117).
 
 ## 1. Quem é o mordomo
 
@@ -91,7 +90,9 @@ flowchart TD
 - Ela vai à OpenAI **dentro do contexto** de cada pedido (DEC-035; [dados.md](dados.md), seção 9).
 - Ver a lista é a **tela J10** ([arvore.md](arvore.md)): Ajustes › O que o mordomo lembra, a 2 toques; apagar um item,
   a 3.
-- O que acontece com a lista quando a pessoa sai da casa é a Q-116.
+- Quando a pessoa **sai da casa**, a lista dela é apagada junto; no "entregar a casa", sai com tudo da Central. Se ela
+  retira o consentimento do mordomo na nuvem, a lista fica parada na Central, sem ir à OpenAI, e ela pode apagar
+  (DEC-090).
 
 ## 4. O que ele faz quando alguém pede
 
@@ -126,7 +127,7 @@ flowchart TD
 | Renomear um ambiente | Titular (DEC-048) | **Só no App AVX** (DEC-081) | 2 (o pedido e o sim) | Pela voz, DEC-071 |
 | Ligar, mudar ou desligar uma regra | Só o titular (DEC-027) | **Só no App AVX** (DEC-082) | 2 (o pedido e o sim do que ele montou) | Ele repete a regra (quando, se, faça) em uma frase; ela aparece em Ajustes › Regras |
 | Contar algo de si ("gosto da sala a 23 graus") | Titular, morador e morador com limites | App AVX e WhatsApp (o morador com limites, só no App AVX) | 1 | Entra na lista dele (DEC-087) |
-| O tempo lá fora ("vai chover amanhã?") | Quem fala com o mordomo | App AVX e WhatsApp | 1 | Serve à casa (DEC-084); de onde vem a previsão é a Q-115 |
+| O tempo lá fora ("vai chover amanhã?") | Quem fala com o mordomo | App AVX e WhatsApp | 1 | Serve à casa (DEC-084). A previsão vem de um serviço grátis, que recebe só a cidade da casa (DEC-089); sem internet, ele diz que não sabe o tempo agora |
 | Assunto fora da casa (uma receita, uma conta) | — | — | 1 (a resposta de que ele cuida só da casa) | Não responde (DEC-084) |
 | O que fica fora do mordomo (seção 7) | — | — | 1 (a resposta com o caminho no App AVX) | Não faz (DEC-086) |
 
@@ -244,24 +245,10 @@ Todos estão no dicionário ([dados.md](dados.md), seção 5): `pedido_audio`, `
 
 As duas frases da seção 8 saem do **n8n da AVX, pela Evolution**, **só aos números de titular e morador** e **uma vez
 por conversa**. O número desconhecido segue com a resposta neutra (DEC-028). Como o n8n sabe que a casa caiu é
-desenhado no `arquitetura.md`; como ele sabe quem é titular ou morador nessa hora é a Q-117.
+desenhado no `arquitetura.md`. Para saber quem é titular ou morador sem a Central, o n8n guarda só um **resumo de cada
+número** (não o número nem o nome), que a Central manda sempre que a lista de pessoas muda; se o resumo não bate, segue
+a resposta neutra (DEC-091).
 
 ## Questões abertas para o Jean
 
-Também em [questoes-abertas.md](../questoes-abertas.md). As Q-106 a Q-114 viraram as DEC-080 a DEC-088.
-
-- **Q-115** De onde vem o tempo lá fora que o mordomo usa (DEC-084), e o que sai da casa para isso?
-  *Sugestão:* o Home Assistant busca a previsão num serviço de tempo grátis e sem conta, mandando **só a cidade** da
-  casa (nunca o endereço). A linha entra na lista fechada do que sai da casa ([dados.md](dados.md), seção 9) e na
-  Política. Sem internet, ele diz que não sabe o tempo agora.
-- **Q-116** O que acontece com a lista do que a pessoa contou de si (`lembranca`, DEC-087) quando ela sai da casa ou
-  retira o consentimento do mordomo na nuvem?
-  *Sugestão:* sai da casa, a lista é apagada junto, como as conversas na Evolution (DEC-061); no "entregar a casa", sai com
-  tudo da Central (DEC-038). Retirou o consentimento,
-  a lista fica parada na Central (não vai à OpenAI), e a pessoa pode apagar em Ajustes › O que o mordomo lembra.
-- **Q-117** Como o n8n da AVX sabe quais números são de titular e morador para mandar as frases prontas (DEC-088)
-  quando a casa está sem internet?
-  *Sugestão:* a Central manda ao n8n da AVX só um resumo de cada número de titular e morador (não o número nem o nome),
-  sempre que a lista de pessoas muda. Com a casa fora do ar, o n8n confere o resumo do número que escreveu; se não
-  bate, segue a resposta neutra (DEC-028). A linha entra na lista fechada do que sai da casa ([dados.md](dados.md),
-  seção 9) e é desenhada no `arquitetura.md`.
+Nenhuma. As Q-106 a Q-114 viraram as DEC-080 a DEC-088, e as Q-115 a Q-117, as DEC-089 a DEC-091.
