@@ -125,4 +125,8 @@ flowchart TD
 
 ## Questões abertas para o Jean
 
-Nenhuma. As Q-132 a Q-134 viraram as DEC-107 a DEC-109.
+As Q-132 a Q-134 viraram as DEC-107 a DEC-109. Também em [questoes-abertas.md](../questoes-abertas.md):
+
+- **Q-152** Por quanto tempo fica no cadastro o arquiteto que indicou um cliente (DEC-025), se ele mesmo não comprou?
+  *Sugestão:* enquanto o cliente indicado estiver no cadastro (pelo prazo dele), porque o `indicado_por` é parte da
+  venda; depois, pelo prazo de quem não comprou. É o que a `avx.limpeza_cadastro` faz até a resposta (DEC-118).

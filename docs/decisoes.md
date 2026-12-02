@@ -27,7 +27,10 @@ Registrada em 02/12/2026. Aplica a parte 1 do [plano do cadastro de clientes](pl
 na DEC-106. **Substitui a DEC-077** (sem banco no servidor, sem `sql/`, sem token de publicação de SQL).
 
 - **O `sql/` volta**, no padrão do `toada-sistema`: o `001_sistema.sql` (o aplicador, `avx.aplicar_sql`, e a
-  `avx.sql_aplicados`) e o `002_cadastro.sql` (as 5 tabelas do plano, a `avx.gravar_contato` e a `avx.limpeza_cadastro`).
+  `avx.sql_aplicados`) e o `002_cadastro.sql` (as 5 tabelas do plano, a `avx.gravar_contato`, a `avx.limpeza_cadastro` e o pedido do titular:
+  `avx.ver_cliente`, `avx.corrigir_cliente` e `avx.apagar_cliente`, LGPD, art. 18). A gravação nunca põe dado da pessoa
+  na mensagem de erro; a limpeza conta o último contato pelo formulário e pela última proposta, e não apaga quem
+  indicou alguém que ainda está no cadastro (Q-152).
   Tudo no esquema `avx` do banco `avx`, com o `avx_n8n` como dono (ADR 0012).
 - **O workflow `00 - Sistema - Aplicar SQL (GitHub)`**, adaptado do 00 do Toada: aplica cada arquivo uma vez só,
   inteiro ou nada, e só com o token de publicação (a credencial `Token do deploy (GitHub)` e o segredo `DEPLOY_TOKEN`)
