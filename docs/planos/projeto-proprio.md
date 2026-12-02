@@ -5,10 +5,12 @@ Evolution próprios, e a troca do formulário do site, que passava pelo workflow
 com as respostas do Jean às Q-081 a Q-085, Q-090, Q-092 e Q-093 (DEC-054 a DEC-058, DEC-063 e DEC-065) e o que ficou
 pronto nesse dia (DEC-074), para o orquestrador montar o passo a passo do Jean e para as sessões do Claude seguirem.
 
-**Onde está (01/12/2026):** o projeto `avx` do Dokploy e o n8n da AVX existem; o pipeline e o workflow do formulário
-e a credencial do Resend estão no repositório e no n8n (PR 1, seção 4); faltam o PR 2 (o site) e o PR 3 (o RXSync).
+**Concluído na parte do formulário (02/12/2026, DEC-079):** os três PRs da seção 4 entraram. O pipeline e os
+workflows 01 e 10 estão no n8n da AVX (#15), o site aponta para ele com a Política 2026-12-v3 (avxautomacao#9), o
+teste até o `sac@` passou, e o `rxsync-sistema` tirou a parte da AVX dos workflows 41 e 02 e apagou os avisos da AVX
+da Central RXSync (a decisão 229 de lá). Falta só o que está em "Falta", na seção 3.
 
-## 1. O que existe hoje
+## 1. O que existia antes
 
 ```mermaid
 flowchart LR
@@ -27,9 +29,9 @@ flowchart LR
   com o assunto AVX, **com os dados** (números longos, como o telefone, só com os 4 últimos dígitos), por **90 dias**, e
   manda às notificações da Central um sinal sem conteúdo. A categoria `avx` também está na lista de assuntos da função
   da Central (`sql/083`).
-- A **Política do site** diz isso desde a versão **2026-12-v1** (DEC-058).
+- A **Política do site** disse isso nas versões **2026-12-v1** e **2026-12-v2** (DEC-058).
 
-## 2. O que fica depois (o fluxo novo)
+## 2. O que existe agora (o fluxo novo)
 
 ```mermaid
 flowchart TD
@@ -79,7 +81,10 @@ foram apagados pelo Jean em 01/12/2026 (DEC-077), e o `scripts/conferir_n8n.mjs`
 
 - a **Evolution** (quando o mordomo for construído) e o **Headscale** (quando a primeira Central for instalada).
 
-## 4. A troca do formulário, em PRs
+## 4. A troca do formulário, em PRs (concluída)
+
+Os três PRs entraram, nesta ordem: o PR 1 (#15), o PR 2 (avxautomacao#9) e o PR 3 (no `rxsync-sistema`, a decisão 229
+de lá). O desenho fica abaixo como registro.
 
 ```mermaid
 flowchart TD
@@ -116,13 +121,14 @@ flowchart TD
    - junto, um PR de fechamento aqui no `avxautomacao-sistema` tira o workflow 41 do `fluxo/dados.md`, da
      `produto/visao.md` e deste plano, que passa a dizer "concluído".
 
-Quando o PR 3 entrar, o bloco dos `CLAUDE.md` muda de versão no `saas-standards` (ADR 0011, item 4): a VPS é única,
-sem citar o workflow 41.
+Com o PR 3, o bloco dos `CLAUDE.md` passou à versão v9 do `saas-standards` (ADR 0011, item 4): a VPS é única, sem
+citar o workflow 41. Os dois `CLAUDE.md` da AVX estão no v9 (DEC-079), e o fechamento daqui (o 41 fora do
+`fluxo/dados.md`, da `produto/visao.md` e deste plano) entrou junto.
 
 ## 5. O que depende do Jean
 
-- Conferir no `sac@` o primeiro aviso de teste, antes do PR 2.
-- Dar o ok ao PR 3, que apaga os avisos da AVX da Central RXSync.
+- ~~Conferir no `sac@` o primeiro aviso de teste~~: feito, o teste passou.
+- ~~Dar o ok ao PR 3~~: feito, os avisos da AVX saíram da Central RXSync.
 - **Conta própria da OpenAI** (ADR 0011, item 3), para o mordomo, antes da entrega que construir o mordomo.
 
 ## Questões abertas para o Jean

@@ -4,15 +4,35 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-079**.
+Próximo número livre: **DEC-080**.
+
+## DEC-079 — O bloco v9 e o design em HTML, sem ferramenta de terceiros
+
+Registrada em 02/12/2026, com o pedido do Jean. Aplica o bloco v9 do `saas-standards` (`templates/CLAUDE.md`) e o
+ADR 0004 reescrito em 01/12/2026. Substitui a DEC-078 e a parte do design da DEC-003.
+
+- **O design é em HTML.** O site novo, o App AVX e o painel técnico nascem nesta ordem: o fluxograma (`docs/fluxo/`, a
+  Fase 1) → uma **pesquisa de design profunda**, com a fonte e a data de cada uma → um **protótipo em HTML**, onde
+  acontecem as idas e vindas, com capturas para o Jean aprovar no iPad → **o código**. O padrão de marca do
+  `avxautomacao` manda nos valores (tokens), e cada tela do protótipo aponta para o trecho do fluxograma de onde veio.
+  A AVX não usa ferramenta de design de terceiros, e nenhum arquivo dos dois repositórios a cita. O plano está em
+  [planos/fase-2.md](planos/fase-2.md).
+- **O bloco v9** no topo dos dois `CLAUDE.md`: a variante privada aqui e a pública no `avxautomacao`. O
+  `scripts/verificar.mjs` confere o v9.
+- **O banco:** a linha "Banco" do bloco (o Postgres do projeto no Dokploy, ADR 0012) vale para o servidor da AVX, que
+  hoje não tem banco (DEC-077). O dado da casa continua no Postgres local do Raspberry, sem banco na nuvem (DEC-004;
+  ADR 0012, item 6).
+- **O formulário saiu do RXSync** (a decisão 229 do `rxsync-sistema`): nada da AVX passa pelo workflow 41 nem pelo 02 de lá,
+  e os avisos da AVX saíram da Central RXSync. O formulário vai só ao workflow 10 do n8n da AVX (DEC-074), e o
+  [plano do projeto próprio](planos/projeto-proprio.md) está concluído nessa parte.
 
 ## DEC-078 — A Fase 2 da AVX segue o ADR 0004, sem exceção
 
-Registrada em 01/12/2026. Aplica o ADR 0004 do `saas-standards`, atualizado em 01/12/2026: tudo passa pelo padrão,
+**Substituída pela DEC-079** (o design em HTML). Registrada em 01/12/2026. Aplica o ADR 0004 do `saas-standards`, atualizado em 01/12/2026: tudo passa pelo padrão,
 inclusive o que já existe. O **site novo**, o **App AVX** e o **painel técnico** nascem nesta ordem: o fluxograma
 (`docs/fluxo/`, a Fase 1) → uma **pesquisa de design profunda**, escrita no repositório com as fontes e a data de cada
-uma → o **Figma**, no arquivo da AVX, com o site atual importado como "antes" e o padrão de marca do `avxautomacao`
-mandando nos valores (cada tela aponta para o trecho do fluxograma de onde veio) → **o código**. Isso é a **Fase 2** da
+uma → a ferramenta de design de terceiros (saiu pela DEC-079, que pôs o protótipo em HTML no lugar dela) → **o
+código**. Isso é a **Fase 2** da
 AVX, e só começa quando o fluxograma da Fase 1 fechar e o Jean aprovar; até lá, a Fase 1 segue pelo índice (#1). O
 plano está em [planos/fase-2.md](planos/fase-2.md).
 
@@ -732,7 +752,8 @@ fluxograma chegar lá. Decisão do Jean.
 ## DEC-003 — Primeiro o fluxo, depois o design; a Fase 1 é só documento
 
 01/12/2026. O produto segue o `standards/fluxograma.md` do `saas-standards`: o fluxograma completo (fluxo, dados,
-conexões e toques, sem visual) vem antes da pesquisa de design, do Figma e do código. O método fica em
+conexões e toques, sem visual) vem antes da pesquisa de design, do desenho das telas e do código (o desenho é o
+protótipo em HTML: a parte do design foi substituída pela DEC-079). O método fica em
 [fluxo/LEIA-ME.md](fluxo/LEIA-ME.md). Na Fase 1 não se escreve código do produto. A fase vai da estrutura à visão e ao
 fluxograma completo, e fecha com a aprovação do Jean (Issue #1). Pedido do Jean.
 

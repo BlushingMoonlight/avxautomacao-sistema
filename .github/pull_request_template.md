@@ -31,5 +31,5 @@
 - [ ] `node scripts/verificar.mjs` passou.
 - [ ] Nenhum token, senha, dado de cliente, planta ou endereço de casa real no PR.
 - [ ] Decisões novas em `docs/decisoes.md` (DEC-NNN), ou não houve decisão nova.
-- [ ] Não mexe em recurso compartilhado (o formulário do site e o workflow 41 do RXSync, a VPS), ou a ordem do Merge e o ok do orquestrador estão aqui.
+- [ ] Não mexe em recurso compartilhado (a VPS da Hostinger e o Dokploy fora do projeto da AVX), ou a ordem do Merge e o ok do orquestrador estão aqui.
 - [ ] Se mexe também no `avxautomacao` (público): a ordem do Merge está escrita aqui.

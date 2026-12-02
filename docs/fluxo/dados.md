@@ -52,10 +52,10 @@ Cortinas & Persianas · Multimídia · AI Security.
 
 ## 2. Cadastro de clientes (fica na AVX)
 
-Quem pediu proposta, comprou ou indicou (DEC-022). Hoje o formulário do site chega pelo workflow 41 do RXSync e não
-vira cadastro da AVX (o aviso fica na Central RXSync, 90 dias, como diz a Política 2026-12-v1, DEC-058). Pelo ADR 0011, ele passa para o n8n da AVX
-([plano](../planos/projeto-proprio.md), DEC-053): o workflow 10 do n8n da AVX manda o aviso por e-mail ao `sac@`, sem
-guardar o contato (DEC-074); o cadastro próprio vem numa entrega futura.
+Quem pediu proposta, comprou ou indicou (DEC-022). Hoje o formulário do site vai ao n8n da AVX
+([plano](../planos/projeto-proprio.md), DEC-053) e não vira cadastro: o workflow 10 manda o aviso por e-mail ao `sac@`,
+sem guardar o contato (DEC-074). Nada passa pelo RXSync, e os avisos antigos da AVX saíram da Central RXSync (DEC-079).
+O cadastro próprio vem numa entrega futura.
 
 | Nome | O que é | Fica | Origem | Lê | Grava | Sens. |
 | --- | --- | --- | --- | --- | --- | --- |
