@@ -8,7 +8,7 @@ Não diz **como** nada aparece (regra de [LEIA-ME.md](LEIA-ME.md)). Os papéis s
 (seções 1 e 3), os nomes são os de [dados.md](dados.md) (seção 2, o cadastro de clientes) e a casa é a de
 [casa.md](casa.md) (seção 7, a vida da casa). Para o Jean aprovar e para as sessões do Claude seguirem.
 
-O que não está decidido vai para as questões, no fim (Q-124 a Q-130), cada uma com a sugestão. Este documento não
+O que não está decidido vai para as questões, no fim (Q-124 a Q-131), cada uma com a sugestão. Este documento não
 trata nada disso como decidido.
 
 ## O caminho inteiro
@@ -39,7 +39,7 @@ flowchart TD
 | **Morador comprador** | Compra a própria casa; na entrega, vira o titular | DEC-005, DEC-025 |
 | **Incorporadora** | Compra várias unidades; informa o morador final de cada uma antes da entrega; depois da venda, não vê nada | DEC-005, DEC-025 |
 | **Arquiteto** | Monta o projeto para o cliente dele e fica no cadastro como quem indicou; quem compra é o cliente; depois da venda, não vê nada | DEC-025 |
-| **Venda** (equipe da AVX) | Responde, faz a proposta e cuida do cadastro; nada das casas | DEC-029 |
+| **Venda** (equipe da AVX) | Faz a proposta e cuida do cadastro; nada das casas. Hoje quem lê e responde o `sac@` é o Jean | DEC-029, DEC-065 |
 | **Administrador** (o Jean) | Lê o cadastro e credencia os instaladores | DEC-034, DEC-030 |
 
 Comprar não dá uso da casa: o uso é só do titular e dos moradores (DEC-025).
@@ -50,14 +50,16 @@ O visitante abre o simulador (`catalogo.html` do site) e monta o projeto por amb
 
 | Passo | O que ele faz | Conta |
 | --- | --- | --- |
-| Criar um ambiente | Dá o nome ("Sala") | 2 toques (criar e confirmar o nome) |
-| Escolher os aparelhos | Escolhe a categoria e soma o aparelho; a quantidade sobe a cada toque | 1 toque por aparelho, mais 1 por categoria |
+| Criar um ambiente | Digita o nome ("Sala") e cria | 2 toques (digitar conta como 1) |
+| Escolher os aparelhos | As categorias vêm uma depois da outra, sem escolher; ele soma cada aparelho, e a quantidade sobe a cada toque | 1 toque por unidade |
 | Ver o resumo | Os ambientes e os aparelhos, ambiente por ambiente | 1 toque |
 | Baixar o resumo | O PDF é gerado no próprio celular | 1 toque, a partir do resumo |
 | Solicitar a proposta | Leva o resumo ao formulário, já escrito na mensagem e com o tipo "Projeto Residencial" | 1 toque, a partir do resumo |
 
-- O projeto fica **só no navegador** do visitante, até ele apagar ou recomeçar (a Política do site, seção 7). Nada
-  vai à AVX até ele enviar o formulário.
+- O projeto fica **só no navegador** do visitante, até ele apagar ou recomeçar (a Política do site, seções 4 e 7).
+  Nada vai à AVX até ele enviar o formulário.
+- O resumo vai ao formulário como texto, na mensagem, que aceita até 3.000 letras: um projeto muito grande pode não
+  caber inteiro. Quando houver cadastro, o projeto pode ir como dado, e não como texto (Q-124).
 - As categorias e os produtos são os do catálogo do site ([casa.md](casa.md), seção 2); o simulador não mostra preço.
 - O visitante pode também ir direto ao formulário, sem simulador.
 
@@ -103,7 +105,7 @@ Os dados são os da seção 2 do [dados.md](dados.md): `cliente_nome`, `cliente_
 ```mermaid
 stateDiagram-v2
   [*] --> Contato: o pedido chega
-  Contato --> EmConversa: a venda responde
+  Contato --> EmConversa: a AVX responde
   EmConversa --> Proposta: depois da visita ou da planta (Q-125)
   Proposta --> Proposta: ajuste (nova versão)
   Proposta --> Vendida: aceite (Q-126) e pagamento (Q-127)
@@ -112,7 +114,8 @@ stateDiagram-v2
   Vendida --> [*]
 ```
 
-- **A venda responde** ao e-mail do `sac@`, pelo "responder para" (DEC-065).
+- **Quem responde:** hoje quem lê e responde o `sac@` é o Jean, o encarregado, no painel do Resend, pelo "responder
+  para" (DEC-065). Se uma equipe de venda passar a ler, a DEC-065 e a Política mudam (Q-124).
 - **A visita ou a planta:** a casa pronta é o caminho principal, e a casa em obra também entra (DEC-005). O site já
   oferece o "Estudo de Viabilidade (a partir da planta)". Se há visita técnica antes da proposta é a Q-125.
 - **A proposta** diz o que (ambientes e aparelhos do catálogo fechado, DEC-006), quanto (o projeto e a instalação, uma
@@ -127,11 +130,13 @@ stateDiagram-v2
 - A proposta aceita vira a **venda** (`venda`): a data e quem comprou. O pagamento é a Q-127.
 - **O morador comprador** compra e, na entrega, vira o titular (DEC-025).
 - **O arquiteto:** quem compra é o cliente dele; o arquiteto fica como `indicado_por` (DEC-025).
-- **A incorporadora:** compra várias unidades e informa o `morador_final` de cada uma **antes da entrega** (DEC-025).
+- **A incorporadora:** compra várias unidades e informa o `morador_final` de cada uma **antes da entrega** (DEC-025);
+  no caso do arquiteto, é ele quem informa o morador final do cliente dele (DEC-025).
   Como a proposta e a venda se dividem por unidade é a Q-129.
 - **Depois da venda,** a incorporadora e o arquiteto não veem nada, nem o andamento da instalação (DEC-025).
-- A casa passa a **vendida** ([casa.md](casa.md), seção 7) e vai ao instalador, que só a vê enquanto instala (DEC-030).
-  Quem passa a casa ao instalador, e como, é a Q-130.
+- A casa passa a **vendida** ([casa.md](casa.md), seção 7). O **administrador** credencia o instalador e passa a casa
+  vendida a ele ([pessoas.md](pessoas.md), seção 6; DEC-030), que só a vê enquanto instala e lê do cadastro só o nome e
+  o celular do morador final (DEC-034). Como essa passagem acontece é a Q-130; o endereço da obra, a Q-131.
 
 ## 6. O que a venda nunca faz
 
@@ -146,10 +151,10 @@ stateDiagram-v2
 | Ação | Quem | Conta |
 | --- | --- | --- |
 | Criar um ambiente no simulador | Visitante | 2 |
-| Somar um aparelho | Visitante | 1 (mais 1 por categoria) |
+| Somar um aparelho | Visitante | 1 por unidade |
 | Baixar o resumo em PDF | Visitante | 2 (o resumo, baixar) |
 | Do resumo ao pedido de proposta enviado | Visitante | 2 (solicitar, enviar), mais os campos do formulário |
-| Responder ao pedido | Venda | No e-mail do `sac@` |
+| Responder ao pedido | O Jean, hoje (DEC-065) | No e-mail do `sac@` |
 
 A meta da DEC-013 é a do uso da casa. No site, a conta mostra só que o caminho do simulador ao pedido não tem passo
 sobrando.
@@ -160,16 +165,18 @@ Também em [questoes-abertas.md](../questoes-abertas.md).
 
 - **Q-124** Como o contato do site entra no cadastro de clientes, e onde a venda trabalha?
   *Sugestão:* o cadastro fica no servidor da AVX, num banco próprio do projeto `avx` no Dokploy (ADR 0012), criado por
-  plano aprovado, desenhado no `arquitetura.md`. O workflow 10 passa a gravar o contato lá, além do e-mail ao `sac@`, e
-  a Política ganha versão nova no mesmo par de PRs. A venda e o administrador trabalham numa seção "Clientes" do mesmo
-  painel da AVX que o `frota.md` desenhar, sem nada das casas. Até lá, a venda registra à mão só quem seguir para a
-  proposta.
+  plano aprovado e desenhado no `arquitetura.md`; isso traz de volta o `sql/` e a publicação do SQL que a DEC-077 tirou,
+  por decisão nova. O workflow 10 passa a gravar o contato lá (com o projeto do simulador como dado, não como texto),
+  além do e-mail ao `sac@`, e a Política ganha versão nova no mesmo par de PRs. A venda e o administrador trabalham numa
+  seção "Clientes" do mesmo painel da AVX que o `frota.md` desenhar, sem nada das casas. Se alguém além do Jean passar
+  a ler o `sac@`, a DEC-065 e a Política mudam junto. Até lá, o Jean registra à mão só quem seguir para a proposta.
 - **Q-125** Há visita técnica antes da proposta?
-  *Sugestão:* sim, na casa pronta, uma visita da venda (ou de um instalador credenciado, a pedido dela), sem custo; na
-  casa em obra, o estudo a partir da planta. A proposta sai depois.
+  *Sugestão:* sim, na casa pronta, uma visita da própria venda, sem custo; na casa em obra, o estudo a partir da planta.
+  A proposta sai depois. O instalador não visita antes da venda, porque ele só lê do cadastro o nome e o celular do
+  morador final (DEC-034).
 - **Q-126** Como a proposta chega ao cliente, por quanto tempo vale e como ele aceita?
   *Sugestão:* em PDF, pelo e-mail da AVX, com a versão e a validade de 15 dias; o aceite é o contrato assinado por
-  assinatura eletrônica grátis (a do gov.br), que vira a `venda`.
+  assinatura eletrônica grátis (a do gov.br), que vira a `venda`. Na incorporadora, assina o representante dela.
 - **Q-127** Como e quando o cliente paga o projeto e a instalação?
   *Sugestão:* um sinal na assinatura e o resto na entrega, por Pix ou boleto na conta da AVX, sem plataforma de
   cobrança no começo. A mensalidade (DEC-032) é outro assunto, depois da entrega.
@@ -180,7 +187,11 @@ Também em [questoes-abertas.md](../questoes-abertas.md).
 - **Q-129** Na incorporadora, como a proposta e a venda se dividem pelas unidades?
   *Sugestão:* uma proposta por empreendimento, com as unidades listadas; cada unidade vira uma casa no produto, com a
   própria Central e o próprio `morador_final`, informado antes da entrega daquela unidade.
-- **Q-130** Quem passa a casa vendida ao instalador, e como?
-  *Sugestão:* o administrador, ao registrar a venda, escolhe um instalador credenciado e abre o acesso dele só àquela
-  casa (DEC-030), pelo painel da AVX; o instalador recebe o nome e o celular do morador final (DEC-034) e o projeto do
-  simulador como ponto de partida.
+- **Q-130** Como o administrador passa a casa vendida ao instalador (DEC-030)?
+  *Sugestão:* pelo painel da AVX, ao registrar a venda: ele escolhe um instalador credenciado e abre o acesso dele só
+  àquela casa; o instalador recebe o nome e o celular do morador final (DEC-034) e o que a instalação precisa, que é
+  desenhado no `instalacao.md`. Se ele precisar do projeto do simulador, isso muda a DEC-034 e o `dados.md` (seção 2).
+- **Q-131** O endereço da obra entra no cadastro de clientes? Hoje o `cliente_local` é só o estado e a cidade.
+  *Sugestão:* sim, um dado novo, o `endereco_obra`, gravado pela venda só depois do aceite da proposta (ou para a
+  visita, se a Q-125 for aceita); lido pela venda, pelo administrador e, até a entrega, pelo instalador daquela casa
+  (o que muda a DEC-034); guardado pelo prazo de quem comprou (DEC-031). Nunca sai em PR, Issue nem log.
