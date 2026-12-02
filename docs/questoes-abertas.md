@@ -10,63 +10,37 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-143**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-148**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-131 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-105). As próximas nascem no fluxograma
+As Q-001 a Q-142 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-117). As próximas nascem no fluxograma
 (`docs/fluxo/`) e nos planos (`docs/planos/`), no fim de cada documento.
 
-- **Q-132** (planos/cadastro-clientes) Quando o plano é executado: agora, durante a Fase 1, ou só na Fase 2?
-  *Sugestão:* agora (o que muda a regra do `CLAUDE.md` de que a Fase 1 é só documentos, sem servidor nem banco, para
-  esta exceção), só a parte do formulário (as partes 1, 2 e 5: o banco, o workflow 10 gravando, a limpeza e a
-  Política), porque o site já recebe contatos e hoje nada fica guardado. As propostas, as vendas e as casas vendidas
-  entram com o painel, na Fase 2. Até lá, a venda segue pelo e-mail do `sac@`.
-- **Q-133** (planos/cadastro-clientes) Quantos anos é o prazo fiscal que vem depois do contrato e da garantia (DEC-031)?
-  *Sugestão:* 5 anos depois do fim da garantia, o prazo geral dos tributos (Código Tributário Nacional, art. 173 e
-  174), a confirmar pelo Jean, como tarefa jurídica (como na DEC-016).
-- **Q-134** (planos/cadastro-clientes) Onde ficam o PDF da proposta e o contrato assinado?
-  *Sugestão:* fora do banco, num volume do projeto `avx` no Dokploy, com o mesmo backup da VPS e os mesmos prazos da
-  seção 4, nunca no GitHub nem em e-mail aberto; o banco guarda só o nome do arquivo.
-- **Q-135** (fluxo/instalacao) Quem prepara a Central, e quando?
-  *Sugestão:* a AVX, na base, antes de ir à casa: instala a versão testada do sistema (a mesma da onda de
-  atualizações, DEC-010), gera a chave própria do túnel com a etiqueta `central` (DEC-023) e confere que ela aparece no
-  painel. O instalador só a liga na casa. Quem faz é o administrador, até haver uma equipe de suporte.
-- **Q-136** (fluxo/instalacao) Como o código de entrada chega ao titular na entrega?
-  *Sugestão:* na própria casa, sem SMS: o App AVX do instalador mostra um código de entrega, válido por 1 hora; o
-  titular instala o App AVX, digita o celular e o código, e vira o titular. Assim nada sai da casa pela AVX, como no
-  convite (DEC-092). Se ele não puder estar na entrega, o administrador gera um código novo pelo painel e o manda pelo
-  compartilhar do próprio celular, com a mensagem pronta, ao celular do morador final que está no cadastro (DEC-025),
-  como no convite.
-- **Q-137** (fluxo/instalacao) A entrega tem um termo assinado, e quando começa a garantia?
-  *Sugestão:* sim, um termo de entrega assinado pelo gov.br (como o contrato, DEC-100), com a lista dos aparelhos, das
-  cenas de entrega e das automações; a data do termo é o começo dos "5 anos de garantia com check-ups anuais
-  inclusos" e do prazo de quem comprou (DEC-031). O restante do pagamento vence nessa data (DEC-101).
-- **Q-138** (fluxo/instalacao) Como e quando o projeto da casa chega à AVX?
-  *Sugestão:* na entrega, a Central manda o `projeto_casa` pelo túnel da frota ao servidor da AVX, que o guarda (onde,
-  no `arquitetura.md`); a cada mudança feita pela equipe (DEC-048) ou visita (DEC-049), ele é mandado de novo. O
-  renomear do titular (DEC-048) também atualiza os nomes no projeto, para a casa voltar com os nomes de agora. O que a
-  família cria depois (cenas, regras, histórico) nunca vai (DEC-017).
-- **Q-139** (fluxo/instalacao) Na incorporadora, o que acontece se a unidade fica pronta sem o morador final informado?
-  *Sugestão:* a Central fica instalada e testada, sem titular, só com os sinais técnicos; o acesso do instalador fecha
-  ao fim da instalação; quando a incorporadora informar o morador final (DEC-025), a entrega acontece como na Q-136,
-  com o código gerado pelo administrador. Isso muda em parte a DEC-030 (o acesso fecha ao fim da instalação, e não na
-  entrega) e cria um estado novo da casa, "instalada, sem titular", que entra no `fluxo/casa.md` (seção 7).
-- **Q-140** (fluxo/instalacao) Quem monta o gêmeo a partir da planta?
-  *Sugestão:* a equipe da AVX monta o gêmeo pela planta antes da instalação (a planta vem da visita ou do estudo,
-  DEC-099), e o instalador só põe cada aparelho no lugar; o projeto da casa sai pronto.
-- **Q-141** (fluxo/instalacao) Onde, no App AVX da casa em instalação, o instalador adiciona os aparelhos (os do catálogo e os do
-  cliente), integra as câmeras, instala os sensores de segurança e põe cada aparelho no lugar do gêmeo? Hoje a árvore
-  não tem essas ações (e o instalador não vê S3).
-  *Sugestão:* uma tela só do instalador, "Montar a casa", em Ajustes, que existe só na casa em instalação e some na
-  entrega: os ambientes, cada um com "adicionar aparelho" (do catálogo ou do cliente) e "pôr no lugar" no gêmeo; as
-  câmeras do cliente; os sensores de segurança. Entra na árvore com DEC, e nenhum outro papel a vê.
-- **Q-142** (fluxo/instalacao) Criar um ambiente (4 toques) e montar uma cena de entrega (4, mais 1 por estado) podem passar da meta?
-  *Sugestão:* sim, como mais duas exceções à meta da DEC-013, como as da DEC-071 e da DEC-096: digitar o nome é um
-  toque, e as duas são trabalho de montar a casa, de vez em quando.
+- **Q-143** (planos/projeto-inteiro) Onde o App AVX roda?
+  *Sugestão:* um app web instalável (PWA), servido pela própria Central: dentro de casa, o celular fala direto com a
+  Central, sem internet (DEC-015); de fora, pelo acesso de fora, desenhado no `arquitetura.md`. Sem loja de apps no
+  começo; o código fica neste repositório, numa pasta própria.
+- **Q-144** (planos/projeto-inteiro) Como a Central é montada?
+  *Sugestão:* o Home Assistant OS no Raspberry, com o Postgres local como complemento dele (o histórico e as tabelas da
+  casa, DEC-009), o cliente do túnel apontado para o Headscale (ADR 0010) e uma integração própria da AVX, que serve o
+  App AVX e fala com o mordomo. A configuração fica numa pasta `central/` deste repositório, com o mesmo cuidado do
+  `n8n/` (nada de segredo no arquivo).
+- **Q-145** (planos/projeto-inteiro) Qual a lista de compras da casa de teste?
+  *Sugestão:* a Central (Raspberry Pi 5 de 8 GB, SSD de 256 GB, fonte oficial, caixa com ventilação, nobreak pequeno e
+  o rádio Zigbee); um AVX-Touchpad, um AVX-H&T, um AVX-MMWave, um AVX-Socket e um AVX-Curtain, se houver cortina;
+  um sensor de fumaça e um de abertura; a fechadura, se ele quiser testar a porta. A sessão monta a lista com os modelos
+  do catálogo e os preços, num PR, para o Jean aprovar antes de comprar.
+- **Q-146** (planos/projeto-inteiro) Na instalação de teste, o Jean é o instalador e o titular ao mesmo tempo?
+  *Sugestão:* sim, só na casa de teste: ele se credencia como instalador (DEC-030), monta a casa e depois se entrega
+  a casa pelo código (DEC-111). Fica registrado que é uma exceção da casa de teste.
+- **Q-147** (fluxo/instalacao) As ações de "Montar a casa" (adicionar um aparelho: 5 toques com a escolha; pôr no lugar no gêmeo: 4)
+  podem passar da meta da DEC-013?
+  *Sugestão:* sim, todas as ações de "Montar a casa" ficam como exceção, como as da DEC-117: são trabalho do
+  instalador, só na casa em instalação, e a tela some na entrega.
 
 ## Respondidas
 
@@ -204,3 +178,14 @@ reusado.
 - Q-129 → DEC-103
 - Q-130 → DEC-104
 - Q-131 → DEC-105
+- Q-132 → DEC-107
+- Q-133 → DEC-108
+- Q-134 → DEC-109
+- Q-135 → DEC-110
+- Q-136 → DEC-111
+- Q-137 → DEC-112
+- Q-138 → DEC-113
+- Q-139 → DEC-114
+- Q-140 → DEC-115
+- Q-141 → DEC-116
+- Q-142 → DEC-117

@@ -1,8 +1,10 @@
 # Plano: a Fase 2 da AVX (o design, pelo ADR 0004)
 
 O plano da Fase 2 do produto AVX, para o Jean, o orquestrador e as sessões do Claude. Escrito em 01/12/2026 e
-atualizado em 02/12/2026, com o ADR 0004 do `saas-standards` reescrito (o design em HTML, DEC-079). **A Fase 2 só começa quando o fluxograma da Fase 1
-fechar e o Jean aprovar** (etapa 4 do índice, #1); até lá, a Fase 1 segue pelo índice.
+atualizado em 02/12/2026, com o ADR 0004 do `saas-standards` reescrito (o design em HTML, DEC-079). **Desde a DEC-107,
+o design anda junto com o resto do projeto**, pelo [plano do projeto inteiro](projeto-inteiro.md) (peça 3): cada
+prancheta começa quando o trecho do fluxograma que ela desenha estiver fechado. Este arquivo continua sendo o passo a
+passo do design.
 
 ## O que nasce na Fase 2
 

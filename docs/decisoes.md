@@ -4,7 +4,92 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-106**.
+Próximo número livre: **DEC-118**.
+
+## DEC-117 — Mais duas exceções de toques: criar um ambiente e montar uma cena de entrega
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-142 (como sugerido). **Criar um ambiente** (4 toques) e **montar uma cena de
+entrega** (4, mais 1 por estado) entram como mais duas **exceções** à meta da DEC-013, como as da DEC-071 e da
+DEC-096: digitar o nome é um toque, e as duas são trabalho de montar a casa, de vez em quando.
+
+## DEC-116 — A tela "Montar a casa", só do instalador
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-141 (como sugerido). Uma tela só do instalador, **"Montar a casa"**, em
+**Ajustes**, que existe **só na casa em instalação** e **some na entrega**: os ambientes, cada um com "adicionar
+aparelho" (do catálogo ou do cliente) e "pôr no lugar" no gêmeo; as câmeras do cliente; os sensores de segurança.
+Entra na árvore como **J11** (`fluxo/arvore.md`), e nenhum outro papel a vê.
+
+## DEC-115 — A equipe da AVX monta o gêmeo pela planta
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-140 (como sugerido). A **equipe da AVX monta o gêmeo pela planta antes da
+instalação** (a planta vem da visita ou do estudo, DEC-099), e o instalador só põe cada aparelho no lugar; o projeto da
+casa sai pronto.
+
+## DEC-114 — A unidade pronta sem o morador final fica instalada, sem titular
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-139 (como sugerido). Na incorporadora, se a unidade fica pronta **sem o
+morador final informado**, a Central fica **instalada e testada, sem titular**, só com os sinais técnicos; o **acesso
+do instalador fecha ao fim da instalação**; quando a incorporadora informar o morador final (DEC-025), a entrega
+acontece como na DEC-111, com o código gerado pelo administrador. **Muda em parte a DEC-030** (nesse caso, o acesso
+fecha ao fim da instalação, e não na entrega) e cria o estado **"instalada, sem titular"** no `fluxo/casa.md`
+(seção 7).
+
+## DEC-113 — O projeto da casa chega à AVX pelo túnel
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-138 (como sugerido). **Na entrega**, a Central manda o `projeto_casa` **pelo
+túnel da frota** ao servidor da AVX, que o guarda (onde, no `arquitetura.md`); a **cada mudança** feita pela equipe
+(DEC-048) ou visita (DEC-049), ele é mandado de novo. O **renomear do titular** (DEC-048) também atualiza os nomes no
+projeto. O que a família cria depois (cenas, regras, histórico) **nunca vai** (DEC-017).
+
+## DEC-112 — O termo de entrega pelo gov.br começa a garantia
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-137 (como sugerido). A entrega tem um **termo de entrega** assinado pelo
+**gov.br** (como o contrato, DEC-100), com a lista dos aparelhos, das cenas de entrega e das automações. A **data do
+termo** é o começo dos "5 anos de garantia com check-ups anuais inclusos" e do prazo de quem comprou (DEC-031). O
+restante do pagamento vence nessa data (DEC-101).
+
+## DEC-111 — O código de entrega, na própria casa
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-136 (como sugerido). O código de entrada do titular é dado **na própria casa,
+sem SMS**: o App AVX do instalador mostra um **código de entrega, válido por 1 hora**; o titular instala o App AVX,
+digita o celular e o código e vira o titular. Se ele não puder estar na entrega, o **administrador gera um código
+novo** pelo painel e o manda pelo **compartilhar do próprio celular**, com a mensagem pronta, ao celular do morador
+final que está no cadastro (DEC-025), como no convite (DEC-092).
+
+## DEC-110 — A AVX prepara a Central na base
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-135 (como sugerido). A **AVX prepara a Central na base**, antes de ir à
+casa: instala a **versão testada** do sistema (a mesma da onda de atualizações, DEC-010), gera a **chave própria do
+túnel** com a etiqueta `central` (DEC-023) e confere que ela aparece no painel. O instalador só a liga na casa. Quem
+faz é o **administrador**, até haver uma equipe de suporte.
+
+## DEC-109 — O PDF da proposta e o contrato num volume do projeto `avx`
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-134 (como sugerido). O **PDF da proposta** e o **contrato assinado** ficam
+**fora do banco**, num **volume do projeto `avx` no Dokploy**, com o mesmo backup da VPS e os mesmos prazos do cadastro
+(DEC-031, DEC-108), nunca no GitHub nem em e-mail aberto; o banco guarda só o nome do arquivo.
+
+## DEC-108 — O prazo fiscal: 5 anos depois do fim da garantia
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-133 (como sugerido). O **prazo fiscal** da DEC-031 é de **5 anos depois do
+fim da garantia**, o prazo geral dos tributos (Código Tributário Nacional, art. 173 e 174). **Tarefa jurídica do
+Jean:** confirmar antes do primeiro cliente.
+
+## DEC-107 — O projeto inteiro agora, até a instalação de teste
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-132, **não como sugerido**. O Jean quer o **projeto inteiro montado agora,
+todas as peças, integralmente**, para no fim não sobrar nada e ele fazer uma **instalação de teste na casa dele**.
+**Substitui a regra de a Fase 1 ser só documentos** (a parte das fases da DEC-003): o fluxograma continua vindo antes
+de cada peça, mas o código, o servidor e o banco não esperam o fluxograma inteiro. As fases são replanejadas em
+[planos/projeto-inteiro.md](planos/projeto-inteiro.md), que junta o antigo plano da Fase 2 (DEC-079).
+
+## DEC-106 — O plano do cadastro de clientes está aprovado
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Aprova o [plano do cadastro de
+clientes](planos/cadastro-clientes.md) (DEC-098). O Jean cria o **usuário `avx_n8n`**, o **banco `avx`** e o
+**esquema `avx`** no Postgres do modelo do projeto `avx`, e a credencial **`Postgres (cadastro AVX)`** no n8n; os
+arquivos a citam sempre pelo nome e pelo id (lido pelo conector `n8n AVX`). A DEC-077 é substituída no PR que aplica a
+parte 1 do plano.
 
 ## DEC-105 — O endereço da obra entra no cadastro depois do aceite
 
@@ -313,7 +398,8 @@ retira** os consentimentos do morador com limites (a criança; LGPD, art. 14), e
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-100. Ficam aceitas as **três exceções** à meta
 de toques (DEC-013), todas com 4: **convidar** um morador, **renomear** um ambiente e o **"entregar a casa"**. O
 **mordomo pode fazer o convite e o renomear pela voz** (entra no `fluxo/mordomo.md`). (A **DEC-096** acrescenta a
-quarta exceção: tirar um morador, a 5 toques.)
+quarta exceção: tirar um morador, a 5 toques; a **DEC-117**, mais duas: criar um ambiente e montar uma cena de
+entrega.)
 
 ## DEC-070 — A foto da câmera também pela Segurança
 
@@ -691,7 +777,8 @@ Entra na Política de Privacidade antes do primeiro cliente (DEC-015).
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-053. O instalador **vê e comanda só a casa que
 está instalando**, monta as **cenas de entrega** e **testa porta, fechadura e alarme**. Não vê nada depois da entrega
 (**substituída em parte pela DEC-049**: o administrador reabre o acesso só para a visita de um aparelho comprado
-depois, ou de uma casa mudada, DEC-050).
+depois, ou de uma casa mudada, DEC-050; e **em parte pela DEC-114**: na unidade sem morador final, o acesso fecha ao
+fim da instalação).
 É **credenciado pelo administrador** da AVX (DEC-029). O que as respostas não cobriram (o mordomo, o nome do mordomo,
 os sinais técnicos) é a Q-059.
 
@@ -968,8 +1055,9 @@ fluxograma chegar lá. Decisão do Jean.
 01/12/2026. O produto segue o `standards/fluxograma.md` do `saas-standards`: o fluxograma completo (fluxo, dados,
 conexões e toques, sem visual) vem antes da pesquisa de design, do desenho das telas e do código (o desenho é o
 protótipo em HTML: a parte do design foi substituída pela DEC-079). O método fica em
-[fluxo/LEIA-ME.md](fluxo/LEIA-ME.md). Na Fase 1 não se escreve código do produto. A fase vai da estrutura à visão e ao
-fluxograma completo, e fecha com a aprovação do Jean (Issue #1). Pedido do Jean.
+[fluxo/LEIA-ME.md](fluxo/LEIA-ME.md). ~~Na Fase 1 não se escreve código do produto. A fase vai da estrutura à visão e ao
+fluxograma completo, e fecha com a aprovação do Jean (Issue #1).~~ (**Substituída pela DEC-107**: o projeto inteiro
+agora, pelo [plano](planos/projeto-inteiro.md); o fluxograma continua vindo antes de cada peça.) Pedido do Jean.
 
 ## DEC-002 — O repositório adota o `saas-standards`
 

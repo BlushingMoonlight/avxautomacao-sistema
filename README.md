@@ -1,7 +1,7 @@
 # avxautomacao-sistema
 
-Sistema da **AVX** (automação residencial Bespoke): o produto, o fluxograma e, depois da Fase 1, o banco local, as
-automações e os scripts. Repositório privado.
+Sistema da **AVX** (automação residencial Bespoke): o produto, o fluxograma, o servidor (o n8n e o banco do
+cadastro), a Central, as automações e os scripts. Repositório privado.
 
 O site público fica no `BlushingMoonlight/avxautomacao` (GitHub Pages, avxautomacao.com.br).
 
@@ -12,7 +12,7 @@ O site público fica no `BlushingMoonlight/avxautomacao` (GitHub Pages, avxautom
 | `docs/produto/` | O que é o produto ([visao.md](docs/produto/visao.md)) |
 | `docs/fluxo/` | O esqueleto, sem visual ([LEIA-ME.md](docs/fluxo/LEIA-ME.md): o método e a ordem dos documentos) |
 | `docs/propostas/` | Propostas de ADR para o orquestrador ([acesso à frota](docs/propostas/adr-acesso-frota.md), que virou o ADR 0010) |
-| `docs/planos/` | Planos em vários PRs ([o projeto próprio e o formulário](docs/planos/projeto-proprio.md), ADR 0011; [a Fase 2](docs/planos/fase-2.md), ADR 0004) |
+| `docs/planos/` | Planos em vários PRs ([o projeto próprio e o formulário](docs/planos/projeto-proprio.md), ADR 0011; [o design](docs/planos/fase-2.md), ADR 0004; [o cadastro de clientes](docs/planos/cadastro-clientes.md); [o projeto inteiro](docs/planos/projeto-inteiro.md), DEC-107) |
 | `docs/juridico/` | O que a Política e os Termos precisam dizer antes do primeiro cliente ([lista](docs/juridico/politica-e-termos.md)) |
 | `docs/decisoes.md` | As decisões (`DEC-NNN`) |
 | `docs/questoes-abertas.md` | O que falta o Jean decidir (`Q-NNN`) |
@@ -30,10 +30,13 @@ Tudo entra por pull request em português, lido por um revisor independente. O M
 
 ## Fases
 
-1. **Fase 1** (a atual; a Fase 1 do produto, dentro da "Fase 3 — Produtos" do `saas-standards`): estrutura, visão e
-   o fluxograma completo em `docs/fluxo/`, até a aprovação do Jean. O plano está na Issue "Fase 1 — índice" (#1).
-2. **Fase 2** (depois da aprovação da Fase 1): o site novo, o App AVX e o painel técnico, por pesquisa de design
-   profunda → protótipo em HTML → código, sem exceção (ADR 0004, DEC-079; [plano](docs/planos/fase-2.md)).
+O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DEC-107), pelo
+[plano do projeto inteiro](docs/planos/projeto-inteiro.md); o índice é a Issue #1. O fluxograma vem antes de cada peça.
+
+1. **O fluxograma** (`docs/fluxo/`): estrutura, visão e o esqueleto completo.
+2. **O design e o código**: o site novo, o App AVX e o painel técnico, por pesquisa de design profunda → protótipo em
+   HTML → código, sem exceção (ADR 0004, DEC-079; [passo a passo](docs/planos/fase-2.md)); o servidor e o banco, a
+   Central, o mordomo, o Headscale e a Evolution, cada um depois do trecho do fluxograma que o desenha.
 
 ## Padrões
 

@@ -3,9 +3,10 @@
 O plano para levar o cadastro de clientes da AVX (DEC-022) a um banco próprio, no projeto `avx` do Dokploy (DEC-098,
 ADR 0012 do `saas-standards`). Escrito em 02/12/2026, para o Jean aprovar e para o orquestrador montar o passo a passo.
 
-**Situação: proposto, esperando a aprovação do Jean.** Nada foi criado: nenhum banco, nenhum usuário, nenhuma tabela,
-nenhum workflow novo. A DEC-077 (sem banco no servidor, sem `sql/`, sem token de publicação de SQL) continua valendo até
-a aprovação; quando o Jean aprovar, uma DEC nova a substitui, no mesmo PR que aplica a parte 1.
+**Situação: aprovado pelo Jean em 02/12/2026 (DEC-106).** O Jean cria o usuário `avx_n8n`, o banco `avx`, o esquema
+`avx` e a credencial `Postgres (cadastro AVX)` no n8n. A parte 1 (seção 6) começa no PR que traz o `sql/` e o pipeline
+de SQL, e que substitui a DEC-077. O plano é executado por inteiro agora, junto com o resto do projeto (DEC-107,
+[projeto-inteiro.md](projeto-inteiro.md)).
 
 O fluxo da venda está no [venda.md](../fluxo/venda.md), e os nomes, na seção 2 do [dados.md](../fluxo/dados.md).
 
@@ -48,7 +49,8 @@ as chama.
 | `vendas` | A proposta aceita: a data do contrato, quem comprou, o sinal e o restante, com as datas de pagamento (DEC-101) | `venda` |
 | `casas_vendidas` | Cada casa (uma por unidade da incorporadora, DEC-103): o morador final, o endereço da obra (depois do aceite, ou o da visita, que passa de `clientes` para cá, DEC-105) e o instalador (DEC-104) | `morador_final`, `endereco_obra` |
 
-O PDF da proposta e o contrato assinado não entram no banco: onde ficam é a Q-134.
+O PDF da proposta e o contrato assinado não entram no banco: ficam num volume do projeto `avx` no Dokploy, com o mesmo
+backup da VPS e os mesmos prazos, e o banco guarda só o nome do arquivo (DEC-109).
 
 ## 3. Quem lê e quem grava
 
@@ -61,15 +63,17 @@ O PDF da proposta e o contrato assinado não entram no banco: onde ficam é a Q-
 | Incorporadora e arquiteto | nada depois da venda | — | DEC-025 |
 | Workflow de limpeza | as datas | apaga o vencido | DEC-031 |
 
-O painel da AVX (a seção "Clientes") é desenhado no `frota.md` e construído na Fase 2. Até ele existir, a venda segue
-pelo e-mail do `sac@`, e o banco só recebe o que o workflow 10 grava (Q-132).
+O painel da AVX (a seção "Clientes") é desenhado no `frota.md` e construído pelo [plano do projeto
+inteiro](projeto-inteiro.md) (DEC-107). Até ele existir, a venda segue pelo e-mail do `sac@`, e o banco só recebe o que o
+workflow 10 grava.
 
 ## 4. Por quanto tempo (DEC-031)
 
 - **Quem não comprou:** até 2 anos depois do `ultimo_contato`. O workflow de limpeza apaga, todo dia, o cliente, os
   contatos e as propostas vencidos.
 - **Quem comprou:** enquanto houver contrato e garantia ("5 anos de garantia com check-ups anuais inclusos"), mais o
-  prazo fiscal. Quantos anos é o prazo fiscal é a Q-133.
+  prazo fiscal, de **5 anos depois do fim da garantia** (DEC-108; tarefa jurídica do Jean confirmar). A garantia começa
+  na data do termo de entrega (DEC-112).
 - **O endereço da obra** sai junto com a casa vendida, pelo mesmo prazo; o da visita, se não houver venda, sai com o
   cliente, pelo prazo de quem não comprou.
 - A cópia da VPS guarda o apagado até a cópia girar; a Política diz isso.
@@ -114,21 +118,10 @@ flowchart TD
 
 ## 8. O que depende do Jean
 
-- Aprovar este plano (e responder às Q-132 a Q-134).
-- Depois: criar o usuário, o banco e a credencial no n8n, pelo passo a passo do orquestrador.
+- ~~Aprovar este plano~~: aprovado em 02/12/2026 (DEC-106); as Q-132 a Q-134 viraram as DEC-107 a DEC-109.
+- Criar o usuário, o banco, o esquema e a credencial `Postgres (cadastro AVX)` no n8n (em andamento, 02/12/2026).
+- O segredo `DEPLOY_TOKEN` e a credencial `Token do deploy (GitHub)`, pelo passo a passo do PR da parte 1.
 
 ## Questões abertas para o Jean
 
-Também em [questoes-abertas.md](../questoes-abertas.md).
-
-- **Q-132** Quando o plano é executado: agora, durante a Fase 1, ou só na Fase 2?
-  *Sugestão:* agora (o que muda a regra do `CLAUDE.md` de que a Fase 1 é só documentos, sem servidor nem banco, para
-  esta exceção), só a parte do formulário (as partes 1, 2 e 5: o banco, o workflow 10 gravando, a limpeza e a
-  Política), porque o site já recebe contatos e hoje nada fica guardado. As propostas, as vendas e as casas vendidas
-  entram com o painel, na Fase 2. Até lá, a venda segue pelo e-mail do `sac@`.
-- **Q-133** Quantos anos é o prazo fiscal que vem depois do contrato e da garantia (DEC-031)?
-  *Sugestão:* 5 anos depois do fim da garantia, o prazo geral dos tributos (Código Tributário Nacional, art. 173 e
-  174), a confirmar pelo Jean, como tarefa jurídica (como na DEC-016).
-- **Q-134** Onde ficam o PDF da proposta e o contrato assinado?
-  *Sugestão:* fora do banco, num volume do projeto `avx` no Dokploy, com o mesmo backup da VPS e os mesmos prazos da
-  seção 4, nunca no GitHub nem em e-mail aberto; o banco guarda só o nome do arquivo.
+Nenhuma. As Q-132 a Q-134 viraram as DEC-107 a DEC-109.

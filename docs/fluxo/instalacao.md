@@ -9,25 +9,24 @@ Não diz **como** nada aparece (regra de [LEIA-ME.md](LEIA-ME.md)). Os papéis s
 nomes são os de [dados.md](dados.md), a casa é a de [casa.md](casa.md) e as telas são as de [arvore.md](arvore.md)
 (a coluna do instalador). Para o Jean aprovar e para as sessões do Claude seguirem.
 
-O que não está decidido vai para as questões, no fim (Q-135 a Q-142), cada uma com a sugestão. Este documento não
-trata nada disso como decidido.
+**Decidido em 02/12/2026** (DEC-110 a DEC-117, respostas às Q-135 a Q-142).
 
 ## O caminho inteiro
 
 ```mermaid
 flowchart TD
   V[Casa vendida<br/>venda.md] --> ADM[O administrador passa a casa ao instalador<br/>pelo painel da AVX, DEC-104]
-  ADM --> PREP[A Central preparada<br/>Q-135]
-  PREP --> G0[O gêmeo a partir da planta<br/>Q-140]
-  G0 --> CASA[O instalador na casa<br/>aparelhos, ambientes, gêmeo]
+  ADM --> PREP[A Central preparada na base<br/>DEC-110]
+  PREP --> G0[O gêmeo pela planta, pela equipe da AVX<br/>DEC-115]
+  G0 --> CASA[O instalador na casa<br/>Montar a casa, DEC-116]
   CASA --> CEN[Cenas de entrega<br/>e automações da instalação]
   CEN --> T[Testa porta, fechadura e alarme<br/>DEC-030]
-  T --> PC[O projeto da casa vai à AVX<br/>Q-138]
-  PC --> MF{O morador final<br/>informado? DEC-025}
-  MF -- sim --> E[A entrega ao titular<br/>Q-136 e Q-137]
-  MF -- não --> ESP[A casa espera<br/>Q-139]
-  ESP --> E
-  E --> F[O acesso do instalador fecha<br/>DEC-030]
+  T --> MF{O morador final<br/>informado? DEC-025}
+  MF -- sim --> ENT[A entrega: o código na casa, DEC-111<br/>e o termo pelo gov.br, DEC-112]
+  MF -- não --> ESP[Instalada, sem titular<br/>o acesso do instalador fecha, DEC-114]
+  ESP --> ENT
+  ENT --> PC[O projeto da casa vai à AVX<br/>pelo túnel, DEC-113]
+  PC --> F[O acesso do instalador fecha<br/>DEC-030]
 ```
 
 ## Quem participa
@@ -54,7 +53,9 @@ flowchart TD
   dedicado, com o **Home Assistant** e o **Postgres local** (DEC-006, DEC-009).
 - Ela entra no **túnel da frota** com **uma chave própria**, com a etiqueta `central` (DEC-023, ADR 0010); a partir daí,
   manda os **sinais técnicos** ao painel da AVX (DEC-010). Uma Central nunca alcança outra.
-- Quem prepara a Central (o sistema, a versão testada, a chave do túnel) e em que momento é a Q-135.
+- **A AVX prepara a Central na base**, antes de ir à casa: a versão testada do sistema (a mesma da onda de
+  atualizações), a chave própria do túnel e a conferência de que ela aparece no painel. Quem faz é o administrador; o
+  instalador só a liga na casa (DEC-110).
 
 ## 3. O instalador na casa
 
@@ -62,14 +63,14 @@ flowchart TD
 
 | Passo | O que o instalador faz | Onde, no App AVX (casa em instalação) | Base |
 | --- | --- | --- | --- |
-| Os ambientes | Cria os ambientes da casa | Ajustes › Ambientes (J9) | DEC-030, DEC-034 |
-| Os aparelhos | Instala os aparelhos do catálogo fechado e os põe em cada ambiente | ainda não está na árvore: Q-141 | DEC-006 |
-| Os aparelhos do cliente | Liga os que o cliente já tem e não são do catálogo, se o Home Assistant aceitar, **sem garantia** | ainda não está na árvore: Q-141 | DEC-049 |
-| As câmeras do cliente | Integra as que o cliente já tem; a AVX não projeta nem instala câmera | ainda não está na árvore (o instalador não vê S3): Q-141 | DEC-006 |
-| O gêmeo | Põe cada aparelho no lugar, **com prioridade para a planta**; cada caso é um caso | ainda não está na árvore: Q-140 e Q-141 | DEC-006 |
+| Os ambientes | Cria os ambientes da casa (4 toques, exceção da DEC-117) | Ajustes › Ambientes (J9) | DEC-030, DEC-034 |
+| Os aparelhos | Instala os aparelhos do catálogo fechado e os põe em cada ambiente | Ajustes › Montar a casa (J11) › o ambiente › adicionar aparelho | DEC-006, DEC-116 |
+| Os aparelhos do cliente | Liga os que o cliente já tem e não são do catálogo, se o Home Assistant aceitar, **sem garantia** | Ajustes › Montar a casa (J11) › o ambiente › adicionar aparelho | DEC-049, DEC-116 |
+| As câmeras do cliente | Integra as que o cliente já tem; a AVX não projeta nem instala câmera | Ajustes › Montar a casa (J11) › as câmeras | DEC-006, DEC-116 |
+| O gêmeo | Põe cada aparelho no lugar, **com prioridade para a planta**; cada caso é um caso | Ajustes › Montar a casa (J11) › o ambiente › pôr no lugar; o gêmeo vem montado pela equipe da AVX, pela planta (DEC-115) | DEC-006, DEC-115, DEC-116 |
 | As cenas de entrega | Monta as cenas da casa ("Bom dia", "Cinema") | Cenas › Criar cena (C2) | DEC-030 |
 | As automações da instalação | Monta as regras que já rodam desde a entrega ("a luz que segue o sol", as cortinas pelo sol) | Ajustes › Regras (J2) | DEC-046 |
-| Os sensores de segurança | Instala; a regra deles vem pronta (a sirene local e o aviso aos adultos) | ainda não está na árvore (em S4, ele só "não testa"): Q-141 | DEC-051 |
+| Os sensores de segurança | Instala; a regra deles vem pronta (a sirene local e o aviso aos adultos) | Ajustes › Montar a casa (J11) › os sensores de segurança | DEC-051, DEC-116 |
 | Os testes | Testa **porta, fechadura e alarme**; **não testa** os sensores de segurança nem a sirene | Segurança (S, S1, S2) | DEC-030, DEC-073 |
 | A saúde da Central | Vê os sinais técnicos daquela Central, até a entrega | Ajustes › A Central (J7) | DEC-034 |
 
@@ -87,7 +88,8 @@ flowchart TD
   seção 6).
 - O que a família cria depois (cenas, regras, histórico) não entra nele e se perde se o SSD morrer; os Termos dizem isso
   (DEC-017).
-- Como e quando o projeto chega à AVX é a Q-138.
+- **Como chega à AVX:** na entrega, a Central o manda **pelo túnel da frota** ao servidor da AVX; a cada mudança feita
+  pela equipe ou visita, e a cada renomear do titular, ele vai de novo. O que a família cria nunca vai (DEC-113).
 
 ## 5. A entrega
 
@@ -98,7 +100,7 @@ sequenceDiagram
   participant APP as App AVX
   participant C as Central
   I->>C: a casa pronta: cenas, automações e testes
-  I->>T: a entrega, na casa (o código, Q-136)
+  I->>T: a entrega, na casa: o código de entrega, válido por 1 hora (DEC-111)
   T->>APP: entra pelo celular, com o código (DEC-024)
   APP->>C: o titular da casa
   C-->>I: o acesso do instalador fecha (DEC-030)
@@ -106,7 +108,8 @@ sequenceDiagram
 ```
 
 - O titular é sempre o **morador final** (DEC-025). Ele entra **na entrega da casa**, **pelo celular, com um código**
-  (DEC-024). Como o código chega a ele é a Q-136.
+  (DEC-024). O código aparece no App AVX do instalador, **na própria casa, sem SMS**, e vale por 1 hora; se
+  ele não puder estar, o administrador gera outro pelo painel e o manda pelo compartilhar do próprio celular (DEC-111).
 - Na entrega, o **acesso do instalador fecha** (DEC-030), e a casa passa a **entregue** ([casa.md](casa.md), seção 7):
   só o titular e os moradores a usam (DEC-005).
 - As **automações da instalação já rodam** desde a entrega, e o titular desliga as que não quiser, em Ajustes › Regras
@@ -117,8 +120,13 @@ sequenceDiagram
 - O **restante do pagamento** é na entrega, por Pix ou boleto (DEC-101).
 - O titular recebe o **texto pronto de aviso** para hóspedes e funcionários, em Ajustes › Pessoas › compartilhar
   (DEC-093).
-- Se a entrega tem um termo assinado e quando começa a garantia é a Q-137.
-- Na incorporadora, se a unidade fica pronta sem o morador final informado, é a Q-139.
+- **O termo de entrega**, assinado pelo gov.br, lista os aparelhos, as cenas de entrega e as automações; a data dele é o
+  começo dos "5 anos de garantia com check-ups anuais inclusos", do prazo de quem comprou e do vencimento do
+  restante do pagamento (DEC-112).
+- **A tela "Montar a casa" some** na entrega (DEC-116).
+- **Na incorporadora, sem o morador final informado,** a unidade fica **instalada, sem titular**, só com os sinais
+  técnicos, e o acesso do instalador fecha ao fim da instalação. Quando a incorporadora informar, a entrega acontece
+  com o código gerado pelo administrador (DEC-114).
 
 ## 6. Depois da entrega
 
@@ -136,51 +144,21 @@ As contas são as da [árvore](arvore.md), na coluna do instalador (a casa em in
 
 | Ação | Quem | Caminho | Conta |
 | --- | --- | --- | --- |
-| Criar um ambiente | Instalador | Ajustes › Ambientes › criar › o nome | 4 (de vez em quando, na instalação) |
-| Montar uma cena de entrega | Instalador | Cenas › Criar cena › o nome › os estados › salvar | 4, mais 1 por estado |
+| Criar um ambiente | Instalador | Ajustes › Ambientes › criar › o nome | 4 (exceção, DEC-117) |
+| Montar uma cena de entrega | Instalador | Cenas › Criar cena › o nome › os estados › salvar | 4, mais 1 por estado (exceção, DEC-117) |
+| Adicionar um aparelho | Instalador | Ajustes › Montar a casa › o ambiente › adicionar aparelho | 5 (com a escolha do aparelho): passa da meta, Q-147 |
 | Testar a porta | Instalador | Segurança › abrir a porta › confirmar | 3 |
-| Entrar como titular | Morador final | o celular › o código › entrar (Q-136) | 3 |
+| Entrar como titular | Morador final | o celular › o código › entrar (DEC-111) | 3 |
 | Desligar uma automação da instalação | Titular | Ajustes › Regras › desligar na lista | 3 |
 
-Criar um ambiente e montar uma cena de entrega passam da meta de 3 (DEC-013); se entram como exceção é a Q-142.
+Criar um ambiente e montar uma cena de entrega passam da meta de 3 (DEC-013) e são exceções aceitas (DEC-117). As
+ações de "Montar a casa" são do instalador, só na casa em instalação (DEC-116); a conta delas é a Q-147.
 
 ## Questões abertas para o Jean
 
-Também em [questoes-abertas.md](../questoes-abertas.md).
+As Q-135 a Q-142 viraram as DEC-110 a DEC-117. Também em [questoes-abertas.md](../questoes-abertas.md):
 
-- **Q-135** Quem prepara a Central, e quando?
-  *Sugestão:* a AVX, na base, antes de ir à casa: instala a versão testada do sistema (a mesma da onda de
-  atualizações, DEC-010), gera a chave própria do túnel com a etiqueta `central` (DEC-023) e confere que ela aparece no
-  painel. O instalador só a liga na casa. Quem faz é o administrador, até haver uma equipe de suporte.
-- **Q-136** Como o código de entrada chega ao titular na entrega?
-  *Sugestão:* na própria casa, sem SMS: o App AVX do instalador mostra um código de entrega, válido por 1 hora; o
-  titular instala o App AVX, digita o celular e o código, e vira o titular. Assim nada sai da casa pela AVX, como no
-  convite (DEC-092). Se ele não puder estar na entrega, o administrador gera um código novo pelo painel e o manda pelo
-  compartilhar do próprio celular, com a mensagem pronta, ao celular do morador final que está no cadastro (DEC-025),
-  como no convite.
-- **Q-137** A entrega tem um termo assinado, e quando começa a garantia?
-  *Sugestão:* sim, um termo de entrega assinado pelo gov.br (como o contrato, DEC-100), com a lista dos aparelhos, das
-  cenas de entrega e das automações; a data do termo é o começo dos "5 anos de garantia com check-ups anuais
-  inclusos" e do prazo de quem comprou (DEC-031). O restante do pagamento vence nessa data (DEC-101).
-- **Q-138** Como e quando o projeto da casa chega à AVX?
-  *Sugestão:* na entrega, a Central manda o `projeto_casa` pelo túnel da frota ao servidor da AVX, que o guarda (onde,
-  no `arquitetura.md`); a cada mudança feita pela equipe (DEC-048) ou visita (DEC-049), ele é mandado de novo. O
-  renomear do titular (DEC-048) também atualiza os nomes no projeto, para a casa voltar com os nomes de agora. O que a
-  família cria depois (cenas, regras, histórico) nunca vai (DEC-017).
-- **Q-139** Na incorporadora, o que acontece se a unidade fica pronta sem o morador final informado?
-  *Sugestão:* a Central fica instalada e testada, sem titular, só com os sinais técnicos; o acesso do instalador fecha
-  ao fim da instalação; quando a incorporadora informar o morador final (DEC-025), a entrega acontece como na Q-136,
-  com o código gerado pelo administrador. Isso muda em parte a DEC-030 (o acesso fecha ao fim da instalação, e não na
-  entrega) e cria um estado novo da casa, "instalada, sem titular", que entra no [casa.md](casa.md) (seção 7).
-- **Q-140** Quem monta o gêmeo a partir da planta?
-  *Sugestão:* a equipe da AVX monta o gêmeo pela planta antes da instalação (a planta vem da visita ou do estudo,
-  DEC-099), e o instalador só põe cada aparelho no lugar; o projeto da casa sai pronto.
-- **Q-141** Onde, no App AVX da casa em instalação, o instalador adiciona os aparelhos (os do catálogo e os do
-  cliente), integra as câmeras, instala os sensores de segurança e põe cada aparelho no lugar do gêmeo? Hoje a árvore
-  não tem essas ações (e o instalador não vê S3).
-  *Sugestão:* uma tela só do instalador, "Montar a casa", em Ajustes, que existe só na casa em instalação e some na
-  entrega: os ambientes, cada um com "adicionar aparelho" (do catálogo ou do cliente) e "pôr no lugar" no gêmeo; as
-  câmeras do cliente; os sensores de segurança. Entra na árvore com DEC, e nenhum outro papel a vê.
-- **Q-142** Criar um ambiente (4 toques) e montar uma cena de entrega (4, mais 1 por estado) podem passar da meta?
-  *Sugestão:* sim, como mais duas exceções à meta da DEC-013, como as da DEC-071 e da DEC-096: digitar o nome é um
-  toque, e as duas são trabalho de montar a casa, de vez em quando.
+- **Q-147** As ações de "Montar a casa" (adicionar um aparelho: 5 toques com a escolha; pôr no lugar no gêmeo: 4)
+  podem passar da meta da DEC-013?
+  *Sugestão:* sim, todas as ações de "Montar a casa" ficam como exceção, como as da DEC-117: são trabalho do
+  instalador, só na casa em instalação, e a tela some na entrega.
