@@ -15,7 +15,7 @@
       "parameters": {
         "width": 620,
         "height": 220,
-        "content": "## 10 - Site - Formulário de contato\n\nO formulário do site da AVX (avxautomacao.com.br) chega aqui (DEC-053). Confere os campos, barra robô e o excesso de envios (30 por hora) e manda o contato por e-mail ao sac@avxautomacao.com.br, pelo domínio da AVX no Resend (DEC-055, DEC-063). Nada é gravado em tabela, e a execução não fica guardada. Se o e-mail não sair, a pessoa vê o erro para tentar de novo, e a falha vai ao 01."
+        "content": "## 10 - Site - Formulário de contato\n\nO formulário do site da AVX (avxautomacao.com.br) chega aqui (DEC-053). Confere os campos, barra robô e o excesso de envios (30 por hora) e manda o contato por e-mail ao sac@avxautomacao.com.br, pelo domínio da AVX no Resend (DEC-055, DEC-063). Depois que o e-mail sai, grava o contato no cadastro de clientes (avx.gravar_contato, DEC-118). A execução não fica guardada. Se o e-mail não sair, a pessoa vê o erro para tentar de novo, e a falha vai ao 01. Se só a gravação falhar, a pessoa vê o ok (o e-mail saiu) e a falha vai ao 01."
       }
     },
     {
@@ -47,7 +47,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "// Formulário de contato do site da AVX (DEC-053, DEC-055, DEC-063). Confere os campos como o workflow 41 do RXSync\n// fazia e monta o e-mail ao sac@. Nada é gravado em tabela: o contato vai só no e-mail.\nconst origem = $json.headers?.['x-avx-origem'] || '';\nconst b = $json.body || {};\nconst t = (v, max) => String(v == null ? '' : v).replace(/\\s+/g, ' ').trim().slice(0, max);\nconst recusar = mensagem => [{ json: { caminho: 'recusar', mensagem } }];\nif (origem !== 'avx-site-2026') return recusar('Requisição não reconhecida.');\n// Campo escondido: só robô preenche. Responde ok e não manda nada, para o robô não saber que foi barrado.\nif (t(b.website, 200)) return [{ json: { caminho: 'robo' } }];\nconst nome = t(b.name, 120), email = t(b.email, 160).toLowerCase();\n// Telefone opcional: vazio passa; preenchido, de 10 a 13 dígitos (com DDD, com ou sem o 55). Só dígitos.\nconst telefone = String(b.phone == null ? '' : b.phone).replace(/\\D/g, '').slice(0, 20);\nconst UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];\nconst uf = t(b.state, 2).toUpperCase(), cidade = t(b.city, 80);\nconst ASSUNTOS = { 'projeto-residencial': 'Projeto Residencial', 'estudo-viabilidade': 'Estudo de Viabilidade (a partir da planta)',\n  'incorporadora': 'Incorporadora / Multiunidades', 'parceria-arquiteto': 'Parceria Arquiteto / Designer', 'loja': 'Loja / Varejo',\n  'escritorio': 'Escritório / Corporativo', 'hospitalidade': 'Hotel / Restaurante / Hospitalidade', 'industria': 'Indústria / Fábrica',\n  'galpao-cd': 'Galpão / Centro de Distribuição', 'silo-almoxarifado': 'Silo / Almoxarifado', 'outro': 'Outro' };\nconst assunto = ASSUNTOS[t(b.subject, 40)] || 'Outro';\n// Mensagem: mantém as linhas (o resumo do catálogo vem em linhas) e corta em 3.000 letras.\nlet mensagem = String(b.message == null ? '' : b.message).replace(/\\r\\n?/g, '\\n').replace(/[\\u0000-\\u0008\\u000B-\\u001F\\u007F]/g, '')\n  .replace(/\\n{3,}/g, '\\n\\n').trim();\nif (mensagem.length > 3000) mensagem = mensagem.slice(0, 3000) + '… (cortado)';\nif (!nome) return recusar('Informe seu nome.');\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return recusar('Confira o e-mail.');\nif (telefone && (telefone.length < 10 || telefone.length > 13)) return recusar('Confira o telefone (com DDD).');\nif (!mensagem) return recusar('Escreva uma mensagem sobre o seu projeto.');\n// Limite de envios: até 30 contatos por hora (o mesmo número do limite do formulário no RXSync). Sem banco, a conta fica\n// nos dados do próprio workflow (só os horários dos envios, nenhum dado da pessoa).\nconst memo = $getWorkflowStaticData('global');\nconst agora = Date.now();\nmemo.envios = (Array.isArray(memo.envios) ? memo.envios : []).filter(h => agora - h < 3600000);\nif (memo.envios.length >= 30) return [{ json: { caminho: 'limite', mensagem: 'Recebemos muitos contatos agora. Tente de novo em alguns minutos.' } }];\nmemo.envios.push(agora);\nconst local = [cidade, UFS.includes(uf) ? uf : ''].filter(Boolean).join('/') || 'não informado';\nconst texto = 'Novo contato pelo site da AVX\\n\\n' +\n  `Nome: ${nome}\\n` +\n  `E-mail: ${email}\\n` +\n  `Telefone: ${telefone || 'não informado'}\\n` +\n  `Cidade/UF: ${local}\\n` +\n  `Assunto: ${assunto}\\n\\n` +\n  `Mensagem:\\n${mensagem}\\n\\n` +\n  'Para responder, use \"Responder\": a resposta vai ao e-mail da pessoa.';\nreturn [{ json: { caminho: 'avisar', email: {\n  from: 'Site da AVX <site@avxautomacao.com.br>',\n  to: ['sac@avxautomacao.com.br'],\n  reply_to: email,\n  subject: `Contato pelo site: ${assunto} · ${nome}`.slice(0, 180),\n  text: texto,\n} } }];"
+        "jsCode": "// Formulário de contato do site da AVX (DEC-053, DEC-055, DEC-063). Confere os campos, monta o e-mail ao sac@ e separa\n// o que vai ao cadastro de clientes (DEC-098, DEC-118), que só é gravado depois que o e-mail sai.\nconst origem = $json.headers?.['x-avx-origem'] || '';\nconst b = $json.body || {};\nconst t = (v, max) => String(v == null ? '' : v).replace(/\\s+/g, ' ').trim().slice(0, max);\nconst recusar = mensagem => [{ json: { caminho: 'recusar', mensagem } }];\nif (origem !== 'avx-site-2026') return recusar('Requisição não reconhecida.');\n// Campo escondido: só robô preenche. Responde ok e não manda nada, para o robô não saber que foi barrado.\nif (t(b.website, 200)) return [{ json: { caminho: 'robo' } }];\nconst nome = t(b.name, 120), email = t(b.email, 160).toLowerCase();\n// Telefone opcional: vazio passa; preenchido, de 10 a 13 dígitos (com DDD, com ou sem o 55). Só dígitos.\nconst telefone = String(b.phone == null ? '' : b.phone).replace(/\\D/g, '').slice(0, 20);\nconst UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];\nconst uf = t(b.state, 2).toUpperCase(), cidade = t(b.city, 80);\n// Só residencial (DEC-005, DEC-102). Código que não está aqui vira \"Outro\".\nconst ASSUNTOS = { 'projeto-residencial': 'Projeto Residencial', 'estudo-viabilidade': 'Estudo de Viabilidade (a partir da planta)',\n  'incorporadora': 'Incorporadora / Multiunidades', 'parceria-arquiteto': 'Parceria Arquiteto / Designer', 'outro': 'Outro' };\nconst codigo = ASSUNTOS[t(b.subject, 40)] ? t(b.subject, 40) : 'outro';\nconst assunto = ASSUNTOS[codigo];\n// Mensagem: mantém as linhas (o resumo do catálogo vem em linhas) e corta em 3.000 letras.\nlet mensagem = String(b.message == null ? '' : b.message).replace(/\\r\\n?/g, '\\n').replace(/[\\u0000-\\u0008\\u000B-\\u001F\\u007F]/g, '')\n  .replace(/\\n{3,}/g, '\\n\\n').trim();\nif (mensagem.length > 3000) mensagem = mensagem.slice(0, 3000) + '… (cortado)';\nif (!nome) return recusar('Informe seu nome.');\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return recusar('Confira o e-mail.');\nif (telefone && (telefone.length < 10 || telefone.length > 13)) return recusar('Confira o telefone (com DDD).');\nif (!mensagem) return recusar('Escreva uma mensagem sobre o seu projeto.');\n// Limite de envios: até 30 contatos por hora (DEC-074). A conta fica nos dados do próprio workflow (só os horários dos\n// envios, nenhum dado da pessoa).\nconst memo = $getWorkflowStaticData('global');\nconst agora = Date.now();\nmemo.envios = (Array.isArray(memo.envios) ? memo.envios : []).filter(h => agora - h < 3600000);\nif (memo.envios.length >= 30) return [{ json: { caminho: 'limite', mensagem: 'Recebemos muitos contatos agora. Tente de novo em alguns minutos.' } }];\nmemo.envios.push(agora);\nconst local = [cidade, UFS.includes(uf) ? uf : ''].filter(Boolean).join('/') || 'não informado';\nconst texto = 'Novo contato pelo site da AVX\\n\\n' +\n  `Nome: ${nome}\\n` +\n  `E-mail: ${email}\\n` +\n  `Telefone: ${telefone || 'não informado'}\\n` +\n  `Cidade/UF: ${local}\\n` +\n  `Assunto: ${assunto}\\n\\n` +\n  `Mensagem:\\n${mensagem}\\n\\n` +\n  'Para responder, use \"Responder\": a resposta vai ao e-mail da pessoa.';\nreturn [{ json: { caminho: 'avisar',\n  // O que vai ao cadastro (avx.gravar_contato), na ordem dos parâmetros da função.\n  cadastro: [nome, email, telefone, codigo, UFS.includes(uf) ? uf : '', cidade, mensagem],\n  email: {\n  from: 'Site da AVX <site@avxautomacao.com.br>',\n  to: ['sac@avxautomacao.com.br'],\n  reply_to: email,\n  subject: `Contato pelo site: ${assunto} · ${nome}`.slice(0, 180),\n  text: texto,\n} } }];"
       }
     },
     {
@@ -274,6 +274,58 @@
           "responseCode": 429
         }
       }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Grava o contato no cadastro de clientes (DEC-118): um cliente por e-mail, e o envio. Os valores vão como parâmetros.\nSELECT avx.gravar_contato($1, $2, $3, $4, $5, $6, $7) AS cliente;",
+        "options": {
+          "queryReplacement": "={{ $('Conferir o contato').first().json.cadastro }}"
+        }
+      },
+      "id": "e2ad7c8e-70dd-557d-b3f2-758b0f8ebc2f",
+      "name": "Gravar no cadastro",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        912,
+        -280
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "PREENCHER",
+          "name": "Postgres (cadastro AVX)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      },
+      "id": "8b7dc137-c73a-55f0-a0c3-be1eab14b14b",
+      "name": "Responder (recebido, sem cadastro)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1152,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "O contato do formulário saiu por e-mail, mas não foi gravado no cadastro de clientes."
+      },
+      "id": "0807c23f-bbaa-520d-ab8a-4aa80482ca9b",
+      "name": "Parar com alerta (cadastro)",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        -120
+      ]
     }
   ],
   "connections": {
@@ -335,7 +387,7 @@
       "main": [
         [
           {
-            "node": "Responder (recebido)",
+            "node": "Gravar no cadastro",
             "type": "main",
             "index": 0
           }
@@ -354,6 +406,35 @@
         [
           {
             "node": "Parar com alerta (e-mail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar no cadastro": {
+      "main": [
+        [
+          {
+            "node": "Responder (recebido)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder (recebido, sem cadastro)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder (recebido, sem cadastro)": {
+      "main": [
+        [
+          {
+            "node": "Parar com alerta (cadastro)",
             "type": "main",
             "index": 0
           }

@@ -82,11 +82,12 @@ sequenceDiagram
 ```
 
 - Do simulador ao envio: **o formulário mais 1 toque** (enviar), com a mensagem já preenchida.
-- Hoje o contato **não é guardado**: vira só o e-mail ao `sac@`, que fica 30 dias no Resend (DEC-065, DEC-074).
+- O contato vira o e-mail ao `sac@`, que fica 30 dias no Resend (DEC-065, DEC-074), e, depois que o e-mail sai, é
+  **gravado no cadastro de clientes** (DEC-119).
 - O tipo de projeto é **só residencial**: Projeto Residencial, Estudo de Viabilidade, Incorporadora, Parceria
   Arquiteto e Outro (DEC-005, DEC-102).
-- O contato passa a entrar no **cadastro de clientes** pelo workflow 10, que grava no banco do projeto `avx`, quando o
-  [plano](../planos/cadastro-clientes.md) for aprovado e aplicado (DEC-098).
+- O workflow 10 grava no banco do projeto `avx` (`avx.gravar_contato`): um cliente por e-mail, e cada envio; a limpeza
+  diária tira o que passou do prazo (DEC-118, DEC-119; [plano](../planos/cadastro-clientes.md)).
 
 ## 3. O cadastro de clientes
 

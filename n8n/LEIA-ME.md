@@ -31,12 +31,13 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
 | --- | --- | --- |
 | 00 - Sistema - Aplicar SQL (GitHub) | Webhook `POST /aplicar-sql`, só da Action na `main` (o token e a prova do GitHub) | Aplica cada arquivo de `sql/` uma vez, inteiro ou nada, no banco `avx` ([sql/LEIA-ME.md](../sql/LEIA-ME.md)) |
 | 01 - Sistema - Falhas | Erro em qualquer workflow | Manda ao `sac@`, pelo Resend, só o workflow, o nó e o tipo do erro (e-mails e números mascarados) |
-| 10 - Site - Formulário de contato | Webhook `POST /formulario-avx`, só do site da AVX | Confere o contato como o 41 do RXSync conferia, limita a 30 por hora e manda o aviso por e-mail ao `sac@` pelo Resend; não guarda o contato |
+| 02 - Sistema - Limpeza do cadastro | Todo dia às 3h37 | Chama a `avx.limpeza_cadastro`: apaga do cadastro o que passou do prazo (DEC-031, DEC-108, DEC-119) |
+| 10 - Site - Formulário de contato | Webhook `POST /formulario-avx`, só do site da AVX | Confere o contato, limita a 30 por hora, manda o aviso por e-mail ao `sac@` pelo Resend e, depois que ele sai, grava o contato no cadastro (`avx.gravar_contato`, DEC-119) |
 
 ## Credenciais
 
 | Nome no n8n | Tipo | Quem usa | Quem cria |
 | --- | --- | --- | --- |
-| `Postgres (cadastro AVX)` | Postgres: o banco `avx`, o usuário `avx_n8n`, pelo nome interno do serviço, sem SSL | 00 | O Jean (DEC-106) |
+| `Postgres (cadastro AVX)` | Postgres: o banco `avx`, o usuário `avx_n8n`, pelo nome interno do serviço, sem SSL | 00, 02 e 10 | O Jean (DEC-106) |
 | `Token do deploy (GitHub)` | Header Auth: `X-Deploy-Token`, o mesmo valor do segredo `DEPLOY_TOKEN` | 00 | O Jean (DEC-118) |
 | `Resend (envio AVX)` | Header Auth: `Authorization`, valor `Bearer ` + a chave só de envio do domínio | 01 e 10 | O Jean (01/12/2026) |
