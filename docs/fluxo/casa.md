@@ -89,6 +89,10 @@ stateDiagram-v2
   é só o titular (DEC-027).
 - Toda ação do mordomo se desfaz em **1 toque** (DEC-008).
 - O morador com limites liga as cenas dos ambientes liberados e não cria cenas (DEC-026).
+- **Uma cena pode trancar a fechadura ou armar o alarme** (DEC-094), só nas cenas do titular e do morador adulto, e
+  pede o sim antes dessa parte: no App AVX e pelo mordomo, 1 toque ou 1 frase a mais; no keypad e pelas assistentes de
+  mercado, a cena liga o resto e deixa a porta e o alarme como estão, com um aviso no App AVX para confirmar. Nunca pelo
+  WhatsApp (DEC-018).
 
 ## 4. As regras (o que a casa faz sozinha)
 
@@ -107,7 +111,9 @@ Quem liga é **só o titular** (DEC-008, DEC-027); as da instalação já vêm l
   assinar. As outras regras funcionam sem mensalidade.
 - As automações montadas na instalação (como as do site) **rodam sozinhas desde a entrega** (DEC-046). A cena criada
   pelo mordomo continua precisando do sim do titular (DEC-019).
-- Porta, fechadura e alarme **nunca** mudam sozinhos por regra sem confirmação de uma pessoa (DEC-008). A exceção é a
+- Porta, fechadura e alarme **nunca** mudam sozinhos por regra sem confirmação de uma pessoa (DEC-008). Quando a casa
+  fica vazia com a porta destrancada ou o alarme desarmado, ela **avisa** o titular e os moradores adultos, e a pessoa
+  tranca ou arma a 2 toques, com confirmação (DEC-095). A exceção é a
   dos sensores de segurança: a sirene dispara sozinha (DEC-051), e o titular pode desligá-la (DEC-062; risco: ninguém
   ouve o alerta dentro de casa numa emergência); armar e desarmar o alarme continuam com confirmação.
 
@@ -167,6 +173,7 @@ todo dia é ligar uma cena, acender ou apagar uma luz, mudar o clima e abrir ou 
 | Mudar o clima (todo dia) | Depende do projeto | 1 frase (mordomo) | 2 para 1 grau |
 | Abrir ou fechar uma cortina (todo dia) | Depende do projeto | 1 frase (mordomo) | 2 |
 | Abrir a porta (o resto: até 3) | — | 2 frases (o pedido e a confirmação), nunca pelo WhatsApp (DEC-008, DEC-018) | 3, com a confirmação |
+| Armar o alarme (o resto: até 3) | — | 2 frases, nunca pelo WhatsApp | 3, com a confirmação, na própria Segurança (DEC-096) |
 
 A conta no App AVX é a da [árvore](arvore.md) (DEC-066 a DEC-071).
 

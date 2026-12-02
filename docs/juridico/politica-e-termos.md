@@ -38,6 +38,9 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | A transferência internacional (OpenAI, WhatsApp, Apple ou Google) | DEC-009, DEC-015 |
 | Os e-mails `@avxautomacao.com.br` (envio e recebimento, como o `sac@` e o `privacidade@`) passam pelo Resend, no domínio da AVX: saem pela região São Paulo, e os dados ficam nos Estados Unidos (transferência internacional); quem lê os recebidos é o Jean, no painel do Resend (feito na Política 2026-12-v2) | DEC-063, DEC-065 |
 | Onde ficam os serviços da AVX: o n8n e a Evolution próprios, na Hostinger, no Brasil | DEC-053 |
+| O n8n da AVX guarda só um resumo de cada número de titular e morador (não o número nem o nome), para as frases prontas pelo WhatsApp | DEC-091 |
+| O tempo lá fora: a cidade da casa (nunca o endereço) vai a um serviço de previsão grátis e sem conta; o nome do serviço, o país e o que ele guarda entram quando ele for escolhido, na construção do mordomo | DEC-089 |
+| O convite chega pelo compartilhar do celular de quem convida; a AVX não manda nada ao convidado | DEC-092 |
 
 ### Por quanto tempo
 
@@ -45,7 +48,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | --- | --- |
 | **Risco:** o histórico da casa fica na Central **até o disco encher**, e aí a Central apaga sozinha o mais antigo; o titular pode apagar antes | DEC-037, DEC-047 |
 | **Risco:** as conversas na Evolution ficam **para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) | DEC-043 |
-| A lista do que a pessoa contou ao mordomo (`lembranca`) fica na Central até ela apagar ou até o "entregar a casa"; quando ela sai da casa, é a Q-116 | DEC-087, DEC-038 |
+| A lista do que a pessoa contou ao mordomo (`lembranca`) fica na Central até ela apagar, até ela sair da casa ou até o "entregar a casa" | DEC-038, DEC-087, DEC-090 |
 | O cadastro de clientes: quem não comprou, até 2 anos depois do último contato; quem comprou, enquanto houver contrato e garantia, mais o prazo fiscal | DEC-031 |
 | O "entregar a casa" apaga tudo da Central, inclusive as cenas de entrega, e as conversas daquela casa na Evolution | DEC-038, DEC-043 |
 | Os e-mails enviados e recebidos no Resend ficam 30 dias (o prazo do plano, conferido em 01/12/2026) e quem os lê é o Jean (feito na Política 2026-12-v2) | DEC-065 |
@@ -74,7 +77,11 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 A Política do site foi corrigida na versão **2026-12-v1** (DEC-058), quando o contato do formulário ia ao sistema da
 RXSync. A troca do formulário para o n8n da AVX (DEC-053, [plano](../planos/projeto-proprio.md)) mudou a Política de
 novo na versão **2026-12-v3** (avxautomacao#9): sai a RXSync, entra o n8n da AVX e o e-mail ao `sac@` (DEC-055), enviado
-pelo domínio da AVX no **Resend** (DEC-063). Os avisos antigos da AVX saíram da Central RXSync (DEC-079).
+pelo domínio da AVX no **Resend** (DEC-063). Os avisos antigos da AVX saíram da Central RXSync em 01/12/2026
+(DEC-079), e a Política **2026-12-v4** (avxautomacao, 02/12/2026) diz que eles já foram apagados.
+
+A Política do site vale só para o site; o que o produto trata (o mordomo, o tempo lá fora, o resumo dos números) entra
+na Política do produto, antes do primeiro cliente, pela lista acima.
 
 **Achado de 01/12/2026 (DEC-063):** até esse dia, o domínio não tinha MX, e o `sac@` e o `privacidade@`, publicados no
 site e na Política, não recebiam e-mail; agora recebem no Resend. A Política **2026-12-v2** diz que os e-mails saem pela

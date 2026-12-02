@@ -6,7 +6,8 @@ as telas, a ação principal de cada uma e a quantos toques cada coisa fica do i
 casa, a de [casa.md](casa.md). Para o Jean aprovar e para as sessões do Claude seguirem.
 
 **Decidida em 01/12/2026** (DEC-066 a DEC-073, respostas às Q-094 a Q-102); a tela J10 e o horário de silêncio
-entraram em 02/12/2026 (DEC-083, DEC-087). Os códigos das telas (I, A1, J2) são de
+entraram em 02/12/2026 (DEC-083, DEC-087), e depois o alarme na própria Segurança, o aviso da casa vazia, o aviso
+para hóspedes e o convite pendente (DEC-093, DEC-095, DEC-096). Os códigos das telas (I, A1, J2) são de
 trabalho: os nomes que a pessoa lê vêm na etapa de design.
 
 ## As regras da árvore
@@ -47,7 +48,7 @@ flowchart TD
   I --> A1["Ambiente"]
   A1 --> A2["Aparelho"]
   I --> H["A casa agiu"]
-  I --> AV["O aviso que pede ação<br/>(segurança, cena nova, regra parada)"]
+  I --> AV["O aviso que pede ação<br/>(segurança, casa vazia, cena nova, regra parada)"]
 
   C --> C1["Cena"]
   C --> C2["Criar cena"]
@@ -79,7 +80,7 @@ flowchart TD
 | --- | --- | --- | --- | --- |
 | **I** | Casa (início) | O aviso que pede ação, se houver (AV); os avisos que chegaram no horário de silêncio (DEC-083); as cenas favoritas (até 4, de cada pessoa); a lista dos ambientes, com o estado de agora; o gêmeo (G), a 1 toque; "A casa agiu" | Ligar uma cena favorita | DEC-007, DEC-044, DEC-067, DEC-068, DEC-083 |
 | **G** | O gêmeo 3D | A casa em 3D, com cada ambiente e aparelho no lugar e o estado de agora; tocar num ambiente abre A1 | Abrir um ambiente | DEC-006, DEC-068 |
-| **AV** | O aviso que pede ação | Um por vez, nesta ordem: sensor de segurança, cena nova do mordomo para aprovar (titular), regra parada por falta da mensalidade | A ação do aviso (ver, aprovar, assinar) | DEC-019, DEC-051, DEC-060, DEC-069 |
+| **AV** | O aviso que pede ação | Um por vez, nesta ordem: sensor de segurança; a casa vazia com a porta destrancada ou o alarme desarmado (titular e morador adulto); cena nova do mordomo para aprovar (titular); regra parada por falta da mensalidade. A parte de uma cena que espera confirmação (porta ou alarme, ligada pelo keypad ou pela assistente de mercado) também é um aviso daqui; o lugar dela na ordem é a Q-123 | A ação do aviso (ver, trancar ou armar com confirmação, aprovar, assinar) | DEC-019, DEC-051, DEC-060, DEC-069, DEC-094, DEC-095 |
 | **A1** | Ambiente | O clima, a presença (sem identificar ninguém), os aparelhos, as cenas do ambiente | Ligar ou desligar um aparelho | DEC-012, DEC-034 |
 | **A2** | Aparelho | O estado e os comandos dele; o nome (o titular renomeia) | O comando do aparelho | DEC-048 |
 | **H** | A casa agiu | O que o mordomo e as regras fizeram, com a hora e o porquê, sem mostrar quem pediu | Desfazer (1 toque) | DEC-008, DEC-044 |
@@ -87,14 +88,14 @@ flowchart TD
 | **C1** | Cena | O que ela liga; se roda sozinha (o sim do titular) | Ligar | DEC-019 |
 | **C2** | Criar cena | Os estados escolhidos, ambiente por ambiente | Salvar | DEC-027 |
 | **C3** | Cenas que o mordomo criou | As que esperam o sim do titular | Dar o sim (titular) | DEC-008, DEC-019 |
-| **S** | Segurança | As portas, cada uma com o estado e o abrir ou fechar ali mesmo (com confirmação); o alarme; as câmeras; os sensores | Abrir ou fechar uma porta, **com confirmação** | DEC-008, DEC-027 |
+| **S** | Segurança | As portas, cada uma com o estado e o abrir ou fechar ali mesmo (com confirmação); o alarme, com o estado e o armar ou desarmar ali mesmo (com confirmação); as câmeras; os sensores | Abrir ou fechar uma porta, **com confirmação** | DEC-008, DEC-027, DEC-096 |
 | **S1** | Uma porta | Aberta ou fechada, o último "abriu" e "não abriu" | Abrir ou fechar, **com confirmação** | DEC-008, DEC-014, DEC-027 |
-| **S2** | Alarme | Ligado, desligado ou disparado | Armar ou desarmar, **com confirmação** | DEC-008, DEC-027 |
+| **S2** | Alarme | Ligado, desligado ou disparado | Armar ou desarmar, **com confirmação** (também ali mesmo, em S) | DEC-008, DEC-027, DEC-096 |
 | **S3** | Câmeras | As câmeras do cliente; sem vídeo ao vivo | Pedir a foto de agora ao mordomo (DEC-070) | DEC-035, DEC-052 |
 | **S4** | Sensores de segurança | Fumaça, gás, inundação, abertura; a sirene (o titular pode desligar) | Ver o que disparou | DEC-051, DEC-062 |
 | **M** | Conversa com o mordomo | A conversa da própria pessoa (só a dela) | Falar ou escrever | DEC-007, DEC-034 |
 | **J** | Ajustes | "Convidar alguém" (titular e morador adulto); os assuntos J1 a J5, J10, J6, J7 e J9, nesta ordem; o "entregar a casa" (J8) no fim | Abrir o assunto | DEC-024 |
-| **J1** | Pessoas | Titulares e moradores; convidar | Convidar | DEC-024, DEC-033 |
+| **J1** | Pessoas | Titulares e moradores; os convites pendentes, cada um com o prazo (7 dias), o reenviar (quem convidou) e o cancelar (o titular); convidar; no fim, compartilhar o aviso para hóspedes e funcionários (titular e morador adulto) | Convidar | DEC-024, DEC-033, DEC-093, DEC-096 |
 | **J1a** | Uma pessoa | Papel, "com limites" e ambientes liberados (o titular), os consentimentos do morador com limites (o titular, como responsável), tirar (o titular), passar a titularidade (o titular); no morador com limites, o que o mordomo lembra dele (o titular corrige e apaga) | Salvar | DEC-024, DEC-026, DEC-033, DEC-034, DEC-072, DEC-087 |
 | **J2** | Regras | As regras e as automações da instalação, cada uma com a origem e se está ligada | Ligar ou desligar (titular) | DEC-008, DEC-046 |
 | **J2a** | Uma regra | "Quando", "se" e "faça"; na de chegar e sair, o consentimento de cada pessoa e a mensalidade | Salvar (titular) | DEC-045, DEC-059, DEC-060, DEC-064 |
@@ -116,7 +117,7 @@ vai para o `instalacao.md` (o titular, na entrega) e para o [jornadas.md](jornad
 | --- | --- | --- | --- | --- |
 | I, G, A1, A2 | tudo | tudo | só os ambientes liberados (DEC-026, DEC-034) | tudo, até a entrega |
 | H (A casa agiu) | sim | sim (DEC-044) | não (DEC-034) | não |
-| AV | todos os avisos | os de segurança (DEC-051) | vê na tela o alerta de segurança que está acontecendo, sem aviso no celular (DEC-069) | não |
+| AV | todos os avisos | os de segurança (DEC-051) e o da casa vazia (DEC-095); a parte de uma cena que espera confirmação (DEC-094; a quem vai é a Q-123) | vê na tela o alerta de segurança que está acontecendo, sem aviso no celular (DEC-069) | não |
 | C, C1 | sim | sim | só as cenas dos ambientes liberados, sem mudar | só as cenas de entrega |
 | C2 | sim | sim | não | sim (cenas de entrega) |
 | C3 | sim | não | não | não |
@@ -124,7 +125,7 @@ vai para o `instalacao.md` (o titular, na entrega) e para o [jornadas.md](jornad
 | S3 | sim | sim | só as câmeras dos ambientes liberados | não |
 | S4 | sim, e desligar a sirene (DEC-062) | ver | vê o alerta que está acontecendo, sem mexer na sirene (DEC-069) | não testa (DEC-073) |
 | M | sim | sim | só pelo App AVX | não |
-| J1 | sim | convidar | não | não |
+| J1 | sim | convidar, reenviar o próprio convite e compartilhar o aviso para hóspedes (DEC-093, DEC-096) | não | não |
 | J1a | sim, inclusive os consentimentos do morador com limites (DEC-072) | não | não | não |
 | J2, J2a | sim | ler | não | montar as da instalação |
 | J3, J5 | sim | sim | J3 só com a notificação do App AVX (DEC-026); J5 sim (DEC-008) | não |
@@ -155,9 +156,13 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Ver "A casa agiu" e desfazer | I › A casa agiu › desfazer | 2 | ✓ |
 | Aprovar a cena nova do mordomo | I › o aviso › dar o sim | 2 | ✓ |
 | Abrir a porta | Segurança › abrir a porta › confirmar | 3 | resto ✓ |
+| Armar ou desarmar o alarme | Segurança › armar › confirmar | 3 | resto ✓ (DEC-096) |
+| Trancar ou armar a partir do aviso da casa vazia | I › o aviso › confirmar | 2 | ✓ (DEC-095) |
 | Pedir a foto de uma câmera | Segurança › Câmeras › pedir a foto | 3 | resto ✓ |
 | Desligar uma automação da instalação | Ajustes › Regras › desligar na lista | 3 | resto ✓ |
-| Convidar um morador | Ajustes › Convidar alguém › o celular › enviar | 4 | exceção (DEC-071) |
+| Convidar um morador | Ajustes › Convidar alguém › o celular › enviar (abre o compartilhar do celular, DEC-092; os toques dentro dele ficam fora da conta) | 4 | exceção (DEC-071) |
+| Compartilhar o aviso para hóspedes e funcionários | Ajustes › Pessoas › compartilhar | 3 | resto ✓ (DEC-093) |
+| Tirar um morador | Ajustes › Pessoas › a pessoa › tirar › confirmar | 5 | exceção (DEC-096) |
 | Escolher os avisos | Ajustes › Avisos › escolher | 3 | resto ✓ |
 | Mudar o horário de silêncio | Ajustes › Avisos › o horário | 3 | resto ✓ |
 | Ver o que o mordomo lembra | Ajustes › O que o mordomo lembra | 2 | ✓ |
@@ -179,5 +184,11 @@ para o titular (DEC-082), só no App AVX (DEC-081; [mordomo.md](mordomo.md)); a 
 
 ## Questões abertas para o Jean
 
-Nenhuma. As Q-094 a Q-102 viraram as DEC-066 a DEC-073; as Q-109 e Q-113, que mudaram a árvore, as DEC-083 e
-DEC-087.
+As Q-094 a Q-102 viraram as DEC-066 a DEC-073; as Q-109 e Q-113, que mudaram a árvore, as DEC-083 e DEC-087; as
+Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096. Também em [questoes-abertas.md](../questoes-abertas.md):
+
+- **Q-123** Onde entra, na ordem do início (AV), o aviso da parte de uma cena que espera confirmação (a porta ou o
+  alarme, quando a cena foi ligada pelo keypad ou pela assistente de mercado, DEC-094)?
+  *Sugestão:* junto do aviso da casa vazia, logo depois do de segurança, porque os dois são sobre a porta e o alarme.
+  Vai ao titular e aos moradores adultos, como o da casa vazia (o keypad não sabe quem apertou), e some sozinho se
+  alguém trancar ou armar antes.

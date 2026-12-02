@@ -96,7 +96,8 @@ Os moradores podem dar um nome ao mordomo e trocar quando quiserem (DEC-008).
 ## 4. Quem não é pessoa do produto
 
 - **Hóspedes e funcionários da casa:** não têm conta nem papel (DEC-005). O produto só **percebe presença** num
-  ambiente, sem identificar ninguém (DEC-012). O titular recebe um **texto pronto de aviso** para eles.
+  ambiente, sem identificar ninguém (DEC-012). O titular recebe um **texto pronto de aviso** para eles, que ele ou um
+  morador adulto compartilha em Ajustes › Pessoas › compartilhar, a 3 toques (DEC-093).
 - **Quem manda mensagem de um número desconhecido** ao WhatsApp do mordomo: não é morador. Recebe uma resposta
   neutra, sem nada da casa, e o titular é avisado da tentativa (DEC-028).
 - **O comprador que não mora na casa** (incorporadora, arquiteto): continua no cadastro de clientes, sem uso da casa.
@@ -124,7 +125,10 @@ entregue).
 | Ler as regras (DEC-034) | sim | sim | não | não | não |
 | Dar nome ao mordomo (DEC-008, DEC-034) | sim | sim | sim | não | não |
 | Ver, corrigir e apagar o que o mordomo lembra de si (DEC-087) | sim, a sua e a do morador com limites | sim, a sua | vê a sua, não muda | não | não |
-| Convidar moradores (DEC-024, DEC-033) | sim | sim | não | não | não |
+| Convidar moradores (DEC-024, DEC-033); o convite vale 7 dias e chega pelo compartilhar do celular de quem convida (DEC-092, DEC-096) | sim | sim | não | não | não |
+| Reenviar o próprio convite pendente (DEC-096) | sim | sim | não | não | não |
+| Cancelar um convite pendente (DEC-096) | sim | não | não | não | não |
+| Compartilhar o aviso para hóspedes e funcionários (DEC-093) | sim | sim | não | não | não |
 | Tirar moradores e outros titulares, desde que fique pelo menos um (DEC-024, DEC-033) | sim | não | não | não | não |
 | Marcar quem é morador com limites (DEC-034) | sim | não | não | não | não |
 | Dar e retirar os consentimentos (DEC-039); os do morador com limites, o titular por ele (DEC-072) | sim, os seus e os do morador com limites | sim, os seus | vê o que está autorizado, não muda | não | não |

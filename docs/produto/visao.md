@@ -76,10 +76,11 @@ Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md
 
 A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases); o resto, a até 3 (DEC-013).
 
-## O mordomo (DEC-008, DEC-019, DEC-044 a DEC-046, DEC-052, DEC-080 a DEC-088)
+## O mordomo (DEC-008, DEC-019, DEC-044 a DEC-046, DEC-052, DEC-080 a DEC-091)
 
 - É **"a casa"**, sem nome; os moradores podem dar um nome e trocar quando quiserem. Trata por "você", em frases
-  curtas, sem gíria, e diz "não sei" quando não sabe (DEC-080). Cuida **só da casa** (DEC-084).
+  curtas, sem gíria, e diz "não sei" quando não sabe (DEC-080). Cuida **só da casa** (DEC-084); o tempo lá fora vem de um
+  serviço grátis, que recebe só a cidade da casa (DEC-089).
 - **Lembra o que cada pessoa conta de si**, numa lista dela na Central, que ela vê, corrige e apaga em Ajustes
   (DEC-087).
 - **Só no App AVX:** o convite, o renomear e as regras (do titular) pela conversa (DEC-081, DEC-082). **Nunca** faz o
@@ -183,6 +184,5 @@ HTML e o código (DEC-079).
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-114 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-088). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-115 a Q-117, do mordomo ([mordomo.md](../fluxo/mordomo.md)), e as Q-118 a Q-122, das jornadas
-([jornadas.md](../fluxo/jornadas.md)).
+As Q-001 a Q-122 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-096). Em aberto, em
+[questoes-abertas.md](../questoes-abertas.md): a Q-123, da [árvore](../fluxo/arvore.md).
