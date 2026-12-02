@@ -3,7 +3,8 @@
 -- O que é: as 5 tabelas do plano docs/planos/cadastro-clientes.md (seção 2) e as funções que os workflows chamam.
 --   As regras ficam aqui, no banco; os workflows só chamam as funções.
 -- Quem usa: o workflow 10 (avx.gravar_contato), a limpeza diária (avx.limpeza_cadastro), o pedido do titular
---   (avx.ver_cliente, avx.corrigir_cliente, avx.apagar_cliente) e, depois, o painel da AVX
+--   pelo workflow 03, só para o Jean logado no n8n (avx.ver_cliente, avx.corrigir_cliente, avx.apagar_cliente) e, depois,
+--   o painel da AVX
 --   (a seção "Clientes", pela venda e pelo administrador, DEC-029, DEC-034).
 -- Pode rodar de novo: sim. Tudo é IF NOT EXISTS ou CREATE OR REPLACE.
 -- Banco: avx. Esquema: avx. Dono: avx_n8n (DEC-106, ADR 0012). Dados pessoais de clientes (LGPD): nada daqui sai em
@@ -243,11 +244,16 @@ AS $fn$
     'contatos', coalesce((SELECT jsonb_agg(to_jsonb(t) - 'id' - 'cliente_id' ORDER BY t.recebido_em)
                           FROM avx.contatos t WHERE t.cliente_id = c.id), '[]'::jsonb),
     'propostas', coalesce((SELECT jsonb_agg(to_jsonb(p) - 'id' - 'cliente_id' ORDER BY p.versao)
-                           FROM avx.propostas p WHERE p.cliente_id = c.id), '[]'::jsonb))
+                           FROM avx.propostas p WHERE p.cliente_id = c.id), '[]'::jsonb),
+    'vendas', coalesce((SELECT jsonb_agg(to_jsonb(v) - 'id' - 'proposta_id' ORDER BY v.contrato_em)
+                        FROM avx.propostas p JOIN avx.vendas v ON v.proposta_id = p.id WHERE p.cliente_id = c.id), '[]'::jsonb),
+    'casas_vendidas', coalesce((SELECT jsonb_agg(to_jsonb(k) - 'id' - 'venda_id' ORDER BY k.id)
+                                FROM avx.propostas p JOIN avx.vendas v ON v.proposta_id = p.id
+                                JOIN avx.casas_vendidas k ON k.venda_id = v.id WHERE p.cliente_id = c.id), '[]'::jsonb))
   FROM avx.clientes c
   WHERE lower(c.email) = lower(btrim(p_email));
 $fn$;
-COMMENT ON FUNCTION avx.ver_cliente(text) IS 'Workflow 03: devolve tudo o que o cadastro tem de uma pessoa, pelo e-mail (nada, se não houver).';
+COMMENT ON FUNCTION avx.ver_cliente(text) IS 'Workflow 03 (o pedido do titular): devolve tudo o que o cadastro tem de uma pessoa, pelo e-mail: o cliente, os contatos, as propostas, as vendas e as casas vendidas (nada, se não houver).';
 
 CREATE OR REPLACE FUNCTION avx.corrigir_cliente(p_email text, p_campo text, p_valor text)
 RETURNS integer
@@ -277,7 +283,7 @@ BEGIN
   RETURN v_linhas;
 END
 $fn$;
-COMMENT ON FUNCTION avx.corrigir_cliente(text, text, text) IS 'Workflow 03: corrige o nome, o celular, a UF ou a cidade de uma pessoa, pelo e-mail. Devolve quantas linhas mudaram.';
+COMMENT ON FUNCTION avx.corrigir_cliente(text, text, text) IS 'Workflow 03 (o pedido do titular): corrige o nome, o celular, a UF ou a cidade de uma pessoa, pelo e-mail. Devolve quantas linhas mudaram.';
 
 CREATE OR REPLACE FUNCTION avx.apagar_cliente(p_email text)
 RETURNS integer
@@ -292,12 +298,18 @@ BEGIN
              WHERE lower(c.email) = lower(btrim(p_email))) THEN
     RAISE EXCEPTION 'cadastro: esta pessoa comprou; os dados ficam pelo prazo do contrato e fiscal';
   END IF;
+  -- Quem indicou um cliente que comprou (o arquiteto, DEC-025) faz parte daquela venda e fica com ela (Q-152).
+  IF EXISTS (SELECT 1 FROM avx.clientes c JOIN avx.clientes i ON i.indicado_por = c.id
+             JOIN avx.propostas p ON p.cliente_id = i.id JOIN avx.vendas v ON v.proposta_id = p.id
+             WHERE lower(c.email) = lower(btrim(p_email))) THEN
+    RAISE EXCEPTION 'cadastro: esta pessoa indicou um cliente que comprou; fica pelo prazo daquela venda';
+  END IF;
   DELETE FROM avx.clientes WHERE lower(email) = lower(btrim(p_email));
   GET DIAGNOSTICS v_apagados = ROW_COUNT;
   RETURN v_apagados;
 END
 $fn$;
-COMMENT ON FUNCTION avx.apagar_cliente(text) IS 'Workflow 03: apaga uma pessoa que não comprou (com os contatos e as propostas), pelo e-mail. Devolve quantas saíram (0 ou 1).';
+COMMENT ON FUNCTION avx.apagar_cliente(text) IS 'Workflow 03 (o pedido do titular): apaga uma pessoa que não comprou nem indicou quem comprou (com os contatos e as propostas), pelo e-mail. Devolve quantas saíram (0 ou 1).';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 9. Ninguém além do dono (avx_n8n)
