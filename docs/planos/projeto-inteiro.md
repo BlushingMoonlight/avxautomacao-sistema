@@ -24,6 +24,11 @@ DEC-106).
 | 8 | **O mordomo** | A OpenAI, as conversas no App AVX e no WhatsApp, as frases prontas (DEC-088) | A Central e o n8n da AVX | A conta da OpenAI e a chave |
 | 9 | **O Headscale e a Evolution** | O túnel da frota (ADR 0010) e o WhatsApp do mordomo (DEC-053) | O projeto `avx` do Dokploy | Montar pelo painel, com o passo a passo do orquestrador; o número do WhatsApp |
 | 10 | **As compras e o trabalho à mão** | O equipamento da Central e os aparelhos da casa de teste | — | Comprar e montar (seção 4) |
+| 12 | **O gêmeo 3D** | A tela do gêmeo (G) no App AVX e a ferramenta com que a equipe da AVX monta o gêmeo pela planta (DEC-115) | O App AVX e o painel técnico | Aprovar o protótipo |
+| 13 | **A cobrança** | O sinal e o restante por Pix ou boleto (DEC-101) e a mensalidade (DEC-011, DEC-032) | Servidor da AVX (Q-148) | Abrir a conta de pagamento da AVX (ADR 0011, item 3) |
+| 14 | **A assinatura pelo gov.br** | O contrato (DEC-100) e o termo de entrega (DEC-112) | Fora do sistema (Q-149) | Assinar pelo gov.br |
+| 15 | **As atualizações em ondas** | A versão testada numa casa de teste e liberada em ondas (DEC-010) | Servidor da AVX e as Centrais | Nada além da casa de teste (Q-150) |
+| 16 | **A Política e os Termos completos** | A [lista jurídica](../juridico/politica-e-termos.md) virando os textos do produto, antes do primeiro cliente | O `avxautomacao` | A revisão jurídica (tarefa do Jean) |
 | 11 | **A instalação de teste** | A casa do Jean, pelo [instalacao.md](../fluxo/instalacao.md), até a entrega e as [jornadas](../fluxo/jornadas.md) | A casa do Jean | Estar na casa |
 
 ## 2. A ordem
@@ -43,7 +48,16 @@ flowchart TD
   O[A conta da OpenAI<br/>o Jean abre] --> M[8. O mordomo]
   CE --> M
   H --> M
+  CE --> G3[12. O gêmeo 3D]
+  D --> G3
+  G3 --> APP
+  S --> COB[13. A cobrança<br/>a conta de pagamento do Jean]
+  CE --> ON[15. As atualizações em ondas]
+  F --> J[16. A Política e os Termos<br/>a revisão do Jean]
   APP --> T[11. A instalação de teste<br/>na casa do Jean]
+  COB --> T
+  ON --> T
+  J --> T
   P --> T
   M --> T
 ```
@@ -70,13 +84,17 @@ dizem a ordem do Merge.
 | 10 | As pranchetas do App AVX, uma seção por PR | site | 3 | PR 9 |
 | 11 | As pranchetas do painel técnico | site | 3 | PR 9 |
 | 12 | As pranchetas do site novo | site | 3 | PR 9 |
-| 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, num repositório ou pasta própria (Q-144) | sistema | 5 | O Headscale e as compras |
-| 14 | Os workflows do servidor: a frota, os avisos, a assinatura | sistema | 4 | PR 6 |
+| 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, num repositório ou pasta própria (Q-144) | sistema | 5 | PR 6, o Headscale e as compras |
+| 14 | Os workflows do servidor: a frota, os avisos, a assinatura | sistema | 4 | PRs 5 e 6 |
 | 15 | O App AVX, uma seção por PR, a partir das pranchetas aprovadas | sistema ou Central (Q-143) | 6 | PRs 10 e 13 |
 | 16 | O painel técnico, a partir das pranchetas aprovadas | sistema e site | 7 | PRs 11 e 14 |
-| 17 | O mordomo: a Central e os workflows 20 | sistema | 8 | A OpenAI e a Evolution |
+| 17 | O mordomo: a Central e os workflows 20 | sistema | 8 | PRs 6 e 13, a OpenAI e a Evolution |
 | 18 | O site novo | site | 3 | PR 12 |
-| 19 | A instalação de teste: o roteiro, o que deu certo e o que mudar | sistema | 11 | Todos acima |
+| 19 | O gêmeo 3D: a tela no App AVX e a ferramenta da equipe | sistema | 12 | PRs 10, 11 e 13 |
+| 20 | A cobrança: o sinal, o restante e a mensalidade | sistema | 13 | PR 14 e a conta de pagamento |
+| 21 | As atualizações em ondas: a versão, a casa de teste e a liberação | sistema | 15 | PRs 13 e 14 |
+| 22 | A Política e os Termos do produto | site | 16 | PRs 6 e 7, e a revisão jurídica |
+| 23 | A instalação de teste: o roteiro, o que deu certo e o que mudar | sistema | 11 | Todos acima |
 
 ## 4. O que o Jean compra e faz à mão
 
@@ -94,8 +112,12 @@ dizem a ordem do Merge.
 3. O **Headscale** no projeto `avx` do Dokploy (ADR 0010).
 4. A **Evolution** no projeto `avx` e o número do WhatsApp do mordomo (DEC-053).
 5. A **conta da OpenAI** da AVX e a chave (ADR 0011, item 3).
-6. Aprovar as pranchetas do design pelas capturas, no iPad.
-7. Montar a Central e a casa de teste, e fazer a entrega a si mesmo.
+6. A **conta de pagamento** da AVX, para o Pix, o boleto e a mensalidade (Q-148; ADR 0011, item 3: enquanto ela não
+   existir, a dependência fica como pendência no `BACKLOG.md` do `saas-standards`, pelo orquestrador).
+7. Assinar pelo **gov.br** o contrato e o termo de entrega da casa de teste (Q-149).
+8. A **revisão jurídica** da Política e dos Termos do produto, antes do primeiro cliente (`docs/juridico/`).
+9. Aprovar as pranchetas do design pelas capturas, no iPad.
+10. Montar a Central e a casa de teste, e fazer a entrega a si mesmo.
 
 ## 5. A instalação de teste
 
@@ -132,5 +154,19 @@ Também em [questoes-abertas.md](../questoes-abertas.md).
   um sensor de fumaça e um de abertura; a fechadura, se ele quiser testar a porta. A sessão monta a lista com os modelos
   do catálogo e os preços, num PR, para o Jean aprovar antes de comprar.
 - **Q-146** Na instalação de teste, o Jean é o instalador e o titular ao mesmo tempo?
-  *Sugestão:* sim, só na casa de teste: ele se credencia como instalador (DEC-030), monta a casa e depois se entrega
+  *Sugestão:* sim, só na casa de teste: como administrador (DEC-029), ele se credencia como instalador (DEC-030), monta a casa e depois se entrega
   a casa pelo código (DEC-111). Fica registrado que é uma exceção da casa de teste.
+- **Q-148** Como a AVX cobra o sinal, o restante e a mensalidade?
+  *Sugestão:* o sinal e o restante por Pix ou boleto da conta da AVX, conferidos à mão pela venda no começo (DEC-101);
+  a mensalidade por uma plataforma de cobrança recorrente com Pix e cartão, numa conta da AVX, ligada ao servidor pelo
+  n8n (o pagamento libera ou para o mordomo na nuvem e o acesso de fora, DEC-032, DEC-060). A plataforma entra na
+  Política, e a escolha vem num PR com as opções, os preços e a data.
+- **Q-149** A assinatura pelo gov.br é integrada ao sistema?
+  *Sugestão:* não no começo: o PDF do contrato (e o do termo de entrega) é gerado pelo painel, assinado pelas partes no
+  portal do gov.br e guardado no volume do projeto `avx` (DEC-109); o painel anota só a data e o nome do arquivo.
+- **Q-150** A casa de teste das ondas de atualização (DEC-010) é a casa do Jean?
+  *Sugestão:* sim: toda versão nova roda primeiro na Central da casa do Jean, por pelo menos 7 dias, antes de ir em
+  ondas às outras; com mais clientes, entra uma Central só de teste na base da AVX.
+- **Q-151** Na unidade sem morador final (DEC-114), quem assina o termo de entrega, e quando começa a garantia?
+  *Sugestão:* a incorporadora assina o termo da unidade instalada, e a garantia começa nessa data, como no contrato
+  com ela; o morador final, quando informado, só recebe o código de entrada (DEC-111).

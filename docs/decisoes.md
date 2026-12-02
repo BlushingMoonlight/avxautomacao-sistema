@@ -1052,9 +1052,10 @@ fluxograma chegar lá. Decisão do Jean.
 
 ## DEC-003 — Primeiro o fluxo, depois o design; a Fase 1 é só documento
 
-01/12/2026. O produto segue o `standards/fluxograma.md` do `saas-standards`: o fluxograma completo (fluxo, dados,
-conexões e toques, sem visual) vem antes da pesquisa de design, do desenho das telas e do código (o desenho é o
-protótipo em HTML: a parte do design foi substituída pela DEC-079). O método fica em
+01/12/2026. O produto segue o `standards/fluxograma.md` do `saas-standards`: ~~o fluxograma completo (fluxo, dados,
+conexões e toques, sem visual) vem antes da pesquisa de design, do desenho das telas e do código~~ (**substituída
+pela DEC-107**: o trecho do fluxograma que desenha cada peça vem antes dela; o design, pelo ADR 0004, depois do
+fluxograma completo; o desenho é o protótipo em HTML, DEC-079). O método fica em
 [fluxo/LEIA-ME.md](fluxo/LEIA-ME.md). ~~Na Fase 1 não se escreve código do produto. A fase vai da estrutura à visão e ao
 fluxograma completo, e fecha com a aprovação do Jean (Issue #1).~~ (**Substituída pela DEC-107**: o projeto inteiro
 agora, pelo [plano](planos/projeto-inteiro.md); o fluxograma continua vindo antes de cada peça.) Pedido do Jean.

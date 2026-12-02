@@ -47,7 +47,7 @@ as chama.
 | `contatos` | Cada envio do formulário: a data, o tipo de projeto, a mensagem e o projeto do simulador | `projeto_simulador` |
 | `propostas` | Cada versão: a data, a validade de 15 dias, os valores e o que entra (DEC-100) | `proposta` |
 | `vendas` | A proposta aceita: a data do contrato, quem comprou, o sinal e o restante, com as datas de pagamento (DEC-101) | `venda` |
-| `casas_vendidas` | Cada casa (uma por unidade da incorporadora, DEC-103): o morador final, o endereço da obra (depois do aceite, ou o da visita, que passa de `clientes` para cá, DEC-105) e o instalador (DEC-104) | `morador_final`, `endereco_obra` |
+| `casas_vendidas` | Cada casa (uma por unidade da incorporadora, DEC-103): o morador final, o endereço da obra (depois do aceite, ou o da visita, que passa de `clientes` para cá, DEC-105) e o instalador (DEC-104), e a data do termo de entrega, que começa a garantia (DEC-112) | `morador_final`, `endereco_obra`, `termo_entrega` |
 
 O PDF da proposta e o contrato assinado não entram no banco: ficam num volume do projeto `avx` no Dokploy, com o mesmo
 backup da VPS e os mesmos prazos, e o banco guarda só o nome do arquivo (DEC-109).

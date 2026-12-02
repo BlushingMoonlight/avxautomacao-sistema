@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-148**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-152**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -37,10 +37,25 @@ As Q-001 a Q-142 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-117). As 
 - **Q-146** (planos/projeto-inteiro) Na instalação de teste, o Jean é o instalador e o titular ao mesmo tempo?
   *Sugestão:* sim, só na casa de teste: ele se credencia como instalador (DEC-030), monta a casa e depois se entrega
   a casa pelo código (DEC-111). Fica registrado que é uma exceção da casa de teste.
-- **Q-147** (fluxo/instalacao) As ações de "Montar a casa" (adicionar um aparelho: 5 toques com a escolha; pôr no lugar no gêmeo: 4)
-  podem passar da meta da DEC-013?
+- **Q-147** (fluxo/instalacao) As ações de "Montar a casa" (adicionar um aparelho: 5 toques; pôr um aparelho no lugar do gêmeo: 6) e
+  criar um ambiente pelo titular (4, em J9) podem passar da meta da DEC-013?
   *Sugestão:* sim, todas as ações de "Montar a casa" ficam como exceção, como as da DEC-117: são trabalho do
-  instalador, só na casa em instalação, e a tela some na entrega.
+  instalador, só na casa em instalação, e a tela some na entrega. Criar um ambiente pelo titular, que é raro, entra
+  na mesma exceção da DEC-117.
+- **Q-148** (planos/projeto-inteiro) Como a AVX cobra o sinal, o restante e a mensalidade?
+  *Sugestão:* o sinal e o restante por Pix ou boleto da conta da AVX, conferidos à mão pela venda no começo (DEC-101);
+  a mensalidade por uma plataforma de cobrança recorrente com Pix e cartão, numa conta da AVX, ligada ao servidor pelo
+  n8n (o pagamento libera ou para o mordomo na nuvem e o acesso de fora, DEC-032, DEC-060). A plataforma entra na
+  Política, e a escolha vem num PR com as opções, os preços e a data.
+- **Q-149** (planos/projeto-inteiro) A assinatura pelo gov.br é integrada ao sistema?
+  *Sugestão:* não no começo: o PDF do contrato (e o do termo de entrega) é gerado pelo painel, assinado pelas partes no
+  portal do gov.br e guardado no volume do projeto `avx` (DEC-109); o painel anota só a data e o nome do arquivo.
+- **Q-150** (planos/projeto-inteiro) A casa de teste das ondas de atualização (DEC-010) é a casa do Jean?
+  *Sugestão:* sim: toda versão nova roda primeiro na Central da casa do Jean, por pelo menos 7 dias, antes de ir em
+  ondas às outras; com mais clientes, entra uma Central só de teste na base da AVX.
+- **Q-151** (planos/projeto-inteiro) Na unidade sem morador final (DEC-114), quem assina o termo de entrega, e quando começa a garantia?
+  *Sugestão:* a incorporadora assina o termo da unidade instalada, e a garantia começa nessa data, como no contrato
+  com ela; o morador final, quando informado, só recebe o código de entrada (DEC-111).
 
 ## Respondidas
 

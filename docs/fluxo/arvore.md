@@ -172,9 +172,10 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Apagar um item do que o mordomo lembra | Ajustes › O que o mordomo lembra › apagar | 3 | resto ✓ |
 | Entregar a casa | Ajustes › Entregar a casa › pedir › confirmar | 4 | exceção (DEC-071) |
 | Renomear um ambiente | Ajustes › Ambientes › o ambiente › o nome novo | 4 | exceção (DEC-071) |
-| Criar um ambiente (instalador ou titular) | Ajustes › Ambientes › criar › o nome | 4 | exceção (DEC-117) |
+| Criar um ambiente (instalador) | Ajustes › Ambientes › criar › o nome | 4 | exceção (DEC-117) |
 | Montar uma cena de entrega (instalador) | Cenas › Criar cena › o nome › os estados › salvar | 4, mais 1 por estado | exceção (DEC-117) |
 | Adicionar um aparelho (instalador) | Ajustes › Montar a casa › o ambiente › adicionar aparelho › o aparelho | 5 | passa da meta: Q-147 |
+| Pôr um aparelho no lugar (instalador) | Ajustes › Montar a casa › o ambiente › pôr no lugar › o aparelho › o lugar no gêmeo | 6 | passa da meta: Q-147 |
 
 Pela voz, as ações de todo dia são **1 frase**, e o mordomo também faz o convite e o renomear (DEC-071), e as regras
 para o titular (DEC-082), só no App AVX (DEC-081; [mordomo.md](mordomo.md)); a porta, **2** (o pedido e a confirmação), nunca pelo WhatsApp

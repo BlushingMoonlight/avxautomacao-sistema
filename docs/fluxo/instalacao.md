@@ -24,9 +24,9 @@ flowchart TD
   T --> MF{O morador final<br/>informado? DEC-025}
   MF -- sim --> ENT[A entrega: o código na casa, DEC-111<br/>e o termo pelo gov.br, DEC-112]
   MF -- não --> ESP[Instalada, sem titular<br/>o acesso do instalador fecha, DEC-114]
-  ESP --> ENT
+  ESP -- o morador final informado,<br/>o código do administrador --> ENT
   ENT --> PC[O projeto da casa vai à AVX<br/>pelo túnel, DEC-113]
-  PC --> F[O acesso do instalador fecha<br/>DEC-030]
+  PC --> F[O acesso do instalador fecha<br/>DEC-030; no caso sem titular,<br/>já fechou antes, DEC-114]
 ```
 
 ## Quem participa
@@ -146,7 +146,8 @@ As contas são as da [árvore](arvore.md), na coluna do instalador (a casa em in
 | --- | --- | --- | --- |
 | Criar um ambiente | Instalador | Ajustes › Ambientes › criar › o nome | 4 (exceção, DEC-117) |
 | Montar uma cena de entrega | Instalador | Cenas › Criar cena › o nome › os estados › salvar | 4, mais 1 por estado (exceção, DEC-117) |
-| Adicionar um aparelho | Instalador | Ajustes › Montar a casa › o ambiente › adicionar aparelho | 5 (com a escolha do aparelho): passa da meta, Q-147 |
+| Adicionar um aparelho | Instalador | Ajustes › Montar a casa › o ambiente › adicionar aparelho › o aparelho | 5: passa da meta, Q-147 |
+| Pôr um aparelho no lugar | Instalador | Ajustes › Montar a casa › o ambiente › pôr no lugar › o aparelho › o lugar no gêmeo | 6: passa da meta, Q-147 |
 | Testar a porta | Instalador | Segurança › abrir a porta › confirmar | 3 |
 | Entrar como titular | Morador final | o celular › o código › entrar (DEC-111) | 3 |
 | Desligar uma automação da instalação | Titular | Ajustes › Regras › desligar na lista | 3 |
@@ -158,7 +159,8 @@ ações de "Montar a casa" são do instalador, só na casa em instalação (DEC-
 
 As Q-135 a Q-142 viraram as DEC-110 a DEC-117. Também em [questoes-abertas.md](../questoes-abertas.md):
 
-- **Q-147** As ações de "Montar a casa" (adicionar um aparelho: 5 toques com a escolha; pôr no lugar no gêmeo: 4)
-  podem passar da meta da DEC-013?
+- **Q-147** As ações de "Montar a casa" (adicionar um aparelho: 5 toques; pôr um aparelho no lugar do gêmeo: 6) e
+  criar um ambiente pelo titular (4, em J9) podem passar da meta da DEC-013?
   *Sugestão:* sim, todas as ações de "Montar a casa" ficam como exceção, como as da DEC-117: são trabalho do
-  instalador, só na casa em instalação, e a tela some na entrega.
+  instalador, só na casa em instalação, e a tela some na entrega. Criar um ambiente pelo titular, que é raro, entra
+  na mesma exceção da DEC-117.

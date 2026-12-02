@@ -189,5 +189,5 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 ## Questões abertas para o Jean
 
 As Q-001 a Q-142 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-117). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-143 a Q-146, do [plano do projeto inteiro](../planos/projeto-inteiro.md),
+[questoes-abertas.md](../questoes-abertas.md): as Q-143 a Q-146 e Q-148 a Q-151, do [plano do projeto inteiro](../planos/projeto-inteiro.md),
 e a Q-147, da [instalação](../fluxo/instalacao.md).
