@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-135**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-141**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -31,6 +31,31 @@ As Q-001 a Q-131 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-105). As 
 - **Q-134** (planos/cadastro-clientes) Onde ficam o PDF da proposta e o contrato assinado?
   *Sugestão:* fora do banco, num volume do projeto `avx` no Dokploy, com o mesmo backup da VPS e os mesmos prazos da
   seção 4, nunca no GitHub nem em e-mail aberto; o banco guarda só o nome do arquivo.
+- **Q-135** (fluxo/instalacao) Quem prepara a Central, e quando?
+  *Sugestão:* a AVX, na base, antes de ir à casa: instala a versão testada do sistema (a mesma da onda de
+  atualizações, DEC-010), gera a chave própria do túnel com a etiqueta `central` (DEC-023) e confere que ela aparece no
+  painel. O instalador só a liga na casa. Quem faz é o administrador, até haver uma equipe de suporte.
+- **Q-136** (fluxo/instalacao) Como o código de entrada chega ao titular na entrega?
+  *Sugestão:* na própria casa, sem SMS: o App AVX do instalador mostra um código de entrega, válido por 1 hora; o
+  titular instala o App AVX, digita o celular e o código, e vira o titular. Assim nada sai da casa pela AVX, como no
+  convite (DEC-092). Se ele não puder estar na entrega, o administrador gera um código novo pelo painel e o manda pelo
+  e-mail da AVX.
+- **Q-137** (fluxo/instalacao) A entrega tem um termo assinado, e quando começa a garantia?
+  *Sugestão:* sim, um termo de entrega assinado pelo gov.br (como o contrato, DEC-100), com a lista dos aparelhos, das
+  cenas de entrega e das automações; a data do termo é o começo dos "5 anos de garantia com check-ups anuais
+  inclusos" e do prazo de quem comprou (DEC-031). O restante do pagamento vence nessa data (DEC-101).
+- **Q-138** (fluxo/instalacao) Como e quando o projeto da casa chega à AVX?
+  *Sugestão:* na entrega, a Central manda o `projeto_casa` pelo túnel da frota ao servidor da AVX, que o guarda (onde,
+  no `arquitetura.md`); a cada mudança feita pela equipe (DEC-048) ou visita (DEC-049), ele é mandado de novo. O que a
+  família cria depois nunca vai (DEC-017).
+- **Q-139** (fluxo/instalacao) Na incorporadora, o que acontece se a unidade fica pronta sem o morador final informado?
+  *Sugestão:* a Central fica instalada e testada, sem titular, só com os sinais técnicos; o acesso do instalador fecha
+  ao fim da instalação; quando a incorporadora informar o morador final (DEC-025), a entrega acontece como na Q-136,
+  com o código gerado pelo administrador.
+- **Q-140** (fluxo/instalacao) Quem monta o gêmeo a partir da planta, e criar um ambiente pode passar de 3 toques?
+  *Sugestão:* a equipe da AVX monta o gêmeo pela planta antes da instalação (a planta vem da visita ou do estudo,
+  DEC-099), e o instalador só põe cada aparelho no lugar; o projeto da casa sai pronto (DEC-048). As contas do
+  instalador ficam fora da meta da DEC-013, que vale para o uso da casa.
 
 ## Respondidas
 
