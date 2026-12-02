@@ -24,12 +24,12 @@ DEC-106).
 | 8 | **O mordomo** | A OpenAI, as conversas no App AVX e no WhatsApp, as frases prontas (DEC-088) | A Central e o n8n da AVX | A conta da OpenAI e a chave |
 | 9 | **O Headscale e a Evolution** | O túnel da frota (ADR 0010) e o WhatsApp do mordomo (DEC-053) | O projeto `avx` do Dokploy | Montar pelo painel, com o passo a passo do orquestrador; o número do WhatsApp |
 | 10 | **As compras e o trabalho à mão** | O equipamento da Central e os aparelhos da casa de teste | — | Comprar e montar (seção 4) |
+| 11 | **A instalação de teste** | A casa do Jean, pelo [instalacao.md](../fluxo/instalacao.md), até a entrega e as [jornadas](../fluxo/jornadas.md) | A casa do Jean | Estar na casa |
 | 12 | **O gêmeo 3D** | A tela do gêmeo (G) no App AVX e a ferramenta com que a equipe da AVX monta o gêmeo pela planta (DEC-115) | O App AVX e o painel técnico | Aprovar o protótipo |
 | 13 | **A cobrança** | O sinal e o restante por Pix ou boleto (DEC-101) e a mensalidade (DEC-011, DEC-032) | Servidor da AVX (Q-148) | Abrir a conta de pagamento da AVX (ADR 0011, item 3) |
 | 14 | **A assinatura pelo gov.br** | O contrato (DEC-100) e o termo de entrega (DEC-112) | Fora do sistema (Q-149) | Assinar pelo gov.br |
 | 15 | **As atualizações em ondas** | A versão testada numa casa de teste e liberada em ondas (DEC-010) | Servidor da AVX e as Centrais | Nada além da casa de teste (Q-150) |
 | 16 | **A Política e os Termos completos** | A [lista jurídica](../juridico/politica-e-termos.md) virando os textos do produto, antes do primeiro cliente | O `avxautomacao` | A revisão jurídica (tarefa do Jean) |
-| 11 | **A instalação de teste** | A casa do Jean, pelo [instalacao.md](../fluxo/instalacao.md), até a entrega e as [jornadas](../fluxo/jornadas.md) | A casa do Jean | Estar na casa |
 
 ## 2. A ordem
 
