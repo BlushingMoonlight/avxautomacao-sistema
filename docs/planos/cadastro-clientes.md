@@ -62,6 +62,7 @@ backup da VPS e os mesmos prazos, e o banco guarda só o nome do arquivo (DEC-10
 | Instalador | só o nome e o celular do morador final e o endereço da obra da casa que instala, até a entrega | — | DEC-034, DEC-105 |
 | Incorporadora e arquiteto | nada depois da venda | — | DEC-025 |
 | Workflow de limpeza | as datas | apaga o vencido | DEC-031 |
+| Workflow 03, o pedido do titular (só o Jean, logado no n8n) | o cadastro de uma pessoa, pelo e-mail | corrige o nome, o celular, a UF ou a cidade; apaga quem não comprou nem indicou quem comprou | LGPD, art. 18 |
 
 O painel da AVX (a seção "Clientes") é desenhado no `frota.md` e construído pelo [plano do projeto
 inteiro](projeto-inteiro.md) (DEC-107). Até ele existir, a venda segue pelo e-mail do `sac@`, e o banco só recebe o que o
@@ -77,6 +78,12 @@ workflow 10 grava.
 - **O endereço da obra** sai junto com a casa vendida, pelo mesmo prazo; o da visita, se não houver venda, sai com o
   cliente, pelo prazo de quem não comprou.
 - A cópia da VPS guarda o apagado até a cópia girar; a Política diz isso.
+
+**O pedido do titular** (LGPD, art. 18): a pessoa pede pelo `privacidade@`, e o Jean responde pelo workflow 03 (ver,
+corrigir ou apagar, pelas funções `avx.ver_cliente`, `avx.corrigir_cliente` e `avx.apagar_cliente`). A resposta vai
+**sempre ao e-mail que está no cadastro**, nunca a outro: quem só digitou o e-mail de alguém não recebe os dados dele.
+Quem comprou não é apagado pelo pedido (os prazos do contrato e fiscais, DEC-031, DEC-108). O workflow 03 entra no PR 2
+desta seção 6.
 
 ## 5. A Política
 
