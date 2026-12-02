@@ -84,7 +84,7 @@ Os moradores podem dar um nome ao mordomo e trocar quando quiserem (DEC-008).
   vendida é passada a ele e fecha na entrega ao titular: depois dela, não vê nada, a não ser numa visita (um aparelho
   comprado depois, ou a casa mudada), com o acesso reaberto pelo administrador só para ela (DEC-049, DEC-050). Não fala com o mordomo nem dá nome
   a ele; vê os sinais técnicos só da Central que instala, até a entrega; do cadastro, lê só o nome e o celular do
-  morador final (DEC-034).
+  morador final e, até a entrega, o endereço da obra (DEC-034, DEC-105).
 - **Equipe da AVX** (DEC-029), em três papéis. A frota chega à Central pelo túnel do ADR 0010 (DEC-023); o cliente
   não pode cortar esse acesso (DEC-010, DEC-016).
   - **Venda:** as propostas e o cadastro de clientes (DEC-022); nada das casas.

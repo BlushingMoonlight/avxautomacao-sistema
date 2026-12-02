@@ -55,7 +55,9 @@ Cortinas & Persianas · Multimídia · AI Security.
 Quem pediu proposta, comprou ou indicou (DEC-022). Hoje o formulário do site vai ao n8n da AVX
 ([plano](../planos/projeto-proprio.md), DEC-053) e não vira cadastro: o workflow 10 manda o aviso por e-mail ao `sac@`,
 sem guardar o contato (DEC-074). Nada passa pelo RXSync, e os avisos antigos da AVX saíram da Central RXSync (DEC-079).
-O cadastro próprio vem numa entrega futura; o caminho até ele está no [venda.md](venda.md).
+O cadastro vai a um banco do projeto `avx` do Dokploy, separado do banco do n8n (DEC-098, ADR 0012), pelo
+[plano](../planos/cadastro-clientes.md), que espera a aprovação do Jean; o caminho até ele está no [venda.md](venda.md).
+A coluna **Fica** desta seção diz **AVX**: esse banco, quando o plano for aplicado.
 
 | Nome | O que é | Fica | Origem | Lê | Grava | Sens. |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -64,10 +66,11 @@ O cadastro próprio vem numa entrega futura; o caminho até ele está no [venda.
 | `cliente_contato` | Celular e e-mail | AVX | Site | V, A | V | P |
 | `cliente_local` | Estado e cidade do projeto | AVX | Site | V, A | V | P |
 | `projeto_simulador` | Os ambientes e os aparelhos escolhidos no simulador | AVX | Site | V, A | V | — |
-| `proposta` | A proposta enviada (o que, quanto, quando), com a versão | AVX | Sistema | V, A | V | — |
-| `venda` | A proposta aceita, com a data e quem comprou | AVX | Sistema | V, A | V | P |
+| `proposta` | A proposta enviada (o que, quanto, quando), com a versão; em PDF, pelo e-mail da AVX, válida por 15 dias; na incorporadora, uma por empreendimento (DEC-100, DEC-103) | AVX | Sistema | V, A | V | — |
+| `venda` | A proposta aceita pelo contrato assinado no gov.br, com a data, quem comprou, o sinal e o restante (DEC-100, DEC-101) | AVX | Sistema | V, A | V | P |
 | `indicado_por` | O arquiteto que indicou, quando quem compra é o cliente dele (DEC-025) | AVX | Pessoa | V, A | V | P |
-| `morador_final` | Quem será o titular: nome e celular, informados pela incorporadora ou pelo arquiteto antes da entrega (DEC-025) | AVX | Pessoa | V, A, I (só o nome e o celular, DEC-034) | V | P |
+| `morador_final` | Quem será o titular: nome e celular, informados pela incorporadora ou pelo arquiteto antes da entrega (DEC-025); na incorporadora, um por unidade (DEC-103) | AVX | Pessoa | V, A, I (só o nome e o celular, DEC-034) | V | P |
+| `endereco_obra` | O endereço da casa vendida, gravado só depois do aceite da proposta, ou para a visita técnica (DEC-099, DEC-105); nunca em PR, Issue nem log | AVX | Pessoa | V, A, I (só da casa que instala, até a entrega, DEC-105) | V | P |
 | `ultimo_contato` | A data do último contato, para o prazo de guarda | AVX | Sistema | V, A | Sis | — |
 
 **Prazo de guarda (DEC-031):** quem não comprou, até 2 anos depois do `ultimo_contato`; quem comprou, enquanto houver

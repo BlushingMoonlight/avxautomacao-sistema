@@ -4,7 +4,70 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-097**.
+Próximo número livre: **DEC-106**.
+
+## DEC-105 — O endereço da obra entra no cadastro depois do aceite
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-131 (como sugerido). O **endereço da obra** entra no cadastro de clientes como
+um dado novo, o `endereco_obra`, gravado pela venda **só depois do aceite da proposta** (ou para a visita técnica,
+DEC-099). Leem: a venda, o administrador e, **até a entrega**, o **instalador daquela casa** (acrescenta isso ao que o
+instalador lê pela DEC-034). Fica pelo prazo de quem comprou (DEC-031). Nunca sai em PR, Issue nem log.
+
+## DEC-104 — O administrador passa a casa vendida ao instalador pelo painel da AVX
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-130 (como sugerido). O **administrador**, ao registrar a venda, escolhe um
+**instalador credenciado** e abre o acesso dele **só àquela casa** (DEC-030), pelo **painel da AVX** (desenhado no
+`frota.md`). O instalador recebe o nome e o celular do morador final (DEC-034), o endereço da obra (DEC-105) e o que a
+instalação precisa, desenhado no `instalacao.md`. O projeto do simulador não vai a ele.
+
+## DEC-103 — Na incorporadora, uma proposta por empreendimento; cada unidade é uma casa
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-129 (como sugerido). **Uma proposta por empreendimento**, com as unidades
+listadas; **cada unidade vira uma casa** no produto, com a **própria Central** e o **próprio `morador_final`**,
+informado antes da entrega daquela unidade (DEC-025).
+
+## DEC-102 — O formulário do site é só residencial
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-128 (como sugerido). Saem do formulário do site as opções **comerciais e
+industriais** (loja, escritório, hotel, indústria, galpão, silo); ficam **Projeto Residencial**, **Estudo de
+Viabilidade**, **Incorporadora**, **Parceria Arquiteto** e **Outro** (DEC-005). O PR é o `avxautomacao#12`, e o
+`verificar_site.mjs` passa a recusar a volta delas. O workflow 10 não depende da lista: ele traduz o código do tipo e
+usa "Outro" quando não o conhece, então não muda.
+
+## DEC-101 — O pagamento: sinal na assinatura, o resto na entrega
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-127 (como sugerido). O projeto e a instalação são pagos com um **sinal na
+assinatura** do contrato e o **restante na entrega**, por **Pix ou boleto** na conta da AVX, **sem plataforma de
+cobrança** no começo. A mensalidade (DEC-032) é outro assunto, depois da entrega.
+
+## DEC-100 — A proposta em PDF, por 15 dias, e o contrato pelo gov.br
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-126 (como sugerido). A proposta vai **em PDF, pelo e-mail da AVX**, com a
+**versão** e a **validade de 15 dias**. O aceite é o **contrato assinado** pela **assinatura eletrônica grátis do
+gov.br**, que vira a `venda`. Na incorporadora, assina o representante dela.
+
+## DEC-099 — A visita técnica antes da proposta
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-125 (como sugerido). Há **visita técnica antes da proposta**: na **casa
+pronta**, uma visita da **própria venda**, sem custo; na **casa em obra**, o **estudo a partir da planta**. A proposta
+sai depois. O instalador não visita antes da venda (DEC-034).
+
+## DEC-098 — O cadastro de clientes vai a um banco do projeto `avx`, por plano
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-124. **Sim:** o cadastro de clientes (DEC-022) vai para um **banco no projeto
+`avx` do Dokploy**, no **Postgres do modelo "n8n with Postgres"**, num **banco separado do banco do n8n**, com
+**usuário próprio** (ADR 0012). Antes de qualquer coisa, o **plano** em
+[planos/cadastro-clientes.md](planos/cadastro-clientes.md): o banco, o usuário, as tabelas, quem lê e quem grava, o que
+guarda, por quanto tempo e a Política. **Nada é criado antes de o Jean aprovar o plano.** A DEC-077 continua valendo e
+só muda, por DEC nova, quando o plano for aprovado. Onde a venda trabalha (a seção "Clientes" do painel da AVX) entra
+no `frota.md`.
+
+## DEC-097 — O aviso da cena que espera confirmação, junto do aviso da casa vazia
+
+Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-123 (como sugerido). O aviso da parte de uma cena que espera confirmação (a
+porta ou o alarme, quando a cena foi ligada pelo keypad ou pela assistente de mercado, DEC-094) entra **junto do aviso
+da casa vazia**, logo depois do de segurança, na ordem do início (DEC-069, DEC-095). Vai ao **titular e aos moradores
+adultos** (o keypad não sabe quem apertou) e **some sozinho** se alguém trancar ou armar antes.
 
 ## DEC-096 — O convite vale 7 dias; tirar um morador, a quarta exceção; o alarme na própria Segurança
 
@@ -37,7 +100,7 @@ só nas cenas do **titular** e do **morador adulto**, e a cena **pede o sim ante
   **aviso no App AVX para confirmar**;
 - **nunca pelo WhatsApp** (DEC-018).
 
-Onde esse aviso entra na ordem do início é a Q-123.
+Onde esse aviso entra na ordem do início é a Q-123. (A **DEC-097** responde.)
 
 ## DEC-093 — O aviso para hóspedes e funcionários em Ajustes › Pessoas
 
@@ -187,6 +250,9 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-105. O s
 workflow que o token protegeria. Nenhum script, Action ou documento cita o token, e o `scripts/conferir_n8n.mjs`
 **recusa** se ele voltar enquanto não houver `sql/` no repositório. Se um dia houver banco no servidor, ele volta por
 decisão nova, junto com o SQL.
+
+A **DEC-098** leva o cadastro de clientes a um banco do projeto `avx`, por plano: esta DEC muda, por DEC nova, só
+quando o Jean aprovar o plano ([planos/cadastro-clientes.md](planos/cadastro-clientes.md)).
 
 ## DEC-076 — As falhas do n8n por e-mail ao sac@
 
@@ -587,7 +653,8 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-060 e Q
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-059 e Q-068 (as sugestões).
 
 - **O instalador** não fala com o mordomo nem dá nome a ele; vê os sinais técnicos **só da Central que instala, até a
-  entrega**. Lê do cadastro só o nome e o celular do morador final.
+  entrega**. Lê do cadastro só o nome e o celular do morador final (a **DEC-105** acrescenta o endereço da
+  obra da casa que ele instala, até a entrega).
 - **Os sinais técnicos:** o titular vê um **resumo simples** da saúde da Central; o morador não; o administrador vê o
   que o suporte vê.
 - **O morador com limites** vê o gêmeo **só dos ambientes liberados**; não lê as regras, o consumo nem o histórico.

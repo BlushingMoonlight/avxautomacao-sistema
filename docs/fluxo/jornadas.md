@@ -130,7 +130,7 @@ O Rafael sai para o trabalho.
   mordomo, no App AVX (DEC-008, DEC-018).
 - **A cena pode trancar** (DEC-094), se o Rafael ou a Helena puserem isso nela. Pelo App AVX, "Saindo" pede o sim antes
   de trancar: **2 toques**. Pelo keypad, a cena apaga e desliga o resto e deixa a porta como está, com um aviso no App
-  AVX para confirmar (onde esse aviso entra na ordem do início é a Q-123).
+  AVX para confirmar, que vem junto do aviso da casa vazia, logo depois do de segurança (DEC-097).
 - **Se ele esquecer a porta destrancada** e a casa ficar vazia, a Helena e o Rafael recebem o aviso da casa vazia
   (DEC-095): I › o aviso › confirmar, **2 toques**, de onde estiverem (fora de casa, com a mensalidade, DEC-032). A casa nunca
   tranca sozinha (DEC-008).
@@ -347,5 +347,4 @@ e separado (DEC-096).
 
 ## Questões abertas para o Jean
 
-Nenhuma neste documento. As Q-118 a Q-122 viraram as DEC-092 a DEC-096; a que nasceu da DEC-094 (a Q-123) está na
-[arvore.md](arvore.md).
+Nenhuma neste documento. As Q-118 a Q-122 viraram as DEC-092 a DEC-096; a que nasceu da DEC-094 (a Q-123) virou a DEC-097.
