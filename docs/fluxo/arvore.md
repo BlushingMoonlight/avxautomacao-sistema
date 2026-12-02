@@ -80,7 +80,7 @@ flowchart TD
 | --- | --- | --- | --- | --- |
 | **I** | Casa (início) | O aviso que pede ação, se houver (AV); os avisos que chegaram no horário de silêncio (DEC-083); as cenas favoritas (até 4, de cada pessoa); a lista dos ambientes, com o estado de agora; o gêmeo (G), a 1 toque; "A casa agiu" | Ligar uma cena favorita | DEC-007, DEC-044, DEC-067, DEC-068, DEC-083 |
 | **G** | O gêmeo 3D | A casa em 3D, com cada ambiente e aparelho no lugar e o estado de agora; tocar num ambiente abre A1 | Abrir um ambiente | DEC-006, DEC-068 |
-| **AV** | O aviso que pede ação | Um por vez, nesta ordem: sensor de segurança; a casa vazia com a porta destrancada ou o alarme desarmado (titular e morador adulto); cena nova do mordomo para aprovar (titular); regra parada por falta da mensalidade. A parte de uma cena que espera confirmação (porta ou alarme, ligada pelo keypad ou pela assistente de mercado) também é um aviso daqui; o lugar dela na ordem é a Q-123 | A ação do aviso (ver, trancar ou armar com confirmação, aprovar, assinar) | DEC-019, DEC-051, DEC-060, DEC-069, DEC-094, DEC-095 |
+| **AV** | O aviso que pede ação | Um por vez, nesta ordem: sensor de segurança; a casa vazia com a porta destrancada ou o alarme desarmado (titular e morador adulto); cena nova do mordomo para aprovar (titular); regra parada por falta da mensalidade. A parte de uma cena que espera confirmação (porta ou alarme, ligada pelo keypad ou pela assistente de mercado) também é um aviso daqui, junto do da casa vazia (DEC-097) | A ação do aviso (ver, trancar ou armar com confirmação, aprovar, assinar) | DEC-019, DEC-051, DEC-060, DEC-069, DEC-094, DEC-095, DEC-097 |
 | **A1** | Ambiente | O clima, a presença (sem identificar ninguém), os aparelhos, as cenas do ambiente | Ligar ou desligar um aparelho | DEC-012, DEC-034 |
 | **A2** | Aparelho | O estado e os comandos dele; o nome (o titular renomeia) | O comando do aparelho | DEC-048 |
 | **H** | A casa agiu | O que o mordomo e as regras fizeram, com a hora e o porquê, sem mostrar quem pediu | Desfazer (1 toque) | DEC-008, DEC-044 |
@@ -117,7 +117,7 @@ vai para o `instalacao.md` (o titular, na entrega) e para o [jornadas.md](jornad
 | --- | --- | --- | --- | --- |
 | I, G, A1, A2 | tudo | tudo | só os ambientes liberados (DEC-026, DEC-034) | tudo, até a entrega |
 | H (A casa agiu) | sim | sim (DEC-044) | não (DEC-034) | não |
-| AV | todos os avisos | os de segurança (DEC-051) e o da casa vazia (DEC-095); a parte de uma cena que espera confirmação (DEC-094; a quem vai é a Q-123) | vê na tela o alerta de segurança que está acontecendo, sem aviso no celular (DEC-069) | não |
+| AV | todos os avisos | os de segurança (DEC-051) e o da casa vazia (DEC-095); a parte de uma cena que espera confirmação, junto do da casa vazia (DEC-094, DEC-097) | vê na tela o alerta de segurança que está acontecendo, sem aviso no celular (DEC-069) | não |
 | C, C1 | sim | sim | só as cenas dos ambientes liberados, sem mudar | só as cenas de entrega |
 | C2 | sim | sim | não | sim (cenas de entrega) |
 | C3 | sim | não | não | não |
@@ -184,11 +184,5 @@ para o titular (DEC-082), só no App AVX (DEC-081; [mordomo.md](mordomo.md)); a 
 
 ## Questões abertas para o Jean
 
-As Q-094 a Q-102 viraram as DEC-066 a DEC-073; as Q-109 e Q-113, que mudaram a árvore, as DEC-083 e DEC-087; as
-Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096. Também em [questoes-abertas.md](../questoes-abertas.md):
-
-- **Q-123** Onde entra, na ordem do início (AV), o aviso da parte de uma cena que espera confirmação (a porta ou o
-  alarme, quando a cena foi ligada pelo keypad ou pela assistente de mercado, DEC-094)?
-  *Sugestão:* junto do aviso da casa vazia, logo depois do de segurança, porque os dois são sobre a porta e o alarme.
-  Vai ao titular e aos moradores adultos, como o da casa vazia (o keypad não sabe quem apertou), e some sozinho se
-  alguém trancar ou armar antes.
+Nenhuma. As Q-094 a Q-102 viraram as DEC-066 a DEC-073; as Q-109 e Q-113, que mudaram a árvore, as DEC-083 e DEC-087;
+as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097.

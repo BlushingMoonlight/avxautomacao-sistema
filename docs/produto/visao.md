@@ -138,7 +138,7 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
 - **Entrar numa Central não deixa registro** (DEC-041; risco registrado: o titular não fica sabendo quando a AVX entra,
   e a AVX não tem como provar o que fez numa disputa).
 
-## Preço e venda (DEC-011, DEC-022)
+## Preço e venda (DEC-011, DEC-022, DEC-098 a DEC-105)
 
 - **Projeto e instalação** pagos uma vez, mais uma **mensalidade opcional** (o mordomo na nuvem e o acesso de fora de
   casa).
@@ -147,7 +147,12 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
 - **A instalação** é feita por **parceiros credenciados**.
 - **O fluxograma começa no simulador do site:** a proposta, a venda e o **cadastro próprio de clientes** entram
   (DEC-022). O formulário do site já vai ao n8n da AVX, pelo [plano](../planos/projeto-proprio.md) (DEC-053,
-  DEC-079).
+  DEC-079), e é só residencial (DEC-102).
+- **A venda** ([venda.md](../fluxo/venda.md)): visita técnica (ou a planta, na casa em obra), proposta em PDF válida
+  por 15 dias, contrato pelo gov.br, sinal na assinatura e o resto na entrega, por Pix ou boleto (DEC-099 a DEC-101).
+  Na incorporadora, uma proposta por empreendimento, e cada unidade é uma casa (DEC-103).
+- **O cadastro de clientes** vai a um banco do projeto `avx` no Dokploy, pelo
+  [plano](../planos/cadastro-clientes.md), que espera a aprovação do Jean (DEC-098).
 
 ## Dados e LGPD (DEC-012, DEC-014, DEC-020, DEC-028, DEC-031, DEC-038, DEC-039)
 
@@ -184,5 +189,5 @@ HTML e o código (DEC-079).
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-122 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-096). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): a Q-123, da [árvore](../fluxo/arvore.md), e as Q-124 a Q-131, da [venda](../fluxo/venda.md).
+As Q-001 a Q-131 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-105). Em aberto, em
+[questoes-abertas.md](../questoes-abertas.md): as Q-132 a Q-134, do [plano do cadastro](../planos/cadastro-clientes.md).
