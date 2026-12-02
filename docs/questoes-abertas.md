@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-141**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-143**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -39,23 +39,34 @@ As Q-001 a Q-131 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-105). As 
   *Sugestão:* na própria casa, sem SMS: o App AVX do instalador mostra um código de entrega, válido por 1 hora; o
   titular instala o App AVX, digita o celular e o código, e vira o titular. Assim nada sai da casa pela AVX, como no
   convite (DEC-092). Se ele não puder estar na entrega, o administrador gera um código novo pelo painel e o manda pelo
-  e-mail da AVX.
+  compartilhar do próprio celular, com a mensagem pronta, ao celular do morador final que está no cadastro (DEC-025),
+  como no convite.
 - **Q-137** (fluxo/instalacao) A entrega tem um termo assinado, e quando começa a garantia?
   *Sugestão:* sim, um termo de entrega assinado pelo gov.br (como o contrato, DEC-100), com a lista dos aparelhos, das
   cenas de entrega e das automações; a data do termo é o começo dos "5 anos de garantia com check-ups anuais
   inclusos" e do prazo de quem comprou (DEC-031). O restante do pagamento vence nessa data (DEC-101).
 - **Q-138** (fluxo/instalacao) Como e quando o projeto da casa chega à AVX?
   *Sugestão:* na entrega, a Central manda o `projeto_casa` pelo túnel da frota ao servidor da AVX, que o guarda (onde,
-  no `arquitetura.md`); a cada mudança feita pela equipe (DEC-048) ou visita (DEC-049), ele é mandado de novo. O que a
-  família cria depois nunca vai (DEC-017).
+  no `arquitetura.md`); a cada mudança feita pela equipe (DEC-048) ou visita (DEC-049), ele é mandado de novo. O
+  renomear do titular (DEC-048) também atualiza os nomes no projeto, para a casa voltar com os nomes de agora. O que a
+  família cria depois (cenas, regras, histórico) nunca vai (DEC-017).
 - **Q-139** (fluxo/instalacao) Na incorporadora, o que acontece se a unidade fica pronta sem o morador final informado?
   *Sugestão:* a Central fica instalada e testada, sem titular, só com os sinais técnicos; o acesso do instalador fecha
   ao fim da instalação; quando a incorporadora informar o morador final (DEC-025), a entrega acontece como na Q-136,
-  com o código gerado pelo administrador.
-- **Q-140** (fluxo/instalacao) Quem monta o gêmeo a partir da planta, e criar um ambiente pode passar de 3 toques?
+  com o código gerado pelo administrador. Isso muda em parte a DEC-030 (o acesso fecha ao fim da instalação, e não na
+  entrega) e cria um estado novo da casa, "instalada, sem titular", que entra no `fluxo/casa.md` (seção 7).
+- **Q-140** (fluxo/instalacao) Quem monta o gêmeo a partir da planta?
   *Sugestão:* a equipe da AVX monta o gêmeo pela planta antes da instalação (a planta vem da visita ou do estudo,
-  DEC-099), e o instalador só põe cada aparelho no lugar; o projeto da casa sai pronto (DEC-048). As contas do
-  instalador ficam fora da meta da DEC-013, que vale para o uso da casa.
+  DEC-099), e o instalador só põe cada aparelho no lugar; o projeto da casa sai pronto.
+- **Q-141** (fluxo/instalacao) Onde, no App AVX da casa em instalação, o instalador adiciona os aparelhos (os do catálogo e os do
+  cliente), integra as câmeras, instala os sensores de segurança e põe cada aparelho no lugar do gêmeo? Hoje a árvore
+  não tem essas ações (e o instalador não vê S3).
+  *Sugestão:* uma tela só do instalador, "Montar a casa", em Ajustes, que existe só na casa em instalação e some na
+  entrega: os ambientes, cada um com "adicionar aparelho" (do catálogo ou do cliente) e "pôr no lugar" no gêmeo; as
+  câmeras do cliente; os sensores de segurança. Entra na árvore com DEC, e nenhum outro papel a vê.
+- **Q-142** (fluxo/instalacao) Criar um ambiente (4 toques) e montar uma cena de entrega (4, mais 1 por estado) podem passar da meta?
+  *Sugestão:* sim, como mais duas exceções à meta da DEC-013, como as da DEC-071 e da DEC-096: digitar o nome é um
+  toque, e as duas são trabalho de montar a casa, de vez em quando.
 
 ## Respondidas
 

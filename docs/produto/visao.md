@@ -190,5 +190,5 @@ HTML e o código (DEC-079).
 ## Questões abertas para o Jean
 
 As Q-001 a Q-131 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-105). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-132 a Q-134, do [plano do cadastro](../planos/cadastro-clientes.md), e as Q-135 a Q-140, da
+[questoes-abertas.md](../questoes-abertas.md): as Q-132 a Q-134, do [plano do cadastro](../planos/cadastro-clientes.md), e as Q-135 a Q-142, da
 [instalação](../fluxo/instalacao.md).
