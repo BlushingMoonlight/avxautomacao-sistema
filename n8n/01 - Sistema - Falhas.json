@@ -1,4 +1,5 @@
 {
+  "id": "guFbIcYeK4e07J5Q",
   "name": "01 - Sistema - Falhas",
   "active": true,
   "nodes": [
@@ -97,11 +98,11 @@
     }
   },
   "settings": {
-    "executionOrder": "v1",
-    "saveDataSuccessExecution": "none",
-    "saveDataErrorExecution": "none",
     "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
     "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
     "availableInMCP": false
   }
 }
