@@ -18,7 +18,7 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
 ## Como entra no n8n
 
 - **Conferir:** a Action "Conferir n8n" roda o `scripts/conferir_n8n.mjs` em todo PR que mexe em `n8n/`.
-- **Publicar:** no Merge que muda `n8n/`, a Action "Publicar no banco e no n8n" publica os workflows alterados pela API do n8n
+- **Publicar:** no Merge que muda `n8n/` ou `sql/`, a Action "Publicar no banco e no n8n" publica os workflows alterados pela API do n8n
   (segredos `N8N_URL` e `N8N_API_KEY`): primeiro o 00 e o 01, depois os `sql/` novos (pelo 00), depois o resto. Um workflow que falhou só volta com "Re-run jobs"
   naquela execução ou com "Run workflow" marcando "Publicar TODOS". Enquanto uma publicação estiver vermelha, a cópia
   diária para e não grava por cima.

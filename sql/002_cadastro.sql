@@ -1,8 +1,9 @@
 -- 002_cadastro.sql — O cadastro de clientes: as tabelas, a gravação do contato do site e a limpeza pelos prazos.
 --
--- O que é: as 5 tabelas do plano docs/planos/cadastro-clientes.md (seção 2) e as duas funções que os workflows chamam.
+-- O que é: as 5 tabelas do plano docs/planos/cadastro-clientes.md (seção 2) e as funções que os workflows chamam.
 --   As regras ficam aqui, no banco; os workflows só chamam as funções.
--- Quem usa: o workflow 10 (avx.gravar_contato), a limpeza diária (avx.limpeza_cadastro) e, depois, o painel da AVX
+-- Quem usa: o workflow 10 (avx.gravar_contato), a limpeza diária (avx.limpeza_cadastro), o pedido do titular
+--   (avx.ver_cliente, avx.corrigir_cliente, avx.apagar_cliente) e, depois, o painel da AVX
 --   (a seção "Clientes", pela venda e pelo administrador, DEC-029, DEC-034).
 -- Pode rodar de novo: sim. Tudo é IF NOT EXISTS ou CREATE OR REPLACE.
 -- Banco: avx. Esquema: avx. Dono: avx_n8n (DEC-106, ADR 0012). Dados pessoais de clientes (LGPD): nada daqui sai em
@@ -155,23 +156,36 @@ DECLARE
                       WHEN 'projeto-residencial' THEN 'morador'
                       WHEN 'estudo-viabilidade' THEN 'morador'
                       ELSE 'nao_definido' END;
-  v_celular text := nullif(regexp_replace(coalesce(p_celular, ''), '[^0-9]', '', 'g'), '');
+  v_email   text := lower(btrim(coalesce(p_email, '')));
+  v_nome    text := coalesce(nullif(left(btrim(coalesce(p_nome, '')), 120), ''), '(sem nome)');
+  v_celular text := regexp_replace(coalesce(p_celular, ''), '[^0-9]', '', 'g');
+  v_uf      text := upper(btrim(coalesce(p_uf, '')));
+  v_cidade  text := nullif(left(btrim(coalesce(p_cidade, '')), 80), '');
 BEGIN
-  IF p_email IS NULL OR p_email !~ '^[^@[:space:]]+@[^@[:space:]]+$' THEN
-    RAISE EXCEPTION 'e-mail inválido';
+  -- O e-mail identifica o cliente: sem ele, nada é gravado. A mensagem de erro nunca leva dado da pessoa.
+  IF v_email !~ '^[^@[:space:]]+@[^@[:space:]]+$' OR length(v_email) > 160 THEN
+    RAISE EXCEPTION 'cadastro: e-mail inválido';
   END IF;
-  INSERT INTO avx.clientes (nome, tipo, email, celular, uf, cidade)
-  VALUES (left(p_nome, 120), v_tipo, lower(p_email), v_celular, nullif(upper(p_uf), ''), nullif(left(p_cidade, 80), ''))
-  ON CONFLICT (lower(email)) DO UPDATE
-    SET nome = EXCLUDED.nome,
-        celular = coalesce(EXCLUDED.celular, avx.clientes.celular),
-        uf = coalesce(EXCLUDED.uf, avx.clientes.uf),
-        cidade = coalesce(EXCLUDED.cidade, avx.clientes.cidade),
-        tipo = CASE WHEN avx.clientes.tipo = 'nao_definido' THEN EXCLUDED.tipo ELSE avx.clientes.tipo END,
-        ultimo_contato = now()
-  RETURNING id INTO v_cliente;
-  INSERT INTO avx.contatos (cliente_id, tipo_projeto, mensagem)
-  VALUES (v_cliente, left(coalesce(nullif(p_tipo_projeto, ''), 'outro'), 60), left(p_mensagem, 3000));
+  -- O que não bate com o formato vira vazio, em vez de perder o contato.
+  IF v_celular !~ '^[0-9]{10,13}$' THEN v_celular := NULL; END IF;
+  IF v_uf !~ '^[A-Z]{2}$' THEN v_uf := NULL; END IF;
+  BEGIN
+    INSERT INTO avx.clientes (nome, tipo, email, celular, uf, cidade)
+    VALUES (v_nome, v_tipo, v_email, v_celular, v_uf, v_cidade)
+    ON CONFLICT (lower(email)) DO UPDATE
+      SET nome = EXCLUDED.nome,
+          celular = coalesce(EXCLUDED.celular, avx.clientes.celular),
+          uf = coalesce(EXCLUDED.uf, avx.clientes.uf),
+          cidade = coalesce(EXCLUDED.cidade, avx.clientes.cidade),
+          tipo = CASE WHEN avx.clientes.tipo = 'nao_definido' THEN EXCLUDED.tipo ELSE avx.clientes.tipo END,
+          ultimo_contato = now()
+    RETURNING id INTO v_cliente;
+    INSERT INTO avx.contatos (cliente_id, tipo_projeto, mensagem)
+    VALUES (v_cliente, left(coalesce(nullif(p_tipo_projeto, ''), 'outro'), 60), left(p_mensagem, 3000));
+  EXCEPTION WHEN OTHERS THEN
+    -- Só o código do erro: o DETAIL do Postgres traria a linha com os dados da pessoa.
+    RAISE EXCEPTION 'cadastro: não gravou (código %)', SQLSTATE;
+  END;
   RETURN v_cliente;
 END
 $fn$;
@@ -190,9 +204,11 @@ DECLARE
 BEGIN
   DELETE FROM avx.clientes c
   WHERE (
-    -- Quem não comprou: 2 anos depois do último contato (DEC-031).
+    -- Quem não comprou: 2 anos depois do último contato (DEC-031), contando o formulário e a última proposta enviada.
     NOT EXISTS (SELECT 1 FROM avx.propostas p JOIN avx.vendas v ON v.proposta_id = p.id WHERE p.cliente_id = c.id)
-    AND c.ultimo_contato < now() - interval '2 years'
+    AND greatest(c.ultimo_contato,
+                 (SELECT max(p.enviada_em)::timestamptz FROM avx.propostas p WHERE p.cliente_id = c.id))
+        < now() - interval '2 years'
   ) OR (
     -- Quem comprou: o contrato e a garantia (5 anos desde o termo de entrega, DEC-112) mais o prazo fiscal de 5 anos
     -- (DEC-108). Enquanto alguma casa dele não tiver o termo, nada sai.
@@ -204,15 +220,87 @@ BEGIN
       WHERE p.cliente_id = c.id
         AND (k.id IS NULL OR k.termo_entrega_em IS NULL OR k.termo_entrega_em > current_date - interval '10 years')
     )
-  );
+  )
+  -- Quem indicou alguém (o arquiteto, DEC-025) fica enquanto o indicado estiver no cadastro (Q-152).
+  AND NOT EXISTS (SELECT 1 FROM avx.clientes i WHERE i.indicado_por = c.id);
   GET DIAGNOSTICS v_apagados = ROW_COUNT;
   RETURN v_apagados;
 END
 $fn$;
-COMMENT ON FUNCTION avx.limpeza_cadastro() IS 'A limpeza diária: apaga o cliente (e, em cascata, os contatos, as propostas, as vendas e as casas vendidas) que passou do prazo (DEC-031, DEC-108). Devolve quantos saíram.';
+COMMENT ON FUNCTION avx.limpeza_cadastro() IS 'A limpeza diária: apaga o cliente (e, em cascata, os contatos, as propostas, as vendas e as casas vendidas) que passou do prazo (DEC-031, DEC-108), menos quem indicou alguém que ainda está no cadastro. Devolve quantos saíram.';
 
 -- ---------------------------------------------------------------------------------------------------------------
--- 8. Ninguém além do dono (avx_n8n)
+-- 8. O pedido do titular (LGPD, art. 18): ver, corrigir e apagar, pelo e-mail, pelo workflow 03, à mão
+-- ---------------------------------------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION avx.ver_cliente(p_email text)
+RETURNS jsonb
+LANGUAGE sql
+STABLE
+SET search_path = avx, public
+AS $fn$
+  SELECT jsonb_build_object(
+    'cliente', to_jsonb(c) - 'id' - 'indicado_por',
+    'contatos', coalesce((SELECT jsonb_agg(to_jsonb(t) - 'id' - 'cliente_id' ORDER BY t.recebido_em)
+                          FROM avx.contatos t WHERE t.cliente_id = c.id), '[]'::jsonb),
+    'propostas', coalesce((SELECT jsonb_agg(to_jsonb(p) - 'id' - 'cliente_id' ORDER BY p.versao)
+                           FROM avx.propostas p WHERE p.cliente_id = c.id), '[]'::jsonb))
+  FROM avx.clientes c
+  WHERE lower(c.email) = lower(btrim(p_email));
+$fn$;
+COMMENT ON FUNCTION avx.ver_cliente(text) IS 'Workflow 03: devolve tudo o que o cadastro tem de uma pessoa, pelo e-mail (nada, se não houver).';
+
+CREATE OR REPLACE FUNCTION avx.corrigir_cliente(p_email text, p_campo text, p_valor text)
+RETURNS integer
+LANGUAGE plpgsql
+SET search_path = avx, public
+AS $fn$
+DECLARE
+  v_linhas integer;
+  v_valor  text := nullif(btrim(coalesce(p_valor, '')), '');
+BEGIN
+  IF p_campo = 'nome' THEN
+    UPDATE avx.clientes SET nome = coalesce(left(v_valor, 120), '(sem nome)') WHERE lower(email) = lower(btrim(p_email));
+  ELSIF p_campo = 'celular' THEN
+    v_valor := regexp_replace(coalesce(v_valor, ''), '[^0-9]', '', 'g');
+    IF v_valor <> '' AND v_valor !~ '^[0-9]{10,13}$' THEN RAISE EXCEPTION 'cadastro: celular inválido'; END IF;
+    UPDATE avx.clientes SET celular = nullif(v_valor, '') WHERE lower(email) = lower(btrim(p_email));
+  ELSIF p_campo = 'uf' THEN
+    v_valor := upper(coalesce(v_valor, ''));
+    IF v_valor <> '' AND v_valor !~ '^[A-Z]{2}$' THEN RAISE EXCEPTION 'cadastro: UF inválida'; END IF;
+    UPDATE avx.clientes SET uf = nullif(v_valor, '') WHERE lower(email) = lower(btrim(p_email));
+  ELSIF p_campo = 'cidade' THEN
+    UPDATE avx.clientes SET cidade = left(v_valor, 80) WHERE lower(email) = lower(btrim(p_email));
+  ELSE
+    RAISE EXCEPTION 'cadastro: campo que não se corrige por aqui (nome, celular, uf ou cidade)';
+  END IF;
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  RETURN v_linhas;
+END
+$fn$;
+COMMENT ON FUNCTION avx.corrigir_cliente(text, text, text) IS 'Workflow 03: corrige o nome, o celular, a UF ou a cidade de uma pessoa, pelo e-mail. Devolve quantas linhas mudaram.';
+
+CREATE OR REPLACE FUNCTION avx.apagar_cliente(p_email text)
+RETURNS integer
+LANGUAGE plpgsql
+SET search_path = avx, public
+AS $fn$
+DECLARE
+  v_apagados integer;
+BEGIN
+  -- Quem comprou fica pelo prazo fiscal e do contrato (DEC-031, DEC-108): o pedido não apaga a venda.
+  IF EXISTS (SELECT 1 FROM avx.clientes c JOIN avx.propostas p ON p.cliente_id = c.id JOIN avx.vendas v ON v.proposta_id = p.id
+             WHERE lower(c.email) = lower(btrim(p_email))) THEN
+    RAISE EXCEPTION 'cadastro: esta pessoa comprou; os dados ficam pelo prazo do contrato e fiscal';
+  END IF;
+  DELETE FROM avx.clientes WHERE lower(email) = lower(btrim(p_email));
+  GET DIAGNOSTICS v_apagados = ROW_COUNT;
+  RETURN v_apagados;
+END
+$fn$;
+COMMENT ON FUNCTION avx.apagar_cliente(text) IS 'Workflow 03: apaga uma pessoa que não comprou (com os contatos e as propostas), pelo e-mail. Devolve quantas saíram (0 ou 1).';
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 9. Ninguém além do dono (avx_n8n)
 -- ---------------------------------------------------------------------------------------------------------------
 REVOKE ALL ON ALL TABLES IN SCHEMA avx FROM PUBLIC;
 REVOKE ALL ON ALL SEQUENCES IN SCHEMA avx FROM PUBLIC;

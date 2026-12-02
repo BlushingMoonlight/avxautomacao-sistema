@@ -23,7 +23,7 @@ esquema `avx`, nunca no `public`. O usuário `avx_n8n` é o dono do banco e do e
 | Arquivo | O que faz |
 | --- | --- |
 | `001_sistema.sql` | A `avx.sql_aplicados` e a `avx.aplicar_sql` (o aplicador) |
-| `002_cadastro.sql` | O cadastro de clientes ([plano](../docs/planos/cadastro-clientes.md)): as 5 tabelas, a `avx.gravar_contato` (o workflow 10) e a `avx.limpeza_cadastro` (os prazos da DEC-031 e da DEC-108) |
+| `002_cadastro.sql` | O cadastro de clientes ([plano](../docs/planos/cadastro-clientes.md)): as 5 tabelas, a `avx.gravar_contato` (o workflow 10), a `avx.limpeza_cadastro` (os prazos da DEC-031 e da DEC-108) e o pedido do titular (`avx.ver_cliente`, `avx.corrigir_cliente`, `avx.apagar_cliente`) |
 
 ## Como um arquivo chega ao banco (DEC-118, ADR 0003)
 

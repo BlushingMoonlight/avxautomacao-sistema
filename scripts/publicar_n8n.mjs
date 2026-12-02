@@ -1,4 +1,4 @@
-// Publica no n8n da AVX os workflows da pasta n8n/ (Action "Publicar no n8n", DEC-056).
+// Publica no n8n da AVX os workflows da pasta n8n/ (Action "Publicar no banco e no n8n", DEC-056, DEC-118).
 // Uso: node scripts/publicar_n8n.mjs --lista arquivo.txt [--infra | --resto]   (só os arquivos listados, um por linha)
 //      node scripts/publicar_n8n.mjs --todos [--infra | --resto]
 // --infra: o 00 (Aplicar SQL) e o 01 (o workflow de erro de todos), que vão antes. --resto: os outros (DEC-118).
