@@ -5,7 +5,8 @@ as telas, a ação principal de cada uma e a quantos toques cada coisa fica do i
 [LEIA-ME.md](LEIA-ME.md)). Os papéis são os de [pessoas.md](pessoas.md); os nomes, os de [dados.md](dados.md); a
 casa, a de [casa.md](casa.md). Para o Jean aprovar e para as sessões do Claude seguirem.
 
-**Decidida em 01/12/2026** (DEC-066 a DEC-073, respostas às Q-094 a Q-102). Os códigos das telas (I, A1, J2) são de
+**Decidida em 01/12/2026** (DEC-066 a DEC-073, respostas às Q-094 a Q-102); a tela J10 e o horário de silêncio
+entraram em 02/12/2026 (DEC-083, DEC-087). Os códigos das telas (I, A1, J2) são de
 trabalho: os nomes que a pessoa lê vêm na etapa de design.
 
 ## As regras da árvore
@@ -65,6 +66,7 @@ flowchart TD
   J --> J3["Avisos"]
   J --> J4["Consentimentos"]
   J --> J5["Nome do mordomo"]
+  J --> J10["O que o mordomo lembra"]
   J --> J6["Mensalidade"]
   J --> J7["A Central"]
   J --> J9["Ambientes"]
@@ -75,7 +77,7 @@ flowchart TD
 
 | Código | Tela | O que tem, nesta ordem | Ação principal | Base |
 | --- | --- | --- | --- | --- |
-| **I** | Casa (início) | O aviso que pede ação, se houver (AV); as cenas favoritas (até 4, de cada pessoa); a lista dos ambientes, com o estado de agora; o gêmeo (G), a 1 toque; "A casa agiu" | Ligar uma cena favorita | DEC-007, DEC-044, DEC-067, DEC-068 |
+| **I** | Casa (início) | O aviso que pede ação, se houver (AV); os avisos que chegaram no horário de silêncio (DEC-083); as cenas favoritas (até 4, de cada pessoa); a lista dos ambientes, com o estado de agora; o gêmeo (G), a 1 toque; "A casa agiu" | Ligar uma cena favorita | DEC-007, DEC-044, DEC-067, DEC-068 |
 | **G** | O gêmeo 3D | A casa em 3D, com cada ambiente e aparelho no lugar e o estado de agora; tocar num ambiente abre A1 | Abrir um ambiente | DEC-006, DEC-068 |
 | **AV** | O aviso que pede ação | Um por vez, nesta ordem: sensor de segurança, cena nova do mordomo para aprovar (titular), regra parada por falta da mensalidade | A ação do aviso (ver, aprovar, assinar) | DEC-019, DEC-051, DEC-060, DEC-069 |
 | **A1** | Ambiente | O clima, a presença (sem identificar ninguém), os aparelhos, as cenas do ambiente | Ligar ou desligar um aparelho | DEC-012, DEC-034 |
@@ -91,14 +93,15 @@ flowchart TD
 | **S3** | Câmeras | As câmeras do cliente; sem vídeo ao vivo | Pedir a foto de agora ao mordomo (DEC-070) | DEC-035, DEC-052 |
 | **S4** | Sensores de segurança | Fumaça, gás, inundação, abertura; a sirene (o titular pode desligar) | Ver o que disparou | DEC-051, DEC-062 |
 | **M** | Conversa com o mordomo | A conversa da própria pessoa (só a dela) | Falar ou escrever | DEC-007, DEC-034 |
-| **J** | Ajustes | "Convidar alguém" (titular e morador adulto); os assuntos J1 a J7 e J9, nesta ordem; o "entregar a casa" (J8) no fim | Abrir o assunto | DEC-024 |
+| **J** | Ajustes | "Convidar alguém" (titular e morador adulto); os assuntos J1 a J5, J10, J6, J7 e J9, nesta ordem; o "entregar a casa" (J8) no fim | Abrir o assunto | DEC-024 |
 | **J1** | Pessoas | Titulares e moradores; convidar | Convidar | DEC-024, DEC-033 |
-| **J1a** | Uma pessoa | Papel, "com limites" e ambientes liberados (o titular), os consentimentos do morador com limites (o titular, como responsável), tirar (o titular), passar a titularidade (o titular) | Salvar | DEC-024, DEC-026, DEC-033, DEC-034, DEC-072 |
+| **J1a** | Uma pessoa | Papel, "com limites" e ambientes liberados (o titular), os consentimentos do morador com limites (o titular, como responsável), tirar (o titular), passar a titularidade (o titular); no morador com limites, o que o mordomo lembra dele (o titular corrige e apaga) | Salvar | DEC-024, DEC-026, DEC-033, DEC-034, DEC-072, DEC-087 |
 | **J2** | Regras | As regras e as automações da instalação, cada uma com a origem e se está ligada | Ligar ou desligar (titular) | DEC-008, DEC-046 |
 | **J2a** | Uma regra | "Quando", "se" e "faça"; na de chegar e sair, o consentimento de cada pessoa e a mensalidade | Salvar (titular) | DEC-045, DEC-059, DEC-060, DEC-064 |
-| **J3** | Avisos | Quais avisos e por onde (notificação do App AVX, WhatsApp); o de segurança não se desliga | Escolher (vale na hora, sem salvar) | DEC-040, DEC-051 |
+| **J3** | Avisos | Quais avisos e por onde (notificação do App AVX, WhatsApp); o horário de silêncio (das 22h às 7h, até a pessoa mudar); o de segurança não se desliga nem silencia | Escolher (vale na hora, sem salvar) | DEC-040, DEC-051, DEC-081, DEC-083 |
 | **J4** | Consentimentos | O mordomo na nuvem, o WhatsApp e a localização, cada um com o que autoriza | Dar ou retirar (o morador com limites só vê, DEC-072) | DEC-039, DEC-059, DEC-061, DEC-072 |
 | **J5** | Nome do mordomo | O nome, se os moradores deram um | Salvar | DEC-008 |
+| **J10** | O que o mordomo lembra | A lista do que a própria pessoa contou de si, do mais novo para o mais antigo, cada item com a data; corrigir ou apagar cada um; apagar tudo no fim | Apagar um item | DEC-087 |
 | **J6** | Mensalidade | A situação e o que ela libera (o mordomo na nuvem, o acesso de fora, a regra de chegar e sair) | Assinar (titular) | DEC-011, DEC-032, DEC-060 |
 | **J7** | A Central | Um resumo simples da saúde da Central | — (só leitura) | DEC-034 |
 | **J9** | Ambientes | Os ambientes da casa: criar, mudar e renomear (o titular, depois da entrega); a planta e o lugar dos aparelhos, só pela equipe da AVX, a pedido dele | Renomear ou criar | DEC-034, DEC-048 |
@@ -126,6 +129,7 @@ vai para o `instalacao.md` (o titular, na entrega) e para o `jornadas.md` (o mor
 | J2, J2a | sim | ler | não | montar as da instalação |
 | J3, J5 | sim | sim | J3 só com a notificação do App AVX (DEC-026); J5 sim (DEC-008) | não |
 | J4 | sim | sim | vê o que está autorizado, não muda (DEC-072) | não |
+| J10 | a própria lista; a do morador com limites, em J1a (DEC-087) | a própria lista | vê a própria lista, não muda (DEC-087) | não |
 | J6 | sim | não | não | não |
 | J7 | o resumo simples | não | não | os sinais técnicos daquela Central, até a entrega |
 | J8 | pedir | não | não | não |
@@ -155,11 +159,14 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Desligar uma automação da instalação | Ajustes › Regras › desligar na lista | 3 | resto ✓ |
 | Convidar um morador | Ajustes › Convidar alguém › o celular › enviar | 4 | exceção (DEC-071) |
 | Escolher os avisos | Ajustes › Avisos › escolher | 3 | resto ✓ |
+| Mudar o horário de silêncio | Ajustes › Avisos › o horário | 3 | resto ✓ |
+| Ver o que o mordomo lembra | Ajustes › O que o mordomo lembra | 2 | ✓ |
+| Apagar um item do que o mordomo lembra | Ajustes › O que o mordomo lembra › apagar | 3 | resto ✓ |
 | Entregar a casa | Ajustes › Entregar a casa › pedir › confirmar | 4 | exceção (DEC-071) |
 | Renomear um ambiente | Ajustes › Ambientes › o ambiente › o nome novo | 4 | exceção (DEC-071) |
 
-Pela voz, as ações de todo dia são **1 frase**, e o mordomo também faz o convite e o renomear (DEC-071,
-[mordomo.md](mordomo.md)); a porta, **2** (o pedido e a confirmação), nunca pelo WhatsApp
+Pela voz, as ações de todo dia são **1 frase**, e o mordomo também faz o convite e o renomear (DEC-071), e as regras
+para o titular (DEC-082), só no App AVX (DEC-081; [mordomo.md](mordomo.md)); a porta, **2** (o pedido e a confirmação), nunca pelo WhatsApp
 (DEC-018). No interruptor e no keypad, a cena é **1 aperto** ([casa.md](casa.md), seção 8).
 
 ## Sem internet e fora de casa
@@ -172,4 +179,5 @@ Pela voz, as ações de todo dia são **1 frase**, e o mordomo também faz o con
 
 ## Questões abertas para o Jean
 
-Nenhuma. As Q-094 a Q-102 viraram as DEC-066 a DEC-073.
+Nenhuma. As Q-094 a Q-102 viraram as DEC-066 a DEC-073; as Q-109 e Q-113, que mudaram a árvore, as DEC-083 e
+DEC-087.

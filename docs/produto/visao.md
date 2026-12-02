@@ -76,14 +76,20 @@ Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md
 
 A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases); o resto, a até 3 (DEC-013).
 
-## O mordomo (DEC-008, DEC-019, DEC-044 a DEC-046, DEC-052)
+## O mordomo (DEC-008, DEC-019, DEC-044 a DEC-046, DEC-052, DEC-080 a DEC-088)
 
-- É **"a casa"**, sem nome; os moradores podem dar um nome e trocar quando quiserem.
+- É **"a casa"**, sem nome; os moradores podem dar um nome e trocar quando quiserem. Trata por "você", em frases
+  curtas, sem gíria, e diz "não sei" quando não sabe (DEC-080). Cuida **só da casa** (DEC-084).
+- **Lembra o que cada pessoa conta de si**, numa lista dela na Central, que ela vê, corrige e apaga em Ajustes
+  (DEC-087).
+- **Só no App AVX:** o convite, o renomear e as regras (do titular) pela conversa (DEC-081, DEC-082). **Nunca** faz o
+  "entregar a casa", tirar um morador, passar a titularidade, os consentimentos, a mensalidade nem desligar a sirene:
+  diz o caminho no App AVX (DEC-086).
 - **Avisa** o que aconteceu, **sugere** e **age** nas regras que o titular ligou e nas automações da instalação, que
   rodam desde a entrega até o titular desligá-las (DEC-046).
 - **Porta, fechadura e alarme sempre pedem confirmação** (a sirene dos sensores de segurança dispara sozinha, DEC-051).
 - **Cria cenas sozinho** a partir da rotina, avisa e permite desfazer; a cena criada só roda sozinha depois do sim do
-  titular (DEC-019).
+  titular (DEC-019). No máximo uma sugestão por semana (DEC-085).
 - **Quando erra ou cai,** a casa segue normal; ele oferece as cenas mais próximas; toda ação dele se desfaz em 1 toque.
 - **A IA é da OpenAI**, por API, na nuvem (DEC-009). Sem internet, o mordomo para e o resto da casa continua (DEC-008, DEC-009).
 - **Contexto completo:** junto com o pedido vão à OpenAI os nomes e o histórico, para respostas mais pessoais
@@ -92,8 +98,8 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   OpenAI analisa; pelo App AVX, a foto não é guardada (DEC-035); pelo WhatsApp, fica na conversa (DEC-052).
 - **Consentimento:** cada pessoa autoriza, no primeiro uso, o mordomo na nuvem e o WhatsApp; sem isso, a casa funciona
   e o mordomo fica desligado para ela (DEC-039).
-- **Os avisos** chegam pela notificação do App AVX e pelo WhatsApp; cada um escolhe quais e por onde (DEC-040), menos
-  o dos sensores de segurança (DEC-051). O morador também vê "A casa agiu", sem mostrar quem pediu (DEC-044).
+- **Os avisos** chegam pela notificação do App AVX e pelo WhatsApp; cada um escolhe quais, por onde e o horário de
+  silêncio (DEC-040, DEC-083), menos o dos sensores de segurança (DEC-051). O morador também vê "A casa agiu", sem mostrar quem pediu (DEC-044).
 - **As regras:** a casa age sozinha nas regras que o titular liga e nas **automações da instalação, que rodam desde a
   entrega** (o titular desliga as que não quiser, DEC-046). Os "quando" incluem a **localização do celular** (chegar e
   sair), com consentimento próprio de cada pessoa localizada (DEC-059, DEC-064) e só com a mensalidade (DEC-060) (DEC-045; risco registrado: mais um
@@ -177,5 +183,5 @@ HTML e o código (DEC-079).
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-105 estão respondidas (DEC-005 a DEC-077). Em aberto, em [questoes-abertas.md](../questoes-abertas.md):
-as Q-106 a Q-114, do mordomo ([mordomo.md](../fluxo/mordomo.md)).
+As Q-001 a Q-114 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-088). Em aberto, em
+[questoes-abertas.md](../questoes-abertas.md): as Q-115 e Q-116, do mordomo ([mordomo.md](../fluxo/mordomo.md)).

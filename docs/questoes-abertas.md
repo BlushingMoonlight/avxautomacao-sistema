@@ -10,59 +10,24 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-115**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-117**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-105 estão respondidas (DEC-005 a DEC-077). As próximas nascem no fluxograma (`docs/fluxo/`), no fim de
+As Q-001 a Q-114 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-088). As próximas nascem no fluxograma (`docs/fluxo/`), no fim de
 cada documento.
 
-- **Q-106** (fluxo/mordomo) O jeito de falar do mordomo.
-  *Sugestão:* trata por "você", em frases curtas, em português do Brasil e sem gíria. Primeiro diz o que fez ou vai
-  fazer e só depois o porquê. Nunca promete o que a casa não faz, e diz "não sei" quando não sabe. Usa o mesmo jeito no
-  App AVX e no WhatsApp.
-- **Q-107** (fluxo/mordomo) Por onde o mordomo faz o convite e o renomear pela voz (DEC-071), e quem confirma.
-  *Sugestão:* os dois só no App AVX, nunca pelo WhatsApp, porque o convite dá acesso à casa e o nome muda em todo
-  lugar. Quem pediu confirma na mesma conversa, e o convite diz o papel (morador ou morador com limites). O titular
-  recebe um aviso do convite feito pelo mordomo: é um aviso novo, que entra na lista da DEC-040 se a sugestão for
-  aceita.
-- **Q-108** (fluxo/mordomo) O mordomo liga, muda ou desliga regras pela conversa?
-  *Sugestão:* sim, só para o titular e só no App AVX. O mordomo monta a regra (quando, se, faça), repete em uma frase
-  e liga com o sim. A regra aparece em Ajustes › Regras como as outras.
-- **Q-109** (fluxo/mordomo) Existe um horário de silêncio para os avisos que não são de segurança?
-  *Sugestão:* sim, das 22h às 7h, que cada pessoa muda em Ajustes › Avisos. O aviso de segurança nunca silencia
-  (DEC-051), e o que chegar no silêncio espera no início.
-- **Q-110** (fluxo/mordomo) O mordomo responde assuntos fora da casa (o tempo, uma receita, uma conta)?
-  *Sugestão:* só o que serve à casa (o tempo lá fora, para as cortinas e o clima). Para o resto, ele diz em uma frase
-  que cuida só da casa. Isso evita mandar à OpenAI conversas que não são da casa e mantém o morador com limites longe
-  de assuntos fora do controle do titular.
-- **Q-111** (fluxo/mordomo) Com que frequência o mordomo sugere uma cena da rotina?
-  *Sugestão:* no máximo uma por semana, e só quando a mesma rotina se repetir em pelo menos 5 dias em 2 semanas. Uma
-  sugestão recusada não volta antes de 30 dias.
-- **Q-112** (fluxo/mordomo) Que ações de Ajustes ficam fora do mordomo?
-  *Sugestão:* ele nunca faz:
-  - "entregar a casa";
-  - tirar um morador;
-  - passar a titularidade;
-  - dar ou retirar consentimentos;
-  - assinar ou cancelar a mensalidade;
-  - desligar a sirene.
-
-  Para essas, ele diz o caminho no App AVX (como Ajustes › Entregar a casa), porque são ações que não voltam atrás ou
-  que a pessoa precisa fazer por si (LGPD).
-- **Q-113** (fluxo/mordomo) O mordomo guarda o que a pessoa conta de si ("gosto da sala a 23 graus") para usar depois?
-  *Sugestão:* sim, na Central, numa lista da própria pessoa. Ela vê, corrige e apaga a lista a qualquer momento, em
-  Ajustes, numa tela nova, que entra na árvore no PR que a responder. A lista vai à OpenAI dentro do contexto
-  (DEC-035), e a do morador com limites só o titular apaga, por analogia com a DEC-072.
-- **Q-114** (fluxo/mordomo) O que a pessoa recebe pelo WhatsApp quando a casa está sem internet ou a OpenAI está fora do ar.
-  *Sugestão:* uma frase pronta, mandada pelo n8n da AVX pela Evolution, só aos números de titular e morador (o número
-  desconhecido segue com a resposta neutra, DEC-028), uma vez por conversa. Sem internet na casa: "a casa está sem
-  conexão agora; os interruptores e o App AVX dentro de casa seguem funcionando". Com a OpenAI fora do ar: "não consigo
-  entender pedidos agora; tente em alguns minutos ou use o App AVX". Como o n8n sabe que a casa caiu é desenhado no
-  `arquitetura.md`.
+- **Q-115** (fluxo/mordomo) De onde vem o tempo lá fora que o mordomo usa (DEC-084), e o que sai da casa para isso?
+  *Sugestão:* o Home Assistant busca a previsão num serviço de tempo grátis e sem conta, mandando **só a cidade** da
+  casa (nunca o endereço). A linha entra na lista fechada do que sai da casa (`fluxo/dados.md`, seção 9) e na
+  Política. Sem internet, ele diz que não sabe o tempo agora.
+- **Q-116** (fluxo/mordomo) O que acontece com a lista do que a pessoa contou de si (`lembranca`, DEC-087) quando ela
+  sai da casa ou retira o consentimento do mordomo na nuvem?
+  *Sugestão:* sai da casa, a lista é apagada junto, como as conversas na Evolution (DEC-061). Retirou o consentimento,
+  a lista fica parada na Central (não vai à OpenAI), e a pessoa pode apagar em Ajustes › O que o mordomo lembra.
 
 ## Respondidas
 
@@ -174,3 +139,12 @@ reusado.
 - Q-103 → DEC-075
 - Q-104 → DEC-076
 - Q-105 → DEC-077
+- Q-106 → DEC-080
+- Q-107 → DEC-081
+- Q-108 → DEC-082
+- Q-109 → DEC-083
+- Q-110 → DEC-084
+- Q-111 → DEC-085
+- Q-112 → DEC-086
+- Q-113 → DEC-087
+- Q-114 → DEC-088

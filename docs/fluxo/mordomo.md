@@ -14,8 +14,8 @@ Não diz **como** ele aparece no App AVX (regra de [LEIA-ME.md](LEIA-ME.md)). Os
 [casa.md](casa.md) e as telas são as de [arvore.md](arvore.md). Para o Jean aprovar e para as sessões do Claude
 seguirem.
 
-O que não está decidido vai para as questões, no fim (Q-106 a Q-114), cada uma com a sugestão. Este documento não
-trata nada disso como decidido.
+**Decidido em 02/12/2026** (DEC-080 a DEC-088, respostas às Q-106 a Q-114). O que ainda não está decidido vai para as
+questões, no fim (Q-115 e Q-116), cada uma com a sugestão.
 
 ## 1. Quem é o mordomo
 
@@ -30,6 +30,15 @@ trata nada disso como decidido.
   - o **consentimento** de cada pessoa para o mordomo na nuvem (DEC-039).
 - Sem qualquer uma dessas três coisas, **a casa funciona inteira** e o mordomo fica parado: para todos, sem internet ou
   sem a mensalidade; só para a pessoa que não consentiu, sem o consentimento dela.
+- **Cuida só da casa** (DEC-084): responde o que serve à casa, inclusive o tempo lá fora (para as cortinas e o clima).
+  Para o resto (uma receita, uma conta, uma notícia), diz em uma frase que cuida só da casa.
+
+### O jeito de falar (DEC-080)
+
+- Trata por **"você"**, em **frases curtas**, em **português do Brasil** e **sem gíria**.
+- Primeiro diz **o que fez ou vai fazer**; só depois, o porquê.
+- **Nunca promete** o que a casa não faz, e diz **"não sei"** quando não sabe.
+- O **mesmo jeito** no App AVX e no WhatsApp.
 
 ## 2. Quem fala com ele, e por onde
 
@@ -60,12 +69,29 @@ Para responder, o mordomo lê na Central só o que **a pessoa que pediu** pode v
 - **o que a casa fez:** "A casa agiu" (`acao_mordomo`), para explicar o porquê de uma ação;
 - **de onde a pessoa veio:** a tela em que a conversa foi aberta;
 - **as pessoas da casa:** os nomes e os papéis, para respostas pessoais (DEC-035);
-- **a rotina:** o uso das cenas e dos aparelhos ao longo dos dias, para criar cenas sozinho (DEC-008).
+- **a rotina:** o uso das cenas e dos aparelhos ao longo dos dias, para criar cenas sozinho (DEC-008);
+- **o que a pessoa contou de si** ("gosto da sala a 23 graus"): a lista dela (`lembranca`), na Central (DEC-087).
 
 Ele **não sabe** o que a pessoa não pode ver. O morador com limites não ouve dele nada de um ambiente que não foi
 liberado, nem as regras, nem "A casa agiu" (DEC-034).
 
-Se ele **guarda o que a pessoa conta** de si ("gosto da sala a 23 graus") para usar depois é a Q-113.
+### O que ele lembra de cada pessoa (DEC-087)
+
+```mermaid
+flowchart TD
+  P[A pessoa conta algo de si<br/>gosto da sala a 23 graus] --> G[O mordomo guarda na lista dela<br/>lembranca, na Central]
+  G --> U[Usa nos próximos pedidos<br/>a lista vai à OpenAI no contexto]
+  G --> J[Ajustes › O que o mordomo lembra<br/>a pessoa vê, corrige e apaga]
+  G --> L{Morador com limites?}
+  L -- sim --> T[Ele vê a dele<br/>só o titular corrige e apaga<br/>em Ajustes › Pessoas › a pessoa]
+```
+
+- A lista é **de cada pessoa** e fica **na Central**. Ninguém vê a lista de outro, menos o titular, que cuida da do
+  morador com limites (por analogia com a DEC-072).
+- Ela vai à OpenAI **dentro do contexto** de cada pedido (DEC-035; [dados.md](dados.md), seção 9).
+- Ver a lista é a **tela J10** ([arvore.md](arvore.md)): Ajustes › O que o mordomo lembra, a 2 toques; apagar um item,
+  a 3.
+- O que acontece com a lista quando a pessoa sai da casa é a Q-116.
 
 ## 4. O que ele faz quando alguém pede
 
@@ -96,10 +122,13 @@ flowchart TD
 | Pedir a foto de uma câmera | Titular e morador; o morador com limites, só nos ambientes liberados (DEC-052) | App AVX e WhatsApp | 1 | Sem vídeo ao vivo. No App AVX a foto não é guardada; pelo WhatsApp, fica na conversa (DEC-035, DEC-052) |
 | Criar ou mudar uma cena | Titular e morador (DEC-027) | App AVX e WhatsApp | 2 (o pedido e o sim do que ele montou) | O morador com limites não cria (DEC-026) |
 | Abrir a porta, trancar ou destrancar a fechadura, armar ou desarmar o alarme | Titular e morador (DEC-027) | **Só no App AVX** (DEC-018) | 2 (o pedido e o sim) | Sempre com confirmação (DEC-008) |
-| Convidar um morador | Titular e morador (DEC-024) | É a Q-107 | 2 (o pedido com o nome, o celular e o papel, e o sim; 3 se o papel faltar) | Pela voz, DEC-071 |
-| Renomear um ambiente | Titular (DEC-048) | É a Q-107 | 2 (o pedido e o sim) | Pela voz, DEC-071 |
-| Ligar, mudar ou desligar uma regra | Só o titular (DEC-027) | — | — | Se o mordomo faz isso pela conversa é a Q-108 |
-| Assunto fora da casa ("vai chover amanhã?") | — | — | — | É a Q-110 |
+| Convidar um morador | Titular e morador (DEC-024) | **Só no App AVX** (DEC-081) | 2 (o pedido com o nome, o celular e o papel, e o sim; 3 se o papel faltar) | Pela voz, DEC-071; o titular recebe um aviso (DEC-081) |
+| Renomear um ambiente | Titular (DEC-048) | **Só no App AVX** (DEC-081) | 2 (o pedido e o sim) | Pela voz, DEC-071 |
+| Ligar, mudar ou desligar uma regra | Só o titular (DEC-027) | **Só no App AVX** (DEC-082) | 2 (o pedido e o sim do que ele montou) | Ele repete a regra (quando, se, faça) em uma frase; ela aparece em Ajustes › Regras |
+| Contar algo de si ("gosto da sala a 23 graus") | Titular, morador e morador com limites | App AVX e WhatsApp (o morador com limites, só no App AVX) | 1 | Entra na lista dele (DEC-087) |
+| O tempo lá fora ("vai chover amanhã?") | Quem fala com o mordomo | App AVX e WhatsApp | 1 | Serve à casa (DEC-084); de onde vem a previsão é a Q-115 |
+| Assunto fora da casa (uma receita, uma conta) | — | — | 1 (a resposta de que ele cuida só da casa) | Não responde (DEC-084) |
+| O que fica fora do mordomo (seção 7) | — | — | 1 (a resposta com o caminho no App AVX) | Não faz (DEC-086) |
 
 Pelo App AVX, falar com o mordomo é **1 toque** de qualquer tela, mais o pedido ([arvore.md](arvore.md)). Por isso, as
 frases acima contam a partir da conversa aberta.
@@ -115,13 +144,22 @@ flowchart TD
 ```
 
 São 2 frases, contra 4 toques pelo App AVX (DEC-071). O papel vai no próprio convite, como pelo App AVX
-(`pessoa_papel`, [dados.md](dados.md)): se a pessoa não disser, o mordomo pergunta antes de repetir. Por onde o
-convite e o renomear pela voz podem ser feitos, e quem confirma, é a Q-107.
+(`pessoa_papel`, [dados.md](dados.md)): se a pessoa não disser, o mordomo pergunta antes de repetir. O convite pelo
+mordomo é **só no App AVX**, nunca pelo WhatsApp; **quem pediu confirma** na mesma conversa, e o **titular recebe um
+aviso** de todo convite feito pelo mordomo (DEC-081; seção 6).
 
 ### O renomear pela voz (DEC-071)
 
 "Chama a sala de Estar" → o mordomo repete o nome antigo e o novo e pergunta se confirma → sim → o nome muda em todo
-lugar (App AVX, gêmeo, regras). São 2 frases, contra 4 toques. Só o titular renomeia (DEC-048).
+lugar (App AVX, gêmeo, regras). São 2 frases, contra 4 toques. Só o titular renomeia (DEC-048), e só no App AVX
+(DEC-081).
+
+### As regras pela conversa (DEC-082)
+
+"Quando eu sair de casa, desliga o ar" → o mordomo monta a regra (quando: a última pessoa sai; se: o ar ligado; faça:
+desligar o ar), **repete em uma frase** e pergunta se liga → sim → a regra fica ligada, aparece em Ajustes › Regras
+como as outras e o que ele fez fica em "A casa agiu". São 2 frases. Só o titular, só no App AVX. Mudar ou desligar uma
+regra segue o mesmo caminho.
 
 ## 5. O que ele faz sozinho
 
@@ -134,7 +172,8 @@ automações da instalação, que já vêm ligadas e o titular desliga se quiser
 | **Age numa regra ligada** | Quando o "quando" e o "se" da regra acontecem, faz o "faça" ([casa.md](casa.md), seção 4) e grava em "A casa agiu" | O titular liga; as da instalação já vêm ligadas (DEC-046) |
 | **Avisa** | Os avisos da seção 6 | Cada pessoa escolhe quais recebe e por onde (DEC-040), menos o de segurança |
 
-Com que frequência ele sugere cenas, para não incomodar, é a Q-111.
+**Com que frequência sugere cenas** (DEC-085): no máximo **uma por semana**, e só quando a mesma rotina se repetir em
+**pelo menos 5 dias em 2 semanas**. Uma sugestão **recusada não volta antes de 30 dias**.
 
 **Fora do mordomo:** a **sirene** dos sensores de segurança dispara pela Central, sem internet e sem o mordomo
 (DEC-051). O titular pode desligá-la (DEC-062). Ninguém testa os sensores, a sirene nem o aviso (DEC-073, DEC-075).
@@ -147,12 +186,15 @@ Com que frequência ele sugere cenas, para não incomodar, é a Q-111.
 | Cena nova do mordomo para aprovar | O titular, para dar o sim; os moradores, para saber (DEC-008, DEC-019) | Sim (DEC-040) |
 | O que o mordomo fez ("A casa agiu") | Titular e morador, quem escolheu; sem quem pediu, para o morador (DEC-044) | Sim (DEC-040) |
 | Tentativa de número desconhecido no WhatsApp | O titular (DEC-028) | Sim (DEC-040) |
+| Convite feito pelo mordomo | O titular (DEC-081) | Sim (DEC-040) |
 
 - **Por onde:** pela notificação do App AVX e pelo WhatsApp, à escolha de cada pessoa, em Ajustes › Avisos (DEC-040).
 - **No início do App AVX:** o aviso que pede ação vem primeiro, um por vez, nesta ordem: segurança, cena nova do
   mordomo, regra parada por falta da mensalidade (DEC-069). A regra parada aparece no início e na própria regra
   (DEC-060); não é um aviso no celular.
-- Se há um **horário de silêncio** para os avisos que não são de segurança é a Q-109.
+- **O horário de silêncio** (DEC-083): das **22h às 7h**, que cada pessoa muda em Ajustes › Avisos. No silêncio, os
+  avisos que não são de segurança não vão ao celular e **esperam no início** do App AVX. O de segurança **nunca
+  silencia** (DEC-051).
 
 ## 7. O que ele nunca faz
 
@@ -168,9 +210,16 @@ Com que frequência ele sugere cenas, para não incomodar, é a Q-111.
 - **Nunca** mostra vídeo ao vivo (DEC-035).
 - **Nunca** manda à nuvem nada fora da lista fechada do que sai da casa (DEC-015).
 - **Nunca** desliga o aviso de segurança (DEC-051).
+- **Pelo WhatsApp, nunca** convida, renomeia nem mexe em regras (DEC-081, DEC-082).
+- **Nunca** responde assuntos fora da casa (DEC-084).
+- **Nunca faz** (DEC-086), e diz o caminho no App AVX:
+  - o "entregar a casa" (Ajustes › Entregar a casa);
+  - tirar um morador e passar a titularidade (Ajustes › Pessoas);
+  - dar ou retirar consentimentos (Ajustes › Consentimentos);
+  - assinar ou cancelar a mensalidade (Ajustes › Mensalidade);
+  - desligar a sirene (Segurança › Sensores de segurança).
 
-Que ações de Ajustes ficam fora do mordomo (como "entregar a casa", tirar um morador, passar a titularidade, os
-consentimentos e a mensalidade) é a Q-112.
+  São ações que não voltam atrás ou que a pessoa precisa fazer por si (LGPD).
 
 ## 8. Quando ele erra ou cai
 
@@ -178,8 +227,8 @@ consentimentos e a mensalidade) é a Q-112.
 | --- | --- |
 | **Fez a coisa errada** | Toda ação dele se desfaz em **1 toque**, em "A casa agiu", ou com 1 frase (DEC-008) |
 | **Não entendeu** | Pergunta de novo e oferece as cenas mais próximas do pedido (DEC-008) |
-| **Sem internet** | A casa segue normal. A tela M diz que o mordomo está sem internet, e o resto do App AVX funciona (DEC-015). O que a pessoa recebe pelo WhatsApp nessa hora é a Q-114 |
-| **A OpenAI fora do ar** | O mesmo que sem internet: a casa segue e ele oferece as cenas mais próximas (DEC-008) |
+| **Sem internet** | A casa segue normal. A tela M diz que o mordomo está sem internet, e o resto do App AVX funciona (DEC-015). Pelo WhatsApp, titular e morador recebem, uma vez por conversa: "a casa está sem conexão agora; os interruptores e o App AVX dentro de casa seguem funcionando" (DEC-088) |
+| **A OpenAI fora do ar** | O mesmo que sem internet: a casa segue e ele oferece as cenas mais próximas (DEC-008). Pelo WhatsApp, titular e morador recebem, uma vez por conversa: "não consigo entender pedidos agora; tente em alguns minutos ou use o App AVX" (DEC-088) |
 | **Sem a mensalidade** | Ele fica parado; o titular vê o caminho para Ajustes › Mensalidade (J6) |
 | **Sem o consentimento da pessoa** | Para aquela pessoa, ele fica parado, e o pedido do consentimento aparece no primeiro uso (DEC-039) |
 | **O WhatsApp bloqueado** (a Evolution não é oficial) | Ele segue no App AVX. O risco de bloqueio foi aceito pelo Jean (DEC-018) |
@@ -187,54 +236,25 @@ consentimentos e a mensalidade) é a Q-112.
 ## 9. Os dados que ele usa
 
 Todos estão no dicionário ([dados.md](dados.md), seção 5): `pedido_audio`, `pedido_texto`, `pedido_canal`,
-`resposta`, `acao_mordomo`, `confirmacao`, `sugestao_cena`, `tentativa_desconhecida`, `conversa_whatsapp` e
-`camera_foto`. O que sai da casa é só o da seção 9 de lá. Este documento não cria nenhum nome novo. Se a Q-113 for
-aceita, entra um dado novo, o que ele lembra de cada pessoa, no PR que a responder.
+`resposta`, `acao_mordomo`, `confirmacao`, `sugestao_cena`, `tentativa_desconhecida`, `conversa_whatsapp`,
+`camera_foto` e `lembranca` (o que ele lembra de cada pessoa, nome novo da DEC-087). O horário de silêncio entra nas
+`preferencias_avisos` (seção 3 de lá, DEC-083). O que sai da casa é só o da seção 9 de lá.
+
+### As frases prontas pelo WhatsApp (DEC-088)
+
+As duas frases da seção 8 saem do **n8n da AVX, pela Evolution**, **só aos números de titular e morador** e **uma vez
+por conversa**. O número desconhecido segue com a resposta neutra (DEC-028). Como o n8n sabe que a casa caiu é
+desenhado no `arquitetura.md`.
 
 ## Questões abertas para o Jean
 
-Também em [questoes-abertas.md](../questoes-abertas.md).
+Também em [questoes-abertas.md](../questoes-abertas.md). As Q-106 a Q-114 viraram as DEC-080 a DEC-088.
 
-- **Q-106** O jeito de falar do mordomo.
-  *Sugestão:* trata por "você", em frases curtas, em português do Brasil e sem gíria. Primeiro diz o que fez ou vai
-  fazer e só depois o porquê. Nunca promete o que a casa não faz, e diz "não sei" quando não sabe. Usa o mesmo jeito no
-  App AVX e no WhatsApp.
-- **Q-107** Por onde o mordomo faz o convite e o renomear pela voz (DEC-071), e quem confirma.
-  *Sugestão:* os dois só no App AVX, nunca pelo WhatsApp, porque o convite dá acesso à casa e o nome muda em todo
-  lugar. Quem pediu confirma na mesma conversa, e o convite diz o papel (morador ou morador com limites). O titular
-  recebe um aviso do convite feito pelo mordomo: é um aviso novo, que entra na lista da DEC-040 se a sugestão for
-  aceita.
-- **Q-108** O mordomo liga, muda ou desliga regras pela conversa?
-  *Sugestão:* sim, só para o titular e só no App AVX. O mordomo monta a regra (quando, se, faça), repete em uma frase
-  e liga com o sim. A regra aparece em Ajustes › Regras como as outras.
-- **Q-109** Existe um horário de silêncio para os avisos que não são de segurança?
-  *Sugestão:* sim, das 22h às 7h, que cada pessoa muda em Ajustes › Avisos. O aviso de segurança nunca silencia
-  (DEC-051), e o que chegar no silêncio espera no início.
-- **Q-110** O mordomo responde assuntos fora da casa (o tempo, uma receita, uma conta)?
-  *Sugestão:* só o que serve à casa (o tempo lá fora, para as cortinas e o clima). Para o resto, ele diz em uma frase
-  que cuida só da casa. Isso evita mandar à OpenAI conversas que não são da casa e mantém o morador com limites longe
-  de assuntos fora do controle do titular.
-- **Q-111** Com que frequência o mordomo sugere uma cena da rotina?
-  *Sugestão:* no máximo uma por semana, e só quando a mesma rotina se repetir em pelo menos 5 dias em 2 semanas. Uma
-  sugestão recusada não volta antes de 30 dias.
-- **Q-112** Que ações de Ajustes ficam fora do mordomo?
-  *Sugestão:* ele nunca faz:
-  - "entregar a casa";
-  - tirar um morador;
-  - passar a titularidade;
-  - dar ou retirar consentimentos;
-  - assinar ou cancelar a mensalidade;
-  - desligar a sirene.
-
-  Para essas, ele diz o caminho no App AVX (como Ajustes › Entregar a casa), porque são ações que não voltam atrás ou
-  que a pessoa precisa fazer por si (LGPD).
-- **Q-113** O mordomo guarda o que a pessoa conta de si ("gosto da sala a 23 graus") para usar depois?
-  *Sugestão:* sim, na Central, numa lista da própria pessoa. Ela vê, corrige e apaga a lista a qualquer momento, em
-  Ajustes, numa tela nova, que entra na árvore no PR que a responder. A lista vai à OpenAI dentro do contexto
-  (DEC-035), e a do morador com limites só o titular apaga, por analogia com a DEC-072.
-- **Q-114** O que a pessoa recebe pelo WhatsApp quando a casa está sem internet ou a OpenAI está fora do ar.
-  *Sugestão:* uma frase pronta, mandada pelo n8n da AVX pela Evolution, só aos números de titular e morador (o número
-  desconhecido segue com a resposta neutra, DEC-028), uma vez por conversa. Sem internet na casa: "a casa está sem
-  conexão agora; os interruptores e o App AVX dentro de casa seguem funcionando". Com a OpenAI fora do ar: "não consigo
-  entender pedidos agora; tente em alguns minutos ou use o App AVX". Como o n8n sabe que a casa caiu é desenhado no
-  `arquitetura.md`.
+- **Q-115** De onde vem o tempo lá fora que o mordomo usa (DEC-084), e o que sai da casa para isso?
+  *Sugestão:* o Home Assistant busca a previsão num serviço de tempo grátis e sem conta, mandando **só a cidade** da
+  casa (nunca o endereço). A linha entra na lista fechada do que sai da casa ([dados.md](dados.md), seção 9) e na
+  Política. Sem internet, ele diz que não sabe o tempo agora.
+- **Q-116** O que acontece com a lista do que a pessoa contou de si (`lembranca`, DEC-087) quando ela sai da casa ou
+  retira o consentimento do mordomo na nuvem?
+  *Sugestão:* sai da casa, a lista é apagada junto, como as conversas na Evolution (DEC-061). Retirou o consentimento,
+  a lista fica parada na Central (não vai à OpenAI), e a pessoa pode apagar em Ajustes › O que o mordomo lembra.
