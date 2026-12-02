@@ -185,4 +185,4 @@ HTML e o código (DEC-079).
 ## Questões abertas para o Jean
 
 As Q-001 a Q-122 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-096). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): a Q-123, da [árvore](../fluxo/arvore.md).
+[questoes-abertas.md](../questoes-abertas.md): a Q-123, da [árvore](../fluxo/arvore.md), e as Q-124 a Q-131, da [venda](../fluxo/venda.md).

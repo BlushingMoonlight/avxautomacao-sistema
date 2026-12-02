@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-124**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-132**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -25,6 +25,38 @@ cada documento.
   *Sugestão:* junto do aviso da casa vazia, logo depois do de segurança, porque os dois são sobre a porta e o alarme.
   Vai ao titular e aos moradores adultos, como o da casa vazia (o keypad não sabe quem apertou), e some sozinho se
   alguém trancar ou armar antes.
+- **Q-124** (fluxo/venda) Como o contato do site entra no cadastro de clientes, e onde a venda trabalha?
+  *Sugestão:* o cadastro fica no servidor da AVX, num banco próprio do projeto `avx` no Dokploy (ADR 0012), criado por
+  plano aprovado e desenhado no `arquitetura.md`; isso traz de volta o `sql/` e a publicação do SQL que a DEC-077 tirou,
+  por decisão nova. O workflow 10 passa a gravar o contato lá (com o projeto do simulador como dado, não como texto),
+  além do e-mail ao `sac@`, e a Política ganha versão nova no mesmo par de PRs. A venda e o administrador trabalham numa
+  seção "Clientes" do mesmo painel da AVX que o `frota.md` desenhar, sem nada das casas. Se alguém além do Jean passar
+  a ler o `sac@`, a DEC-065 e a Política mudam junto. Até lá, o Jean registra à mão só quem seguir para a proposta.
+- **Q-125** (fluxo/venda) Há visita técnica antes da proposta?
+  *Sugestão:* sim, na casa pronta, uma visita da própria venda, sem custo; na casa em obra, o estudo a partir da planta.
+  A proposta sai depois. O instalador não visita antes da venda, porque ele só lê do cadastro o nome e o celular do
+  morador final (DEC-034).
+- **Q-126** (fluxo/venda) Como a proposta chega ao cliente, por quanto tempo vale e como ele aceita?
+  *Sugestão:* em PDF, pelo e-mail da AVX, com a versão e a validade de 15 dias; o aceite é o contrato assinado por
+  assinatura eletrônica grátis (a do gov.br), que vira a `venda`. Na incorporadora, assina o representante dela.
+- **Q-127** (fluxo/venda) Como e quando o cliente paga o projeto e a instalação?
+  *Sugestão:* um sinal na assinatura e o resto na entrega, por Pix ou boleto na conta da AVX, sem plataforma de
+  cobrança no começo. A mensalidade (DEC-032) é outro assunto, depois da entrega.
+- **Q-128** (fluxo/venda) As opções comerciais e industriais do formulário (loja, escritório, hotel, indústria, galpão, silo)
+  continuam, se o produto é só residencial (DEC-005)?
+  *Sugestão:* saem do formulário num PR do `avxautomacao` (com o par no `n8n/` do workflow 10, se ele conferir a
+  lista), ficando Projeto Residencial, Estudo de Viabilidade, Incorporadora, Parceria Arquiteto e Outro.
+- **Q-129** (fluxo/venda) Na incorporadora, como a proposta e a venda se dividem pelas unidades?
+  *Sugestão:* uma proposta por empreendimento, com as unidades listadas; cada unidade vira uma casa no produto, com a
+  própria Central e o próprio `morador_final`, informado antes da entrega daquela unidade.
+- **Q-130** (fluxo/venda) Como o administrador passa a casa vendida ao instalador (DEC-030)?
+  *Sugestão:* pelo painel da AVX, ao registrar a venda: ele escolhe um instalador credenciado e abre o acesso dele só
+  àquela casa; o instalador recebe o nome e o celular do morador final (DEC-034) e o que a instalação precisa, que é
+  desenhado no `instalacao.md`. Se ele precisar do projeto do simulador, isso muda a DEC-034 e o `dados.md` (seção 2).
+- **Q-131** (fluxo/venda) O endereço da obra entra no cadastro de clientes? Hoje o `cliente_local` é só o estado e a cidade.
+  *Sugestão:* sim, um dado novo, o `endereco_obra`, gravado pela venda só depois do aceite da proposta (ou para a
+  visita, se a Q-125 for aceita); lido pela venda, pelo administrador e, até a entrega, pelo instalador daquela casa
+  (o que muda a DEC-034); guardado pelo prazo de quem comprou (DEC-031). Nunca sai em PR, Issue nem log.
 
 ## Respondidas
 
