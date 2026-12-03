@@ -127,6 +127,7 @@ const TELAS = [
   ['C2 · nome em branco', '', '#/cenas/criar', ['#app form .botao--principal']],
   ['C2 · mudar', '', '#/cena/cafe/mudar'],
   ['C2 · instalador', 'papel=instalador', '#/cenas/criar'],
+  ['C1 · ligou em parte', 'falha=cortina-living', '#/cena/jantar', ['#app [data-acao="cena"]']],
   ['C3 · cena do mordomo', '', '#/cenas/mordomo'],
   ['C3 · vazio', 'cenario=vazio', '#/cenas/mordomo'],
   ['Ainda não no código', '', '#/seguranca'],
