@@ -134,7 +134,7 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 | Nome | O que é | Fica | Origem | Lê | Grava | Sens. |
 | --- | --- | --- | --- | --- | --- | --- |
 | `central_no` | O nó da Central no túnel da frota, com a etiqueta `central` e a chave dela (ADR 0010); o Headscale diz se ele está ligado e a hora em que foi visto por último (DEC-139) | AVX | Sistema | S, A | A | — |
-| `chave_mordomo` | A chave da OpenAI só daquela Central, para o mordomo falar direto com a OpenAI; a AVX a cria e apaga com a mensalidade (DEC-136; a proposta, Q-169). Fica na Central, fora de qualquer tela | Central | Sistema | Sis | Sis | — |
+| `chave_mordomo` | A chave da OpenAI só daquela Central, para o mordomo falar direto com a OpenAI; a AVX a cria e apaga com a mensalidade (DEC-136, DEC-146). Fica na Central, fora de qualquer tela | Central | Sistema | Sis | Sis | — |
 | `sinais_tecnicos` | Ligada, espaço, temperatura, versão, internet (DEC-010); nada do que acontece na casa | AVX | Sistema | S, A; T (um resumo simples); I (só da Central que instala, até a entrega) (DEC-034) | Sis | — |
 | `atualizacao_central` | A versão da Central, a anterior (para voltar) e se a versão passou na casa de teste; sem ondas (DEC-010, DEC-133) | AVX | Sistema | S, A | A | — |
 | `instalador_credenciado` | O parceiro, o credenciamento e as casas que ele está instalando (DEC-030) | AVX | Pessoa | A | A | P |

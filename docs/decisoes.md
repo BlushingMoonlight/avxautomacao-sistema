@@ -4,7 +4,42 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-145**.
+Próximo número livre: **DEC-149**.
+
+## DEC-148 — O alerta no modo claro fica como está, sem tom novo
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. O alerta continua **só como fundo de selo** (`--estado-alerta`), com o texto
+em `--ink` e a palavra do estado escrita, nos dois modos; o aviso que pede ação o marca na borda da esquerda, ao lado do
+selo. **Nenhum tom de alerta próprio** para o modo claro. O perigoso e o erro continuam com o Vermelho AVX como borda,
+sempre com a palavra (`assets/design/componentes.css` do `avxautomacao`).
+
+## DEC-147 — A chave do resumo dos números vai a cada Central pelo túnel, a mesma para a frota
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-170 (como sugerido). O servidor manda a **chave do resumo** (o HMAC da DEC-091 e da DEC-140) a
+cada Central **pelo túnel** (ADR 0013), e ela fica só na integração da AVX, fora do App AVX e de qualquer tela, como a do
+mordomo. A chave é **a mesma para a frota inteira**, porque o n8n compara o resumo do número que escreve no WhatsApp sem
+saber de que casa ele é. Quem abrir uma Central lê a chave; por isso, **se uma Central for aberta ou roubada, a chave é
+trocada em todas**, e cada Central recalcula os resumos dela e os manda de novo. A Central nunca manda o número em si
+(DEC-091).
+
+## DEC-146 — Uma chave da OpenAI por Central, criada e apagada pelo n8n
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-169 (como sugerido). Aprovada a proposta do [arquitetura.md](fluxo/arquitetura.md), seção "A chave do
+mordomo em cada Central": **um projeto só do mordomo** na conta da OpenAI da AVX, com os limites de uso; **uma chave por
+Central** (uma conta de serviço com o nome feito do código da Central, nunca o do cliente), **criada e apagada pelo n8n**
+pela API de administração da OpenAI; a chave vai à Central pelo túnel (ADR 0013) e fica só na integração da AVX; a
+**mensalidade** apaga a chave quando para e cria outra quando volta (DEC-135); a **chave de administrador** fica só no
+servidor, como credencial do n8n. Se a Central for roubada ou a casa for entregue, a AVX apaga só aquela chave.
+
+## DEC-145 — O App AVX acha a Central pelo registro público e, onde o roteador deixar, pela própria Central
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-168 (como sugerido). O nome da Central (`<código>.casa.avxautomacao.com.br`, DEC-137) leva a ela
+dentro de casa por dois caminhos juntos: **(a) um registro público** com o endereço da Central na rede da casa, escrito
+pelo servidor (nunca à mão) quando a Central avisa que o endereço mudou; e **(b) a Central respondendo o próprio nome**,
+com o roteador mandando a ela as perguntas de nomes, **onde o roteador deixar**. Onde o roteador não deixar trocar o
+servidor de nomes, fica **só o (a)**, e, sem internet, a casa segue pelos keypads, pela voz local e pelas regras. O
+**instalador confere o roteador na montagem** (DEC-116). **Antes da prancheta** do App AVX dentro de casa, um teste num
+iPhone e num Android de verdade confere a permissão de acessar a rede local que o navegador pode pedir.
 
 ## DEC-144 — O gêmeo é sempre 3D, leve, e o "reduzir movimento" tira só as animações
 
@@ -32,16 +67,17 @@ Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-164 (com
 etiqueta **`servidor`**, e as regras (ACL) ficam assim: `servidor` → `central` **só na porta da integração da AVX**;
 `central` → `servidor` **só na porta de entrada do n8n** (o projeto da casa, o resumo dos números, os sinais técnicos e
 os avisos); **Central com Central, nunca**. É por ele que passam o WhatsApp, os avisos, as atualizações, o suporte
-(DEC-130) e o acesso de fora (DEC-137). Isso muda os itens 3, 4 e 5 do ADR 0010: a sessão escreveu a proposta em
-[propostas/adr-servidor-no-tunel.md](propostas/adr-servidor-no-tunel.md), junto com o portão do App AVX e o painel com
-HTTPS, e o orquestrador a transforma em ADR depois do Merge. Até o ADR sair, nada disso é montado.
+(DEC-130) e o acesso de fora (DEC-137). Isso muda os itens 3, 4 e 5 do ADR 0010: a proposta da sessão
+([propostas/adr-servidor-no-tunel.md](propostas/adr-servidor-no-tunel.md)), junto com o portão do App AVX e o painel com
+HTTPS, **virou o ADR 0013** do `saas-standards` (03/12/2026). Até o Jean montar o DNS, o Headscale e o servidor no
+túnel, nada disso está no ar (ADR 0013, item 9).
 
 ## DEC-140 — O projeto da casa e o resumo dos números no banco `avx`, por um plano próprio
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-163 (como sugerido). O servidor guarda o **projeto da casa** (`projetos_casa`, ligada à casa vendida,
 em JSON, sem dado de pessoa; o gêmeo e a planta como arquivo no servidor da AVX, ligado à mesma linha) e o **resumo
 dos números** (`numeros_resumo`, um HMAC de cada número de titular e morador, DEC-091; a chave secreta fica no n8n, e
-como a Central, que calcula o resumo, usa a mesma chave é a Q-170) no banco `avx` (ADR 0012). Tabela nova é mudança de banco: entra por um **plano próprio**, aprovado pelo
+como a Central, que calcula o resumo, usa a mesma chave é a DEC-147) no banco `avx` (ADR 0012). Tabela nova é mudança de banco: entra por um **plano próprio**, aprovado pelo
 Jean como o do cadastro (DEC-098, DEC-106), com um `sql/` novo e uma **linha nova na Política**. O projeto fica
 enquanto existir a casa vendida (DEC-017, DEC-038).
 
@@ -73,7 +109,7 @@ com o passo a passo do orquestrador; o que entra no DNS está no [plano do proje
 seção 4. O n8n continua no endereço automático do Dokploy (DEC-054); o app e o painel (DEC-130) ganham nomes debaixo de
 `avxautomacao.com.br`. **Quem serve o quê** (muda em parte a DEC-120): o app (as telas) vem de
 `app.avxautomacao.com.br` e fica guardado no celular; os dados e os comandos da casa vêm sempre da Central, direto pela
-rede da casa ou, fora dela, pelo portão. Como o app acha a Central dentro de casa **sem internet** é a Q-168.
+rede da casa ou, fora dela, pelo portão. Como o app acha a Central dentro de casa, com e sem internet, está na DEC-145.
 
 ## DEC-136 — O pedido ao mordomo vai da Central direto à OpenAI
 
@@ -81,7 +117,7 @@ Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-159, **n
 servidor da AVX; o servidor não vê o contexto, a voz nem a foto. O item 4 do ADR 0010 não muda por causa disso: o
 mordomo não usa o túnel. A chave da OpenAI fica, então, em cada Central; a proposta de como (uma chave por casa, que a
 AVX revoga) e de como a mensalidade liga e desliga o mordomo está no [arquitetura.md](fluxo/arquitetura.md), seção "A
-chave do mordomo em cada Central", e espera o ok do Jean (Q-169).
+chave do mordomo em cada Central", e foi aprovada na DEC-146.
 
 ## DEC-135 — A assinatura do Asaas acha a Central pela casa vendida
 

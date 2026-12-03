@@ -58,7 +58,7 @@ entra com o **e-mail da AVX** e a **verificação em duas etapas**, e o papel de
 
 - a **venda** chega só à seção "Clientes", nunca às casas;
 - o **suporte** e o **administrador** chegam às Centrais **pelo servidor da AVX**, que repassa pelo túnel (o que isso muda nas regras do ADR 0010
-  está na DEC-141 e na [proposta de ADR](../propostas/adr-servidor-no-tunel.md)).
+  está na DEC-141 e no ADR 0013 do `saas-standards`).
 
 ## A árvore do painel
 
