@@ -17,28 +17,9 @@ Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-182 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-169). Em aberto, as Q-183 a Q-185. As próximas
+As Q-001 a Q-185 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-172). Nenhuma em aberto. As próximas
 nascem no fluxograma (`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no
 fim de cada documento.
-
-- **Q-183** (app, a seção Casa em código) Onde abrem os avisos que chegaram no horário de silêncio?
-  A árvore (tela I) e a DEC-083 dizem que eles esperam no início, e a prancheta da Casa mostrou o link "2 avisos
-  chegaram no horário de silêncio", mas não a tela que ele abre.
-  *Sugestão (já no código):* uma lista, com a hora de cada um e, quando houver, o caminho ("Ver"): o que o mordomo fez
-  abre "A casa agiu"; a cena nova abre o aviso dela. 2 toques: I › o link › ver.
-- **Q-184** (app, a seção Casa em código) Como abrir uma luz (A2) e renomear um aparelho, a partir do ambiente?
-  Na prancheta, a luz em A1 é só o interruptor, que liga e desliga; a árvore manda abrir cada aparelho (A2) para o
-  brilho e o nome, e o titular renomeia (DEC-048), mas a prancheta não mostrou como se chega a A2 por uma luz nem a tela
-  de escrever o nome.
-  *Sugestão (já no código):* "Ajustar", ao lado de cada luz, abre A2; em A2, "Renomear" abre o nome, com "Salvar" e
-  "Agora não". Abrir a luz fica a 3 toques (I › ambiente › ajustar); renomear, a 5 mais o nome (exceção, como renomear
-  um ambiente, DEC-071).
-- **Q-185** (app, a seção Casa em código) As palavras do lembrete de testar a sirene e os sensores (DEC-168).
-  A DEC-168 desenhou o lembrete no fluxograma, e ele entrou no código com as peças de AV já aprovadas, sem prancheta.
-  *Sugestão (já no código):* no início, "Lembrete" e "Hora do teste do mês: a sirene e os sensores de segurança.", com
-  "Ver o lembrete"; no aviso, "Para a titular", "Hora de testar a sirene e os sensores", "Uma vez por mês, teste a
-  sirene e os sensores de segurança aqui em casa. O App AVX não toca a sirene sozinho.", com "Ver os sensores" (a ação
-  principal) e "Dispensar", e embaixo "O lembrete se desliga em Ajustes › Avisos."
 
 ## Respondidas
 
@@ -227,3 +208,6 @@ reusado.
 - Q-180 → DEC-167
 - Q-181 → DEC-168
 - Q-182 → DEC-169
+- Q-183 → DEC-172
+- Q-184 → DEC-172
+- Q-185 → DEC-172

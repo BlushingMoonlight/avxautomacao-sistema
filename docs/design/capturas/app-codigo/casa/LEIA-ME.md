@@ -13,9 +13,9 @@ duas em 820 px. As da prancheta estão em [capturas/app/casa/](../../app/casa/).
 | I, o morador com limites com um alerta | [390](i-morador-com-limites-alerta-390-claro.jpg) | [390](i-morador-com-limites-alerta-390-escuro.jpg) |
 | AV, a casa vazia | [390](av-casa-vazia-390-claro.jpg) | [390](av-casa-vazia-390-escuro.jpg) |
 | AV, a cena nova | [390](av-cena-nova-390-claro.jpg) | [390](av-cena-nova-390-escuro.jpg) |
-| AV, o lembrete do mês (Q-185) | [390](av-lembrete-do-mes-390-claro.jpg) | [390](av-lembrete-do-mes-390-escuro.jpg) |
-| Os avisos do horário de silêncio (Q-183) | [390](silencio-390-claro.jpg) | [390](silencio-390-escuro.jpg) |
+| AV, o lembrete do mês (DEC-172) | [390](av-lembrete-do-mes-390-claro.jpg) | [390](av-lembrete-do-mes-390-escuro.jpg) |
+| Os avisos do horário de silêncio (DEC-172) | [390](silencio-390-claro.jpg) | [390](silencio-390-escuro.jpg) |
 | H, A casa agiu | [390](h-normal-390-claro.jpg) | [390](h-normal-390-escuro.jpg) |
-| A1, o ambiente (o "Ajustar", Q-184) | [390](a1-normal-390-claro.jpg) | [390](a1-normal-390-escuro.jpg) · [820](a1-normal-820-escuro.jpg) |
+| A1, o ambiente (o "Ajustar", DEC-172) | [390](a1-normal-390-claro.jpg) | [390](a1-normal-390-escuro.jpg) · [820](a1-normal-820-escuro.jpg) |
 | A2, a luz | [390](a2-luz-390-claro.jpg) | [390](a2-luz-390-escuro.jpg) |
 | A2, sem resposta | [390](a2-sem-resposta-390-claro.jpg) | [390](a2-sem-resposta-390-escuro.jpg) |

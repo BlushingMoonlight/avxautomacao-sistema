@@ -82,7 +82,6 @@ toques da árvore e testa os comandos. Com `--capturas`, tira as fotos para o PR
 
 ## Questões abertas para o Jean
 
-Três pontos que a prancheta da Casa não desenhou e o código precisou resolver; o app segue a sugestão até o Jean
-responder, e só aquela parte muda se a resposta for outra: a **Q-183** (onde abrem os avisos que chegaram no horário
-de silêncio), a **Q-184** (como abrir uma luz e renomear um aparelho a partir do ambiente) e a **Q-185** (as palavras
-do lembrete do mês, da DEC-168, que não teve prancheta). O botão do gêmeo (G) fica fora do início até a peça 12.
+Nenhuma. Os três pontos que a prancheta da Casa não desenhou (os avisos do silêncio, o "Ajustar" do ambiente e as
+palavras do lembrete do mês) foram aprovados como estão no código (DEC-172). O botão do gêmeo (G) fica fora do início
+até a peça 12.
