@@ -50,7 +50,7 @@ formulário de contato têm a [Política do site](https://avxautomacao.com.br/pr
 
 > [!NOTE]
 > **Revisão jurídica:** o "é da casa" do segundo item. A LGPD não se aplica ao tratamento feito por pessoa natural para
-> fins exclusivamente particulares (art. 4º, I). A dúvida é se a AVX, que instala, atualiza e entra na Central para o
+> fins exclusivamente particulares e não econômicos (art. 4º, I). A dúvida é se a AVX, que instala, atualiza e entra na Central para o
 > suporte (seção 9), deixa de ser só fornecedora e vira operadora ou controladora conjunta desses dados. **Sugestão:**
 > dizer que a AVX não acessa o conteúdo da Central, que a entrada do suporte é para consertar, e tratar a AVX como
 > operadora nesse momento.
@@ -105,13 +105,14 @@ depois da entrega se perdem (os [Termos](termos-de-uso-produto.md), seção 12).
 | A foto de uma câmera, tirada na hora em que alguém pergunta sobre ela | OpenAI; pelo WhatsApp, também a conversa guardada na Evolution | Responder à pergunta | DEC-035, DEC-052 |
 | As conversas com o mordomo pelo WhatsApp (o texto e as fotos pedidas por lá) | O WhatsApp e a Evolution da AVX | Atender pelo WhatsApp | DEC-018, DEC-043, DEC-053 |
 | A localização do celular, só "chegou" ou "saiu" | Do celular para a Central, pelo portão da AVX; pelo contexto completo, também à OpenAI | As regras de chegar e sair | DEC-045, DEC-059, DEC-137 |
-| Os avisos que cada pessoa escolheu receber | O celular dela, pela notificação do App AVX (cifrada) ou pelo WhatsApp | Avisar | DEC-040, DEC-083, DEC-138 |
+| Os avisos: os que cada pessoa escolheu e os de segurança, que vão a todos os adultos e não se desligam | O celular, pela notificação do App AVX (cifrada) ou pelo WhatsApp; **pelo WhatsApp, o aviso fica guardado na Evolution, como conversa**. Fora os de segurança, os avisos esperam no App AVX durante o horário de silêncio (das 22h às 7h, que cada pessoa muda) | Avisar | DEC-040, DEC-051, DEC-083, DEC-138 |
 | O que o App AVX mostra e comanda, fora de casa, só na hora do uso | O portão da AVX, que repassa sem guardar | O acesso de fora | DEC-032, DEC-042, DEC-137 |
 | As frases prontas de que o mordomo está parado (sem nada da casa) | O WhatsApp de titulares e moradores | Avisar que a casa está sem internet ou a OpenAI fora do ar | DEC-088 |
 | Um resumo de cada número de titular e morador (não o número nem o nome) | O banco da AVX | Saber, com a casa fora do ar, a quem mandar as frases prontas | DEC-091, DEC-140, DEC-147 |
 | A cidade da casa, nunca o endereço | Um serviço de previsão do tempo, grátis e sem conta | O tempo lá fora, para o mordomo, as cortinas e o clima | DEC-089 |
 | Os sinais técnicos: ligada, espaço, temperatura, versão, internet; nada do que acontece na casa | O painel da AVX, pelo túnel | A saúde da Central e as atualizações | DEC-010, DEC-023, DEC-141 |
-| O projeto da casa: aparelhos, ambientes com os nomes dados pelo titular, cenas de entrega, o gêmeo e, até 30 dias depois da entrega, a planta | O banco e o servidor da AVX, pelo túnel | Reinstalar a casa como foi entregue | DEC-017, DEC-113, DEC-140 |
+| O endereço da Central na rede da casa (um número interno da rede, sem nada da casa), quando ele muda | O servidor da AVX, que o escreve num registro público de nomes, ligado ao código da Central | O App AVX achar a Central dentro de casa | DEC-137, DEC-145 |
+| O projeto da casa: aparelhos, ambientes com os nomes dados pelo titular (um nome como "Quarto do Theo" pode revelar quem mora ali), cenas de entrega, o gêmeo e, até 30 dias depois da entrega, a planta | O banco e o servidor da AVX, pelo túnel | Reinstalar a casa como foi entregue | DEC-017, DEC-113, DEC-140 |
 
 Sem internet, a casa continua funcionando; param o mordomo na nuvem, o acesso de fora, os avisos, o WhatsApp e o acesso
 da AVX. `[Base: DEC-015; ADR 0013, item 6]`
@@ -120,6 +121,13 @@ da AVX. `[Base: DEC-015; ADR 0013, item 6]`
 > **Risco registrado (DEC-035):** junto com cada pedido, vai à OpenAI o contexto completo, **com os nomes e o
 > histórico**. Mais dado pessoal sai da casa do que o pedido precisaria. Só vai com o consentimento do mordomo na nuvem
 > (seção 7).
+
+> [!NOTE]
+> **Revisão jurídica:** o consentimento do mordomo é de **quem pede**, mas o contexto completo leva também os nomes e o
+> histórico **dos outros**: de um morador que não consentiu, da criança e a presença de hóspedes (art. 7º, I; art. 11,
+> I; art. 14). **Decisão do Jean, com a sugestão desta sessão:** tirar do contexto os dados de quem não deu o
+> consentimento do mordomo (a pessoa aparece só como "um morador"), ou escolher outra base legal para os dados dos
+> outros.
 
 > [!WARNING]
 > **Risco registrado (DEC-035, DEC-045, DEC-064):** a localização do celular ("chegou" ou "saiu") é usada nas regras e,
@@ -168,7 +176,12 @@ O que passa pelo **portão** do App AVX fora de casa e os **avisos cifrados** pa
 
 ## 6. Dados sensíveis
 
-São sensíveis a **voz**, a **imagem** e a **biometria**. `[Base: DEC-012, DEC-014]`
+A AVX trata como sensíveis a **voz**, a **imagem** e a **biometria**. `[Base: DEC-012, DEC-014]`
+
+> [!NOTE]
+> **Revisão jurídica:** pela LGPD (art. 5º, II), a voz e a imagem só são dados sensíveis quando usadas para
+> identificar a pessoa (biometria). Tratá-las como sensíveis é uma escolha mais protetora da AVX (DEC-012); conferir se
+> o texto deve dizer que é uma escolha.
 
 - **A voz:** só o áudio do pedido vai à OpenAI, sem nome, para virar texto. A AVX não guarda a voz de ninguém; pelo
   WhatsApp, o áudio é apagado logo depois de virar texto. `[Base: DEC-012, DEC-020, DEC-043]`
@@ -183,7 +196,7 @@ São sensíveis a **voz**, a **imagem** e a **biometria**. `[Base: DEC-012, DEC-
 > **Decisão do Jean:** por quanto tempo a OpenAI guarda o áudio, o pedido e a foto (a DEC-020 manda a Política dizer).
 > **Sugestão:** conferir os termos da API da OpenAI na data da publicação e escrever o prazo e se ela usa os dados para
 > treinar; pelo que esta sessão sabe, até hoje a API guarda por até 30 dias para monitorar abuso e não treina com eles,
-> mas isso **não foi conferido** nesta sessão.
+> mas isso **não foi conferido** nesta sessão. Conferir também a opção de não guardar nada (a retenção zero da API) e se há ordem judicial de preservação valendo.
 
 ## 7. Os consentimentos
 
@@ -198,7 +211,8 @@ Sem o consentimento, a casa funciona; só aquela finalidade fica desligada para 
 retira um consentimento por alguém. `[Base: DEC-039, DEC-086]`
 
 Quando alguém retira o consentimento do WhatsApp, as conversas e as fotos dela na Evolution são apagadas; o que está no
-WhatsApp do próprio celular fica com ela. `[Base: DEC-061]`
+WhatsApp do próprio celular fica com ela. `[Base: DEC-061]` Quando retira o consentimento do mordomo, as lembranças
+dela ficam paradas na Central, sem ir à OpenAI, e ela pode apagá-las. `[Base: DEC-090]`
 
 > [!NOTE]
 > **Revisão jurídica:** o consentimento é pedido dentro do App AVX, no primeiro uso. Conferir se a forma (o texto, o
@@ -211,6 +225,11 @@ WhatsApp do próprio celular fica com ela. `[Base: DEC-061]`
   dela, em Ajustes › Pessoas; ela vê o que está autorizado, mas não muda. A voz de ninguém é guardada. A criança pede
   foto só das câmeras dos ambientes liberados para ela e não usa o acesso de fora. `[Base: DEC-026, DEC-032, DEC-052,
   DEC-072; LGPD, art. 14]`
+
+> [!NOTE]
+> **Revisão jurídica:** o art. 14, § 1º, pede o consentimento de **um dos pais ou do responsável legal**, e o titular
+> nem sempre é (a criança pode ser filha de outro morador). **Sugestão:** o titular declara, ao dar o consentimento, que
+> é o responsável legal, ou o consentimento passa a ser do pai ou da mãe que mora na casa.
 - **Hóspedes e funcionários:** o produto percebe presença, sem identificar ninguém. O titular e os moradores adultos
   têm um **texto pronto de aviso** para eles, em Ajustes › Pessoas, que diz também que a foto de uma câmera pedida pelo
   WhatsApp pode mostrá-los e fica guardada. `[Base: DEC-012, DEC-052, DEC-093]`
@@ -240,6 +259,11 @@ que precisa: `[Base: DEC-029, DEC-130; ADR 0013, item 3]`
 - **o administrador:** credencia instaladores, dá e tira os papéis, libera as atualizações e faz o "entregar a casa",
   a pedido do titular.
 
+**O instalador credenciado**, parceiro de fora da AVX, vê e comanda só a casa que está instalando, até a entrega (na
+unidade sem morador final, até o fim da instalação), e de novo só na visita que o administrador abre depois, para um
+aparelho novo ou uma casa mudada. Para instalar, recebe o nome e o celular do morador final e o endereço da obra, que
+lê só até a entrega. `[Base: DEC-030, DEC-034, DEC-049, DEC-104, DEC-105, DEC-114]`
+
 > [!WARNING]
 > **Risco registrado (DEC-010, DEC-016; ADR 0010):** **o titular não pode cortar o acesso da AVX à Central.** A
 > cláusula pode ser vista como abusiva pelo Código de Defesa do Consumidor, e o titular dos dados pode se opor ao
@@ -266,7 +290,7 @@ que precisa: `[Base: DEC-029, DEC-130; ADR 0013, item 3]`
 | O áudio dos pedidos | A AVX não guarda; pelo WhatsApp, é apagado logo depois de virar texto | DEC-020, DEC-043 |
 | A foto pedida pelo App AVX | Não é guardada depois da resposta | DEC-035 |
 | O cadastro de quem não comprou | Até 2 anos depois do último contato | DEC-031 |
-| O cadastro de quem comprou, a proposta, o contrato e o termo de entrega | Enquanto houver contrato e garantia, mais 5 anos depois do fim da garantia | DEC-031, DEC-108, DEC-109 |
+| O cadastro de quem comprou, a proposta, o contrato e o termo de entrega | Enquanto houver contrato e garantia, mais 5 anos depois do fim da garantia (**revisão jurídica**: confirmar o prazo fiscal, DEC-108) | DEC-031, DEC-108, DEC-109 |
 | O endereço da obra | Pelos prazos do cadastro; o instalador o lê só até a entrega | DEC-099, DEC-105 |
 | O projeto da casa | Enquanto existir a casa vendida no cadastro; fica só a última versão | DEC-017, DEC-038, DEC-140, plano do projeto da casa |
 | A planta da casa | Até 30 dias depois da entrega | plano do projeto da casa |
@@ -277,11 +301,14 @@ que precisa: `[Base: DEC-029, DEC-130; ADR 0013, item 3]`
 
 > [!WARNING]
 > **Risco registrado (DEC-043, DEC-052):** as conversas do WhatsApp, e as fotos de dentro da casa pedidas por lá, ficam
-> guardadas **sem prazo**, fora da casa. A LGPD pede prazo e finalidade (art. 6º, I e III; art. 15). Quem sai da casa
+> guardadas **sem prazo**, fora da casa. A LGPD pede finalidade e necessidade (art. 6º, I e III), que o titular saiba a duração do tratamento (art. 9º, II) e o fim do tratamento quando a finalidade se cumpre (art. 15). Quem sai da casa
 > ou retira o consentimento leva as suas embora (DEC-061).
 
 > [!WARNING]
 > **Risco registrado (DEC-037, DEC-047):** o histórico da casa fica **até o disco encher**, sem prazo em dias.
+
+O que é apagado do servidor da AVX continua na cópia de segurança do servidor até essa cópia ser substituída pela
+seguinte. `[Base: plano do projeto da casa, seções 4 e 7; plano do cadastro de clientes]`
 
 > [!IMPORTANT]
 > **Decisão do Jean:** por quanto tempo os sinais técnicos ficam no servidor enquanto a casa tem titular (hoje, o
@@ -297,9 +324,10 @@ A AVX não vende dados. Usa estes serviços para o produto funcionar:
 | **WhatsApp** (Meta) | As mensagens com o mordomo, os avisos e as frases prontas. A Evolution, que liga a AVX ao WhatsApp, **não é oficial** | Exterior | DEC-018, DEC-043, DEC-053 |
 | **Apple ou Google** | O aviso **cifrado** para o navegador do celular; nem eles nem a AVX leem o texto | Exterior | DEC-138 |
 | **Asaas** | Para cobrar o sinal, o restante e a mensalidade: nome, CPF ou CNPJ, e-mail e o que o meio de pagamento pede (no cartão, também o telefone, o CEP e o número do endereço) | Brasil | DEC-125 |
-| **Resend** | Os e-mails de e para a AVX (`sac@`, `privacidade@`) | Envio por São Paulo; os dados ficam nos Estados Unidos | DEC-063, DEC-065 |
+| **Resend** | Os e-mails de e para a AVX (`sac@`, `privacidade@`); quem lê os recebidos é o encarregado, no painel do Resend | Envio por São Paulo; os dados ficam nos Estados Unidos | DEC-063, DEC-065 |
 | **Hostinger** | O servidor da AVX (n8n, Evolution, banco, Headscale) | Brasil | DEC-053, ADR 0011 |
 | **O serviço de previsão do tempo** | Só a cidade | A definir | DEC-089 |
+| **Os instaladores credenciados** | O nome e o celular do morador final, o endereço da obra e o acesso à casa durante a instalação e as visitas | Brasil | DEC-030, DEC-049, DEC-104, DEC-105 |
 | **gov.br** | A assinatura do contrato e do termo de entrega, no portal do governo | Brasil | DEC-100, DEC-112, DEC-126 |
 
 As conversas e as fotos do WhatsApp ficam também no WhatsApp e no celular de quem conversou, fora do alcance do
@@ -324,15 +352,16 @@ Estados Unidos. `[Base: DEC-009, DEC-015, DEC-065]`
 
 O titular dos dados pode pedir, pelo `privacidade@avxautomacao.com.br`: confirmar se a AVX trata dados dele, ver,
 corrigir, apagar, levar a outro fornecedor, saber com quem foram compartilhados, retirar o consentimento e se opor a um
-tratamento (LGPD, art. 18). A AVX responde em até 15 dias (art. 19). `[Base: DEC-012, DEC-134]`
+tratamento (LGPD, art. 18). A AVX responde a todos os pedidos em até 15 dias; a lei fixa esse prazo para a confirmação e o acesso (art. 19), e a AVX o usa para todos. `[Base: DEC-012, DEC-134]`
 
 Dentro da casa, sem pedir à AVX: `[Base: DEC-037, DEC-087, DEC-039]`
 
 - cada pessoa vê, corrige e apaga as suas lembranças e retira os seus consentimentos, no App AVX;
 - o titular apaga o histórico da casa e tira moradores;
-- o titular pede o "entregar a casa", que apaga tudo da Central e as conversas daquela casa na Evolution, e remove a
-  Central do túnel. O pedido é feito em até 15 dias, e o titular pode desistir enquanto espera.
-  `[Base: DEC-012, DEC-038, DEC-043, DEC-134]`
+- o titular pede o "entregar a casa", que apaga tudo da Central, as conversas daquela casa na Evolution e os resumos
+  dos números, apaga a chave da OpenAI daquela Central, cancela a mensalidade no Asaas, tira os sinais técnicos do
+  servidor e remove a Central do túnel. O pedido é feito em até 15 dias, e o titular pode desistir enquanto espera.
+  `[Base: DEC-012, DEC-038, DEC-043, DEC-134, DEC-146, plano do projeto da casa]`
 
 O que fica na AVX depois do "entregar a casa": o projeto da casa, para reinstalar se precisar, e o cadastro, pelos
 prazos da seção 10. `[Base: DEC-017, DEC-031, DEC-038]`
@@ -364,9 +393,18 @@ prazos da seção 10. `[Base: DEC-017, DEC-031, DEC-038]`
 > ler (a do mordomo, a do resumo dos números, o certificado). Cada uma é trocada depois que o problema é descoberto,
 > não antes.
 
+> [!WARNING]
+> **Risco registrado (ADR 0013, Consequências):** o painel da equipe fica na internet; a verificação em duas etapas e
+> os papéis são a defesa principal dele.
+
+> [!WARNING]
+> **Risco registrado (plano do projeto da casa, seção 7; ADR 0011):** a planta e o gêmeo ficam no servidor da AVX, na
+> mesma VPS de outros projetos do Jean. Se a VPS for invadida, saem o cadastro e as plantas juntos; por isso a planta
+> sai 30 dias depois da entrega.
+
 > [!NOTE]
 > **Revisão jurídica:** a comunicação de incidente à ANPD e aos titulares (art. 48). **Sugestão:** uma frase dizendo
-> que a AVX avisa a ANPD e quem foi afetado, no prazo do regulamento da ANPD, quando um incidente puder causar risco ou
+> que a AVX avisa a ANPD e quem foi afetado, no prazo do regulamento da ANPD (a Resolução CD/ANPD nº 15/2024, que dá 3 dias úteis), quando um incidente puder causar risco ou
 > dano relevante.
 
 ## 15. Mudanças nesta Política

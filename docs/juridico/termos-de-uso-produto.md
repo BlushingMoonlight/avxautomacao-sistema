@@ -65,7 +65,8 @@ empreendimento. `[Base: DEC-005, DEC-025]`
 > [!IMPORTANT]
 > **Decisão do Jean:** os meios de pagamento (Pix, boleto ou cartão), o que acontece se o restante não for pago na
 > entrega, e a multa e os juros de atraso. **Sugestão:** os meios ficam no PR da cobrança (DEC-125); no atraso do
-> restante, a garantia e a mensalidade só começam depois do pagamento, com a multa e os juros do Código Civil e do CDC.
+> restante, a mensalidade só começa depois do pagamento, com a multa e os juros do Código Civil e do CDC. A garantia
+> continua começando na data do termo de entrega (DEC-112), porque adiá-la mudaria essa decisão e é frágil no CDC.
 
 > [!NOTE]
 > **Revisão jurídica:** o direito de arrependimento (CDC, art. 49). A visita, a proposta por e-mail e a assinatura pelo
@@ -76,7 +77,7 @@ empreendimento. `[Base: DEC-005, DEC-025]`
 
 1. A instalação é feita por um instalador credenciado pela AVX, que vê e comanda só a casa que está instalando.
    `[Base: DEC-011, DEC-030]`
-2. A instalação é feita sem obras, em média em 7 dias úteis. `[Base: o padrão de marca do avxautomacao]`
+2. "Instalação sem obras, em média 7 dias úteis". `[Base: o padrão de marca do avxautomacao]`
 3. A AVX prepara a Central na base dela antes de levar à casa. `[Base: DEC-110]`
 4. Na entrega, o instalador mostra no App AVX um **código de entrega**, válido por 1 hora; o titular digita o celular e
    o código e passa a ser o titular. Se ele não puder estar na entrega, a AVX gera um código novo. `[Base: DEC-111]`
@@ -102,12 +103,12 @@ Os **5 anos de garantia com check-ups anuais inclusos** cobrem: `[Base: DEC-011,
 Ficam **fora** da garantia: `[Base: DEC-049, DEC-011]`
 
 - os aparelhos que o cliente já tinha e **não são do catálogo**: entram na casa se a Central os aceitar, **sem garantia
-  da AVX**;
-- os aparelhos do catálogo comprados depois da entrega e instalados por quem não é credenciado.
+  da AVX**.
 
 > [!IMPORTANT]
 > **Decisão do Jean:** o resto do que fica fora (a DEC-011 diz que "o que fica fora vai escrito nos Termos", e isso
-> ainda não foi decidido). **Sugestão:** mau uso, queda ou surto de energia da rede elétrica, umidade e água fora de
+> ainda não foi decidido). **Sugestão:** o aparelho do catálogo comprado depois da entrega e instalado por
+> quem não é credenciado (a DEC-049 só diz que a AVX o instala por credenciado, não que perde a garantia), mau uso, queda ou surto de energia da rede elétrica, umidade e água fora de
 > aparelho feito para isso, mudança na instalação por quem não é da AVX ou credenciado, pilhas e baterias, e o
 > roteador e a internet do cliente.
 
@@ -140,7 +141,8 @@ isso no App AVX). `[Base: DEC-012, DEC-093]`
 
 `[Base: DEC-008, DEC-019, DEC-046, DEC-084, DEC-086]`
 
-1. O mordomo avisa, sugere e age nas regras que o titular ligou e nas automações da instalação.
+1. O mordomo avisa, sugere e age nas regras que o titular ligou e nas automações da instalação. As automações da
+   instalação rodam desde a entrega, e o titular desliga as que não quiser no App AVX.
 2. Porta, fechadura e alarme **sempre pedem confirmação** do morador. Pelo WhatsApp, o mordomo não abre porta,
    fechadura nem alarme. `[Base: DEC-008, DEC-018, DEC-094]`
 3. Uma cena que o mordomo cria a partir da rotina só roda sozinha depois do sim do titular.
@@ -213,8 +215,9 @@ dentro de casa precisa só da internet da casa, porque vai direto da Central à 
 
 Quando a casa cai, a AVX avisa pelo WhatsApp quem escreve ao mordomo, com uma frase pronta. `[Base: DEC-088, DEC-139]`
 
-Se o servidor da AVX cair, param o acesso de fora, os avisos e o WhatsApp de todas as casas; a casa e o mordomo pelo
-App AVX continuam. `[Base: ADR 0013, Consequências]`
+> [!WARNING]
+> **Risco registrado (ADR 0013, Consequências):** se o servidor da AVX ou o túnel caírem, param o acesso de fora, os
+> avisos no celular e o WhatsApp **de todas as casas ao mesmo tempo**; a casa e o mordomo pelo App AVX continuam.
 
 ## 11. O acesso da AVX à Central
 
@@ -280,13 +283,14 @@ sozinha se a nova não subir certo. `[Base: DEC-010, DEC-127, DEC-133]`
 
 ## 15. O "entregar a casa"
 
-`[Base: DEC-012, DEC-029, DEC-038, DEC-043, DEC-050, DEC-086, DEC-134, plano do projeto da casa]`
+`[Base: DEC-012, DEC-029, DEC-038, DEC-043, DEC-050, DEC-086, DEC-134, DEC-146, plano do projeto da casa]`
 
 1. Quando o titular cancela, muda ou vende o imóvel, ele pede o "entregar a casa" no App AVX. O mordomo não faz esse
    pedido.
 2. A AVX faz o reset em **até 15 dias**; enquanto espera, o titular vê o pedido e **pode desistir**.
 3. O reset **apaga tudo da Central**, inclusive as cenas de entrega, apaga as conversas daquela casa na Evolution e os
-   resumos dos números, cancela a mensalidade, tira os sinais técnicos do servidor e **remove a Central do túnel**.
+   resumos dos números, apaga a chave da OpenAI daquela Central, cancela a mensalidade, tira os sinais técnicos do
+   servidor e **remove a Central do túnel**.
 4. **Fica na AVX:** o projeto da casa, para reinstalar se precisar, e o cadastro, pelos prazos da Política.
 5. A Central volta para o novo titular com uma chave nova no túnel e o projeto da casa recarregado. Se a casa mudou,
    vai um instalador.
