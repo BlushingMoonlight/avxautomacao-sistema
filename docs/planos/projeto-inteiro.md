@@ -108,7 +108,11 @@ dizem a ordem do Merge.
 **Para fazer à mão** (sempre com o passo a passo do orquestrador; o Dokploy fica sem MCP, ADR 0005):
 
 1. O usuário `avx_n8n`, o banco `avx` e o esquema `avx`, e a credencial `Postgres (cadastro AVX)` no n8n (DEC-106).
-2. A credencial `Token do deploy (GitHub)` no n8n e o segredo `DEPLOY_TOKEN` no GitHub (o PR 2 traz o passo a passo).
+   **Feito** em 02/12/2026.
+2. A variável `NODE_FUNCTION_ALLOW_BUILTIN=crypto` no `environment:` do serviço **`n8n`** do Compose (não no do
+   `postgres`), a credencial `Token do deploy (GitHub)` no n8n e o segredo `DEPLOY_TOKEN` no GitHub (o passo a passo
+   está em [`sql/LEIA-ME.md`](../../sql/LEIA-ME.md)). **Feito**; a variável foi para o serviço certo em 03/12/2026, e a
+   publicação aplicou o `sql/001` e o `sql/002`.
 3. O **Headscale** no projeto `avx` do Dokploy (ADR 0010).
 4. A **Evolution** no projeto `avx` e o número do WhatsApp do mordomo (DEC-053).
 5. A **conta da OpenAI** da AVX e a chave (ADR 0011, item 3).

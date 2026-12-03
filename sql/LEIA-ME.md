@@ -101,9 +101,12 @@ Tudo pelo iPad, no navegador. Nenhuma senha nem token vai para o GitHub, PR ou c
 
 ### 2. A variável do n8n (para conferir a prova do GitHub)
 
-Dokploy › projeto **avx** › o serviço Compose › o editor do `docker-compose.yml` › dentro de `n8n:` › `environment:`,
-acrescentar a linha `- NODE_FUNCTION_ALLOW_BUILTIN=crypto` › **Save** › **Deploy**. Conferir que a imagem continua na
-versão 2.40.5. Sem essa variável, o 00 recusa todo pedido.
+Dokploy › projeto **avx** › o serviço Compose › o editor do `docker-compose.yml` › no bloco do serviço **`n8n:`** (o
+que tem `image: n8nio/n8n`), dentro do `environment:` **dele**, acrescentar a linha
+`- NODE_FUNCTION_ALLOW_BUILTIN=crypto` › **Save** › **Deploy**. **Não** no bloco `postgres:`, que também tem um
+`environment:`: lá a variável não chega ao n8n, e o 00 recusa a publicação (foi o que aconteceu na primeira
+publicação, em 03/12/2026). Conferir que a imagem continua na versão 2.40.5. Sem essa variável no n8n, o 00 recusa todo
+pedido.
 
 ### 3. As duas credenciais no n8n
 
