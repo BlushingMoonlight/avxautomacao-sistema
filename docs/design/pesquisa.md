@@ -248,6 +248,9 @@ O que o próximo PR faz, com as respostas do Jean às Q-165 a Q-167 (DEC-142 a D
 8. **A explicação antes do pedido de avisos**, no lugar de J3.
 9. **O "antes":** as capturas do `app.html` atual (a demonstração do site), para comparar com as pranchetas.
 
+Os tokens e os componentes saíram no `avxautomacao` (`assets/design/` e a página `prototipo/componentes/`). As
+capturas, em 390 e 820 px, em cada superfície e modo, estão em [capturas/componentes/](capturas/componentes/).
+
 ## Questões abertas para o Jean
 
 Nenhuma. As Q-165 a Q-167 viraram as DEC-142 a DEC-144.
