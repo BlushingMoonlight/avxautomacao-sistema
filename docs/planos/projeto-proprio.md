@@ -72,6 +72,7 @@ flowchart TD
 | **Conector `n8n AVX` no Claude** | Só leitura (ADR 0005) |
 | **Segredos do `avxautomacao-sistema`** | `N8N_URL` e `N8N_API_KEY` |
 | **Resend** | O domínio `avxautomacao.com.br` verificado, envio pela região São Paulo (DEC-063, DEC-065), e a chave da API da AVX, só de envio e restrita ao domínio |
+| **A variável `NODE_FUNCTION_ALLOW_BUILTIN=crypto`** | No `environment:` do serviço **`n8n`** do Compose (não no do `postgres`), para o workflow 00 conferir a prova do GitHub (DEC-118; o passo a passo em [`sql/LEIA-ME.md`](../../sql/LEIA-ME.md)); certa desde 03/12/2026 |
 | **Credencial `Resend (envio AVX)`** | No n8n da AVX: Header Auth, cabeçalho `Authorization`, valor `Bearer ` + a chave; o id dela está nos workflows 01 e 10 |
 
 Até a DEC-118, sem banco no servidor, a AVX não tinha SQL para publicar nem chave de publicação de SQL: o segredo e a
