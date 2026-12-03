@@ -111,7 +111,7 @@ dizem a ordem do Merge.
    **Feito** em 02/12/2026.
 2. A variável `NODE_FUNCTION_ALLOW_BUILTIN=crypto` no `environment:` do serviço **`n8n`** do Compose (não no do
    `postgres`), a credencial `Token do deploy (GitHub)` no n8n e o segredo `DEPLOY_TOKEN` no GitHub (o passo a passo
-   está em [`sql/LEIA-ME.md`](../../sql/LEIA-ME.md)). **Feito**; a variável foi para o serviço certo em 03/12/2026, e a
+   está em [`sql/LEIA-ME.md`](../../sql/LEIA-ME.md)). **Feito** em 02/12/2026; a variável foi para o serviço certo em 03/12/2026, e a
    publicação aplicou o `sql/001` e o `sql/002`.
 3. O **Headscale** no projeto `avx` do Dokploy (ADR 0010).
 4. A **Evolution** no projeto `avx` e o número do WhatsApp do mordomo (DEC-053).
