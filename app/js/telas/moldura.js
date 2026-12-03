@@ -32,3 +32,12 @@ export function naoDeuCerto(texto, tentar) {
     ${tentar ? `<button class="botao botao--principal" type="button" data-acao="tentar">Tentar de novo</button>` : ''}
   </div>`;
 }
+
+// A cena que ligou em parte: o que não respondeu ficou como estava, com o tentar de novo (prancheta de Cenas)
+export function emParte(texto) {
+  return `<div class="aviso aviso--alerta" role="alert">
+    <span class="selo selo--alerta">Em parte</span>
+    <p class="aviso__texto">${esc(texto)}</p>
+    <button class="botao botao--principal" type="button" data-acao="tentar">Tentar de novo</button>
+  </div>`;
+}

@@ -5,7 +5,8 @@
 //
 // O estado que a Central devolve (só o que a pessoa que entrou pode ver, DEC-034):
 //   casa:      { nome }                                   o nome da casa (o titular escolhe; nunca o endereço)
-//   pessoa:    { nome, papel }                             papel: titular, morador, limites ou instalador (pessoas.md)
+//   pessoa:    { nome, papel, quarto? }                    papel: titular, morador, limites ou instalador (pessoas.md);
+//                                                         quarto: o ambiente do morador com limites, para as cenas dele
 //   rede:      'casa' | 'fora' | 'sem-internet'            dentro de casa, pelo acesso de fora ou sem internet
 //   mensalidade: true | false                              libera o acesso de fora e o mordomo na nuvem (DEC-011, DEC-032)
 //   avisos:    [{ id, tipo, ... }]                         os que pedem ação, já na ordem (DEC-069, DEC-095, DEC-168)
@@ -13,18 +14,26 @@
 //   favoritas: [cena]                                      até 4 (DEC-067); sem favoritas, as de entrega mais usadas
 //   favoritasDaCasa: true | false                          true quando são as mais usadas da casa, e não as da pessoa
 //   ambientes: [{ id, nome, presenca, clima?, aparelhos: [aparelho], cenas: [id] }]
-//   cenas:     [{ id, nome, onde, ligada }]
+//   cenas:     [{ id, nome, onde, ligada, origem: 'entrega' | 'familia' | 'mordomo', dono?, ambientes: [id],
+//                estados: [{ id, nome, tipo, artigo, ligado?, brilho?, aberta? }], porta?: { trancar, armar },
+//                sozinha?: { sim, dias, hora } }]                         (DEC-027, DEC-094, DEC-150, DEC-151)
+//   favoritasDaPessoa: [id]                                 as favoritas que a pessoa escolheu (DEC-150)
 //   agiu:      [{ id, quando, oque, porque, quem: 'mordomo' | 'regra', desfeito }]   "A casa agiu" (DEC-044)
 //
 // Um ambiente também tem genero (m ou f), para as frases ("Apagada", "Cenas da cozinha").
 // Um aparelho: { id, nome, artigo (a, o, as, os), tipo: 'luz' | 'cortina' | 'clima' | 'tv', ligado?, brilho?, aberta?, temperatura?,
 //   responde: true | false, desde? }
 //
-// Os comandos devolvem { ok: true } ou { ok: false, motivo }; quem desenha a resposta é a tela.
+// Os comandos devolvem { ok: true } ou { ok: false, motivo }, e uma cena que ligou em parte, { ok: false, parcial: true,
+// motivo }; quem desenha a resposta é a tela.
 
 export class Central {
   async estado() { throw new Error('contrato'); }
-  async ligarCena(_id) { throw new Error('contrato'); }
+  async ligarCena(_id, _opcoes) { throw new Error('contrato'); }   // { porta: true } tranca e arma, com o sim (DEC-094)
+  async favorita(_id, _sim) { throw new Error('contrato'); }       // até 4 (DEC-150)
+  async salvarCena(_cena) { throw new Error('contrato'); }         // { id?, nome, estados, porta? } (DEC-151)
+  async apagarCena(_id) { throw new Error('contrato'); }
+  async sozinha(_id, _sim) { throw new Error('contrato'); }        // o sim da titular à cena do mordomo (DEC-019)
   async aparelho(_id, _comando) { throw new Error('contrato'); }   // { ligado } | { brilho } | { temperatura } | { aberta }
   async renomear(_id, _nome) { throw new Error('contrato'); }       // só o titular (DEC-048)
   async desfazer(_id) { throw new Error('contrato'); }

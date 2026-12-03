@@ -205,8 +205,9 @@ o "A confirmar" saiu do apagar da conversa, e o desenho ficou o da sugestão. Os
 DEC-166 (o contexto só de quem consentiu) e DEC-167 (o responsável pela criança).
 
 **Com o mordomo, todas as pranchetas do App AVX estão aprovadas**, menos a do gêmeo 3D (DEC-144). O código do App AVX
-(PR 15 do plano) começou pela Casa, na pasta [`app/`](../../app/LEIA-ME.md) (DEC-171), com as
-[capturas das telas em código](capturas/app-codigo/casa/) ao lado das da prancheta.
+(PR 15 do plano) começou pela Casa e seguiu por Cenas, na pasta [`app/`](../../app/LEIA-ME.md) (DEC-171), com as
+capturas das telas em código ([Casa](capturas/app-codigo/casa/), [Cenas](capturas/app-codigo/cenas/)) ao lado das da
+prancheta.
 
 ## As pranchetas do painel técnico e do site novo
 

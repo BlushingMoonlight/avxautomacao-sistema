@@ -1,11 +1,11 @@
 // O service worker do App AVX: guarda as telas (este casco) no celular, para o app abrir mesmo sem internet (DEC-015,
 // DEC-137). Nunca guarda dado da casa: o que vem da Central passa direto, sem cópia aqui. Ao mudar qualquer arquivo
 // da lista, suba a VERSAO, para o celular trocar as telas guardadas.
-const VERSAO = 'app-avx-2';
+const VERSAO = 'app-avx-3';
 const TELAS = [
   './', './index.html', './app.css', './manifest.webmanifest', './icone.svg',
   './design/tokens.css', './design/componentes.css', './design/fontes/fontes.css', './design/fontes/inter-variavel.woff2',
-  './js/app.js', './js/central.js', './js/central-simulada.js', './js/texto.js', './js/telas/casa.js', './js/telas/moldura.js', './js/telas/outras.js',
+  './js/app.js', './js/central.js', './js/central-simulada.js', './js/texto.js', './js/telas/casa.js', './js/telas/cenas.js', './js/telas/moldura.js', './js/telas/outras.js',
 ];
 
 self.addEventListener('install', e => {

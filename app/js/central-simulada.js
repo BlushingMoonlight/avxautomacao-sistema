@@ -13,7 +13,7 @@ import { Central } from './central.js';
 const PESSOAS = {
   titular: { nome: 'Marina', papel: 'titular' },
   morador: { nome: 'Rafael', papel: 'morador' },
-  limites: { nome: 'Theo', papel: 'limites', ambientes: ['quarto-theo', 'living'] },
+  limites: { nome: 'Theo', papel: 'limites', ambientes: ['quarto-theo', 'living'], quarto: 'quarto-theo' },
   instalador: { nome: 'Caio', papel: 'instalador' },
 };
 
@@ -26,14 +26,14 @@ function hoje(h, m) {
 
 function casaInventada() {
   const ambientes = [
-    { id: 'living', nome: 'Living', genero: 'm', presenca: true, clima: { id: 'clima-living', ligado: true, temperatura: 23.5 }, cenas: ['cinema', 'jantar'], aparelhos: [
+    { id: 'living', nome: 'Living', genero: 'm', presenca: true, clima: { id: 'clima-living', ligado: true, temperatura: 23.5 }, cenas: ['cinema', 'jantar', 'fim-expediente'], aparelhos: [
       { id: 'luz-teto', nome: 'Luz do teto', tipo: 'luz', artigo: 'a', ligado: true, brilho: 70, responde: true },
       { id: 'pendentes', nome: 'Pendentes', artigo: 'os', tipo: 'luz', ligado: true, brilho: 100, responde: true },
       { id: 'luz-poltrona', nome: 'Luz da poltrona', tipo: 'luz', artigo: 'a', ligado: false, brilho: 40, responde: true },
       { id: 'cortina-living', nome: 'Cortina', tipo: 'cortina', artigo: 'a', aberta: true, responde: true },
       { id: 'tv-living', nome: 'TV e som', artigo: 'a', tipo: 'tv', ligado: false, responde: true },
     ] },
-    { id: 'cozinha', nome: 'Cozinha', genero: 'f', presenca: false, cenas: ['jantar'], aparelhos: [
+    { id: 'cozinha', nome: 'Cozinha', genero: 'f', presenca: false, cenas: ['jantar', 'cafe'], aparelhos: [
       { id: 'luz-cozinha', nome: 'Luz da bancada', tipo: 'luz', artigo: 'a', ligado: false, brilho: 100, responde: true },
     ] },
     { id: 'suite', nome: 'Suíte', genero: 'f', presenca: false, clima: { id: 'clima-suite', ligado: true, temperatura: 21 }, cenas: ['dormir'], aparelhos: [
@@ -43,19 +43,35 @@ function casaInventada() {
     { id: 'quarto-theo', nome: 'Quarto do Theo', genero: 'm', presenca: true, clima: { id: 'clima-theo', ligado: true, temperatura: 22 }, cenas: ['estudar', 'dormir-theo'], aparelhos: [
       { id: 'luz-theo', nome: 'Luz do quarto', tipo: 'luz', artigo: 'a', ligado: true, brilho: 80, responde: true },
     ] },
-    { id: 'varanda', nome: 'Varanda', genero: 'f', presenca: false, cenas: [], aparelhos: [
+    { id: 'varanda', nome: 'Varanda', genero: 'f', presenca: false, cenas: ['cafe', 'fim-expediente'], aparelhos: [
       { id: 'luz-varanda', nome: 'Luz da varanda', tipo: 'luz', artigo: 'a', ligado: false, brilho: 100, responde: true },
     ] },
     { id: 'lavabo', nome: 'Lavabo', genero: 'm', presenca: false, cenas: [], aparelhos: [] },
   ];
+  // As cenas pela origem (DEC-027): da entrega, da família (de uma pessoa) e do mordomo; cada uma com os estados que
+  // ela põe nos aparelhos, a porta e o alarme (só nas da família, DEC-094) e, nas do mordomo, se roda sozinha (DEC-019)
+  const E = (id, v) => ({ id, ...v });
   const cenas = [
-    { id: 'jantar', nome: 'Jantar', onde: 'Living e cozinha', ligada: false, entrega: false },
-    { id: 'cinema', nome: 'Cinema', onde: 'Living', ligada: true, entrega: true },
-    { id: 'dormir', nome: 'Dormir', onde: 'A casa toda', ligada: false, entrega: true },
-    { id: 'sair', nome: 'Sair', onde: 'A casa toda', ligada: false, entrega: true },
-    { id: 'chegar', nome: 'Chegar', onde: 'A casa toda', ligada: false, entrega: true },
-    { id: 'estudar', nome: 'Estudar', onde: 'Quarto do Theo', ligada: false, entrega: false },
-    { id: 'dormir-theo', nome: 'Dormir', onde: 'Quarto do Theo', ligada: false, entrega: false },
+    { id: 'chegar', nome: 'Chegar', onde: 'A casa toda', origem: 'entrega', entrega: true, ligada: false,
+      estados: [E('luz-teto', { ligado: true }), E('luz-varanda', { ligado: true }), E('cortina-living', { aberta: true })] },
+    { id: 'sair', nome: 'Sair', onde: 'A casa toda', origem: 'entrega', entrega: true, ligada: false,
+      estados: [E('luz-teto', { ligado: false }), E('pendentes', { ligado: false }), E('luz-cozinha', { ligado: false }), E('luz-suite', { ligado: false })] },
+    { id: 'jantar', nome: 'Jantar', onde: 'Living e cozinha', origem: 'entrega', entrega: true, ligada: false,
+      estados: [E('pendentes', { ligado: true, brilho: 60 }), E('luz-cozinha', { ligado: true }), E('luz-teto', { ligado: false }), E('cortina-living', { aberta: false })] },
+    { id: 'cinema', nome: 'Cinema', onde: 'Living', origem: 'entrega', entrega: true, ligada: true,
+      estados: [E('luz-teto', { ligado: false }), E('pendentes', { ligado: true, brilho: 20 }), E('cortina-living', { aberta: false }), E('tv-living', { ligado: true })] },
+    { id: 'dormir', nome: 'Dormir', onde: 'A casa toda', origem: 'entrega', entrega: true, ligada: false,
+      estados: [E('luz-teto', { ligado: false }), E('pendentes', { ligado: false }), E('luz-suite', { ligado: false }), E('cortina-suite', { aberta: false })] },
+    { id: 'cafe', nome: 'Café da manhã', onde: 'Cozinha e varanda', origem: 'familia', dono: 'Marina', ligada: false,
+      estados: [E('luz-cozinha', { ligado: true }), E('luz-varanda', { ligado: true })] },
+    { id: 'viajar', nome: 'Viajar', onde: 'A casa toda', origem: 'familia', dono: 'Marina', ligada: false, porta: { trancar: true, armar: true },
+      estados: [E('luz-teto', { ligado: false }), E('pendentes', { ligado: false }), E('luz-cozinha', { ligado: false }), E('luz-suite', { ligado: false }), E('luz-varanda', { ligado: false })] },
+    { id: 'fim-expediente', nome: 'Fim do expediente', onde: 'Living e varanda', origem: 'mordomo', ligada: false, sozinha: { sim: true, dias: 'nos dias de semana', hora: '19:00' },
+      estados: [E('luz-teto', { ligado: true, brilho: 80 }), E('luz-varanda', { ligado: true }), E('tv-living', { ligado: false })] },
+    { id: 'estudar', nome: 'Estudar', onde: 'Quarto do Theo', origem: 'familia', dono: 'Marina', ligada: false,
+      estados: [E('luz-theo', { ligado: true, brilho: 100 })] },
+    { id: 'dormir-theo', nome: 'Dormir', onde: 'Quarto do Theo', origem: 'familia', dono: 'Marina', ligada: false,
+      estados: [E('luz-theo', { ligado: false })] },
   ];
   const favoritas = { titular: ['jantar', 'cinema', 'dormir', 'sair'], morador: ['cinema', 'dormir'], limites: ['estudar', 'dormir-theo'], instalador: [] };
   const agiu = [
@@ -71,7 +87,7 @@ function avisosDoCenario(cenario) {
   const todos = {
     seguranca: { id: 'fumaca-cozinha', tipo: 'seguranca', quando: hoje(19, 42), titulo: 'Fumaça na cozinha', sensor: 'O sensor de fumaça da cozinha', sirene: true },
     'casa-vazia': { id: 'casa-vazia', tipo: 'casa-vazia', quando: new Date(Date.now() - 10 * 60000).toISOString(), porta: { nome: 'Porta da frente', desde: hoje(8, 15) }, alarme: { pedido: 'A cena Sair pediu para armar' } },
-    cena: { id: 'cena-leitura', tipo: 'cena', quando: hoje(-2, 10), cena: 'Leitura', porque: 'quase toda noite, a luz da poltrona fica a 40% e o resto do living se apaga', estados: [['Luz da poltrona', 'Acesa a 40%'], ['Luz do teto e pendentes', 'Apagadas']] },
+    cena: { id: 'cena-leitura', tipo: 'cena', quando: hoje(-2, 10), cena: 'Leitura', onde: 'Living', porque: 'quase toda noite, a luz da poltrona fica a 40% e o resto do living se apaga', estados: [['Luz da poltrona', 'Acesa a 40%'], ['Luz do teto e pendentes', 'Apagadas']], rodaria: { dias: 'todo dia', hora: '21:00' } },
     regra: { id: 'regra-chegar', tipo: 'regra', quando: '2026-12-01T12:00:00-03:00', regra: 'Chegar em casa' },
     lembrete: { id: 'lembrete-sirene', tipo: 'lembrete', quando: hoje(10, 0) },
   };
@@ -100,6 +116,8 @@ export class CentralSimulada extends Central {
     this.casa = casaInventada();
     this.avisos = avisosDoCenario(this.cenario);
     if (this.cenario === 'vazio') { this.casa.favoritas[this.papel] = []; this.casa.agiu = []; }
+    // O instalador vê a casa em instalação: as cenas de entrega ainda vão ser montadas (DEC-117)
+    if (this.papel === 'instalador') this.casa.cenas = [];
     for (const a of this.casa.ambientes) for (const ap of a.aparelhos) if (ap.id === this.falha) { ap.responde = false; ap.desde = hoje(16, 20); }
     this.ouvintes = [];
   }
@@ -117,7 +135,9 @@ export class CentralSimulada extends Central {
     const p = this.pessoa();
     const ambientes = this.ambientesVisiveis();
     const ids = new Set(ambientes.map(a => a.id));
-    const cenasVisiveis = this.casa.cenas.filter(c => p.papel !== 'limites' || this.casa.ambientes.some(a => ids.has(a.id) && a.cenas.includes(c.id)));
+    // O morador com limites vê só as cenas que ficam inteiras nos ambientes liberados (DEC-026)
+    const ondeFica = c => this.casa.ambientes.filter(a => a.cenas.includes(c.id)).map(a => a.id);
+    const cenasVisiveis = this.casa.cenas.filter(c => p.papel !== 'limites' || (ondeFica(c).length && ondeFica(c).every(id => ids.has(id))));
     let favoritas = (this.casa.favoritas[this.papel] || []).map(id => cenasVisiveis.find(c => c.id === id)).filter(Boolean);
     let favoritasDaCasa = false;
     if (!favoritas.length) { favoritas = cenasVisiveis.filter(c => c.entrega && c.onde === 'A casa toda').slice(0, 2); favoritasDaCasa = true; }
@@ -128,12 +148,13 @@ export class CentralSimulada extends Central {
     ] : [];
     return {
       casa: { nome: this.casa.nome },
-      pessoa: { nome: p.nome, papel: p.papel },
+      pessoa: { nome: p.nome, papel: p.papel, ...(p.quarto ? { quarto: p.quarto } : {}) },
       rede: this.rede === 'fora-sem-mensalidade' ? 'fora' : this.rede,
       mensalidade: this.rede !== 'fora-sem-mensalidade',
       avisos, silencio, favoritas, favoritasDaCasa,
       ambientes: structuredClone(ambientes),
-      cenas: structuredClone(cenasVisiveis),
+      cenas: cenasVisiveis.map(c => this.cenaParaApp(c, ondeFica(c))),
+      favoritasDaPessoa: [...(this.casa.favoritas[this.papel] || [])],
       agiu: p.papel === 'limites' || p.papel === 'instalador' ? [] : structuredClone(this.casa.agiu),
     };
   }
@@ -150,11 +171,109 @@ export class CentralSimulada extends Central {
   mudou() { this.ouvintes.forEach(fn => fn()); }
   ouvir(fn) { this.ouvintes.push(fn); }
 
-  async ligarCena(id) {
+  // Uma cena como o app a vê: os estados com o nome do aparelho, e os ambientes onde ela fica
+  cenaParaApp(c, ambientes) {
+    const estados = c.estados.map(e => { const ap = this.acharAparelho(e.id); return ap ? { ...e, nome: ap.nome, tipo: ap.tipo, artigo: ap.artigo } : null; }).filter(Boolean);
+    const { estados: _e, ...resto } = structuredClone(c);
+    return { ...resto, estados, ambientes };
+  }
+
+  // Ligar uma cena: cada aparelho vai ao estado dela; o que não responde fica como estava, e a cena liga em parte.
+  // A porta e o alarme só com o sim de quem liga (DEC-094): { porta: true } tranca e arma; sem ele, só os aparelhos.
+  async ligarCena(id, { porta = false } = {}) {
     const c = this.casa.cenas.find(x => x.id === id);
     if (!c) return { ok: false, motivo: 'Essa cena não existe mais.' };
+    const falhou = [];
+    for (const e of c.estados) {
+      const ap = this.acharAparelho(e.id);
+      if (!ap) continue;
+      if (!ap.responde) { falhou.push(ap); continue; }
+      const { id: _id, ...valor } = e;
+      Object.assign(ap.alvo, valor);
+    }
+    if (porta && c.porta) this.porta = { trancada: !!c.porta.trancar || this.porta?.trancada, armado: !!c.porta.armar || this.porta?.armado };
     this.casa.cenas.forEach(x => { if (x.id !== id && x.onde === c.onde) x.ligada = false; });
     c.ligada = true;
+    this.mudou();
+    if (falhou.length) {
+      const ap = falhou[0];
+      const amb = this.casa.ambientes.find(a => a.aparelhos.includes(ap.alvo));
+      const ele = { a: 'Ela', as: 'Elas', o: 'Ele', os: 'Eles' }[ap.artigo] || 'Ele';
+      const como = ap.tipo === 'cortina' ? (ap.aberta ? 'aberta' : 'fechada') : ap.ligado ? (ap.artigo?.startsWith('a') ? 'acesa' : 'ligado') : (ap.artigo?.startsWith('a') ? 'apagada' : 'desligado');
+      const plural = ap.artigo?.endsWith('s') ? 's' : '';
+      return { ok: false, parcial: true, motivo: `A cena ${c.nome} ligou, mas ${ap.artigo || ''} ${ap.nome.toLowerCase()} ${amb ? `${amb.genero === 'f' ? 'da' : 'do'} ${amb.nome.toLowerCase()}` : ''} não respondeu. ${ele} continua ${como}${plural}.`.replace(/\s+/g, ' ') };
+    }
+    return { ok: true };
+  }
+
+  podeMudar(c) {
+    const papel = this.papel;
+    if (papel === 'titular') return true;
+    if (papel === 'morador') return c.origem === 'familia';
+    if (papel === 'instalador') return c.origem === 'entrega';
+    return false;
+  }
+
+  // "Nas suas favoritas": até 4 de cada pessoa (DEC-067, DEC-150)
+  async favorita(id, sim) {
+    const lista = this.casa.favoritas[this.papel] ||= [];
+    if (!sim) { this.casa.favoritas[this.papel] = lista.filter(x => x !== id); this.mudou(); return { ok: true }; }
+    if (lista.includes(id)) return { ok: true };
+    if (lista.length >= 4) return { ok: false, motivo: 'Você já tem 4 favoritas. Tire uma delas antes de escolher esta.' };
+    lista.push(id);
+    this.mudou();
+    return { ok: true };
+  }
+
+  // Criar ou mudar uma cena (C2): { id?, nome, estados: [{ id, ligado | aberta }], porta?: { trancar, armar } }
+  async salvarCena({ id, nome, estados, porta }) {
+    if (this.papel === 'limites') return { ok: false, motivo: 'O morador com limites não muda as cenas.' };
+    if (!String(nome || '').trim()) return { ok: false, motivo: 'Escreva um nome.' };
+    const ondeDe = ests => {
+      const ambs = this.casa.ambientes.filter(a => ests.some(e => a.aparelhos.some(x => x.id === e.id)));
+      if (ambs.length >= 3 || !ambs.length) return [ambs, 'A casa toda'];
+      return [ambs, ambs.map((a, i) => (i ? a.nome.toLowerCase() : a.nome)).join(' e ')];
+    };
+    const [ambs, onde] = ondeDe(estados);
+    let c = id ? this.casa.cenas.find(x => x.id === id) : null;
+    if (id && (!c || !this.podeMudar(c))) return { ok: false, motivo: 'Essa cena não pode ser mudada por você.' };
+    if (!c) {
+      const novo = String(nome).trim().toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cena';
+      let cid = novo; let n = 2;
+      while (this.casa.cenas.some(x => x.id === cid)) cid = `${novo}-${n++}`;
+      const entrega = this.papel === 'instalador';
+      c = { id: cid, ligada: false, origem: entrega ? 'entrega' : 'familia', entrega, ...(entrega ? {} : { dono: PESSOAS[this.papel].nome }) };
+      this.casa.cenas.push(c);
+    }
+    c.nome = String(nome).trim();
+    c.onde = onde;
+    c.estados = estados.map(e => ({ ...e }));
+    if (c.origem === 'familia' && porta && (porta.trancar || porta.armar)) c.porta = { trancar: !!porta.trancar, armar: !!porta.armar };
+    else delete c.porta;
+    for (const a of this.casa.ambientes) {
+      const tem = ambs.includes(a);
+      if (tem && !a.cenas.includes(c.id)) a.cenas.push(c.id);
+      if (!tem) a.cenas = a.cenas.filter(x => x !== c.id);
+    }
+    this.mudou();
+    return { ok: true, id: c.id };
+  }
+
+  async apagarCena(id) {
+    const c = this.casa.cenas.find(x => x.id === id);
+    if (!c || !this.podeMudar(c)) return { ok: false, motivo: 'Essa cena não pode ser apagada por você.' };
+    this.casa.cenas = this.casa.cenas.filter(x => x !== c);
+    for (const a of this.casa.ambientes) a.cenas = a.cenas.filter(x => x !== id);
+    for (const k of Object.keys(this.casa.favoritas)) this.casa.favoritas[k] = this.casa.favoritas[k].filter(x => x !== id);
+    this.mudou();
+    return { ok: true };
+  }
+
+  // O sim do titular para a cena do mordomo rodar sozinha (DEC-019); tirar o sim a deixa só para ligar
+  async sozinha(id, sim) {
+    const c = this.casa.cenas.find(x => x.id === id);
+    if (this.papel !== 'titular' || !c?.sozinha) return { ok: false, motivo: 'Só a titular dá ou tira o sim.' };
+    c.sozinha.sim = sim;
     this.mudou();
     return { ok: true };
   }
@@ -196,6 +315,12 @@ export class CentralSimulada extends Central {
       if (!a.porta && !a.alarme) this.avisos = this.avisos.filter(x => x !== a);
     } else if (a.tipo !== 'seguranca') {
       this.avisos = this.avisos.filter(x => x !== a);
+      // O sim à cena nova do mordomo: ela entra em Cenas, do mordomo, e roda sozinha (DEC-019)
+      if (a.tipo === 'cena' && resposta === 'sim' && !this.casa.cenas.some(c => c.id === 'leitura')) {
+        this.casa.cenas.push({ id: 'leitura', nome: a.cena, onde: a.onde, origem: 'mordomo', ligada: false, sozinha: { sim: true, ...a.rodaria },
+          estados: [{ id: 'luz-poltrona', ligado: true, brilho: 40 }, { id: 'luz-teto', ligado: false }, { id: 'pendentes', ligado: false }] });
+        this.casa.ambientes.find(x => x.id === 'living').cenas.push('leitura');
+      }
     }
     this.mudou();
     return { ok: true };

@@ -5,7 +5,7 @@ mora no `avxautomacao` (público, `assets/design/` e `assets/fontes/`; ADR 0004,
 fonte**: nada se muda aqui. Para trazer uma versão nova, copie os arquivos do commit novo e troque o commit abaixo no
 mesmo PR; o `app/testes/conferir.mjs` confere, a cada PR, que as cópias são iguais às daquele commit.
 
-Commit de origem: `6ba82db`
+Commit de origem: `ac8796b`
 
 | Aqui | No `avxautomacao` |
 | --- | --- |

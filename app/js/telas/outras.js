@@ -5,7 +5,7 @@
 import { moldura } from './moldura.js';
 import { esc } from '../texto.js';
 
-const NOMES = { cenas: 'Cenas', seguranca: 'Segurança', ajustes: 'Ajustes', mordomo: 'Mordomo' };
+const NOMES = { seguranca: 'Segurança', ajustes: 'Ajustes', mordomo: 'Mordomo' };
 
 export function aindaNao({ estado }, secao) {
   return moldura({
