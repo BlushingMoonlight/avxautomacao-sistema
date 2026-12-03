@@ -12,12 +12,13 @@ const adulto = papel => papel === 'titular' || papel === 'morador';
 const minuscula = t => t[0].toLowerCase() + t.slice(1);
 
 // O aviso de um comando que não deu certo, com as palavras da prancheta ("Não respondeu")
-function naoRespondeu(texto) {
+// Com outra ação principal na tela, o "Tentar de novo" fica comum: uma ação principal por tela
+function naoRespondeu(texto, principal = true) {
   return `<div class="aviso aviso--alerta" role="alert"><span class="selo selo--alerta">Não respondeu</span>
     <p class="aviso__texto">${esc(texto)}</p>
-    <button class="botao botao--principal" type="button" data-acao="tentar">Tentar de novo</button></div>`;
+    <button class="botao${principal ? ' botao--principal' : ''}" type="button" data-acao="tentar">Tentar de novo</button></div>`;
 }
-const falhou = resultado => (resultado && !resultado.ok ? naoRespondeu(resultado.motivo) : '');
+const falhou = (resultado, principal = true) => (resultado && !resultado.ok ? naoRespondeu(resultado.motivo, principal) : '');
 
 const seloPorta = x => (x.trancada ? '<span class="selo selo--ok">Trancada</span>' : '<span class="selo selo--alerta">Destrancada</span>');
 const seloAlarme = a => ({ armado: '<span class="selo selo--ok">Armado</span>', desarmado: '<span class="selo">Desarmado</span>', disparado: '<span class="selo selo--alerta">Disparado</span>' }[a.estado]);
@@ -34,7 +35,7 @@ function apoioDaSecao(estado) {
 
 function alertaAgora(seg) {
   const s = seg.sensores.find(x => x.estado === 'disparado' && x.tipo !== 'Abertura');
-  return s ? `O sensor de ${s.tipo.toLowerCase()} ${s.onde === 'Cozinha' ? 'da' : 'de'} ${esc(s.onde.toLowerCase())} disparou às ${num(hora(s.quando))}` : '';
+  return s ? `O sensor de ${esc(s.tipo.toLowerCase())} disparou às ${num(hora(s.quando))}, em: ${esc(s.onde)}` : '';
 }
 
 // ---------- S · A Segurança ----------
@@ -58,7 +59,7 @@ export function seguranca(ctx) {
     const alerta = alertaAgora({ sensores: seg.sensores });
     const partes = [];
     if (alerta) partes.push(`<div class="aviso aviso--alerta" role="alert"><span class="selo selo--alerta">Atenção</span><p class="aviso__texto">${alerta}. Procure um adulto.</p></div>`);
-    if (seg.cameras.length) partes.push(listaCameras(estado, seg.cameras));
+    if (seg.cameras.length) partes.push(listaCameras(estado, seg.cameras, podePedir(estado)));
     else if (!alerta) partes.push('<div class="estado"><p class="estado__titulo">Nenhuma câmera nos seus ambientes</p></div>');
     return moldura({ nome: 'Segurança', apoio, secao: 'seguranca', corpo: partes.join('') });
   }
@@ -92,7 +93,7 @@ export function seguranca(ctx) {
     <div class="lista__texto"><a class="lista__nome link link--alvo" href="#/alarme">Alarme</a><span class="lista__detalhe">${seloAlarme(a)}${a.disparou ? ` ${disparou(a)}` : ''}</span></div>
     <a class="botao" href="#/confirmar/alarme" aria-label="${a.estado === 'desarmado' ? 'Armar' : 'Desarmar'} o alarme">${a.estado === 'desarmado' ? 'Armar' : 'Desarmar'}</a></li></ul></section>`);
   const disparado = seg.sensores.find(x => x.estado === 'disparado');
-  const seloSensores = disparado ? `<span class="selo selo--alerta">${esc(disparado.tipo)} disparad${disparado.tipo === 'Gás' ? 'o' : 'a'}</span>` : '<span class="selo selo--ok">Tudo normal</span>';
+  const seloSensores = disparado ? `<span class="selo selo--alerta">Disparou: ${esc(disparado.tipo.toLowerCase())}</span>` : '<span class="selo selo--ok">Tudo normal</span>';
   partes.push(`<ul class="lista">
     <li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#/cameras">Câmeras</a>
       <span class="lista__detalhe">${rede === 'sem-internet' ? 'A foto espera a internet' : `${num(seg.cameras.length)} câmeras`}</span></div></li>
@@ -160,7 +161,7 @@ export function porta(ctx, id, passo) {
   // A biometria fica na fechadura: o App AVX só sabe se abriu ou não abriu, sem quem (DEC-014)
   const vezes = x.vezes.map(([o, q]) => `<li class="lista__linha"><div class="lista__texto"><span class="lista__nome">${o === 'abriu' ? 'Abriu' : 'Não abriu'}</span>
     <span class="lista__detalhe">${quandoFoi(q)}</span></div></li>`).join('');
-  return moldura({ nome: x.nome, apoio, secao: 'seguranca', voltar, corpo: `${falhou(resultado)}
+  return moldura({ nome: x.nome, apoio, secao: 'seguranca', voltar, corpo: `${falhou(resultado, false)}
     <p>${seloPorta(x)}</p>
     <a class="botao botao--principal botao--largo" href="#/porta/${esc(x.id)}/confirmar">${x.trancada ? 'Destrancar' : 'Trancar'}</a>
     <section class="grupo" aria-labelledby="g-vezes"><h2 class="rotulo" id="g-vezes">Últimas vezes</h2><ul class="lista">${vezes}</ul></section>` });
@@ -178,12 +179,16 @@ export function alarme(ctx, passo) {
   const topo = a.estado === 'disparado'
     ? `<div class="aviso aviso--alerta" role="alert"><span class="selo selo--alerta">Disparado</span><p class="aviso__texto">O alarme disparou às ${num(hora(a.disparou.quando))}, ${esc(a.disparou.por)}.</p></div>`
     : `<p>${seloAlarme(a)}</p>`;
-  return moldura({ nome: 'Alarme', apoio: esc(estado.casa.nome), secao: 'seguranca', voltar, corpo: `${falhou(resultado)}${topo}
+  return moldura({ nome: 'Alarme', apoio: esc(estado.casa.nome), secao: 'seguranca', voltar, corpo: `${falhou(resultado, false)}${topo}
     <a class="botao botao--principal botao--largo" href="#/alarme/confirmar">${a.estado === 'desarmado' ? 'Armar' : 'Desarmar'}</a>
     ${a.estado === 'disparado' ? '<a class="link link--alvo" href="#/sensores">Ver o que disparou</a>' : ''}` });
 }
 
 // ---------- S3 · As câmeras ----------
+
+// A foto é vista pelo mordomo: precisa da internet, da mensalidade e do consentimento do mordomo na nuvem de quem pede
+// (DEC-011, DEC-015, DEC-166); a criança, pelo consentimento que o responsável deu (DEC-167, DEC-173)
+const podePedir = estado => estado.rede !== 'sem-internet' && estado.mensalidade && estado.seguranca.fotoAutorizada;
 
 function listaCameras(estado, cameras, comBotao = true) {
   return `<ul class="lista">${cameras.map(c => `<li class="lista__linha">
@@ -207,6 +212,11 @@ export function cameras(ctx) {
       ? '<div class="aviso"><span class="selo">Sem internet</span><p class="aviso__texto">A foto é vista pelo mordomo, que precisa da internet.</p></div>'
       : `<div class="aviso"><span class="selo">Sem a mensalidade</span><p class="aviso__texto">A foto é vista pelo mordomo, que precisa da mensalidade. As portas, o alarme e os sensores seguem funcionando.</p>${pessoa.papel === 'titular' ? '<a class="link link--alvo" href="#/ajustes">Ver a mensalidade</a>' : ''}</div>`;
     return moldura({ nome: 'Câmeras', apoio, secao: 'seguranca', voltar, corpo: `${sem}${listaCameras(estado, cams, false)}` });
+  }
+  if (!estado.seguranca.fotoAutorizada) {
+    const quem = pessoa.papel === 'limites' ? 'Quem autoriza é o seu responsável.' : 'Você autoriza em Ajustes › Consentimentos.';
+    return moldura({ nome: 'Câmeras', apoio, secao: 'seguranca', voltar, corpo: `<div class="aviso"><span class="selo">Sem o consentimento</span>
+      <p class="aviso__texto">A foto é vista pelo mordomo, que ainda não foi autorizado para você. ${quem}</p></div>${listaCameras(estado, cams, false)}` });
   }
   return moldura({ nome: 'Câmeras', apoio, secao: 'seguranca', voltar, corpo: `${falhou(resultado)}
     <p class="texto-2">Sem vídeo ao vivo. A foto é tirada na hora em que você pede.</p>${listaCameras(estado, cams)}` });

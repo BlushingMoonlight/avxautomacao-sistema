@@ -149,6 +149,8 @@ export class CentralSimulada extends Central {
     this.casa = casaInventada();
     this.avisos = avisosDoCenario(this.cenario);
     this.seg = segurancaInventada(this.cenario);
+    // Quem ainda não autorizou o mordomo na nuvem não pede a foto, que é vista por ele (DEC-166)
+    this.consentiuMordomo = parametros.get('mordomo') !== 'sem-consentimento';
     this.semMensalidade = parametros.get('mensalidade') === 'nao';
     for (const x of [...this.seg.portas, ...this.seg.cameras]) if (x.id === this.falha) x.responde = false;
     if (this.cenario === 'vazio') { this.casa.favoritas[this.papel] = []; this.casa.agiu = []; }
@@ -200,8 +202,8 @@ export class CentralSimulada extends Central {
   // ambientes liberados e o alerta que está acontecendo; o instalador, as portas e o alarme para testar (DEC-030)
   segurancaParaApp() {
     const p = this.pessoa();
-    const seg = structuredClone(this.seg);
-    if (p.papel === 'limites') return { cameras: seg.cameras.filter(c => c.ambiente && p.ambientes.includes(c.ambiente)), sensores: seg.sensores.filter(x => x.estado === 'disparado'), portas: [], alarme: null, sirene: null };
+    const seg = { ...structuredClone(this.seg), fotoAutorizada: this.consentiuMordomo };
+    if (p.papel === 'limites') return { fotoAutorizada: seg.fotoAutorizada, cameras: seg.cameras.filter(c => c.ambiente && p.ambientes.includes(c.ambiente)), sensores: seg.sensores.filter(x => x.estado === 'disparado'), portas: [], alarme: null, sirene: null };
     if (p.papel === 'instalador') return { portas: seg.portas, alarme: seg.alarme, testes: seg.testes, cameras: [], sensores: [], sirene: null };
     for (const c of seg.cameras) delete c.viu;
     return seg;
@@ -235,6 +237,7 @@ export class CentralSimulada extends Central {
     if (!c || (p.papel === 'limites' && !p.ambientes.includes(c.ambiente))) return { ok: false, motivo: 'Essa câmera não está aqui.' };
     if (this.rede === 'sem-internet') return { ok: false, motivo: 'A foto é vista pelo mordomo, que precisa da internet.' };
     if (this.semMensalidade || this.rede === 'fora-sem-mensalidade') return { ok: false, motivo: 'A foto é vista pelo mordomo, que precisa da mensalidade.' };
+    if (!this.consentiuMordomo) return { ok: false, motivo: 'A foto é vista pelo mordomo, que ainda não foi autorizado para você.' };
     if (!c.responde) return { ok: false, motivo: `A câmera da ${c.nome.toLowerCase()} não respondeu. Tente de novo daqui a pouco.` };
     return { ok: true, foto: { camera: c.id, nome: c.nome, quando: new Date().toISOString(), viu: c.viu } };
   }
