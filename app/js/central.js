@@ -23,6 +23,10 @@
 //                sirene: 'ligada' | 'desligada' | 'tocando', testes? }    o que o papel vê (DEC-153, DEC-154)
 //   ajustes:   o que o papel vê dos ajustes (J a J11): { eu, mordomo, mensalidade: 'ativa' | 'parada' | 'sem', central,
 //                avisos, consentimentos, lembra, pessoas?, convites?, regras?, entrega?, montar?, quemAutorizou? }
+//   mordomo:   a conversa (M), ou null para o instalador: { nome, situacao: 'atende' | 'sem-internet' |
+//                'sem-mensalidade' | 'sem-consentimento', quemAutoriza, titular, conversa: [{ id, quem: 'pessoa' |
+//                'mordomo', quando, texto, acoes?: [[valor, rotulo, principal?]], link?: [href, texto], foto?, desfazer? }] }
+//                só a conversa de quem está usando (DEC-169)
 //   favoritasDaPessoa: [id]                                 as favoritas que a pessoa escolheu (DEC-150)
 //   agiu:      [{ id, quando, oque, porque, quem: 'mordomo' | 'regra', desfeito }]   "A casa agiu" (DEC-044)
 //
@@ -49,6 +53,13 @@ export class Central {
   // aviso, lembrete, silencio, nome-mordomo, lembra-corrigir, lembra-apagar, cancelar-mensalidade, renomear-ambiente,
   // criar-ambiente, adicionar-aparelho, por-no-lugar e entregar, cada um com os dados dele
   async ajustar(_oque, _dados) { throw new Error('contrato'); }
+  // A conversa com o mordomo (M, DEC-169, DEC-170): o pedido (escrito, ou a voz já em texto) com o ambiente de onde
+  // a conversa foi aberta; o toque num botão de uma fala (sim, nao, desfazer, cena:<id>); o primeiro consentimento
+  // de quem usa (DEC-166); e apagar a própria conversa
+  async pedir(_texto, _contexto) { throw new Error('contrato'); }  // { onde: <id do ambiente>, voz: o áudio, que vira texto na OpenAI }
+  async responderMordomo(_falaId, _valor) { throw new Error('contrato'); }
+  async consentirMordomo() { throw new Error('contrato'); }
+  async apagarConversa() { throw new Error('contrato'); }
   async aparelho(_id, _comando) { throw new Error('contrato'); }   // { ligado } | { brilho } | { temperatura } | { aberta }
   async renomear(_id, _nome) { throw new Error('contrato'); }       // só o titular (DEC-048)
   async desfazer(_id) { throw new Error('contrato'); }

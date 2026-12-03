@@ -13,7 +13,9 @@ export function quemEntrou(papel) { comMordomo = papel !== 'instalador'; }
 // O apoio já vem pronto em HTML (com os números marcados): quem chama escapa o texto que vem da Central
 export function moldura({ nome, apoio = '', secao = 'casa', voltar = null, corpo, mordomo = comMordomo }) {
   const v = voltar ? `<a class="link link--alvo" href="${esc(voltar[0])}">${esc(voltar[1])}</a>` : '';
-  const m = mordomo ? '<a class="botao" href="#/mordomo">Mordomo</a>' : '';
+  // Aberto de um ambiente, o mordomo sabe de onde a pessoa veio ("apaga aqui" vale para ele, a prancheta M)
+  const de = (typeof location !== 'undefined' && location.hash.match(/^#\/ambiente\/([\w-]+)/)) || null;
+  const m = mordomo ? `<a class="botao" href="#/mordomo${de ? `/${esc(de[1])}` : ''}">Mordomo</a>` : '';
   const barra = SECOES.map(([id, rotulo, href]) =>
     `<a class="barra__item" href="${href}"${id === secao ? ' aria-current="page"' : ''}>${rotulo}</a>`).join('');
   return `<header class="topo">

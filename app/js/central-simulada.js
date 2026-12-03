@@ -9,9 +9,11 @@
 //   ?falha=<id do aparelho, da porta ou da câmera que não responde>   (por exemplo, cortina-suite, porta-frente)
 //   ?mensalidade=nao | parada   (dentro de casa, sem a mensalidade ou com o pagamento parado, DEC-011)
 //   ?lembra=vazio   (o mordomo ainda não guardou nada sobre a pessoa, J10)
+//   ?mordomo=vazia | sem-nome | openai | sem-consentimento   (a conversa com o mordomo, M: mordomo-simulado.js)
 //   ?responsavel=rafael   (o Rafael, e não a Marina, é o responsável pelo Theo, DEC-173)
 
 import { Central } from './central.js';
+import { MordomoSimulado } from './mordomo-simulado.js';
 
 const PESSOAS = {
   titular: { nome: 'Marina', papel: 'titular' },
@@ -207,6 +209,7 @@ export class CentralSimulada extends Central {
     if (parametros.get('mensalidade') === 'parada') this.mensalidadeParada = true;
     // O pai que a titular marcou como responsável pela criança (DEC-167, DEC-173)
     if (parametros.get('responsavel') === 'rafael') this.aj.pessoas.find(x => x.id === 'theo').responsavel = 'rafael';
+    this.mordomo = new MordomoSimulado(this, parametros);
     if (parametros.get('lembra') === 'vazio') for (const k of Object.keys(this.aj.lembra)) this.aj.lembra[k] = [];
   }
 
@@ -241,6 +244,8 @@ export class CentralSimulada extends Central {
       mensalidade: this.rede !== 'fora-sem-mensalidade' && !this.semMensalidade && !this.mensalidadeParada,
       seguranca: this.segurancaParaApp(),
       ajustes: this.ajustesParaApp(),
+      // O instalador não tem o mordomo (a árvore, linha M)
+      mordomo: p.papel === 'instalador' ? null : this.mordomo.paraApp(),
       avisos, silencio, favoritas, favoritasDaCasa,
       ambientes: structuredClone(ambientes),
       cenas: cenasVisiveis.map(c => this.cenaParaApp(c, ondeFica(c))),
@@ -461,6 +466,12 @@ export class CentralSimulada extends Central {
       default: return nao('Esse ajuste não existe.');
     }
   }
+
+  // A conversa com o mordomo (M): o pedido, o toque num botão de uma fala, o primeiro consentimento e apagar a conversa
+  async pedir(texto, contexto) { return this.papel === 'instalador' ? { ok: false, motivo: 'O instalador não tem o mordomo.' } : this.mordomo.pedir(texto, contexto); }
+  async responderMordomo(falaId, valor) { return this.mordomo.responder(falaId, valor); }
+  async consentirMordomo() { return this.mordomo.consentir(); }
+  async apagarConversa() { return this.mordomo.apagar(); }
 
   mudou() { this.ouvintes.forEach(fn => fn()); }
   ouvir(fn) { this.ouvintes.push(fn); }
