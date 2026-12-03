@@ -10,17 +10,21 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-178**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-179**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-177 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-158). As próximas nascem no fluxograma
+As Q-001 a Q-177 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-158). Em aberto, a Q-178. As próximas nascem no fluxograma
 (`docs/fluxo/`), nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
 
-Nenhuma em aberto agora.
+- **Q-178** (fluxo/frota, prancheta do painel) O que o credenciamento do instalador pede, em P5?
+  A prancheta do painel mostra só o nome e o e-mail; o `instalador_credenciado` do [dicionário](fluxo/dados.md) diz
+  só "o parceiro e o credenciamento".
+  *Sugestão:* o nome, o e-mail, o celular, o CPF ou o CNPJ de quem presta o serviço e o certificado da NR-10 com a
+  validade, sem guardar a foto do documento. Credenciar continua a 4 toques, mais os campos.
 
 ## Respondidas
 

@@ -9,7 +9,8 @@ Não diz **como** nada aparece (regra de [LEIA-ME.md](LEIA-ME.md)). Os papéis s
 [casa.md](casa.md) (seção 7, a vida da casa). Para o Jean aprovar e para as sessões do Claude seguirem.
 
 **Decidido em 02/12/2026** (DEC-097 a DEC-105, respostas às Q-123 a Q-131). O cadastro no banco do projeto `avx` segue
-o [plano](../planos/cadastro-clientes.md), que espera a aprovação do Jean (DEC-098).
+o [plano](../planos/cadastro-clientes.md), aprovado (DEC-106). O Início, o recomeçar e o formulário do site novo foram
+aprovados em 03/12/2026 (DEC-161).
 
 ## O caminho inteiro
 
@@ -30,6 +31,12 @@ flowchart TD
   VE --> INS[O administrador passa a casa vendida<br/>ao instalador, pelo painel, DEC-104]
   INS --> INST[instalacao.md]
 ```
+
+**O Início do site** (DEC-161) leva ao simulador: montar o projeto é a ação principal, e pedir a proposta direto fica
+ao lado (1 toque até cada um). Depois vêm, nesta ordem, a promessa, as frases da marca, a linha AVX, a demonstração do
+App AVX, as marcas compatíveis, o portfólio com a valorização, como funciona e a chamada final, que leva de novo ao
+simulador. **Nenhuma dessas partes é a ação principal.** O portfólio só entra no site publicado com o primeiro projeto
+real aprovado pelo Jean.
 
 ## Quem participa
 
@@ -58,8 +65,12 @@ O visitante abre o simulador (`catalogo.html` do site) e monta o projeto por amb
 
 - O projeto fica **só no navegador** do visitante, até ele apagar ou recomeçar (a Política do site, seções 4 e 7).
   Nada vai à AVX até ele enviar o formulário.
+- **Recomeçar o projeto** fica separado das ações de pedir, depois da lista, e pergunta antes, com "Recomeçar" e "Agora
+  não", porque apaga o projeto do navegador: **2 toques** (DEC-161).
 - O resumo vai ao formulário como texto, na mensagem, que aceita até 3.000 letras: um projeto muito grande pode não
-  caber inteiro. Com o cadastro no banco, o projeto vai como dado, e não como texto ([plano](../planos/cadastro-clientes.md)).
+  caber inteiro. Quando o resumo passa de 3.000 letras, o visitante é avisado **antes** de pedir: a mensagem leva os
+  ambientes e as quantidades, e o PDF vai depois, quando a AVX responder (DEC-161). Com o cadastro no banco, o projeto
+  vai como dado, e não como texto ([plano](../planos/cadastro-clientes.md)).
 - As categorias e os produtos são os do catálogo do site ([casa.md](casa.md), seção 2); o simulador não mostra preço.
 - O visitante pode também ir direto ao formulário, sem simulador.
 
@@ -73,7 +84,7 @@ sequenceDiagram
   participant F as Formulário do site
   participant W as Workflow 10 (n8n da AVX)
   participant E as sac@ (Resend)
-  V->>F: nome, e-mail, celular, tipo de projeto, estado, cidade, mensagem (com o resumo do simulador)
+  V->>F: nome, e-mail, telefone (opcional), tipo de projeto, estado, cidade, mensagem (com o resumo do simulador)
   F->>W: o envio, com o cabeçalho do site
   W->>W: confere os campos, o campo escondido e o limite de 30 por hora (DEC-074)
   W->>E: o e-mail ao sac@, com o e-mail da pessoa no "responder para"
@@ -84,6 +95,7 @@ sequenceDiagram
 - Do simulador ao envio: **o formulário mais 1 toque** (enviar), com a mensagem já preenchida.
 - O contato vira o e-mail ao `sac@`, que fica 30 dias no Resend (DEC-065, DEC-074), e, depois que o e-mail sai, é
   **gravado no cadastro de clientes** (DEC-119).
+- O telefone é **opcional** (DEC-161): a AVX responde pelo e-mail.
 - O tipo de projeto é **só residencial**: Projeto Residencial, Estudo de Viabilidade, Incorporadora, Parceria
   Arquiteto e Outro (DEC-005, DEC-102).
 - O workflow 10 grava no banco do projeto `avx` (`avx.gravar_contato`): um cliente por e-mail, e cada envio; a limpeza

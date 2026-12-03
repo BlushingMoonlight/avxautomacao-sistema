@@ -62,7 +62,7 @@ no [venda.md](venda.md). Nada passa pelo RXSync (DEC-079).
 | --- | --- | --- | --- | --- | --- | --- |
 | `cliente_nome` | Nome da pessoa ou da empresa | AVX | Site | V, A | V | P |
 | `cliente_tipo` | Morador, incorporadora ou arquiteto (DEC-005) | AVX | Site | V, A | V | — |
-| `cliente_contato` | Celular e e-mail | AVX | Site | V, A | V | P |
+| `cliente_contato` | E-mail e telefone (opcional, DEC-161) | AVX | Site | V, A | V | P |
 | `cliente_local` | Estado e cidade do projeto | AVX | Site | V, A | V | P |
 | `projeto_simulador` | Os ambientes e os aparelhos escolhidos no simulador | AVX | Site | V, A | V | — |
 | `proposta` | A proposta enviada (o que, quanto, quando), com a versão; em PDF, pelo e-mail da AVX, válida por 15 dias; na incorporadora, uma por empreendimento (DEC-100, DEC-103) | AVX | Sistema | V, A | V | — |
@@ -136,6 +136,7 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 | --- | --- | --- | --- | --- | --- | --- |
 | `central_no` | O nó da Central no túnel da frota, com a etiqueta `central` e a chave dela (ADR 0010); o Headscale diz se ele está ligado e a hora em que foi visto por último (DEC-139) | AVX | Sistema | S, A | A | — |
 | `chave_mordomo` | A chave da OpenAI só daquela Central, para o mordomo falar direto com a OpenAI; a AVX a cria e apaga com a mensalidade (DEC-136, DEC-146). Fica na Central, fora de qualquer tela | Central | Sistema | Sis | Sis | — |
+| `central_codigo` | O código da Central: "AVX-" e 4 algarismos (como AVX-0142); o titular o vê em J7 e o manda ao `sac@`, e o suporte acha a Central por ele em P1, sem ler o cadastro (DEC-132, DEC-160) | AVX | Sistema | S, A; T (em J7) | A | — |
 | `sinais_tecnicos` | Ligada, espaço, temperatura, versão, internet (DEC-010); nada do que acontece na casa | AVX | Sistema | S, A; T (um resumo simples); I (só da Central que instala, até a entrega) (DEC-034) | Sis | — |
 | `atualizacao_central` | A versão da Central, a anterior (para voltar) e se a versão passou na casa de teste; sem ondas (DEC-010, DEC-133) | AVX | Sistema | S, A | A | — |
 | `instalador_credenciado` | O parceiro, o credenciamento e as casas que ele está instalando (DEC-030) | AVX | Pessoa | A | A | P |
@@ -202,5 +203,5 @@ o `frota.md`.
 ## Questões abertas para o Jean
 
 As Q-060 a Q-072 viraram as DEC-034 a DEC-044, as Q-086 e Q-087, as DEC-059 e DEC-060, e a Q-091, a DEC-064. O dado
-novo `lembranca` veio da DEC-087, e o `convite`, da DEC-096; o `fechadura_estado`, da DEC-153; as linhas novas da seção 9 vieram das DEC-089 e DEC-091.
+novo `lembranca` veio da DEC-087, e o `convite`, da DEC-096; o `fechadura_estado`, da DEC-153; o `central_codigo`, da DEC-160; as linhas novas da seção 9 vieram das DEC-089 e DEC-091.
 Nenhuma em aberto.

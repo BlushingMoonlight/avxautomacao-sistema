@@ -82,8 +82,8 @@ dizem a ordem do Merge.
 | 8 | A pesquisa de design (com as fontes e as datas) | sistema | 3 | PR 7 |
 | 9 | Os tokens e os componentes | site | 3 | PR 8 |
 | 10 | As pranchetas do App AVX, uma seção por PR (o índice em [`docs/design/pranchetas.md`](../design/pranchetas.md)) | site e sistema (as capturas) | 3 | PR 9 |
-| 11 | As pranchetas do painel técnico | site | 3 | PR 9 |
-| 12 | As pranchetas do site novo | site | 3 | PR 9 |
+| 11 | As pranchetas do painel técnico: aprovadas (DEC-160); a prancheta sai do site no PR 16 | site | 3 | PR 9 |
+| 12 | As pranchetas do site novo: aprovadas (DEC-161); a prancheta sai do site no PR 18 | site | 3 | PR 9 |
 | 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, na pasta [`central/`](../../central/LEIA-ME.md) (DEC-121); os arquivos estão prontos, e a montagem espera o Headscale e as compras | sistema | 5 | PR 6, o ADR 0013 (DEC-141), o Headscale e as compras |
 | 14 | Os workflows do servidor: a frota, os avisos, a assinatura, o portão do App AVX | sistema | 4 | PRs 5 e 6, o ADR 0013 (DEC-141), o DNS (seção 4) e o PR 14a |
 | 14a | O plano das tabelas `projetos_casa` e `numeros_resumo`, com a linha nova na Política (DEC-140): [projeto-da-casa.md](projeto-da-casa.md), que espera a aprovação do Jean | sistema | 4 | O ok do Jean ao plano |

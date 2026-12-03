@@ -83,14 +83,14 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-060 | A mensalidade (o mordomo na nuvem e o acesso de fora), pelo Asaas | T | J6 | DEC-011, DEC-032, DEC-125, DEC-135, DEC-157 | 13 | desenhada |
 | F-061 | A saúde da Central (o resumo simples) | T | J7 | DEC-034 | 5, 6 | desenhada |
 | F-062 | Criar, mudar e renomear ambientes | T (depois da entrega) | J9 | DEC-048, DEC-124 | 6 | desenhada |
-| F-063 | Pedir o "entregar a casa" (reset total), e desistir enquanto espera | T pede ou desiste; A faz, em até 15 dias | J8; P6 | DEC-029, DEC-038, DEC-134 | 6, 7 | desenhada |
+| F-063 | Pedir o "entregar a casa" (reset total), e desistir enquanto espera | T pede ou desiste; A faz, em até 15 dias | J8; P6 (o reset confirmado escrevendo o código da Central) | DEC-029, DEC-038, DEC-134, DEC-160 | 6, 7 | desenhada |
 
 ## 7. A venda e o cadastro
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-070 | O simulador do site e o resumo em PDF | visitante | `catalogo.html` | DEC-011 | antes do plano | construída |
-| F-071 | O formulário do site, só residencial, com o e-mail ao `sac@` | visitante | site; workflow 10 | DEC-074, DEC-102 | 2 | construída |
+| F-070 | O simulador do site e o resumo em PDF; no site novo, o simulador como ação principal do Início, o recomeçar com confirmação e o aviso antes de pedir com o resumo de mais de 3.000 letras | visitante | `catalogo.html`; o site novo | DEC-011, DEC-161 | antes do plano; o site novo, 3 | construída; o site novo, desenhado |
+| F-071 | O formulário do site, só residencial, com o telefone opcional e o e-mail ao `sac@` | visitante | site; workflow 10 | DEC-074, DEC-102, DEC-161 | 2 | construída |
 | F-072 | O contato guardado no cadastro de clientes | sistema | workflow 10; banco `avx` | DEC-098, DEC-119 | 2 | construída |
 | F-073 | A limpeza do cadastro pelos prazos | sistema | workflow 02 | DEC-031, DEC-108 | 2 | construída |
 | F-074 | O pedido do titular: ver, corrigir, apagar | A | workflow 03 | DEC-119 | 2 | construída |
@@ -118,14 +118,14 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-090 | O painel da AVX, com a entrada da equipe (endereço com HTTPS, e-mail da AVX e verificação em duas etapas) | S, A, V | P; P7 | DEC-029, DEC-130 | 7 | desenhada |
+| F-090 | O painel da AVX, com a entrada da equipe (endereço com HTTPS, e-mail da AVX e verificação em duas etapas); cada papel só encontra as seções dele (a venda, Clientes; o suporte, Início e Centrais) | S, A, V | P; P7 | DEC-029, DEC-130, DEC-160 | 7 | desenhada |
 | F-091 | Os sinais técnicos de cada Central | S, A | P1, P1a | DEC-010, DEC-141 | 5, 7 | desenhada |
 | F-092 | Entrar na Central para consertar, pelo servidor da AVX, sem registro | S, A | P1a | DEC-029, DEC-041, DEC-130, DEC-141 | 7, 9 | desenhada |
 | F-093 | As atualizações: primeiro na casa do Jean, depois para todas de uma vez, de madrugada, com a volta sozinha à versão anterior | A | P2, P2a; P1a | DEC-010, DEC-127, DEC-133 | 15 | desenhada |
-| F-094 | Credenciar instaladores e reabrir o acesso para visitas | A | P5; P4a | DEC-030, DEC-049 | 7 | desenhada |
+| F-094 | Credenciar instaladores e reabrir o acesso para visitas | A | P5; P4a | DEC-030, DEC-049; Q-178 | 7 | desenhada; o que o credenciamento pede depende de questão (Q-178) |
 | F-095 | O túnel da frota (Headscale) | sistema | servidor; a Central | DEC-023, ADR 0010 | 9 | desenhada |
 | F-096 | A Central sem sinal há 24 horas: no início do painel e um e-mail ao `sac@`; o titular não é avisado | S, A | P, P1 | DEC-010, DEC-131 | 4, 7 | desenhada |
-| F-097 | O suporte acha a Central de um titular pelo código dela | S; T manda o código | P1; J7 | DEC-029, DEC-034, DEC-132 | 7 | desenhada |
+| F-097 | O suporte acha a Central de um titular pelo código dela ("AVX-" e 4 algarismos), pela busca no alto de P1 | S; T manda o código | P1; J7 | DEC-029, DEC-034, DEC-132, DEC-160 | 7 | desenhada |
 
 ## 10. O sistema
 
@@ -137,5 +137,5 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 
 ## Questões abertas para o Jean
 
-Nenhuma nova. As funcionalidades que dependem de questão citam as do [frota.md](frota.md) e do
+Nenhuma nova. As funcionalidades que dependem de questão citam as do [frota.md](frota.md) (a Q-178) e do
 [arquitetura.md](arquitetura.md).
