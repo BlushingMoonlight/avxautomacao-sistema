@@ -100,7 +100,7 @@ Isso vira a **Q-165**.
    explicação antes do pedido do sistema, e a primeira conta (no [instalacao.md](../fluxo/instalacao.md)) ensina a pôr
    o app na tela de início.
 2. **Um endereço só, com HTTPS, dentro e fora de casa** é condição técnica para o push e para o app instalável. Isso
-   confirma o que a Q-160 já pede.
+   confirma o que a DEC-137 decidiu (`app.avxautomacao.com.br` e o nome de cada Central).
 3. **Os estados "sem internet" e "fora de casa"** da árvore viram estados desenhados em cada prancheta, e não só uma
    mensagem de erro.
 

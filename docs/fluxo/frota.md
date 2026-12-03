@@ -58,7 +58,7 @@ entra com o **e-mail da AVX** e a **verificação em duas etapas**, e o papel de
 
 - a **venda** chega só à seção "Clientes", nunca às casas;
 - o **suporte** e o **administrador** chegam às Centrais **pelo servidor da AVX**, que repassa pelo túnel (o que isso muda nas regras do ADR 0010
-  está na Q-164).
+  está na DEC-141 e na [proposta de ADR](../propostas/adr-servidor-no-tunel.md)).
 
 ## A árvore do painel
 
@@ -105,7 +105,8 @@ flowchart TD
 - **O titular** vê um **resumo simples** da saúde da Central, em Ajustes › A Central (J7, DEC-034); o instalador vê os
   sinais daquela Central até a entrega (na unidade sem morador final, até o fim da instalação, DEC-114).
 - **A Central sem sinal** (sem internet, desligada ou com defeito): a casa segue funcionando, porque é local-first
-  (DEC-004). **Depois de 24 horas sem sinal**, a Central aparece no início do painel (P) e o suporte recebe um e-mail
+  (DEC-004). **Depois de 24 horas sem sinal** (a hora em que o Headscale viu o nó dela
+  por último, DEC-139), a Central aparece no início do painel (P) e o suporte recebe um e-mail
   no `sac@`, pelo workflow de falhas, sem dado da casa. **O titular não é avisado** pela AVX: o App AVX dentro de casa
   já mostra a saúde da Central (J7) (DEC-131).
 
