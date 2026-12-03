@@ -103,18 +103,21 @@ mostra, na ordem da [árvore](../fluxo/arvore.md):
 
 - **S, a Segurança:** normal (as portas e o alarme com a ação ali mesmo, as câmeras e os sensores a 1 toque); a
   confirmação da porta e a do alarme; a porta que não respondeu; o alarme disparado; sem internet (tudo segue, menos a
-  foto das câmeras, que precisa do mordomo); fora de casa, com e sem a mensalidade; o morador com limites, sem câmera
+  foto das câmeras, que precisa do mordomo); fora de casa, com e sem a mensalidade (dentro de casa, sem ela, só a foto
+  para); o morador com limites, sem câmera
   nos ambientes dele e com o alerta acontecendo (o texto aprovado na Casa); e o instalador testando portas e alarme.
 - **S1, a porta:** normal, com as últimas vezes que abriu e não abriu (sem quem, DEC-014); confirmar; a fechadura que
   não responde.
 - **S2, o alarme:** desarmado, armado, disparado e confirmar.
 - **S3, as câmeras:** a lista, sem vídeo ao vivo, com o "pedir a foto" em cada câmera; a foto de agora, com o que o
-  mordomo viu nela e "ela não fica guardada" (DEC-035, DEC-070); sem internet; a câmera que não respondeu. A foto da
+  mordomo viu nela e "ela não fica guardada" (DEC-035, DEC-070); sem internet; sem a mensalidade (a foto passa pelo
+  mordomo, DEC-011); a câmera que não respondeu. A foto da
   prancheta é um espaço vazio, nunca uma casa de verdade.
 - **S4, os sensores:** normal; disparou (a sirene tocando e o aviso aos adultos, que não se desliga); a confirmação de
   desligar a sirene, com o risco escrito antes do sim (DEC-062); e o morador adulto, que vê sem desligar.
 
-Os toques são os da árvore: destrancar ou trancar a 3 e armar ou desarmar a 3, ali mesmo na Segurança; a foto a 3; ver
+Os toques são os da árvore: a porta a 3 (abrir ou fechar; na sugestão da Q-173, destrancar ou trancar) e o alarme a 3,
+ali mesmo na Segurança; a foto a 3; ver
 o que disparou a 1, pelo aviso do início.
 
 **As duas variantes das portas e do alarme (S):**
