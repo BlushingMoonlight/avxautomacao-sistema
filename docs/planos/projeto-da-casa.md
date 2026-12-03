@@ -79,7 +79,7 @@ esperado: a consulta devolve as Centrais de todas as casas onde ele aparece.
 ### `avx.arquivos_a_apagar`: os arquivos que saem do volume
 
 Quando uma linha de `projetos_casa` sai, por cascata da limpeza (a `avx.limpeza_cadastro` do `sql/002`) ou de outro
-jeito, um gatilho (`AFTER DELETE`) anota aqui os nomes do gêmeo e da planta. Sem isso, os nomes se perderiam no
+jeito, um gatilho (`AFTER DELETE`) anota aqui os nomes do gêmeo e da planta. O mesmo gatilho roda quando uma versão nova troca o `arquivo_gemeo` ou o `arquivo_planta` (`AFTER UPDATE OF arquivo_gemeo, arquivo_planta`) e anota o nome antigo, se ele mudou; a anotação usa `ON CONFLICT DO NOTHING`. Sem isso, os nomes se perderiam no
 `DELETE` e os arquivos ficariam no volume. A limpeza diária (o workflow 02) lê esta lista depois de chamar a
 `avx.limpeza_cadastro`, apaga cada arquivo do volume e tira o nome da lista. O `sql/002` já foi aplicado e não é
 editado: a função de limpeza continua a mesma, e o gatilho fica no `sql/003`.
@@ -155,9 +155,9 @@ e não na Política do site. A linha nova diz:
 
 ```mermaid
 flowchart TD
-  A[Jean aprova este plano] --> P1[PR 1 · avxautomacao-sistema<br/>sql/003_projeto_casa.sql: as duas tabelas e as funções]
+  A[Jean aprova este plano] --> P1[PR 1 · avxautomacao-sistema<br/>sql/003_projeto_casa.sql: as três tabelas, o gatilho,<br/>a coluna central_no e as funções]
   P1 --> P2[PR 2 · avxautomacao-sistema<br/>os workflows: receber pelo túnel na faixa 30<br/>e conferir o resumo na faixa 20]
-  P2 --> T[Teste na casa de teste, só com dados inventados: a Central manda um projeto<br/>e uma lista de resumos de mentira, e o reset apaga os resumos]
+  P2 --> T[Teste na casa de teste, só com dados inventados: a Central manda um projeto<br/>e uma lista de resumos de mentira; se o Jean aprovar, o reset apaga os resumos]
   T --> P3[PR 3 · avxautomacao<br/>a linha na Política do produto]
   P3 --> R[A gravação de verdade começa]
 ```
@@ -180,7 +180,7 @@ flowchart TD
 - **A planta e o gêmeo são o desenho da casa**, na mesma VPS de todos os projetos (ADR 0011). Se a VPS for invadida,
   saem o cadastro e as plantas juntos. Guardar a planta pelo menor tempo possível reduz o risco (seção 8).
 - **O projeto guarda os nomes dos ambientes e dos aparelhos**, e um nome pode revelar quem mora ali (por exemplo, "Quarto
-  do Theo"). A Central não manda nome de pessoa (DEC-113), mas o titular escolhe os nomes dos ambientes. A Política diz
+  do Theo"). A Central não manda os dados das pessoas (DEC-113), mas o titular escolhe os nomes dos ambientes. A Política diz
   isso.
 - **O projeto fica preso à casa vendida do primeiro comprador.** A limpeza apaga a casa vendida pelo prazo de quem comprou
   (DEC-031, DEC-108), e o projeto sai junto, mesmo que outra família more na casa desde o "entregar a casa" (DEC-050).
