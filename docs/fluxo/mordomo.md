@@ -67,7 +67,8 @@ Para responder, o mordomo lê na Central só o que **a pessoa que pediu** pode v
   limites, que não as lê (DEC-034);
 - **a conversa da própria pessoa:** os pedidos e as respostas (`pedido_texto`, `resposta`), guardados como o histórico
   (DEC-037, DEC-047), até ela apagar: no fim da conversa, "apagar a conversa", com confirmação, a 3 toques; só a
-  própria pessoa apaga a dela (DEC-169);
+  própria pessoa apaga a dela (DEC-169); quando o titular apaga o histórico da casa, as conversas de todos saem junto
+  (DEC-037);
 - **o que a casa fez:** "A casa agiu" (`acao_mordomo`), para explicar o porquê de uma ação;
 - **de onde a pessoa veio:** a tela em que a conversa foi aberta;
 - **as pessoas da casa:** os nomes e os papéis, para respostas pessoais (DEC-035), só de quem deu o consentimento do

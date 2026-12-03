@@ -23,7 +23,8 @@ Resposta do Jean à Q-182, de 03/12/2026, como sugerido. Na tela M, **no fim e s
 confirmação e o que sai escrito antes do sim: os pedidos e as respostas **desta pessoa** na Central (`pedido_texto`,
 `resposta`); a lista do que ela contou de si (`lembranca`) fica em J10 (DEC-087). Caminho: o mordomo › apagar ›
 confirmar, **3 toques** ([arvore.md](fluxo/arvore.md)). **Só a própria pessoa apaga a dela**, inclusive o morador com
-limites; ninguém apaga a conversa de outro. A conversa por mensagem segue a DEC-061 (sai da Evolution ao retirar
+limites; ninguém apaga, **uma a uma**, a conversa de outro. Fica valendo a DEC-037: quando o titular apaga o histórico
+da casa, as conversas de todos saem junto, e a confirmação dele diz isso antes do sim. A conversa por mensagem segue a DEC-061 (sai da Evolution ao retirar
 aquele consentimento ou sair da casa); o que está no celular fica com a pessoa. O mordomo não apaga a conversa por
 pedido de voz (regra 7 da árvore: o que não volta atrás tem caminho no App AVX).
 
