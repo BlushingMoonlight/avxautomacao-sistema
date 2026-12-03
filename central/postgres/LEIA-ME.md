@@ -18,8 +18,8 @@ A integração da AVX lê o histórico (o mordomo responde sobre a casa), mas n�
 
 1. No Home Assistant OS, instalar o complemento do Postgres. Qual complemento usar é a confirmar no primeiro Raspberry
    (seção "O que só dá para testar com o Raspberry", no [`../LEIA-ME.md`](../LEIA-ME.md)).
-2. Abrir o `psql` do complemento como o administrador dele e rodar o [`001_casa.sql`](001_casa.sql) com `psql -f` (sem `-1`). Ele cria os dois
-   usuários, o banco `casa` e o esquema `avx`.
+2. Abrir o `psql` do complemento como o administrador dele e rodar o [`001_casa.sql`](001_casa.sql) com
+   `psql -f` (sem `-1`). Ele cria os dois usuários, o banco `casa` e o esquema `avx`.
 3. Pôr a senha de cada usuário com `\password ha_historico` e `\password avx_integracao`. As senhas saem do gerenciador
    de senhas, são diferentes em cada Central e nunca entram no repositório. Dentro do `recorder_db_url`, a senha vai
    codificada para endereço se tiver `@`, `:` ou `/`.
