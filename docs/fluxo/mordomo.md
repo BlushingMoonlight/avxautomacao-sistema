@@ -51,7 +51,7 @@ seguirem.
 
 - **No App AVX**, ele está a **1 toque de qualquer tela** (tela M, DEC-066). Quando a conversa é aberta de uma tela,
   ele sabe de onde a pessoa veio: "apaga aqui", dito no ambiente Sala, vale para a Sala.
-- **Pelo WhatsApp**, ele atende pela **Evolution da AVX** (DEC-018, DEC-053). Lá, ele **não abre porta, fechadura nem
+- **Pelo WhatsApp**, ele atende pela **Evolution da AVX** (DEC-018, DEC-053). Lá, ele **não tranca nem destranca a porta e não mexe no
   alarme** (DEC-018).
 - **As assistentes de mercado** comandam as cenas (DEC-007), mas **não são o mordomo**: não passam pela OpenAI nem
   pela conversa.
@@ -199,7 +199,7 @@ automações da instalação, que já vêm ligadas e o titular desliga se quiser
 
 ## 7. O que ele nunca faz
 
-- **Pelo WhatsApp, nunca** abre a porta, tranca ou destranca a fechadura, nem arma ou desarma o alarme (DEC-018).
+- **Pelo WhatsApp, nunca** tranca ou destranca a porta, nem arma ou desarma o alarme (DEC-018, DEC-153).
 - **Nunca** mexe em porta, fechadura ou alarme **sem o sim** de quem pediu (DEC-008).
 - **Nunca** responde a um número desconhecido com algo da casa (DEC-028).
 - **Nunca** mostra ou comanda, para o morador com limites, o que não foi liberado; ele também nunca atende essa pessoa

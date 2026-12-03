@@ -71,7 +71,7 @@ Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md
    Cenas; Segurança; Ajustes), o gêmeo 3D a 1 toque do início e o mordomo, por texto e por voz, a 1 toque de qualquer
    tela (DEC-066 a DEC-068; a árvore está em [fluxo/arvore.md](../fluxo/arvore.md)).
 3. **As assistentes de mercado:** comandam as cenas.
-4. **O WhatsApp:** o mordomo atende também por lá, pela Evolution, e por lá não abre porta, fechadura nem alarme
+4. **O WhatsApp:** o mordomo atende também por lá, pela Evolution, e por lá não tranca nem destranca a porta e não mexe no alarme
    (DEC-018). No site, o WhatsApp continua fora.
 
 A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases); o resto, a até 3 (DEC-013).
@@ -175,7 +175,7 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
 ## O que o produto nunca faz
 
 - **nunca** deixa a casa parada sem internet: param só o mordomo e o acesso de fora (DEC-004, DEC-015);
-- **nunca** abre porta, fechadura ou alarme sem confirmação (DEC-008), nem pelo WhatsApp (DEC-018);
+- **nunca** tranca ou destranca a porta nem arma ou desarma o alarme sem confirmação (DEC-008), nem pelo WhatsApp (DEC-018);
 - **nunca** recebe a digital nem o rosto de ninguém (DEC-014);
 - **nunca** guarda a voz de ninguém (DEC-012);
 - **nunca** identifica quem está no ambiente, só percebe presença (DEC-012);
