@@ -144,7 +144,7 @@ A Helena está no trabalho e quer saber se ficou alguma luz acesa.
 - **Pelo App AVX, de fora:** a mesma árvore, pelo acesso de fora, **só com a mensalidade** (DEC-032, DEC-042). Início ›
   o escritório › a luz: **2 toques**.
 - **A porta, de fora:** só no App AVX, com confirmação (3 toques), e **nunca pelo WhatsApp** (DEC-018). Pelo WhatsApp,
-  o mordomo diz em uma frase que porta, fechadura e alarme são só no App AVX.
+  o mordomo diz em uma frase que trancar e destrancar a porta e armar e desarmar o alarme são só no App AVX.
 
 ## 6. Chegar em casa
 
@@ -245,7 +245,9 @@ sequenceDiagram
 
 - **0 toques** para a casa agir; para a Helena ver o que disparou, Início › o aviso: **1 toque**.
 - O aviso de segurança vem **primeiro** no início (DEC-069).
-- A titular pode **desligar a sirene** em Segurança › Sensores de segurança (DEC-062); o mordomo não desliga (DEC-086).
+- A titular pode **desligar a sirene**: Segurança › Sensores de segurança › desligar › confirmar, **4 toques**, com o
+  risco escrito antes do sim; a que está tocando para na hora, e a sirene fica desligada até ela ligar de novo (DEC-062,
+  DEC-154). O mordomo não desliga (DEC-086).
 - **Risco já registrado:** ninguém testa os sensores, a sirene nem o aviso (DEC-073, DEC-075).
 
 ## 14. Sem internet
@@ -289,7 +291,7 @@ Alguém chega à porta da entrada, e o Rafael está fora.
   descreve: **1 mensagem**. Pelo WhatsApp, a foto **fica na conversa**, na Evolution da AVX (DEC-052).
 - **Pelo App AVX:** Segurança › Câmeras › pedir a foto: **3 toques**, ou 1 frase ao mordomo; a foto **não é guardada**
   (DEC-035, DEC-070).
-- **Sem vídeo ao vivo** (DEC-035). Abrir a porta para alguém é só no App AVX, com confirmação, nunca pelo WhatsApp
+- **Sem vídeo ao vivo** (DEC-035). Destrancar a porta para alguém é só no App AVX, com confirmação, nunca pelo WhatsApp
   (DEC-018).
 
 ## 18. A funcionária e os hóspedes

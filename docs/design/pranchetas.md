@@ -27,9 +27,9 @@ O código da seção (PR 15 do plano) nasce dos componentes e das capturas. O "a
 | **Casa** | I (o início), AV (o aviso que pede ação), H (A casa agiu), A1 (o ambiente), A2 (o aparelho) | Saiu do site; o HTML aprovado é o commit `c79d374` do `avxautomacao` | [390, escuro](capturas/app/casa/casa-a-390-escuro.jpg) · [390, claro](capturas/app/casa/casa-a-390-claro.jpg) · [820, escuro](capturas/app/casa/casa-a-820-escuro.jpg) · [820, claro](capturas/app/casa/casa-a-820-claro.jpg) | **Aprovada** em 03/12/2026, a variante A, sem ajustes (DEC-149) |
 | O gêmeo 3D | G | — | — | Prancheta própria, depois do teste num Android de entrada (DEC-144) |
 | **Cenas** | C (a lista), C1 (a cena), C2 (criar ou mudar uma cena), C3 (as cenas que o mordomo criou) | Saiu do site; o HTML aprovado é o commit `6f75b7e` do `avxautomacao` | [390, escuro](capturas/app/cenas/cenas-a-390-escuro.jpg) · [390, claro](capturas/app/cenas/cenas-a-390-claro.jpg) · [820, escuro](capturas/app/cenas/cenas-a-820-escuro.jpg) · [820, claro](capturas/app/cenas/cenas-a-820-claro.jpg) | **Aprovada** em 03/12/2026, a variante A, sem ajustes (DEC-152) |
-| **Segurança** | S (a Segurança), S1 (a porta), S2 (o alarme), S3 (as câmeras), S4 (os sensores de segurança) | `https://avxautomacao.com.br/prototipo/app/seguranca/` | [A, 390, escuro](capturas/app/seguranca/seguranca-a-390-escuro.jpg) · [A, 390, claro](capturas/app/seguranca/seguranca-a-390-claro.jpg) · [A, 820, escuro](capturas/app/seguranca/seguranca-a-820-escuro.jpg) · [A, 820, claro](capturas/app/seguranca/seguranca-a-820-claro.jpg) · [B, 390, escuro](capturas/app/seguranca/seguranca-b-390-escuro.jpg) · [B, 390, claro](capturas/app/seguranca/seguranca-b-390-claro.jpg) | Primeira rodada, esperando o Jean (e as Q-173 e Q-174) |
-| O mordomo | M | — | — | Depois de Segurança |
-| Ajustes | J, JC, J1 a J11 | — | — | Por último |
+| **Segurança** | S (a Segurança), S1 (a porta), S2 (o alarme), S3 (as câmeras), S4 (os sensores de segurança) | Saiu do site; o HTML aprovado é o commit `941236d` do `avxautomacao` | [390, escuro](capturas/app/seguranca/seguranca-a-390-escuro.jpg) · [390, claro](capturas/app/seguranca/seguranca-a-390-claro.jpg) · [820, escuro](capturas/app/seguranca/seguranca-a-820-escuro.jpg) · [820, claro](capturas/app/seguranca/seguranca-a-820-claro.jpg) | **Aprovada** em 03/12/2026, a variante A, sem ajustes (DEC-155) |
+| Ajustes | J, JC, J1 a J11 | — | — | A próxima, a pedido do Jean (DEC-155) |
+| O mordomo | M | — | — | Depois de Ajustes |
 
 ## A prancheta da Casa
 
@@ -114,24 +114,22 @@ mostra, na ordem da [árvore](../fluxo/arvore.md):
   mordomo, DEC-011); a câmera que não respondeu. A foto da
   prancheta é um espaço vazio, nunca uma casa de verdade.
 - **S4, os sensores:** normal; disparou (a sirene tocando e o aviso aos adultos, que não se desliga); a confirmação de
-  desligar a sirene, com o risco escrito antes do sim (DEC-062); e o morador adulto, que vê sem desligar.
+  desligar a sirene, com o risco escrito antes do sim, e ela fica desligada até a titular ligar de novo (DEC-062,
+  DEC-154); e o morador adulto, que vê sem desligar.
 
-Os toques são os da árvore: a porta a 3 (abrir ou fechar; na sugestão da Q-173, destrancar ou trancar) e o alarme a 3,
-ali mesmo na Segurança; a foto a 3; ver
-o que disparou a 1, pelo aviso do início.
+Os toques são os da árvore: trancar ou destrancar a porta a 3 e armar ou desarmar o alarme a 3, ali mesmo na
+Segurança; a foto a 3; ver o que disparou a 1, pelo aviso do início; desligar a sirene a 4, como exceção (DEC-154).
 
-**As duas variantes das portas e do alarme (S):**
+**A variante aprovada.** A prancheta mostrou duas variantes das portas e do alarme; o Jean aprovou a **A (a lista)**:
+cada porta e o alarme numa linha, com o estado em palavra embaixo do nome e a ação à direita, como a lista aprovada em
+Cenas. A B (os blocos) saiu, com as capturas dela, e a lista com o estado entrou na página de componentes (DEC-155).
 
-- **A (a lista):** cada porta e o alarme numa linha, com o estado embaixo do nome e a ação à direita, como a lista
-  aprovada em Cenas;
-- **B (os blocos):** cada porta e o alarme num bloco, com o estado em cima e a ação na largura toda.
-
-**O que depende de resposta:** as palavras da porta e do alarme (Q-173) e o que é desligar a sirene (Q-174). As telas
-mostram a sugestão das duas, marcadas "A confirmar"; se a resposta for outra, só essa parte muda.
+**As Q-173 e Q-174** viraram as DEC-153 e DEC-154, como sugerido: o "A confirmar" saiu, e o desenho ficou o da
+sugestão. A árvore, as jornadas e o dicionário passaram a usar trancada ou destrancada e armado, desarmado ou
+disparado.
 
 ## Questões abertas para o Jean
 
 A escolha da variante e a lista do que muda são a aprovação de cada prancheta, e não uma questão. As lacunas do
-fluxograma que as pranchetas acharam viraram decisões: as Q-171 e Q-172, da prancheta de Cenas, as DEC-150 e DEC-151. Da prancheta de Segurança, duas lacunas da
-[árvore](../fluxo/arvore.md), também em [questoes-abertas.md](../questoes-abertas.md): a Q-173 (as palavras da porta e
-do alarme) e a Q-174 (o que é desligar a sirene).
+fluxograma que as pranchetas acharam viraram decisões: as Q-171 e Q-172, da prancheta de Cenas, as DEC-150 e DEC-151; as
+Q-173 e Q-174, da prancheta de Segurança, as DEC-153 e DEC-154.

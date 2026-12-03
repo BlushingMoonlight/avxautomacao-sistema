@@ -36,7 +36,7 @@ Os termos que todos os documentos usam, com o mesmo sentido.
 | **Cena** | Um conjunto de estados que se liga de uma vez ("Cinema", "Dormir") |
 | **Cena de entrega** | Cena montada pelo instalador, que vem com a casa (DEC-030) |
 | **Regra** | O que a casa faz sozinha: as que o titular liga, as automações da instalação (rodam desde a entrega, DEC-046) e a cena criada pelo mordomo com o sim do titular (DEC-008, DEC-019) |
-| **Automação da instalação** | Regra montada pelo instalador; roda desde a entrega, e o titular desliga as que não quiser (DEC-046). O aviso dos sensores de segurança não se desliga (DEC-051); a sirene, o titular pode desligar (DEC-062) |
+| **Automação da instalação** | Regra montada pelo instalador; roda desde a entrega, e o titular desliga as que não quiser (DEC-046). O aviso dos sensores de segurança não se desliga (DEC-051); a sirene, o titular pode desligar, e ela fica desligada até ele ligar de novo (DEC-062, DEC-154) |
 | **Gêmeo** | O gêmeo digital 3D da casa (DEC-006) |
 | **Projeto da casa** | Os aparelhos, os ambientes, as cenas de entrega e o gêmeo, guardados pela AVX para reinstalar a casa (DEC-017) |
 | **Acesso de fora** | O App AVX usado fora de casa (mensalidade, DEC-011, DEC-032) |
@@ -105,7 +105,8 @@ veem nada da casa (DEC-025).
 | `regra` | Uma regra: "quando" (horário, nascer e pôr do sol, presença, sensor, estado de aparelho, casa vazia, localização do celular, DEC-045), "se" e "faça"; com a origem (do titular ou da instalação, DEC-046) e se está ligada | Central | Pessoa, Instalação | T, M, Mo (DEC-034) | T; I (as da instalação) | P |
 | `presenca` | Se há alguém no ambiente, sem identificar quem (DEC-012) | Central | Aparelho | T, M, L (os liberados), Mo | Aparelho | P |
 | `fechadura_evento` | "Abriu" ou "não abriu", com a hora; nunca a digital nem o rosto (DEC-014) | Central | Aparelho | T, M (adulto), I (na casa em instalação), Mo | Aparelho | P |
-| `alarme_estado` | Ligado, desligado ou disparado | Central | Aparelho | T, M (adulto), I (na casa em instalação), Mo | Aparelho, T, M (adulto), I (testa, DEC-030) | P |
+| `fechadura_estado` | Trancada ou destrancada (DEC-153); a porta aberta de verdade é do sensor de abertura | Central | Aparelho | T, M (adulto), I (na casa em instalação), Mo | Aparelho, T, M (adulto), I (testa, DEC-030) | P |
+| `alarme_estado` | Armado, desarmado ou disparado (DEC-153) | Central | Aparelho | T, M (adulto), I (na casa em instalação), Mo | Aparelho, T, M (adulto), I (testa, DEC-030) | P |
 | `energia` | O consumo medido pelas tomadas (AVX-Socket) | Central | Aparelho | T, M, Mo (DEC-034) | Aparelho | P |
 | `historico` | O histórico de estados do Home Assistant, no mesmo Postgres (DEC-009). Guardado até o disco encher; aí a Central apaga sozinha o mais antigo; o titular pode apagar antes (DEC-037, DEC-047) | Central | Sistema | T, M, Mo (DEC-034) | Sis | P |
 | `gemeo` | O gêmeo 3D, feito a partir da planta (DEC-006) | Central | Instalação | T, M, L (só os ambientes liberados, DEC-034), I, Mo | I; a planta e o lugar dos aparelhos, a equipe da AVX a pedido do titular (DEC-048) | P |

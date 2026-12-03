@@ -121,8 +121,8 @@ flowchart TD
 | Perguntar por que a casa fez algo | Titular e morador (DEC-044) | App AVX e WhatsApp | 1 | Lê "A casa agiu"; para o morador, sem quem pediu |
 | Desfazer o que ele fez | Titular e morador, que veem "A casa agiu" (DEC-044) | App AVX e WhatsApp; o que mexe em porta, fechadura ou alarme, só no App AVX e com o sim (DEC-018, DEC-027) | 1 | E 1 toque em "A casa agiu" (DEC-008) |
 | Pedir a foto de uma câmera | Titular e morador; o morador com limites, só nos ambientes liberados (DEC-052) | App AVX e WhatsApp | 1 | Sem vídeo ao vivo. No App AVX a foto não é guardada; pelo WhatsApp, fica na conversa (DEC-035, DEC-052) |
-| Criar ou mudar uma cena | Titular e morador (DEC-027) | App AVX e WhatsApp | 2 (o pedido e o sim do que ele montou) | O morador com limites não cria (DEC-026) |
-| Abrir a porta, trancar ou destrancar a fechadura, armar ou desarmar o alarme | Titular e morador (DEC-027) | **Só no App AVX** (DEC-018) | 2 (o pedido e o sim) | Sempre com confirmação (DEC-008) |
+| Criar ou mudar uma cena | Titular e morador; o morador muda só as das pessoas (DEC-027, DEC-151) | App AVX e WhatsApp | 2 (o pedido e o sim do que ele montou) | O morador com limites não cria (DEC-026) |
+| Trancar ou destrancar a porta, armar ou desarmar o alarme (DEC-153) | Titular e morador (DEC-027) | **Só no App AVX** (DEC-018) | 2 (o pedido e o sim) | Sempre com confirmação (DEC-008) |
 | Convidar um morador | Titular e morador (DEC-024) | **Só no App AVX** (DEC-081) | 2 (o pedido com o nome, o celular e o papel, e o sim; 3 se o papel faltar) | Pela voz, DEC-071; o titular recebe um aviso (DEC-081) |
 | Renomear um ambiente | Titular (DEC-048) | **Só no App AVX** (DEC-081) | 2 (o pedido e o sim) | Pela voz, DEC-071 |
 | Ligar, mudar ou desligar uma regra | Só o titular (DEC-027) | **Só no App AVX** (DEC-082) | 2 (o pedido e o sim do que ele montou) | Ele repete a regra (quando, se, faça) em uma frase; ela aparece em Ajustes › Regras |

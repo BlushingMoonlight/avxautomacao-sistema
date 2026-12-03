@@ -149,7 +149,7 @@ As contas são as da [árvore](arvore.md), na coluna do instalador (a casa em in
 | Montar uma cena de entrega | Instalador | Cenas › Criar cena › o nome › os estados › salvar | 4, mais 1 por estado (exceção, DEC-117) |
 | Adicionar um aparelho | Instalador | Ajustes › Montar a casa › o ambiente › adicionar aparelho › o aparelho | 5: exceção (DEC-124) |
 | Pôr um aparelho no lugar | Instalador | Ajustes › Montar a casa › o ambiente › pôr no lugar › o aparelho › o lugar no gêmeo | 6: exceção (DEC-124) |
-| Testar a porta | Instalador | Segurança › abrir a porta › confirmar | 3 |
+| Testar a porta | Instalador | Segurança › trancar ou destrancar › confirmar | 3 |
 | Entrar como titular | Morador final | o celular › o código › entrar (DEC-111) | 3 |
 | Desligar uma automação da instalação | Titular | Ajustes › Regras › desligar na lista | 3 |
 
