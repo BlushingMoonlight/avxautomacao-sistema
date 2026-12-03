@@ -19,7 +19,7 @@ DEC-106).
 | 3 | **O design em HTML** (ADR 0004) | A pesquisa, os tokens e os componentes, as pranchetas do site novo, do App AVX e do painel técnico | O `avxautomacao` (público) e `docs/design/` aqui | Aprovar cada prancheta pelas capturas, no iPad |
 | 4 | **O servidor da AVX** | Os workflows das faixas da DEC-057 (o painel, a frota, os avisos, a assinatura) e as tabelas que eles usam | O n8n e o banco `avx` | Nada além das peças 2 e 7 |
 | 5 | **A Central** | O Raspberry com o Home Assistant, o Postgres local, o cliente do túnel e o que liga a casa ao App AVX e ao mordomo | Na casa | Comprar o equipamento (peça 9) |
-| 6 | **O App AVX** | As telas da [árvore](../fluxo/arvore.md), do protótipo aprovado ao código | Servido pela Central, como app web instalável (DEC-120) | Aprovar o protótipo |
+| 6 | **O App AVX** | As telas da [árvore](../fluxo/arvore.md), do protótipo aprovado ao código | App web instalável: as telas em `app.avxautomacao.com.br`, guardadas no celular; os dados e os comandos, da Central (DEC-120, DEC-137) | Aprovar o protótipo |
 | 7 | **O painel técnico** | A frota, os clientes (a venda), as casas vendidas e as visitas | Servidor da AVX | Aprovar o protótipo |
 | 8 | **O mordomo** | A OpenAI, as conversas no App AVX e no WhatsApp, as frases prontas (DEC-088) | A Central (direto à OpenAI, DEC-136) e o n8n da AVX | A conta da OpenAI, o projeto do mordomo e a chave de administrador (Q-169) |
 | 9 | **O Headscale e a Evolution** | O túnel da frota (ADR 0010) e o WhatsApp do mordomo (DEC-053) | O projeto `avx` do Dokploy | Montar pelo painel, com o passo a passo do orquestrador; o número do WhatsApp |
@@ -135,11 +135,13 @@ dizem a ordem do Merge.
     (DEC-137, DEC-130). Entram:
     - `app.avxautomacao.com.br`, apontando para a VPS (o portão do App AVX);
     - `painel.avxautomacao.com.br`, apontando para a VPS (o painel da AVX);
-    - uma **chave da API do painel do DNS**, só do `avxautomacao.com.br`, guardada só como credencial do n8n: com ela,
-      o servidor pede e renova sozinho o certificado de todos os nomes debaixo de `casa.avxautomacao.com.br` (pelo
-      registro `_acme-challenge.casa.avxautomacao.com.br`) e escreve o nome de cada Central
-      (`<código>.casa.avxautomacao.com.br`) quando ela é preparada na base (DEC-110); nenhum nome de Central é feito à
-      mão. Se o painel do DNS não tiver API, o orquestrador traz outra saída antes de montar.
+    - a **delegação de `casa.avxautomacao.com.br`** (ou, no mínimo, do `_acme-challenge.casa.avxautomacao.com.br`) para
+      uma zona separada, com uma chave que só alcança essa zona, guardada só no servidor (o serviço que pede o
+      certificado a lê do ambiente dele no Dokploy). Assim, a chave não alcança o site nem o e-mail (`sac@`,
+      `privacidade@`). Com ela, o servidor pede e renova sozinho o certificado de todos os nomes debaixo de
+      `casa.avxautomacao.com.br`;
+    - para onde aponta o nome de cada Central (`<código>.casa.avxautomacao.com.br`) depende da Q-168; se houver registro
+      público, quem o escreve é o servidor, pela mesma chave, nunca à mão.
 
     Nunca o nome de um cliente num nome do DNS nem no certificado (os certificados ficam num registro público). O
     site (`avxautomacao.com.br`) não muda.

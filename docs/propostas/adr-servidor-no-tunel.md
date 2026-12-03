@@ -33,7 +33,11 @@ técnicos, as atualizações, o suporte e o App AVX fora de casa
    - `servidor` → `central`: só na porta da integração da AVX na Central;
    - `central` → `servidor`: só na porta de entrada do n8n;
    - `central` → `central`: nunca;
-   - nenhum outro nó do túnel além das Centrais e do servidor.
+   - nenhum outro nó do túnel além das Centrais e do servidor;
+   - as etiquetas têm dono (`tagOwners`): só o administrador do Headscale põe `central` ou `servidor` num nó.
+   Tudo o que o servidor faz numa Central passa pela porta da integração da AVX: o App AVX fora de casa, os avisos, o
+   WhatsApp, as atualizações e o suporte (que entra pela integração, sem porta de acesso direto ao sistema). Se o suporte
+   precisar de outra porta, ela entra no ADR com o nome e o motivo.
    Isso **troca o item 3** do ADR 0010 ("só os aparelhos da AVX falam com as Centrais"): quem fala com as Centrais é o
    servidor, e a equipe chega a elas pelo painel.
 3. **O painel da AVX** fica num endereço com HTTPS (`painel.avxautomacao.com.br`), fora do túnel, com o e-mail da AVX e a
@@ -60,8 +64,11 @@ técnicos, as atualizações, o suporte e o App AVX fora de casa
 - − O servidor passa a ser o caminho do acesso de fora, dos avisos e do WhatsApp de todas as casas: se a VPS ou o
   Headscale caírem, isso para em todas (a casa e o mordomo pelo App AVX, não).
 - − O painel com endereço público fica exposto na internet: a verificação em duas etapas e os papéis passam a ser a
-  defesa principal, e a chave da API do Headscale e a do DNS ficam só no n8n.
+  defesa principal, e a chave da API do Headscale e a do DNS ficam só no servidor.
+- − Cada Central guarda chaves que quem a tem na mão consegue ler (a do mordomo, só daquela casa; a do resumo dos
+  números, Q-170; o certificado): por isso cada uma é revogável pelo servidor, sem depender da Central.
 - − O mesmo certificado em todas as Centrais: quem abrir uma Central pode usá-lo para se passar por outra dentro da rede
-  de outra casa; por isso ele só vale debaixo de `casa.avxautomacao.com.br` e é renovado de pouco em pouco tempo.
+  de outra casa; por isso ele só vale debaixo de `casa.avxautomacao.com.br`, é renovado de pouco em pouco tempo e, se
+  uma Central for aberta, é revogado e um novo vai a todas. A outra saída é um certificado por Central.
 - O que muda no tratamento de dados (o portão, o push repassado, o projeto da casa no banco `avx`) entra na Política
   antes do primeiro cliente (o item 7 continua).
