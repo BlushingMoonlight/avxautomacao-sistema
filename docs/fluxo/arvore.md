@@ -86,8 +86,8 @@ flowchart TD
 | **A2** | Aparelho | O estado e os comandos dele; o nome (o titular renomeia) | O comando do aparelho | DEC-048 |
 | **H** | A casa agiu | O que o mordomo e as regras fizeram, com a hora e o porquê, sem mostrar quem pediu | Desfazer (1 toque) | DEC-008, DEC-044 |
 | **C** | Cenas | As cenas da casa: de entrega, das pessoas e as do mordomo | Ligar uma cena | DEC-027 |
-| **C1** | Cena | O que ela liga; se roda sozinha (o sim do titular) | Ligar | DEC-019 |
-| **C2** | Criar cena | Os estados escolhidos, ambiente por ambiente | Salvar | DEC-027 |
+| **C1** | Cena | O que ela liga; se roda sozinha (o sim do titular); "nas suas favoritas", ligado ou desligado (até 4; com 4, pede para tirar uma antes); "mudar a cena", que abre a C2 com os estados dela; no fim, separado, "apagar a cena", com confirmação | Ligar | DEC-019, DEC-150, DEC-151 |
+| **C2** | Criar cena (ou mudar, vinda da C1) | Os estados escolhidos, ambiente por ambiente | Salvar | DEC-027, DEC-151 |
 | **C3** | Cenas que o mordomo criou | As que esperam o sim do titular | Dar o sim (titular) | DEC-008, DEC-019 |
 | **S** | Segurança | As portas, cada uma com o estado e o abrir ou fechar ali mesmo (com confirmação); o alarme, com o estado e o armar ou desarmar ali mesmo (com confirmação); as câmeras; os sensores | Abrir ou fechar uma porta, **com confirmação** | DEC-008, DEC-027, DEC-096 |
 | **S1** | Uma porta | Aberta ou fechada, o último "abriu" e "não abriu" | Abrir ou fechar, **com confirmação** | DEC-008, DEC-014, DEC-027 |
@@ -120,7 +120,7 @@ vai para o [instalacao.md](instalacao.md) (o titular, na entrega) e para o [jorn
 | I, G, A1, A2 | tudo | tudo | só os ambientes liberados (DEC-026, DEC-034) | tudo, até a entrega |
 | H (A casa agiu) | sim | sim (DEC-044) | não (DEC-034) | não |
 | AV | todos os avisos | os de segurança (DEC-051) e o da casa vazia (DEC-095); a parte de uma cena que espera confirmação, junto do da casa vazia (DEC-094, DEC-097) | vê na tela o alerta de segurança que está acontecendo, sem aviso no celular (DEC-069) | não |
-| C, C1 | sim | sim | só as cenas dos ambientes liberados, sem mudar | só as cenas de entrega |
+| C, C1 | sim; muda e apaga todas (DEC-151) | sim; muda e apaga só as cenas das pessoas (DEC-151) | só as cenas dos ambientes liberados, sem mudar nem apagar; escolhe as próprias favoritas entre elas (DEC-150) | só as cenas de entrega: cria, muda e apaga até a entrega (DEC-151) |
 | C2 | sim | sim | não | sim (cenas de entrega) |
 | C3 | sim | não | não | não |
 | S1, S2 e as portas em S | sim | sim | não | testar (DEC-030) |
@@ -152,6 +152,9 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Ligar uma cena favorita | I › a cena | 1 | todo dia ✓ |
 | Abrir o gêmeo | I › o gêmeo | 1 | ✓ |
 | Ligar outra cena | Cenas › a cena | 2 | todo dia ✓ |
+| Escolher uma favorita | Cenas › a cena › favorita | 3 | resto ✓ (DEC-150) |
+| Mudar uma cena | Cenas › a cena › mudar › os estados › salvar | 4, mais 1 por estado | exceção (DEC-151) |
+| Apagar uma cena | Cenas › a cena › apagar › confirmar | 4 | exceção (DEC-151) |
 | Acender ou apagar uma luz | I › ambiente (na lista) › o aparelho | 2 (pelo gêmeo, 3) | todo dia ✓ |
 | Mudar o clima 1 grau | I › ambiente › subir ou descer | 2 (cada grau a mais, mais 1; pela voz, 1 frase para qualquer número) | todo dia ✓ |
 | Abrir ou fechar uma cortina | I › ambiente › a cortina | 2 | todo dia ✓ |
@@ -192,20 +195,6 @@ para o titular (DEC-082), só no App AVX (DEC-081; [mordomo.md](mordomo.md)); a 
 ## Questões abertas para o Jean
 
 As Q-094 a Q-102 viraram as DEC-066 a DEC-073; as Q-109 e Q-113, que mudaram a árvore, as DEC-083 e DEC-087;
-as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097; a Q-141 (a tela J11), a DEC-116; a Q-147, a DEC-124.
-
-A prancheta de Cenas (o design) achou duas lacunas, também em [questoes-abertas.md](../questoes-abertas.md):
-
-- **Q-171** Onde cada pessoa escolhe as suas cenas favoritas do início (até 4, DEC-067)?
-  A árvore diz que as favoritas são de cada pessoa, mas não diz onde ela as escolhe.
-  *Sugestão:* na própria cena (C1), "nas suas favoritas", ligado ou desligado: Cenas › a cena › favorita, **3 toques**.
-  Com 4 já escolhidas, o app pede para tirar uma antes. O "escolher as favoritas" do início vazio leva à lista de Cenas.
-  O morador com limites também escolhe as dele, entre as cenas dos ambientes liberados.
-- **Q-172** Onde se muda e onde se apaga uma cena, e quem apaga cada tipo?
-  A DEC-027 diz que o titular e o morador criam e mudam cenas, e o [casa.md](casa.md) (seção 3) diz que a cena
-  pode ser apagada, mas a árvore não diz onde.
-  *Sugestão:* na própria cena (C1): "mudar a cena" abre a C2 com os estados dela; "apagar a cena" fica no fim, separado,
-  com confirmação. Quem muda e apaga: a cena de uma pessoa, o titular e o morador adulto; a do mordomo, o titular; a de
-  entrega, o titular (o instalador, só até a entrega). O morador com limites, nenhuma. Isso restringe em parte a
-  DEC-027 (pela qual o morador cria e muda cenas): a resposta "como sugerido" a muda na cena do mordomo e na de entrega.
-
+as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097; a Q-141 (a tela J11), a DEC-116; a Q-147, a DEC-124. As Q-171 e Q-172,
+que a prancheta de Cenas achou (onde escolher as favoritas, onde mudar e apagar uma cena), viraram as DEC-150 e
+DEC-151. Não há questão em aberto nesta árvore.
