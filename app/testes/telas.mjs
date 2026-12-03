@@ -129,7 +129,34 @@ const TELAS = [
   ['C2 · instalador', 'papel=instalador', '#/cenas/criar'],
   ['C3 · cena do mordomo', '', '#/cenas/mordomo'],
   ['C3 · vazio', 'cenario=vazio', '#/cenas/mordomo'],
-  ['Ainda não no código', '', '#/seguranca'],
+  ['S · titular', '', '#/seguranca'],
+  ['S · confirmar destrancar', '', '#/confirmar/porta-frente'],
+  ['S · confirmar armar', '', '#/confirmar/alarme'],
+  ['S · a porta não respondeu', 'falha=porta-frente', '#/confirmar/porta-frente', ['#app .botao--principal']],
+  ['S · alarme disparado', 'cenario=disparo', '#/seguranca'],
+  ['S · sem internet', 'rede=sem-internet', '#/seguranca'],
+  ['S · fora de casa', 'rede=fora&cenario=casa-vazia', '#/seguranca'],
+  ['S · fora, sem a mensalidade', 'rede=fora-sem-mensalidade', '#/seguranca'],
+  ['S · morador com limites', 'papel=limites', '#/seguranca'],
+  ['S · morador com limites, alerta', 'papel=limites&cenario=seguranca', '#/seguranca'],
+  ['S · instalador', 'papel=instalador', '#/seguranca'],
+  ['S1 · porta', '', '#/porta/porta-frente'],
+  ['S1 · confirmar', '', '#/porta/porta-frente/confirmar'],
+  ['S1 · a fechadura não responde', 'falha=porta-frente', '#/porta/porta-frente'],
+  ['S2 · desarmado', '', '#/alarme'],
+  ['S2 · disparado', 'cenario=disparo', '#/alarme'],
+  ['S2 · confirmar desarmar', 'cenario=disparo', '#/alarme/confirmar'],
+  ['S3 · câmeras', '', '#/cameras'],
+  ['S3 · a foto', '', '#/cameras', ['#app [data-id="cam-entrada"]']],
+  ['S3 · sem internet', 'rede=sem-internet', '#/cameras'],
+  ['S3 · sem a mensalidade', 'mensalidade=nao', '#/cameras'],
+  ['S3 · a câmera não respondeu', 'falha=cam-garagem', '#/cameras', ['#app [data-id="cam-garagem"]']],
+  ['S4 · sensores', '', '#/sensores'],
+  ['S4 · disparou', 'cenario=seguranca', '#/sensores'],
+  ['S4 · desligar a sirene', '', '#/sensores/desligar'],
+  ['S4 · sirene desligada', 'cenario=sirene-desligada', '#/sensores'],
+  ['S4 · morador', 'papel=morador', '#/sensores'],
+  ['Ainda não no código', '', '#/ajustes'],
 ];
 let conferidas = 0;
 for (const [nome, q, rota, cliques = []] of TELAS) {
@@ -218,6 +245,31 @@ const textos = p => p.evaluate(() => document.querySelector('#app').textContent)
   await p.close();
 }
 {
+  const p = await abrir('papel=limites', '#/seguranca');
+  if (/Porta|Alarme|Sirene/.test(await textos(p))) falha('o morador com limites vê as portas, o alarme ou a sirene');
+  await p.goto(`${BASE}?papel=limites#/sensores`); await p.waitForSelector('#app h1');
+  if (/Desligar a sirene/.test(await textos(p))) falha('o morador com limites mexe na sirene (DEC-069)');
+  await p.close();
+}
+{
+  const p = await abrir('papel=morador', '#/sensores');
+  if (/Desligar a sirene|Ligar a sirene/.test(await textos(p))) falha('o morador desliga ou liga a sirene, que é da titular (DEC-154)');
+  await p.close();
+}
+{
+  const p = await abrir('papel=instalador', '#/seguranca');
+  if (/Câmeras|Sensores de segurança/.test(await textos(p))) falha('o instalador vê as câmeras ou os sensores, que ficam fora do teste dele (DEC-073)');
+  await p.close();
+}
+{
+  const p = await abrir('', '#/cameras');
+  await p.click('#app [data-id="cam-entrada"]'); await p.waitForTimeout(100);
+  await p.click('#app .link--alvo'); await p.waitForTimeout(100);
+  await p.goto(`${BASE}?#/camera/cam-entrada`); await p.waitForSelector('#app h1');
+  if ((await p.textContent('#app h1')) !== 'Câmeras') falha('a foto da câmera continua na memória depois de sair da tela dela');
+  await p.close();
+}
+{
   const p = await abrir('papel=instalador', '#/cenas/criar');
   if (/Porta e alarme/.test(await textos(p))) falha('a cena de entrega tranca a porta ou arma o alarme (DEC-094)');
   await p.close();
@@ -256,7 +308,7 @@ await toques('', '#/', ['#app a[href="#/agiu"]', '#app [data-acao="desfazer"] >>
 await toques('', '#/', ['#app .aviso a', '#app .botao--principal'],
   async p => !/cena Leitura/.test(await textos(p)) && (await p.textContent('#app h1')) === 'Cobertura', 'Aprovar a cena nova do mordomo', 2);
 await toques('cenario=lembrete', '#/', ['#app .aviso a', '#app .botao--principal'],
-  async p => (await p.textContent('#app h1')) === 'Segurança', 'Ver os sensores pelo lembrete do mês', 2);
+  async p => (await p.textContent('#app h1')) === 'Sensores de segurança', 'Ver os sensores pelo lembrete do mês', 2);
 await toques('cenario=lembrete', '#/', ['#app .aviso a', '#app [data-valor="dispensar"]'],
   async p => !(await p.$('#app .aviso')), 'Dispensar o lembrete do mês', 2);
 
@@ -272,6 +324,41 @@ await toques('papel=instalador', '#/', ['#app .barra a[href="#/cenas"]', '#app .
   async p => (await p.textContent('#app h1')) === 'Chegar' && /Da entrega/.test(await textos(p)), 'Montar uma cena de entrega (1 estado)', 5);
 await toques('', '#/', ['#app .barra a[href="#/cenas"]', '#app [aria-label="Ligar Viajar"]', '#app .botao--principal'],
   async p => (await p.textContent('#app h1')) === 'Cenas' && /Viajar[\s\S]*Ligada/.test(await textos(p)), 'Ligar a cena que tranca a porta (1 a mais)', 3);
+await toques('', '#/', ['#app .barra a[href="#/seguranca"]', '#app a[href="#/confirmar/porta-frente"]', '#app .botao--principal'],
+  async p => (await p.textContent('#app h1')) === 'Segurança' && /Porta da frente\s*Destrancada/.test(await textos(p)), 'Trancar ou destrancar a porta', 3);
+await toques('', '#/', ['#app .barra a[href="#/seguranca"]', '#app a[href="#/confirmar/alarme"]', '#app .botao--principal'],
+  async p => /Alarme\s*Armado/.test(await textos(p)), 'Armar ou desarmar o alarme', 3);
+await toques('', '#/', ['#app .barra a[href="#/seguranca"]', '#app a[href="#/cameras"]', '#app [data-id="cam-entrada"]'],
+  async p => /Tirada às/.test(await textos(p)), 'Pedir a foto de uma câmera', 3);
+await toques('', '#/', ['#app .barra a[href="#/seguranca"]', '#app a[href="#/sensores"]', '#app a[href="#/sensores/desligar"]', '#app [data-valor="desligar"]'],
+  async p => /Sirene\s*Desligada/.test(await textos(p)), 'Desligar a sirene', 4);
+await toques('cenario=sirene-desligada', '#/', ['#app .barra a[href="#/seguranca"]', '#app a[href="#/sensores"]', '#app [data-valor="ligar"]'],
+  async p => /Sirene\s*Toca na hora[\s\S]*Ligada/.test(await textos(p)), 'Ligar a sirene de novo', 3);
+await toques('cenario=seguranca', '#/', ['#app .aviso a'],
+  async p => (await p.textContent('#app h1')) === 'Sensores de segurança' && /Tocando/.test(await textos(p)), 'Ver o que disparou, pelo aviso do início', 1);
+{
+  const p = await abrir('cenario=casa-vazia', '#/aviso/casa-vazia/trancar');
+  await p.click('#app .botao--principal'); await p.waitForTimeout(100);
+  await p.goto(`${BASE}?cenario=casa-vazia#/seguranca`); await p.waitForSelector('#app h1');
+  if (!/Porta da frente\s*Trancada/.test(await textos(p))) falha('trancar pelo aviso da casa vazia não aparece na Segurança');
+  else ok('trancar pelo aviso da casa vazia aparece na Segurança');
+  await p.close();
+}
+{
+  const p = await abrir('falha=porta-frente', '#/confirmar/porta-frente');
+  await p.click('#app .botao--principal'); await p.waitForTimeout(100);
+  const t = await textos(p);
+  if (!/Não respondeu/.test(t) || !/continua trancada/.test(t)) falha('a porta que não respondeu não diz que continua como estava');
+  else ok('a porta que não respondeu diz que continua como estava, com o tentar de novo');
+  await p.close();
+}
+{
+  const p = await abrir('papel=instalador', '#/seguranca');
+  await p.click('#app [data-acao="testar"] >> nth=0'); await p.waitForTimeout(100);
+  if ((await p.$$('#app [data-acao="testar"]')).length !== 1) falha('o teste do instalador não marca a porta como testada');
+  else ok('o instalador testa a porta e o alarme');
+  await p.close();
+}
 {
   const p = await abrir('falha=cortina-living', '#/cenas');
   await p.click('#app [aria-label="Ligar Jantar"]'); await p.waitForTimeout(100);

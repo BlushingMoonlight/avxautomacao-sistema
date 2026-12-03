@@ -32,3 +32,6 @@ body { overscroll-behavior-y: none; }
 h2.rotulo { margin: 0; }
 /* O selo solto no miolo fica do tamanho da palavra */
 .conteudo > .selo { justify-self: start; }
+
+/* O espaço da foto de uma câmera (S3): a foto de agora, do tamanho de quatro alvos de altura */
+.foto { display: grid; place-items: center; min-height: calc(var(--alvo) * 4); }

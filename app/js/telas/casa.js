@@ -59,7 +59,8 @@ const cenaBotao = c => `<button class="cena" type="button" aria-pressed="${c.lig
 function avisoNoInicio(a, papel) {
   if (a.tipo === 'seguranca') {
     const fim = papel === 'limites' ? ' Procure um adulto.' : '';
-    const ver = papel === 'limites' ? '' : `<a class="botao" href="#/aviso/${esc(a.id)}">Ver o que disparou</a>`;
+    // Ver o que disparou: 1 toque, do aviso do início aos sensores de segurança (S4)
+    const ver = papel === 'limites' ? '' : '<a class="botao" href="#/sensores">Ver o que disparou</a>';
     return `<div class="aviso aviso--alerta" role="alert"><span class="selo selo--alerta">Atenção</span>
       <p class="aviso__texto">${esc(a.sensor)} disparou às ${num(hora(a.quando))}.${fim}</p>${ver}</div>`;
   }
@@ -182,7 +183,7 @@ export function aviso({ estado, resultado }, id, passo) {
       <span class="selo selo--alerta">Atenção</span>
       <p class="titulo">${esc(a.titulo)}</p>
       <p class="texto-2">O sensor disparou às ${num(hora(a.quando))}.${a.sirene ? ' A sirene está tocando.' : ''}</p>
-      <a class="botao botao--principal botao--largo" href="#/seguranca">Ver o que disparou</a>` });
+      <a class="botao botao--principal botao--largo" href="#/sensores">Ver o que disparou</a>` });
   }
   if (a.tipo === 'casa-vazia') {
     const linhas = [];
@@ -219,7 +220,7 @@ export function aviso({ estado, resultado }, id, passo) {
     <span class="selo">Para a titular</span>
     <p class="titulo">Hora de testar a sirene e os sensores</p>
     <p class="texto-2">Uma vez por mês, teste a sirene e os sensores de segurança aqui em casa. O App AVX não toca a sirene sozinho.</p>
-    <button class="botao botao--principal botao--largo" type="button" data-acao="aviso" data-id="${esc(a.id)}" data-valor="ver" data-depois="#/seguranca">Ver os sensores</button>
+    <button class="botao botao--principal botao--largo" type="button" data-acao="aviso" data-id="${esc(a.id)}" data-valor="ver" data-depois="#/sensores">Ver os sensores</button>
     <button class="botao botao--largo" type="button" data-acao="aviso" data-id="${esc(a.id)}" data-valor="dispensar">Dispensar</button>
     <p class="texto-3">O lembrete se desliga em Ajustes › Avisos.</p>` });
 }

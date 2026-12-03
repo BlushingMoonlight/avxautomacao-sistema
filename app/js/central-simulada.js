@@ -5,8 +5,9 @@
 // O que ela simula vem do endereço da página, para os testes e as capturas:
 //   ?papel=titular | morador | limites | instalador
 //   ?rede=casa | fora | fora-sem-mensalidade | sem-internet | central-fora
-//   ?cenario=normal | vazio | seguranca | casa-vazia | regra | lembrete
-//   ?falha=<id do aparelho que não responde>   (por exemplo, cortina-suite)
+//   ?cenario=normal | vazio | seguranca | casa-vazia | regra | lembrete | disparo | sirene-desligada
+//   ?falha=<id do aparelho, da porta ou da câmera que não responde>   (por exemplo, cortina-suite, porta-frente)
+//   ?mensalidade=nao   (dentro de casa, sem a mensalidade: a foto das câmeras para, DEC-011)
 
 import { Central } from './central.js';
 
@@ -81,6 +82,38 @@ function casaInventada() {
   return { nome: 'Cobertura', ambientes, cenas, favoritas, agiu };
 }
 
+// A segurança da casa inventada (S): as portas, o alarme, as câmeras, os sensores e a sirene (DEC-153, DEC-154)
+function segurancaInventada(cenario) {
+  const portas = [
+    { id: 'porta-frente', nome: 'Porta da frente', trancada: true, responde: true, desde: hoje(18, 42),
+      vezes: [['abriu', hoje(18, 42)], ['nao-abriu', hoje(18, 40)], ['abriu', hoje(7, 55)]] },
+    { id: 'porta-cozinha', nome: 'Porta da cozinha', trancada: true, responde: true, desde: hoje(7, 30),
+      vezes: [['abriu', hoje(7, 30)]] },
+  ];
+  const alarme = { estado: 'desarmado' };
+  const cameras = [
+    { id: 'cam-entrada', nome: 'Entrada', onde: 'Porta da frente', ambiente: null, responde: true, viu: 'Uma pessoa com uma caixa, parada na porta da frente.' },
+    { id: 'cam-varanda', nome: 'Varanda', ambiente: 'varanda', responde: true, viu: 'A varanda vazia, com a porta de vidro fechada.' },
+    { id: 'cam-garagem', nome: 'Garagem', ambiente: null, responde: true, viu: 'Dois carros parados e o portão fechado.' },
+  ];
+  const sensores = [
+    { id: 'fumaca-cozinha', tipo: 'Fumaça', onde: 'Cozinha', estado: 'normal' },
+    { id: 'gas-cozinha', tipo: 'Gás', onde: 'Cozinha', estado: 'normal' },
+    { id: 'inundacao-lavanderia', tipo: 'Inundação', onde: 'Lavanderia', estado: 'normal' },
+    { id: 'abertura-cozinha', tipo: 'Abertura', onde: 'Porta da cozinha', estado: 'fechada' },
+  ];
+  let sirene = 'ligada';
+  if (cenario === 'casa-vazia') { portas[0].trancada = false; portas[0].desde = hoje(8, 15); }
+  if (cenario === 'seguranca') { sensores[0].estado = 'disparado'; sensores[0].quando = hoje(19, 42); sirene = 'tocando'; }
+  if (cenario === 'disparo') {
+    portas[1].trancada = false;
+    alarme.estado = 'disparado'; alarme.disparou = { quando: hoje(2, 14), por: 'pela porta da cozinha' };
+    sensores[3].estado = 'disparado'; sensores[3].quando = hoje(2, 14);
+  }
+  if (cenario === 'sirene-desligada') sirene = 'desligada';
+  return { portas, alarme, cameras, sensores, sirene, testes: { 'porta-frente': hoje(14, 10) } };
+}
+
 // Os avisos que pedem ação, na ordem da árvore (tela AV): segurança, casa vazia, cena nova, regra parada e, por
 // último, o lembrete do mês (DEC-069, DEC-095, DEC-168). Quem vê cada um vem de "O que cada papel encontra".
 function avisosDoCenario(cenario) {
@@ -115,6 +148,9 @@ export class CentralSimulada extends Central {
     this.falha = parametros.get('falha') || '';
     this.casa = casaInventada();
     this.avisos = avisosDoCenario(this.cenario);
+    this.seg = segurancaInventada(this.cenario);
+    this.semMensalidade = parametros.get('mensalidade') === 'nao';
+    for (const x of [...this.seg.portas, ...this.seg.cameras]) if (x.id === this.falha) x.responde = false;
     if (this.cenario === 'vazio') { this.casa.favoritas[this.papel] = []; this.casa.agiu = []; }
     // O instalador vê a casa em instalação: as cenas de entrega ainda vão ser montadas (DEC-117)
     if (this.papel === 'instalador') this.casa.cenas = [];
@@ -150,13 +186,75 @@ export class CentralSimulada extends Central {
       casa: { nome: this.casa.nome },
       pessoa: { nome: p.nome, papel: p.papel, ...(p.quarto ? { quarto: p.quarto } : {}) },
       rede: this.rede === 'fora-sem-mensalidade' ? 'fora' : this.rede,
-      mensalidade: this.rede !== 'fora-sem-mensalidade',
+      mensalidade: this.rede !== 'fora-sem-mensalidade' && !this.semMensalidade,
+      seguranca: this.segurancaParaApp(),
       avisos, silencio, favoritas, favoritasDaCasa,
       ambientes: structuredClone(ambientes),
       cenas: cenasVisiveis.map(c => this.cenaParaApp(c, ondeFica(c))),
       favoritasDaPessoa: [...(this.casa.favoritas[this.papel] || [])],
       agiu: p.papel === 'limites' || p.papel === 'instalador' ? [] : structuredClone(this.casa.agiu),
     };
+  }
+
+  // O que cada papel vê da segurança (a árvore, "O que cada papel encontra"): o morador com limites só as câmeras dos
+  // ambientes liberados e o alerta que está acontecendo; o instalador, as portas e o alarme para testar (DEC-030)
+  segurancaParaApp() {
+    const p = this.pessoa();
+    const seg = structuredClone(this.seg);
+    if (p.papel === 'limites') return { cameras: seg.cameras.filter(c => c.ambiente && p.ambientes.includes(c.ambiente)), sensores: seg.sensores.filter(x => x.estado === 'disparado'), portas: [], alarme: null, sirene: null };
+    if (p.papel === 'instalador') return { portas: seg.portas, alarme: seg.alarme, testes: seg.testes, cameras: [], sensores: [], sirene: null };
+    for (const c of seg.cameras) delete c.viu;
+    return seg;
+  }
+
+  // Trancar ou destrancar uma porta (DEC-153); a fechadura que não responde fica como estava
+  async porta(id, trancar) {
+    if (!['titular', 'morador'].includes(this.papel)) return { ok: false, motivo: 'Só os adultos da casa trancam e destrancam.' };
+    const x = this.seg.portas.find(y => y.id === id);
+    if (!x) return { ok: false, motivo: 'Essa porta não está aqui.' };
+    if (!x.responde) return { ok: false, motivo: `A ${x.nome.toLowerCase()} não respondeu. Ela continua ${x.trancada ? 'trancada' : 'destrancada'}.` };
+    x.trancada = trancar; x.desde = new Date().toISOString();
+    this.mudou();
+    return { ok: true };
+  }
+
+  // Armar ou desarmar o alarme (DEC-096, DEC-153); desarmar também para o disparo
+  async alarme(armar) {
+    if (!['titular', 'morador'].includes(this.papel)) return { ok: false, motivo: 'Só os adultos da casa armam e desarmam.' };
+    this.seg.alarme = { estado: armar ? 'armado' : 'desarmado' };
+    if (!armar) this.seg.sensores.forEach(x => { if (x.tipo === 'Abertura' && x.estado === 'disparado') { x.estado = 'fechada'; delete x.quando; } });
+    this.mudou();
+    return { ok: true };
+  }
+
+  // A foto de agora de uma câmera, vista pelo mordomo (DEC-035, DEC-070): precisa da internet e da mensalidade, e não
+  // fica guardada; a Central devolve a foto e o que o mordomo viu nela
+  async pedirFoto(id) {
+    const c = this.seg.cameras.find(x => x.id === id);
+    const p = this.pessoa();
+    if (!c || (p.papel === 'limites' && !p.ambientes.includes(c.ambiente))) return { ok: false, motivo: 'Essa câmera não está aqui.' };
+    if (this.rede === 'sem-internet') return { ok: false, motivo: 'A foto é vista pelo mordomo, que precisa da internet.' };
+    if (this.semMensalidade || this.rede === 'fora-sem-mensalidade') return { ok: false, motivo: 'A foto é vista pelo mordomo, que precisa da mensalidade.' };
+    if (!c.responde) return { ok: false, motivo: `A câmera da ${c.nome.toLowerCase()} não respondeu. Tente de novo daqui a pouco.` };
+    return { ok: true, foto: { camera: c.id, nome: c.nome, quando: new Date().toISOString(), viu: c.viu } };
+  }
+
+  // Desligar a sirene (só a titular, DEC-154) e ligar de novo (DEC-158); a que estiver tocando para na hora
+  async sirene(ligar) {
+    if (this.papel !== 'titular') return { ok: false, motivo: 'Só a titular liga e desliga a sirene.' };
+    this.seg.sirene = ligar ? 'ligada' : 'desligada';
+    this.mudou();
+    return { ok: true };
+  }
+
+  // O teste do instalador na casa em instalação (DEC-030): a porta tranca e destranca, o alarme arma e desarma
+  async testar(id) {
+    if (this.papel !== 'instalador') return { ok: false, motivo: 'Só o instalador testa, na casa em instalação.' };
+    const x = this.seg.portas.find(y => y.id === id);
+    if (x && !x.responde) return { ok: false, motivo: `A ${x.nome.toLowerCase()} não respondeu ao teste. Confira a fechadura e tente de novo.` };
+    this.seg.testes[id] = new Date().toISOString();
+    this.mudou();
+    return { ok: true };
   }
 
   acharAparelho(id) {
@@ -191,7 +289,10 @@ export class CentralSimulada extends Central {
       const { id: _id, ...valor } = e;
       Object.assign(ap.alvo, valor);
     }
-    if (porta && c.porta) this.porta = { trancada: !!c.porta.trancar || this.porta?.trancada, armado: !!c.porta.armar || this.porta?.armado };
+    if (porta && c.porta) {
+      if (c.porta.trancar) Object.assign(this.seg.portas[0], { trancada: true, desde: new Date().toISOString() });
+      if (c.porta.armar) this.seg.alarme = { estado: 'armado' };
+    }
     this.casa.cenas.forEach(x => { if (x.id !== id && x.onde === c.onde) x.ligada = false; });
     c.ligada = true;
     this.mudou();
@@ -310,8 +411,8 @@ export class CentralSimulada extends Central {
     const a = this.avisos.find(x => x.id === id);
     if (!a) return { ok: false, motivo: 'Esse aviso já foi resolvido.' };
     if (a.tipo === 'casa-vazia') {
-      if (resposta === 'trancar') a.porta = null;
-      if (resposta === 'armar') a.alarme = null;
+      if (resposta === 'trancar') { a.porta = null; Object.assign(this.seg.portas[0], { trancada: true, desde: new Date().toISOString() }); }
+      if (resposta === 'armar') { a.alarme = null; this.seg.alarme = { estado: 'armado' }; }
       if (!a.porta && !a.alarme) this.avisos = this.avisos.filter(x => x !== a);
     } else if (a.tipo !== 'seguranca') {
       this.avisos = this.avisos.filter(x => x !== a);
