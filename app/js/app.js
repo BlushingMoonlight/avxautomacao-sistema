@@ -1,6 +1,7 @@
 // O App AVX: escolhe a tela pelo endereço (#/, #/ambiente/living, #/aparelho/luz-teto, #/agiu, #/aviso/<id>, #/cenas,
 // #/cena/<id>[/porta|apagar|mudar], #/cenas/criar, #/cenas/mordomo, #/seguranca, #/confirmar/<porta|alarme>,
-// #/porta/<id>[/confirmar], #/alarme[/confirmar], #/cameras, #/camera/<id>, #/sensores[/desligar]), pede o
+// #/porta/<id>[/confirmar], #/alarme[/confirmar], #/cameras, #/camera/<id>, #/sensores[/desligar],
+// #/ajustes[/<assunto>[/<item>[/<passo>]]]), pede o
 // estado à Central e manda os comandos dela. As telas são funções que devolvem o HTML (js/telas/); os toques chegam
 // aqui por data-acao. Nada da casa fica guardado no celular: o estado vive só na memória, enquanto o app está aberto.
 
@@ -8,6 +9,7 @@ import { abrirCentral } from './central.js';
 import * as casa from './telas/casa.js';
 import * as cenas from './telas/cenas.js';
 import * as seg from './telas/seguranca.js';
+import { ajustes, AVISO_HOSPEDES } from './telas/ajustes.js';
 import { aindaNao } from './telas/outras.js';
 import { quemEntrou } from './telas/moldura.js';
 
@@ -21,6 +23,7 @@ let ultimo = null;          // a casa e a pessoa da última resposta, para o top
 let erro = null;
 let resultado = null;      // o último comando que não deu certo, para a tela mostrar com o tentar de novo
 let repetir = null;        // o comando que o "Tentar de novo" repete
+let rascunho = null;       // o que a pessoa escreveu num formulário que não passou, para não perder
 let fotos = {};            // a foto de agora de cada câmera, só enquanto a tela dela está aberta (DEC-070)
 
 async function carregar() {
@@ -30,8 +33,9 @@ async function carregar() {
 }
 
 function desenhar() {
-  const [tela = '', id, passo] = location.hash.replace(/^#\/?/, '').split('/');
-  const ctx = { estado, erro, resultado, ultimo, fotos };
+  const partes = location.hash.replace(/^#\/?/, '').split('/');
+  const [tela = '', id, passo] = partes;
+  const ctx = { estado, erro, resultado, ultimo, fotos, rascunho };
   let html;
   if (tela === '' || tela === 'casa') html = casa.inicio(ctx);
   else if (tela === 'aviso') html = casa.aviso(ctx, id, passo);
@@ -50,6 +54,7 @@ function desenhar() {
   else if (tela === 'cameras') html = seg.cameras(ctx);
   else if (tela === 'camera') html = seg.camera(ctx, id);
   else if (tela === 'sensores') html = seg.sensores(ctx, id);
+  else if (tela === 'ajustes') html = ajustes(ctx, partes.slice(1));
   else html = aindaNao(ctx, tela);
   raiz.innerHTML = html;
   document.title = `${raiz.querySelector('h1')?.textContent || 'App AVX'} · App AVX`;
@@ -88,6 +93,14 @@ function valorAtual(id, campo) {
 raiz.addEventListener('click', e => {
   const b = e.target.closest('[data-acao]');
   // Na C2, marcar um estado só muda o formulário; a cena vai à Central no "Salvar"
+  // No convite, a titular escolhe o papel: muda só o formulário, que vai no "Enviar"
+  if (b?.dataset.acao === 'escolher') {
+    const f = b.closest('form');
+    f.querySelectorAll('[data-acao="escolher"]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    f.querySelector('[name="papel"]').value = b.dataset.valor;
+    f.querySelector('[data-escolhido]').textContent = `Escolhido: ${b.textContent.toLowerCase()}.`;
+    return;
+  }
   if (b?.dataset.acao === 'marcar') {
     const sim = b.getAttribute('aria-checked') !== 'true';
     b.setAttribute('aria-checked', String(sim));
@@ -112,6 +125,23 @@ raiz.addEventListener('click', e => {
   if (acao === 'testar') return comandar(() => central.testar(id), 'Respondeu ao teste.');
   if (acao === 'foto') {
     return comandar(async () => { const r = await central.pedirFoto(id); if (r.ok) fotos = { [id]: r.foto }; return r; }, 'A foto chegou.', `#/camera/${id}`);
+  }
+  if (acao === 'ajuste') {
+    // Um ajuste (J): os dados vêm do próprio botão (data-oque, data-id, data-pessoa, data-qual...)
+    const { oque, ...d } = b.dataset;
+    for (const k of ['dar', 'sim', 'ligada', 'desistir']) if (k in d) d[k] = d[k] === 'true';
+    const textos = { 'cancelar-convite': 'Convite cancelado.', 'reenviar-convite': 'Convite reenviado.', consentimento: d.dar ? 'Consentimento dado.' : 'Consentimento retirado.',
+      tirar: 'A pessoa saiu da casa.', titularidade: 'A titularidade passou.', regra: d.ligada ? 'Regra ligada.' : 'Regra desligada.', aviso: 'Aviso salvo.',
+      lembrete: d.sim ? 'Lembrete ligado.' : 'Lembrete desligado.', silencio: 'Horário de silêncio salvo.', 'lembra-apagar': 'Apagado.',
+      'cancelar-mensalidade': 'Mensalidade cancelada.', 'adicionar-aparelho': 'Aparelho adicionado.', 'por-no-lugar': 'Aparelho no lugar.',
+      entregar: d.desistir ? 'Você desistiu de entregar a casa.' : 'Pedido feito.' };
+    return comandar(() => central.ajustar(oque, d), textos[oque] || 'Salvo.', depois);
+  }
+  if (acao === 'compartilhar') {
+    // O aviso para hóspedes e funcionários vai pelo compartilhar do celular; sem ele, o texto fica na tela para copiar
+    avisar('O aviso para hóspedes e funcionários está pronto para compartilhar.');
+    if (navigator.share) navigator.share({ text: AVISO_HOSPEDES }).catch(() => {});
+    return;
   }
   if (acao === 'apagar-cena') return comandar(() => central.apagarCena(id), 'Cena apagada.', '#/cenas');
   if (acao === 'ligar') {
@@ -160,6 +190,33 @@ raiz.addEventListener('submit', e => {
     comandar(async () => { const r = await salvar(); novo = r.id; return r; }, 'Cena salva.', async () => `#/cena/${novo}`);
     return;
   }
+  const j = e.target.closest('form[data-acao="convidar"], form[data-acao="pessoa"], form[data-acao="nome-mordomo"], form[data-acao="lembra-corrigir"], form[data-acao="renomear-ambiente"], form[data-acao="criar-ambiente"]');
+  if (j) {
+    e.preventDefault();
+    const dados = Object.fromEntries(new FormData(j));
+    const oque = j.dataset.acao;
+    if (oque === 'convidar') {
+      // O convite sai pelo compartilhar do celular, com o texto e o código prontos (DEC-156)
+      rascunho = dados;
+      let texto = '';
+      return comandar(async () => { const r = await central.ajustar('convidar', dados); texto = r.texto || ''; return r; }, 'Convite enviado.', async () => {
+        rascunho = null; if (navigator.share && texto) navigator.share({ text: texto }).catch(() => {}); return '#/ajustes/pessoas'; });
+    }
+    if (oque === 'pessoa') {
+      const limites = j.querySelector('[data-limites]').getAttribute('aria-checked') === 'true';
+      const amb = [...j.querySelectorAll('[data-ambiente]')].filter(x => x.getAttribute('aria-checked') === 'true').map(x => x.dataset.ambiente);
+      return comandar(() => central.ajustar('pessoa', { id: j.dataset.id, limites, ambientes: amb }), 'Salvo.', '#/ajustes/pessoas');
+    }
+    const valor = String(dados.valor || '');
+    if (oque === 'nome-mordomo') return comandar(() => central.ajustar(oque, { nome: valor }), 'Nome salvo.', '#/ajustes');
+    if (oque === 'lembra-corrigir') {
+      const base = dados.pessoa ? `#/ajustes/pessoas/${dados.pessoa}/lembra` : '#/ajustes/lembra';
+      return comandar(() => central.ajustar(oque, { id: j.dataset.id, pessoa: dados.pessoa, texto: valor }), 'Corrigido.', base);
+    }
+    if (oque === 'renomear-ambiente') return comandar(() => central.ajustar(oque, { id: j.dataset.id, nome: valor }), 'Nome salvo.', '#/ajustes/ambientes');
+    rascunho = dados;
+    return comandar(() => central.ajustar('criar-ambiente', { nome: valor }), 'Ambiente criado.', async () => { rascunho = null; return '#/ajustes/ambientes'; });
+  }
   const f = e.target.closest('form[data-acao="renomear"]');
   if (!f) return;
   e.preventDefault();
@@ -170,7 +227,7 @@ raiz.addEventListener('submit', e => {
 window.addEventListener('hashchange', () => {
   // A foto não fica guardada: saiu da tela da câmera, ela some da memória
   if (!location.hash.startsWith('#/camera/')) fotos = {};
-  resultado = null; repetir = null; desenhar(); window.scrollTo(0, 0); raiz.querySelector('h1')?.focus({ preventScroll: true }); });
+  resultado = null; repetir = null; rascunho = null; desenhar(); window.scrollTo(0, 0); raiz.querySelector('h1')?.focus({ preventScroll: true }); });
 central.ouvir(() => carregar());
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');

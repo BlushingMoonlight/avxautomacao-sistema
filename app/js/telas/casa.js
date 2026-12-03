@@ -100,7 +100,7 @@ export function inicio({ estado, erro, ultimo }) {
   const ola = saudacao(pessoa.nome, pessoa.papel);
 
   if (rede === 'fora' && !mensalidade) {
-    const ver = pessoa.papel === 'titular' ? '<a class="botao botao--principal" href="#/ajustes">Ver a mensalidade</a>' : '';
+    const ver = pessoa.papel === 'titular' ? '<a class="botao botao--principal" href="#/ajustes/mensalidade">Ver a mensalidade</a>' : '';
     return moldura({ nome: casa.nome, apoio: 'Fora de casa', corpo: `<div class="estado">
       <p class="estado__titulo">O acesso de fora precisa da mensalidade</p>
       <p class="estado__texto">Dentro de casa, tudo segue funcionando como sempre.</p>${ver}</div>` });
@@ -213,7 +213,7 @@ export function aviso({ estado, resultado }, id, passo) {
       <span class="selo selo--alerta">Parada</span>
       <p class="titulo">A regra ${esc(a.regra)} parou</p>
       <p class="texto-2">Ela usa a localização do celular, que precisa da mensalidade. As outras regras e cenas seguem funcionando.</p>
-      <a class="botao botao--principal botao--largo" href="#/ajustes">Assinar</a>` });
+      <a class="botao botao--principal botao--largo" href="#/ajustes/mensalidade">Assinar</a>` });
   }
   // O lembrete do mês (DEC-168): fica até a titular abrir os sensores ou dispensar
   return moldura({ nome: 'Aviso', apoio: quando(a.quando), voltar, corpo: `${falhou}

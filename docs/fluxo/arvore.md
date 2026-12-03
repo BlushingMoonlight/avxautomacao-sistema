@@ -218,4 +218,6 @@ cancelar da mensalidade, o ligar da sirene), as DEC-156 a DEC-158. A Q-180, do r
 conversa), a DEC-169.
 
 As Q-183 a Q-185, da seção Casa em código ([`app/`](../../app/LEIA-ME.md)), viraram a DEC-172, e as escolhas da sessão
-nas DEC-165 a DEC-168, a DEC-173. Nenhuma em aberto.
+nas DEC-165 a DEC-168, a DEC-173.
+
+**Q-186 (arvore.md, da seção Ajustes do App AVX em código).** Duas ações da prancheta de Ajustes aprovada (DEC-159) têm um número de toques diferente do da árvore. **Mudar o horário de silêncio** fica a 4 (Ajustes › Avisos › Mudar › o horário), e a árvore diz 3, porque a prancheta tem o "Mudar" e, depois, a escolha. **Pôr um aparelho no lugar** (instalador) fica a 5 (Ajustes › Montar a casa › o ambiente › Pôr no lugar, no aparelho › o lugar no gêmeo), e a árvore diz 6, porque o "Pôr no lugar" fica ao lado de cada aparelho. Sugestão: a árvore passa a 4 e a 5, como na prancheta e no código (o silêncio vira exceção, pela DEC-071).

@@ -1,11 +1,11 @@
-// As partes do App AVX que ainda não estão no código: Cenas, Segurança, Ajustes e a conversa com o mordomo. As
-// pranchetas delas estão aprovadas (docs/design/pranchetas.md), e cada uma entra num PR próprio do plano (PR 15 e
-// PR 17). Até lá, a tela diz isso, sem inventar nada da casa. Esta página some quando a última seção entrar.
+// A parte do App AVX que ainda não está no código: a conversa com o mordomo. A prancheta dela está aprovada
+// (docs/design/pranchetas.md) e entra num PR próprio do plano (PR 17). Até lá, a tela diz isso, sem inventar nada da
+// casa. Esta página some quando a conversa entrar.
 
 import { moldura } from './moldura.js';
 import { esc } from '../texto.js';
 
-const NOMES = { ajustes: 'Ajustes', mordomo: 'Mordomo' };
+const NOMES = { mordomo: 'Mordomo' };
 
 export function aindaNao({ estado }, secao) {
   return moldura({

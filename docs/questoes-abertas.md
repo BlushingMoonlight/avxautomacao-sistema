@@ -10,14 +10,18 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-186**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-187**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-185 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-172). Nenhuma em aberto. As próximas
+As Q-001 a Q-185 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-172). Em aberto, a Q-186:
+
+- **Q-186** (arvore.md, da seção Ajustes do App AVX em código). Duas ações da prancheta de Ajustes aprovada (DEC-159) têm um número de toques diferente do da árvore. **Mudar o horário de silêncio** fica a 4 (Ajustes › Avisos › Mudar › o horário), e a árvore diz 3, porque a prancheta tem o "Mudar" e, depois, a escolha. **Pôr um aparelho no lugar** (instalador) fica a 5 (Ajustes › Montar a casa › o ambiente › Pôr no lugar, no aparelho › o lugar no gêmeo), e a árvore diz 6, porque o "Pôr no lugar" fica ao lado de cada aparelho. Sugestão: a árvore passa a 4 e a 5, como na prancheta e no código (o silêncio vira exceção, pela DEC-071).
+
+As próximas
 nascem no fluxograma (`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no
 fim de cada documento.
 

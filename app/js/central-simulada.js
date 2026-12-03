@@ -7,7 +7,9 @@
 //   ?rede=casa | fora | fora-sem-mensalidade | sem-internet | central-fora
 //   ?cenario=normal | vazio | seguranca | casa-vazia | regra | lembrete | disparo | sirene-desligada
 //   ?falha=<id do aparelho, da porta ou da câmera que não responde>   (por exemplo, cortina-suite, porta-frente)
-//   ?mensalidade=nao   (dentro de casa, sem a mensalidade: a foto das câmeras para, DEC-011)
+//   ?mensalidade=nao | parada   (dentro de casa, sem a mensalidade ou com o pagamento parado, DEC-011)
+//   ?lembra=vazio   (o mordomo ainda não guardou nada sobre a pessoa, J10)
+//   ?responsavel=rafael   (o Rafael, e não a Marina, é o responsável pelo Theo, DEC-173)
 
 import { Central } from './central.js';
 
@@ -139,6 +141,51 @@ const PARA_QUEM = {
   lembrete: ['titular'],
 };
 
+// Os ajustes da casa inventada (J): as pessoas e os convites, as regras, os avisos, os consentimentos, o nome do
+// mordomo, o que ele lembra de cada pessoa, a mensalidade, a Central, o pedido de entrega e a casa em instalação
+function ajustesInventados() {
+  const dias = n => new Date(Date.now() - n * 86400000).toISOString();
+  return {
+    pessoas: [
+      { id: 'marina', nome: 'Marina', papel: 'titular', genero: 'f' },
+      { id: 'rafael', nome: 'Rafael', papel: 'morador', genero: 'm' },
+      { id: 'theo', nome: 'Theo', papel: 'limites', genero: 'm', ambientes: ['quarto-theo', 'living'], responsavel: 'marina' },
+    ],
+    convites: [{ id: 'convite-43', final: '43', papel: 'morador', por: 'rafael', vence: '2026-12-01T12:00:00-03:00' }],
+    regras: [
+      { id: 'luz-sol', nome: 'A luz que segue o sol', origem: 'instalacao', ligada: true, quando: 'O sol se põe', se: '', faca: 'Acender a luz da varanda' },
+      { id: 'chegar', nome: 'Chegar em casa', origem: 'pessoa', dono: 'Marina', ligada: true, chegarSair: true, quando: 'Alguém chega em casa', comoQuando: 'Pela localização do celular', se: 'Depois das 18:00', faca: 'Ligar a cena Chegar' },
+      { id: 'cortinas-sol', nome: 'As cortinas com o sol', origem: 'instalacao', ligada: false, quando: 'O sol bate na suíte', se: '', faca: 'Fechar a cortina da suíte' },
+    ],
+    // Por onde cada aviso chega, de cada pessoa (DEC-040); o de segurança não se desliga (DEC-051)
+    avisos: {
+      marina: { cena: { app: true, mensagem: false }, agiu: { app: true, mensagem: false }, 'casa-vazia': { app: true, mensagem: true }, silencio: ['22:00', '07:00'], lembrete: true },
+      rafael: { agiu: { app: true, mensagem: false }, 'casa-vazia': { app: true, mensagem: false }, silencio: ['22:00', '07:00'] },
+      theo: { silencio: ['22:00', '07:00'] },
+    },
+    consentimentos: {
+      marina: { mordomo: true, mensagens: true, localizacao: false },
+      rafael: { mordomo: true, mensagens: false, localizacao: false },
+      theo: { mordomo: true },
+    },
+    mordomo: 'Íris',
+    lembra: {
+      marina: [{ id: 'l1', texto: 'Gosta da sala a 23 graus', quando: dias(5) }, { id: 'l2', texto: 'Lê na varanda depois do almoço', quando: dias(8) }, { id: 'l3', texto: 'Acorda às 06:30 nos dias de semana', quando: dias(13) }],
+      rafael: [{ id: 'l4', texto: 'Prefere o quarto a 21 graus', quando: dias(3) }],
+      theo: [{ id: 'l5', texto: 'Estuda no quarto depois da escola', quando: dias(6) }, { id: 'l6', texto: 'Gosta da luz da escrivaninha acesa', quando: dias(11) }],
+    },
+    central: { codigo: 'AVX-7K2Q', ligadaHa: 3, espaco: 82, temperatura: 48, versao: '2026.12.1', semInternetDesde: hoje(-2, 0) },
+    entrega: null,
+    montar: [
+      { ambiente: 'living', aparelhos: [{ id: 'luz-teto', nome: 'Luz do teto', lugar: true }, { id: 'pendentes', nome: 'Pendentes', lugar: true }, { id: 'cortina-living', nome: 'Cortina', lugar: true }, { id: 'tv-living', nome: 'TV e som', lugar: true }] },
+      { ambiente: 'cozinha', aparelhos: [{ id: 'luz-cozinha', nome: 'Luz da bancada', lugar: true }, { id: 'pendentes-cozinha', nome: 'Pendentes', lugar: true }, { id: 'fumaca-cozinha', nome: 'Sensor de fumaça', lugar: false }] },
+      { ambiente: 'quarto-theo', aparelhos: [] },
+    ],
+  };
+}
+
+const CATALOGO = ['AVX-Touchpad', 'AVX-Socket', 'AVX-Curtain', 'AVX-H&T', 'AVX-MMWave'];
+
 export class CentralSimulada extends Central {
   constructor(parametros = new URLSearchParams()) {
     super();
@@ -156,6 +203,11 @@ export class CentralSimulada extends Central {
     if (this.papel === 'instalador') this.casa.cenas = [];
     for (const a of this.casa.ambientes) for (const ap of a.aparelhos) if (ap.id === this.falha) { ap.responde = false; ap.desde = hoje(16, 20); }
     this.ouvintes = [];
+    this.aj = ajustesInventados();
+    if (parametros.get('mensalidade') === 'parada') this.mensalidadeParada = true;
+    // O pai que a titular marcou como responsável pela criança (DEC-167, DEC-173)
+    if (parametros.get('responsavel') === 'rafael') this.aj.pessoas.find(x => x.id === 'theo').responsavel = 'rafael';
+    if (parametros.get('lembra') === 'vazio') for (const k of Object.keys(this.aj.lembra)) this.aj.lembra[k] = [];
   }
 
   pessoa() { return PESSOAS[this.papel]; }
@@ -186,8 +238,9 @@ export class CentralSimulada extends Central {
       casa: { nome: this.casa.nome },
       pessoa: { nome: p.nome, papel: p.papel, ...(p.quarto ? { quarto: p.quarto } : {}) },
       rede: this.rede === 'fora-sem-mensalidade' ? 'fora' : this.rede,
-      mensalidade: this.rede !== 'fora-sem-mensalidade' && !this.semMensalidade,
+      mensalidade: this.rede !== 'fora-sem-mensalidade' && !this.semMensalidade && !this.mensalidadeParada,
       seguranca: this.segurancaParaApp(),
+      ajustes: this.ajustesParaApp(),
       avisos, silencio, favoritas, favoritasDaCasa,
       ambientes: structuredClone(ambientes),
       cenas: cenasVisiveis.map(c => this.cenaParaApp(c, ondeFica(c))),
@@ -264,6 +317,149 @@ export class CentralSimulada extends Central {
       if (ap) return { ...ap, alvo: ap };
     }
     return null;
+  }
+
+  // O que cada papel vê dos ajustes (a árvore, "O que cada papel encontra", J a J11)
+  ajustesParaApp() {
+    const eu = { titular: 'marina', morador: 'rafael', limites: 'theo', instalador: null }[this.papel];
+    const aj = structuredClone(this.aj);
+    const mensalidade = this.mensalidadeParada ? 'parada' : this.semMensalidade || this.rede === 'fora-sem-mensalidade' ? 'sem' : 'ativa';
+    const base = {
+      eu, mordomo: aj.mordomo, mensalidade,
+      central: { ...aj.central, internet: this.rede !== 'sem-internet' },
+      avisos: eu ? aj.avisos[eu] : null,
+      consentimentos: eu ? aj.consentimentos[eu] : null,
+      lembra: eu ? aj.lembra[eu] : [],
+    };
+    if (this.papel === 'instalador') {
+      return { ...base, regras: aj.regras.filter(r => r.origem === 'instalacao'), montar: aj.montar, catalogo: CATALOGO,
+        cameras: this.seg.cameras.filter(c => c.id !== 'cam-varanda').map(c => ({ nome: c.nome, onde: c.onde })), sensores: this.seg.sensores.filter(x => x.tipo !== 'Gás' && x.tipo !== 'Abertura') };
+    }
+    if (this.papel === 'limites') {
+      const theo = aj.pessoas.find(x => x.id === 'theo');
+      return { ...base, quemAutorizou: aj.pessoas.find(x => x.id === theo.responsavel)?.nome };
+    }
+    const convites = this.papel === 'titular' ? aj.convites : aj.convites.filter(c => c.por === eu);
+    const comNome = c => ({ ...c, porNome: aj.pessoas.find(x => x.id === c.por)?.nome });
+    const pessoas = aj.pessoas.map(x => ({ ...x,
+      // Dos adultos, só se deram a localização, que a regra de chegar e sair mostra (DEC-059)
+      ...(x.papel !== 'limites' ? { localizacao: !!aj.consentimentos[x.id]?.localizacao } : {}),
+      // A titular vê os consentimentos e o que o mordomo lembra da criança; dos adultos, não (DEC-072, DEC-087)
+      ...(x.papel === 'limites' ? { consentimentos: aj.consentimentos[x.id], lembra: aj.lembra[x.id] } : {}) }));
+    return { ...base, pessoas, convites: convites.map(comNome), regras: aj.regras, entrega: aj.entrega };
+  }
+
+  // Um ajuste (J): o que muda e os dados dele; devolve { ok } ou { ok: false, motivo }
+  async ajustar(oque, d = {}) {
+    const aj = this.aj;
+    const titular = this.papel === 'titular';
+    const adulto = titular || this.papel === 'morador';
+    const eu = { titular: 'marina', morador: 'rafael', limites: 'theo' }[this.papel];
+    const nao = motivo => ({ ok: false, motivo });
+    const feito = (extra = {}) => { this.mudou(); return { ok: true, ...extra }; };
+    switch (oque) {
+      case 'convidar': {
+        if (!adulto) return nao('Só os adultos da casa convidam.');
+        const digitos = String(d.celular || '').replace(/\D/g, '');
+        if (digitos.length < 10 || digitos.length > 13) return nao('Confira o número: faltam dígitos.');
+        if (d.papel === 'limites' && !titular) return nao('Só a titular convida um morador com limites.');
+        const codigo = 'AVX-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        aj.convites.push({ id: `convite-${digitos.slice(-2)}-${aj.convites.length}`, final: digitos.slice(-2), papel: d.papel === 'limites' ? 'limites' : 'morador', por: eu, vence: new Date(Date.now() + 7 * 86400000).toISOString() });
+        return feito({ texto: `${PESSOAS[this.papel].nome} convidou você para a casa no App AVX. O código vale 7 dias: ${codigo}` });
+      }
+      case 'cancelar-convite':
+        if (!titular) return nao('Só a titular cancela um convite.');
+        aj.convites = aj.convites.filter(c => c.id !== d.id); return feito();
+      case 'reenviar-convite': {
+        const c = aj.convites.find(x => x.id === d.id);
+        if (!c || c.por !== eu) return nao('Só quem convidou reenvia.');
+        c.vence = new Date(Date.now() + 7 * 86400000).toISOString(); return feito();
+      }
+      case 'pessoa': {
+        if (!titular) return nao('Só a titular muda o papel e os ambientes.');
+        const x = aj.pessoas.find(y => y.id === d.id);
+        if (!x || x.papel === 'titular') return nao('Essa pessoa não está aqui.');
+        x.papel = d.limites ? 'limites' : 'morador';
+        if (d.limites) x.ambientes = d.ambientes || []; else delete x.ambientes;
+        return feito();
+      }
+      case 'consentimento': {
+        // O da criança: a titular, se é a responsável; senão, o pai ou a mãe marcado (DEC-167, DEC-173)
+        const quem = d.pessoa || eu;
+        if (quem !== eu) {
+          const x = aj.pessoas.find(y => y.id === quem);
+          if (!x || x.papel !== 'limites' || x.responsavel !== eu) return nao('Só o responsável pela criança dá ou retira esse consentimento.');
+        } else if (this.papel === 'limites') return nao('Quem dá e retira o seu consentimento é o seu responsável.');
+        aj.consentimentos[quem][d.qual] = !!d.dar; return feito();
+      }
+      case 'tirar':
+        if (!titular) return nao('Só a titular tira alguém da casa.');
+        aj.pessoas = aj.pessoas.filter(x => x.id !== d.id || x.papel === 'titular'); return feito();
+      case 'titularidade': {
+        if (!titular) return nao('Só a titular passa a titularidade.');
+        const x = aj.pessoas.find(y => y.id === d.id);
+        if (!x || x.papel !== 'morador') return nao('A titularidade passa só a um morador adulto.');
+        aj.pessoas.find(y => y.papel === 'titular').papel = 'morador'; x.papel = 'titular'; return feito();
+      }
+      case 'regra': {
+        const r = aj.regras.find(x => x.id === d.id);
+        if (!titular || !r) return nao('Só a titular liga e desliga as regras.');
+        r.ligada = !!d.ligada; return feito();
+      }
+      case 'aviso': {
+        const pref = aj.avisos[eu];
+        if (!pref || !pref[d.tipo] || (this.papel === 'limites')) return nao('Esse aviso não se muda aqui.');
+        pref[d.tipo][d.canal] = !!d.sim; return feito();
+      }
+      case 'lembrete':
+        if (!titular) return nao('O lembrete é da titular.');
+        aj.avisos.marina.lembrete = !!d.sim; return feito();
+      case 'silencio':
+        if (!eu) return nao('Esse ajuste não é seu.');
+        aj.avisos[eu].silencio = String(d.horario || '').split('-'); return feito();
+      case 'nome-mordomo':
+        // Quem mora dá o nome; o instalador não (a árvore, J5)
+        if (!eu) return nao('O nome do mordomo é de quem mora na casa.');
+        aj.mordomo = String(d.nome || '').trim(); return feito();
+      case 'lembra-corrigir': {
+        const it = (aj.lembra[d.pessoa || eu] || []).find(x => x.id === d.id);
+        if (!it || this.papel === 'limites' || (d.pessoa && !titular)) return nao('Só a própria pessoa corrige o que contou.');
+        if (!String(d.texto || '').trim()) return nao('Escreva o que o mordomo deve lembrar.');
+        it.texto = String(d.texto).trim(); return feito();
+      }
+      case 'lembra-apagar': {
+        const quem = d.pessoa || eu;
+        if (this.papel === 'limites' || (d.pessoa && !titular)) return nao('Quem apaga é a própria pessoa.');
+        aj.lembra[quem] = d.id ? aj.lembra[quem].filter(x => x.id !== d.id) : []; return feito();
+      }
+      case 'cancelar-mensalidade':
+        if (!titular) return nao('Só a titular cancela a mensalidade.');
+        this.semMensalidade = true; this.mensalidadeParada = false; return feito();
+      case 'renomear-ambiente': case 'criar-ambiente': {
+        if (!titular && this.papel !== 'instalador') return nao('Só a titular muda os ambientes.');
+        const nome = String(d.nome || '').trim();
+        if (!nome) return nao('Escreva um nome.');
+        if (oque === 'renomear-ambiente') { const a = this.casa.ambientes.find(x => x.id === d.id); if (!a) return nao('Esse ambiente não está aqui.'); a.nome = nome; return feito(); }
+        const id = nome.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'ambiente';
+        if (this.casa.ambientes.some(a => a.id === id)) return nao('Já existe um ambiente com esse nome.');
+        this.casa.ambientes.push({ id, nome, genero: 'm', presenca: false, cenas: [], aparelhos: [] });
+        aj.montar.push({ ambiente: id, aparelhos: [] });
+        return feito({ id });
+      }
+      case 'adicionar-aparelho': case 'por-no-lugar': {
+        if (this.papel !== 'instalador') return nao('Só o instalador monta a casa.');
+        const m = aj.montar.find(x => x.ambiente === d.ambiente);
+        if (!m) return nao('Esse ambiente não está aqui.');
+        if (oque === 'adicionar-aparelho') { m.aparelhos.push({ id: `${d.modelo}-${m.aparelhos.length}`.toLowerCase().replace(/[^a-z0-9-]/g, ''), nome: d.modelo, lugar: false, cliente: d.modelo === 'Outro aparelho' }); return feito(); }
+        const x = m.aparelhos.find(y => y.id === d.id);
+        if (!x) return nao('Esse aparelho não está aqui.');
+        x.lugar = true; return feito();
+      }
+      case 'entregar':
+        if (!titular) return nao('Só a titular pede para entregar a casa.');
+        aj.entrega = d.desistir ? null : { pedido: new Date().toISOString() }; return feito();
+      default: return nao('Esse ajuste não existe.');
+    }
   }
 
   mudou() { this.ouvintes.forEach(fn => fn()); }
