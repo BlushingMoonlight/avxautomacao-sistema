@@ -225,14 +225,14 @@ dela ficam paradas na Central, sem ir à OpenAI, e ela pode apagá-las. `[Base: 
   dela, em Ajustes › Pessoas; ela vê o que está autorizado, mas não muda. A voz de ninguém é guardada. A criança pede
   foto só das câmeras dos ambientes liberados para ela e não usa o acesso de fora. `[Base: DEC-026, DEC-032, DEC-052,
   DEC-072; LGPD, art. 14]`
+- **Hóspedes e funcionários:** o produto percebe presença, sem identificar ninguém. O titular e os moradores adultos
+  têm um **texto pronto de aviso** para eles, em Ajustes › Pessoas, que diz também que a foto de uma câmera pedida pelo
+  WhatsApp pode mostrá-los e fica guardada. `[Base: DEC-012, DEC-052, DEC-093]`
 
 > [!NOTE]
 > **Revisão jurídica:** o art. 14, § 1º, pede o consentimento de **um dos pais ou do responsável legal**, e o titular
 > nem sempre é (a criança pode ser filha de outro morador). **Sugestão:** o titular declara, ao dar o consentimento, que
 > é o responsável legal, ou o consentimento passa a ser do pai ou da mãe que mora na casa.
-- **Hóspedes e funcionários:** o produto percebe presença, sem identificar ninguém. O titular e os moradores adultos
-  têm um **texto pronto de aviso** para eles, em Ajustes › Pessoas, que diz também que a foto de uma câmera pedida pelo
-  WhatsApp pode mostrá-los e fica guardada. `[Base: DEC-012, DEC-052, DEC-093]`
 
 > [!WARNING]
 > **Risco registrado (DEC-052):** a foto de uma câmera pedida pelo WhatsApp pode mostrar um hóspede ou um funcionário,
@@ -286,7 +286,7 @@ lê só até a entrega. `[Base: DEC-030, DEC-034, DEC-049, DEC-104, DEC-105, DEC
 | --- | --- | --- |
 | O histórico da casa, na Central | **Até o disco encher**; aí a Central apaga sozinha o mais antigo. O titular pode apagar antes | DEC-037, DEC-047 |
 | As lembranças de cada pessoa, na Central | Até ela apagar, sair da casa ou o "entregar a casa" | DEC-038, DEC-087, DEC-090 |
-| As conversas do mordomo pelo WhatsApp, na Evolution (só o texto e as fotos pedidas por lá) | **Sem prazo**, até o "entregar a casa", até a pessoa sair da casa ou retirar o consentimento do WhatsApp | DEC-043, DEC-052, DEC-061 |
+| As conversas do mordomo e os avisos pelo WhatsApp, na Evolution (o texto, os avisos e as fotos pedidas por lá) | **Sem prazo**, até o "entregar a casa", até a pessoa sair da casa ou retirar o consentimento do WhatsApp | DEC-043, DEC-052, DEC-061, DEC-138 |
 | O áudio dos pedidos | A AVX não guarda; pelo WhatsApp, é apagado logo depois de virar texto | DEC-020, DEC-043 |
 | A foto pedida pelo App AVX | Não é guardada depois da resposta | DEC-035 |
 | O cadastro de quem não comprou | Até 2 anos depois do último contato | DEC-031 |
