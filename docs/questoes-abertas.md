@@ -25,7 +25,7 @@ As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As 
   *Sugestão:* o painel fica no servidor da AVX e só abre pela rede do Headscale (ADR 0010), sem endereço público: só os
   aparelhos da equipe, cadastrados no Headscale, chegam a ele, e as regras (ACL) do Headscale separam os papéis: a venda
   chega ao painel, mas não às Centrais (DEC-029: "nada das casas"); só o suporte e o administrador chegam às Centrais
-  (isso muda o ADR 0010 e vira proposta para o orquestrador). Dentro, cada pessoa entra com o e-mail da AVX e a
+  (cabe no item 3 do ADR 0010). Dentro, cada pessoa entra com o e-mail da AVX e a
   verificação em duas etapas. O administrador dá e tira o papel numa tela "Equipe" (P7), ao lado de Instaladores
   (`acesso_equipe`). Enquanto não há equipe, o Jean faz os três papéis. As ações de 4 toques do painel (liberar a onda,
   credenciar, passar a casa, reabrir para visita) ficam como exceção, por serem trabalho de vez em quando, com
