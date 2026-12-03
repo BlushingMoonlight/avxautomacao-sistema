@@ -129,6 +129,7 @@ const TELAS = [
   ['C2 · nome em branco', '', '#/cenas/criar', ['#app form .botao--principal']],
   ['C2 · mudar', '', '#/cena/cafe/mudar'],
   ['C2 · instalador', 'papel=instalador', '#/cenas/criar'],
+  ['C1 · ligou em parte', 'falha=cortina-living', '#/cena/jantar', ['#app [data-acao="cena"]']],
   ['C3 · cena do mordomo', '', '#/cenas/mordomo'],
   ['C3 · vazio', 'cenario=vazio', '#/cenas/mordomo'],
   ['S · titular', '', '#/seguranca'],
@@ -152,6 +153,8 @@ const TELAS = [
   ['S3 · a foto', '', '#/cameras', ['#app [data-id="cam-entrada"]']],
   ['S3 · sem internet', 'rede=sem-internet', '#/cameras'],
   ['S3 · sem a mensalidade', 'mensalidade=nao', '#/cameras'],
+  ['S3 · sem o consentimento', 'mordomo=sem-consentimento', '#/cameras'],
+  ['S1 · não deu certo', 'falha=porta-frente', '#/porta/porta-frente/confirmar', ['#app .botao--principal']],
   ['S3 · a câmera não respondeu', 'falha=cam-garagem', '#/cameras', ['#app [data-id="cam-garagem"]']],
   ['S4 · sensores', '', '#/sensores'],
   ['S4 · disparou', 'cenario=seguranca', '#/sensores'],
@@ -312,6 +315,13 @@ const textos = p => p.evaluate(() => document.querySelector('#app').textContent)
 {
   const p = await abrir('papel=morador', '#/sensores');
   if (/Desligar a sirene|Ligar a sirene/.test(await textos(p))) falha('o morador desliga ou liga a sirene, que é da titular (DEC-154)');
+  await p.close();
+}
+{
+  const p = await abrir('papel=limites&mordomo=sem-consentimento', '#/seguranca');
+  if (await p.$('#app [data-acao="foto"]')) falha('o morador com limites pede a foto sem o consentimento dado pelo responsável (DEC-167, DEC-173)');
+  await p.goto(`${BASE}?mordomo=sem-consentimento#/cameras`); await p.waitForSelector('#app h1');
+  if (await p.$('#app [data-acao="foto"]')) falha('quem não autorizou o mordomo pede a foto, que é vista por ele (DEC-166)');
   await p.close();
 }
 {
