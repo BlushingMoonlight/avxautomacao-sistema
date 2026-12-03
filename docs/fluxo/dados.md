@@ -120,9 +120,9 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 | Nome | O que é | Fica | Origem | Lê | Grava | Sens. |
 | --- | --- | --- | --- | --- | --- | --- |
 | `pedido_audio` | A voz do pedido, no App AVX ou no áudio do WhatsApp. Vai à OpenAI para virar texto; a Central não o guarda (DEC-020), e a Evolution o apaga logo depois de virar texto (DEC-043) | Passa | Pessoa | Mo | — | S |
-| `pedido_texto` | O pedido em texto (digitado ou já transcrito); guardado como o histórico (DEC-037, DEC-047), até a própria pessoa apagar a conversa (DEC-169) | Central | Pessoa, Sistema | a própria pessoa, Mo (DEC-034) | Sis; a própria pessoa apaga (DEC-169) | P |
+| `pedido_texto` | O pedido em texto (digitado ou já transcrito); guardado como o histórico (DEC-037, DEC-047), até a própria pessoa apagar a conversa (DEC-169) ou o titular apagar o histórico da casa (DEC-037) | Central | Pessoa, Sistema | a própria pessoa, Mo (DEC-034) | Sis; a própria pessoa apaga (DEC-169) | P |
 | `pedido_canal` | App AVX ou WhatsApp (DEC-007) | Central | Sistema | Mo | Sis | — |
-| `resposta` | O que o mordomo respondeu; guardada como o histórico (DEC-037, DEC-047), até a própria pessoa apagar a conversa (DEC-169) | Central | Mordomo | a própria pessoa (DEC-034) | Mo; a própria pessoa apaga (DEC-169) | P |
+| `resposta` | O que o mordomo respondeu; guardada como o histórico (DEC-037, DEC-047), até a própria pessoa apagar a conversa (DEC-169) ou o titular apagar o histórico da casa (DEC-037) | Central | Mordomo | a própria pessoa (DEC-034) | Mo; a própria pessoa apaga (DEC-169) | P |
 | `acao_mordomo` | O que o mordomo fez, com a hora e o porquê ("A casa agiu"); toda ação se desfaz em 1 toque (DEC-008) | Central | Mordomo | T (DEC-034), M (sem mostrar quem pediu, DEC-044), Mo; L não (DEC-034) | Mo | P |
 | `confirmacao` | O "sim" de quem pediu porta, fechadura ou alarme (DEC-008) | Central | Pessoa | T, Mo | a própria pessoa | P |
 | `sugestao_cena` | A cena que o mordomo criou da rotina, avisada aos moradores (DEC-008) | Central | Mordomo | T, M, Mo | Mo | P |
