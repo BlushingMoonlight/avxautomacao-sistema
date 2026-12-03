@@ -211,4 +211,8 @@ DEC-151; as Q-173 e Q-174, da prancheta de Segurança (as palavras da porta e do
 as DEC-153 e DEC-154; as Q-175 a Q-177, da prancheta de Ajustes e da revisão de Segurança (a tela JC, o
 cancelar da mensalidade, o ligar da sirene), as DEC-156 a DEC-158. A Q-180, do rascunho jurídico (o consentimento da criança), virou a DEC-167; a Q-181
 (o lembrete de testar a sirene e os sensores), a DEC-168; e a Q-182, da prancheta do mordomo (apagar a própria
-conversa), a DEC-169. Nenhuma em aberto.
+conversa), a DEC-169.
+
+Em aberto, da seção Casa em código ([`app/`](../../app/LEIA-ME.md)), em [questoes-abertas.md](../questoes-abertas.md): a
+**Q-183** (onde abrem os avisos do horário de silêncio), a **Q-184** (como abrir uma luz e renomear um aparelho a
+partir do ambiente) e a **Q-185** (as palavras do lembrete do mês).

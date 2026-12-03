@@ -18,8 +18,10 @@ O site público fica no `BlushingMoonlight/avxautomacao` (GitHub Pages, avxautom
 | `docs/questoes-abertas.md` | O que falta o Jean decidir (`Q-NNN`) |
 | `n8n/` | Os workflows do n8n da AVX ([LEIA-ME.md](n8n/LEIA-ME.md)): o 00 (aplica o SQL), o 01 (falhas) e o 10 (formulário do site) |
 | `sql/` | O banco `avx` do servidor, com o cadastro de clientes ([LEIA-ME.md](sql/LEIA-ME.md), DEC-118) |
+| `central/` | A configuração da Central: o Home Assistant, o Postgres local e o túnel ([LEIA-ME.md](central/LEIA-ME.md), DEC-163) |
+| `app/` | O App AVX em código, uma seção por PR, com a Central simulada e os testes ([LEIA-ME.md](app/LEIA-ME.md), DEC-171) |
 | `scripts/` | O `verificar.mjs` (os documentos, em todo PR) e os do n8n e do SQL (conferir, publicar, aplicar o SQL, cópia diária) |
-| `.github/` | O modelo de PR e as Actions "Conferir", "Conferir n8n", "Publicar no banco e no n8n" e "Cópia diária do n8n" |
+| `.github/` | O modelo de PR e as Actions "Conferir", "Conferir n8n", "Conferir o App AVX", "Publicar no banco e no n8n" e "Cópia diária do n8n" |
 
 ## Como se trabalha aqui
 

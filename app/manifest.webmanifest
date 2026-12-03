@@ -1,0 +1,14 @@
+{
+  "name": "App AVX",
+  "short_name": "AVX",
+  "description": "A sua casa AVX: as cenas, os ambientes, a segurança e o mordomo.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0B0C",
+  "theme_color": "#0B0B0C",
+  "icons": [
+    { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

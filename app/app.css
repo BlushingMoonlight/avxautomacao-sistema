@@ -1,0 +1,34 @@
+/* O casco do App AVX: a coluna da tela (o topo, o miolo que rola e a barra de baixo) e as poucas peças de arrumação que
+   não são componentes. Só usa var(--...) dos tokens (design/tokens.css), como o resto do sistema de design (ADR 0004).
+   Os componentes (o topo, a lista, a cena, o aviso, o interruptor, o passo, a barra) vêm de design/componentes.css. */
+
+html, body { height: 100%; }
+body { overscroll-behavior-y: none; }
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.app > .conteudo { padding-bottom: var(--espaco-6); }
+
+/* A barra de baixo fica presa no pé da tela, sobre o miolo que rola */
+.app > .barra { position: sticky; bottom: 0; z-index: 1; }
+
+/* Uma fileira de ações ou de links, que quebra quando falta espaço */
+.fileira { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
+
+/* Um aparelho de ligar e desligar e o link para abri-lo, na mesma linha */
+.aparelho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* O nome da tela é o título dela para o leitor de tela, com o tamanho do topo aprovado */
+.topo__nome { margin: 0; font-size: var(--letra-corpo); }
+h2.rotulo { margin: 0; }
+/* O selo solto no miolo fica do tamanho da palavra */
+.conteudo > .selo { justify-self: start; }

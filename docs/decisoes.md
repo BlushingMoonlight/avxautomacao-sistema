@@ -4,7 +4,27 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-171**.
+Próximo número livre: **DEC-172**.
+
+## DEC-171 — Como o código do App AVX é feito
+
+Decisão técnica da sessão, de 03/12/2026, dentro das DEC-120 e DEC-137 e do ADR 0004 (o Jean pode mudar). O código do
+App AVX fica na pasta [`app/`](../app/LEIA-ME.md) deste repositório e começa pela seção **Casa** (PR 15 do
+[plano](planos/projeto-inteiro.md)):
+
+- **sem framework e sem etapa de montagem:** HTML, CSS e JavaScript em módulos, que o navegador lê como estão, para o
+  app ser leve no celular de entrada (DEC-144) e fácil de conferir;
+- **o design é uma cópia fixa** dos tokens, dos componentes e da fonte do `avxautomacao`, num commit dito em
+  `app/design/ORIGEM.md`; o conferidor cobra que as cópias sejam iguais às de lá, e nenhum valor fora dos tokens;
+- **um contrato com a Central** (`app/js/central.js`), com os nomes do dicionário, e uma **Central simulada**, a casa
+  inventada das pranchetas, para construir e testar antes de existir uma Central; a integração da AVX no Home
+  Assistant (DEC-121), que atende o contrato de verdade, entra num PR próprio;
+- **nada da casa no celular:** o estado vive na memória enquanto o app está aberto; o service worker guarda só as
+  telas, para o app abrir sem internet (DEC-015);
+- **o teste das telas** (Action "Conferir o App AVX") abre cada tela em cada estado, papel, tamanho e modo, confere a
+  régua da pesquisa de design e conta os toques da árvore;
+- **o botão do gêmeo (G) fica fora do início** até a peça 12, que traz o gêmeo 3D depois do teste num Android de
+  entrada (DEC-144): o app não mostra caminho que ainda não leva a lugar nenhum.
 
 ## DEC-170 — O mordomo aprovado na variante B (os balões)
 

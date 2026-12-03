@@ -122,6 +122,9 @@ de quem mora ali (LGPD). Voz, imagem e biometria são sensíveis (DEC-012, DEC-0
   conector `n8n AVX` (só leitura). Mais em [`n8n/LEIA-ME.md`](n8n/LEIA-ME.md).
 - `sql/` (DEC-118): o banco `avx` do servidor, em `NNN_assunto.sql`, sempre o próximo número; um arquivo aplicado nunca
   é editado. Mais em [`sql/LEIA-ME.md`](sql/LEIA-ME.md).
+- `app/` (DEC-120, DEC-171): o App AVX em código, uma seção por PR, a partir da prancheta aprovada; o design é a cópia fixa
+  do `avxautomacao` (`app/design/ORIGEM.md`), e a Action "Conferir o App AVX" roda os testes das telas. Mais em
+  [`app/LEIA-ME.md`](app/LEIA-ME.md).
 
 ## Antes de abrir o PR
 
