@@ -21,18 +21,20 @@ function onde(estado, partes) {
   return { amb, passo: passos.includes(a) ? a : b };
 }
 
-function fala(f, nome, { comPrincipal }) {
+function fala(f, nome, { comPrincipal, foto: agora }) {
   const quem = f.quem === 'pessoa' ? 'Você' : nome;
   const acoes = [];
   for (const [valor, rotulo, principal] of f.acoes || []) {
     acoes.push(`<button class="botao${principal && comPrincipal ? ' botao--principal' : ''}" type="button" data-acao="mordomo" data-id="${esc(f.id)}" data-valor="${esc(valor)}">${esc(rotulo)}</button>`);
   }
   if (f.desfazer && !f.desfeito) acoes.push(`<button class="botao" type="button" data-acao="mordomo" data-id="${esc(f.id)}" data-valor="desfazer">Desfazer</button>`);
-  const foto = f.foto ? `<div class="bloco foto" role="img" aria-label="Foto simulada da ${esc(f.foto.camera)}"><p class="texto-3">Foto simulada da ${esc(f.foto.camera)}</p></div>
-    <p class="texto-3">Tirada às <span class="numero">${esc(hora(f.foto.quando))}</span>. Ela não fica guardada.</p>` : '';
-  const link = f.link ? `<a class="link link--alvo" href="${esc(f.link[0])}">${esc(f.link[1])}</a>` : '';
+  // A foto de agora só na memória da tela, na resposta que a trouxe (DEC-070)
+  const foto = agora?.fala === f.id ? `<div class="bloco foto" role="img" aria-label="Foto simulada da ${esc(agora.camera)}"><p class="texto-3">Foto simulada da ${esc(agora.camera)}</p></div>
+    <p class="texto-3">Tirada às <span class="numero">${esc(hora(agora.quando))}</span>. Ela não fica guardada.</p>` : '';
+  // Só caminhos do próprio app: o link pode vir do mordomo de verdade, de fora
+  const link = f.link && /^#\/[\w/-]*$/.test(f.link[0]) ? `<a class="link link--alvo" href="${esc(f.link[0])}">${esc(f.link[1])}</a>` : '';
   return `<li class="fala${f.quem === 'pessoa' ? ' fala--pessoa' : ''}">
-    <span class="rotulo">${quem} · <span class="numero">${esc(hora(f.quando))}</span></span><p>${comNumeros(f.texto)}</p>
+    <span class="rotulo">${esc(quem)} · <span class="numero">${esc(hora(f.quando))}</span></span><p>${comNumeros(f.texto)}</p>
     ${foto}${acoes.length ? `<div class="conversa__acoes">${acoes.join('')}</div>` : ''}${link}</li>`;
 }
 
@@ -80,7 +82,7 @@ export function mordomo(ctx, partes) {
   // Quando a última fala pede o sim, ele é a ação principal; senão, falar (a prancheta)
   const pergunta = !!ultima?.acoes?.some(a => a[2]);
   const lista = conversa.length
-    ? `<ol class="conversa" aria-label="A conversa com ${para}">${conversa.map(f => fala(f, nome, { comPrincipal: f === ultima && m.situacao === 'atende' && passo !== 'ouvindo' })).join('')}</ol>`
+    ? `<ol class="conversa" aria-label="A conversa com ${para}">${conversa.map(f => fala(f, nome, { comPrincipal: f === ultima && m.situacao === 'atende' && passo !== 'ouvindo', foto: ctx.fotos?.mordomo })).join('')}</ol>`
     : `<div class="estado"><p class="estado__titulo">Peça em uma frase</p><p class="estado__texto">${m.nome ? `A ${esc(m.nome)}` : 'A casa'} liga as cenas, acende e apaga, abre e fecha, diz como está a casa e o tempo lá fora. ${m.nome ? 'Ela' : 'O mordomo'} cuida só da casa.</p></div>`;
   const apagar = conversa.length ? `<a class="botao botao--perigo botao--largo" href="${esc(base)}/apagar">Apagar a conversa</a>` : '';
 

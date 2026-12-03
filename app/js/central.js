@@ -26,7 +26,7 @@
 //                avisos, consentimentos, lembra, pessoas?, convites?, regras?, entrega?, montar?, quemAutorizou? }
 //   mordomo:   a conversa (M), ou null para o instalador: { nome, situacao: 'atende' | 'sem-internet' |
 //                'sem-mensalidade' | 'sem-consentimento', quemAutoriza, titular, conversa: [{ id, quem: 'pessoa' |
-//                'mordomo', quando, texto, acoes?: [[valor, rotulo, principal?]], link?: [href, texto], foto?, desfazer? }] }
+//                'mordomo', quando, texto, acoes?: [[valor, rotulo, principal?]], link?: [href, texto], desfazer? }] }
 //                só a conversa de quem está usando (DEC-169)
 //   favoritasDaPessoa: [id]                                 as favoritas que a pessoa escolheu (DEC-150)
 //   agiu:      [{ id, quando, oque, porque, quem: 'mordomo' | 'regra', desfeito }]   "A casa agiu" (DEC-044)
@@ -57,7 +57,9 @@ export class Central {
   // A conversa com o mordomo (M, DEC-169, DEC-170): o pedido (escrito, ou a voz já em texto) com o ambiente de onde
   // a conversa foi aberta; o toque num botão de uma fala (sim, nao, desfazer, cena:<id>); o primeiro consentimento
   // de quem usa (DEC-166); e apagar a própria conversa
-  async pedir(_texto, _contexto) { throw new Error('contrato'); }  // { onde: <id do ambiente>, voz: o áudio, que vira texto na OpenAI }
+  // { onde: <id do ambiente>, voz: o áudio, que vira texto na OpenAI } → { ok, foto?: { fala, quando, camera } }: a foto
+  // de agora vem só nesta resposta e nunca entra na conversa guardada (DEC-070)
+  async pedir(_texto, _contexto) { throw new Error('contrato'); }
   async responderMordomo(_falaId, _valor) { throw new Error('contrato'); }
   async consentirMordomo() { throw new Error('contrato'); }
   async apagarConversa() { throw new Error('contrato'); }

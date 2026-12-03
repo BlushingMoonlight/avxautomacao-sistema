@@ -84,8 +84,7 @@ export class MordomoSimulado {
   }
 
   // Tira as ações das falas antigas: o sim só vale na última pergunta
-  // A foto de agora some na fala seguinte: ela não fica guardada pelo App AVX (DEC-070)
-  calarAntigas() { for (const f of this.conversa) { delete f.acoes; if (f.foto) { delete f.foto; f.texto += ' (A foto não ficou guardada.)'; } } }
+  calarAntigas() { for (const f of this.conversa) delete f.acoes; }
 
   async pedir(texto, { onde = '', voz = false } = {}) {
     const c = this.c;
@@ -96,9 +95,12 @@ export class MordomoSimulado {
     this.calarAntigas();
     this.falar('pessoa', t);
     const r = await this.entender(sem(t), onde);
-    this.falar('mordomo', r.texto, r.extra || {});
+    // A foto de agora vai só na resposta deste pedido, para a tela mostrar; a conversa guardada fica só com o texto,
+    // e a foto não fica guardada pelo App AVX (DEC-052, DEC-070)
+    const { foto, ...extra } = r.extra || {};
+    const resposta = this.falar('mordomo', r.texto, extra);
     c.mudou();
-    return { ok: true };
+    return { ok: true, ...(foto ? { foto: { ...foto, fala: resposta.id } } : {}) };
   }
 
   async entender(t, onde) {
@@ -125,7 +127,8 @@ export class MordomoSimulado {
       [/mensalidade|assinatura/, 'A mensalidade é com você, em Ajustes › Mensalidade.', ['#/ajustes/mensalidade', 'Abrir a Mensalidade']],
     ];
     for (const [re, texto, link] of caminhos) if (re.test(t)) {
-      if (papel === 'limites' || (!titular && /entregar|mensalidade|tira/.test(t))) return { texto: 'Isso eu não consigo fazer para você.' };
+      // A sirene, o entregar, a mensalidade e tirar alguém são da titular (DEC-154); o morador não tem caminho
+      if (papel === 'limites' || (!titular && /entregar|mensalidade|tira|sirene/.test(t))) return { texto: 'Isso eu não consigo fazer para você.' };
       return { texto, extra: { link } };
     }
     // Fora da casa: uma frase, sem responder o assunto
@@ -157,7 +160,8 @@ export class MordomoSimulado {
     if (/chov|tempo|previsao|sol amanha/.test(t)) return { texto: 'A previsão para amanhã é de chuva à tarde.' };
     // O que a pessoa conta de si: entra na lista dela (DEC-087)
     if (/^gosto|^prefiro|^eu gosto/.test(t)) {
-      if (papel === 'limites' || !this.eu) return { texto: 'Anotei.' };
+      // O morador com limites não muda o que o mordomo lembra dele (DEC-087): nada fica anotado, e ele não diz que anotou
+      if (papel === 'limites' || !this.eu) return { texto: 'Isso eu não consigo fazer para você.' };
       const original = this.conversa[this.conversa.length - 1].texto.replace(/\.$/, '');
       c.aj.lembra[this.eu].unshift({ id: `l-${Date.now()}`, texto: original[0].toUpperCase() + original.slice(1), quando: agora() });
       return { texto: `Anotei: ${original.replace(/^gosto/i, 'você gosta').replace(/^prefiro/i, 'você prefere')}.`, extra: { link: ['#/ajustes/lembra', `O que ${c.aj.mordomo ? `a ${c.aj.mordomo}` : 'a casa'} lembra`] } };

@@ -687,6 +687,9 @@ await toques('', '#/mordomo', ['#app a[href="#/mordomo/ouvindo"]', '#app [data-a
   const p = await abrir('', '#/mordomo');
   await p.fill(CAMPO, 'Quem está na porta?'); await p.click(ENVIAR); await p.waitForTimeout(150);
   const com = await p.$('#app .foto');
+  await p.goto(`${BASE}?#/cenas`); await p.waitForSelector('#app h1');
+  await p.goto(`${BASE}?#/mordomo`); await p.waitForSelector('#app h1');
+  if (await p.$('#app .foto')) falha('a foto do mordomo volta depois de sair da conversa (DEC-070)');
   await p.fill(CAMPO, 'Vai chover amanhã?'); await p.click(ENVIAR); await p.waitForTimeout(150);
   if (!com || await p.$('#app .foto')) falha('a foto do mordomo não aparece, ou continua depois da fala seguinte (DEC-070)');
   else ok('a foto de agora aparece na resposta e some na fala seguinte');
@@ -694,6 +697,20 @@ await toques('', '#/mordomo', ['#app a[href="#/mordomo/ouvindo"]', '#app [data-a
   await p.click(ENVIAR); await p.waitForTimeout(150);
   if (!/Escreva ou fale o pedido/.test(await textos(p))) falha('o pedido em branco não diz o que falta');
   else ok('o pedido em branco diz o que falta');
+  await p.close();
+}
+{
+  const p = await abrir('papel=morador', '#/mordomo');
+  await p.fill(CAMPO, 'Desliga a sirene.'); await p.click(ENVIAR); await p.waitForTimeout(150);
+  if (/é com você/.test(await textos(p))) falha('o mordomo diz ao morador que desligar a sirene é com ele, que é da titular (DEC-154)');
+  await p.close();
+}
+{
+  const p = await abrir('', '#/ajustes/mordomo');
+  await p.fill('#app [name="valor"]', '<img src=x onerror="window.xss=1">'); await p.click('#app .botao--principal'); await p.waitForTimeout(150);
+  await p.goto(`${BASE}?#/mordomo`); await p.waitForSelector('#app h1');
+  if (await p.evaluate(() => window.xss || document.querySelector('#app .fala img'))) falha('o nome do mordomo entra na conversa como HTML');
+  else ok('o nome do mordomo aparece na conversa como texto');
   await p.close();
 }
 {

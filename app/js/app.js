@@ -81,6 +81,13 @@ async function comandar(fazer, deuCerto, depois) {
   if (foco) raiz.querySelector(foco)?.focus();
 }
 
+// O pedido ao mordomo: a foto de agora, quando vem, fica só na memória, enquanto a conversa está aberta (DEC-070)
+async function pedirAoMordomo(texto, contexto) {
+  const r = await central.pedir(texto, contexto);
+  if (r.ok) fotos = r.foto ? { mordomo: r.foto } : {};
+  return r;
+}
+
 // Depois de um pedido ao mordomo, a última fala aparece e o foco volta ao campo, para o próximo pedido
 function irAoFim() {
   const ultima = raiz.querySelector('.conversa > li:last-child');
@@ -147,7 +154,7 @@ raiz.addEventListener('click', e => {
   }
   // A conversa com o mordomo: o toque num botão de uma fala, a voz, o primeiro consentimento e apagar a conversa
   if (acao === 'mordomo') return comandar(() => central.responderMordomo(id, valor), valor === 'desfazer' ? 'Desfeito.' : null).then(() => setTimeout(irAoFim, 50));
-  if (acao === 'voz') return comandar(() => central.pedir('', { onde: id, voz: true }), null, id ? `#/mordomo/${id}` : '#/mordomo').then(() => setTimeout(irAoFim, 50));
+  if (acao === 'voz') return comandar(() => pedirAoMordomo('', { onde: id, voz: true }), null, id ? `#/mordomo/${id}` : '#/mordomo').then(() => setTimeout(irAoFim, 50));
   if (acao === 'consentir-mordomo') return comandar(() => central.consentirMordomo(), 'Autorizado.');
   if (acao === 'apagar-conversa') return comandar(() => central.apagarConversa(), 'Conversa apagada.', depois);
   if (acao === 'compartilhar') {
@@ -207,7 +214,7 @@ raiz.addEventListener('submit', e => {
   if (pedido) {
     e.preventDefault();
     const texto = String(new FormData(pedido).get('texto') || '');
-    return comandar(() => central.pedir(texto, { onde: pedido.dataset.id }), null).then(() => setTimeout(irAoFim, 50));
+    return comandar(() => pedirAoMordomo(texto, { onde: pedido.dataset.id }), null).then(() => setTimeout(irAoFim, 50));
   }
   const j = e.target.closest('form[data-acao="convidar"], form[data-acao="pessoa"], form[data-acao="nome-mordomo"], form[data-acao="lembra-corrigir"], form[data-acao="renomear-ambiente"], form[data-acao="criar-ambiente"]');
   if (j) {
@@ -245,7 +252,7 @@ raiz.addEventListener('submit', e => {
 
 window.addEventListener('hashchange', () => {
   // A foto não fica guardada: saiu da tela da câmera, ela some da memória
-  if (!location.hash.startsWith('#/camera/')) fotos = {};
+  if (!location.hash.startsWith('#/camera/') && !location.hash.startsWith('#/mordomo')) fotos = {};
   resultado = null; repetir = null; rascunho = null; desenhar(); window.scrollTo(0, 0); raiz.querySelector('h1')?.focus({ preventScroll: true }); });
 central.ouvir(() => carregar());
 
