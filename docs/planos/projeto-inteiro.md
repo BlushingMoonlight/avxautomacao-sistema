@@ -81,7 +81,7 @@ dizem a ordem do Merge.
 | 7 | O `funcionalidades.md` e a conferência final do fluxograma | sistema | 1 | PRs 5 e 6 |
 | 8 | A pesquisa de design (com as fontes e as datas) | sistema | 3 | PR 7 |
 | 9 | Os tokens e os componentes | site | 3 | PR 8 |
-| 10 | As pranchetas do App AVX, uma seção por PR | site | 3 | PR 9 |
+| 10 | As pranchetas do App AVX, uma seção por PR (o índice em [`docs/design/pranchetas.md`](../design/pranchetas.md)) | site e sistema (as capturas) | 3 | PR 9 |
 | 11 | As pranchetas do painel técnico | site | 3 | PR 9 |
 | 12 | As pranchetas do site novo | site | 3 | PR 9 |
 | 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, na pasta `central/` (DEC-121) | sistema | 5 | PR 6, o ADR 0013 (DEC-141), o Headscale e as compras |
