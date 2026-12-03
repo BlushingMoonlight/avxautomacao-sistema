@@ -5,8 +5,11 @@ aprovar no iPad e para as sessões do Claude construírem depois. É a etapa 3 d
 ([fase-2.md](../planos/fase-2.md)): uma prancheta por seção, com todas as telas e estados lado a lado, feita só com os
 tokens e os componentes do `avxautomacao` (`assets/design/`, DEC-142 a DEC-144 e DEC-148) e com dados inventados.
 
-As pranchetas ficam no site, fora do sitemap e com `noindex`, e as capturas (390 e 820 px, escuro e claro) ficam aqui,
-em [capturas/app/](capturas/app/). O "antes" é a demonstração atual do site, o `app.html`
+As pranchetas ficam no site enquanto estão em aprovação, fora do sitemap e com `noindex`, e as capturas (390 e 820 px,
+escuro e claro) ficam aqui, em [capturas/app/](capturas/app/). **Aprovada a seção, o desenho muda de casa:** as peças
+novas viram componentes (`assets/design/componentes.css` do `avxautomacao`), a prancheta sai do site, para não haver
+duas cópias da mesma tela, e o que fica é a captura aprovada e o commit da prancheta no histórico do `avxautomacao`.
+O código da seção (PR 15 do plano) nasce dos componentes e das capturas. O "antes" é a demonstração atual do site, o `app.html`
 ([390 px](capturas/app/antes-390.jpg), [820 px](capturas/app/antes-820.jpg)).
 
 ## Como aprovar
@@ -21,7 +24,7 @@ em [capturas/app/](capturas/app/). O "antes" é a demonstração atual do site, 
 
 | Seção | Telas (árvore) | Endereço | Capturas | Situação |
 | --- | --- | --- | --- | --- |
-| **Casa** | I (o início), AV (o aviso que pede ação), H (A casa agiu), A1 (o ambiente), A2 (o aparelho) | `https://avxautomacao.com.br/prototipo/app/casa/` | [A, 390, escuro](capturas/app/casa/casa-a-390-escuro.jpg) · [A, 390, claro](capturas/app/casa/casa-a-390-claro.jpg) · [A, 820, escuro](capturas/app/casa/casa-a-820-escuro.jpg) · [A, 820, claro](capturas/app/casa/casa-a-820-claro.jpg) · [B, 390, escuro](capturas/app/casa/casa-b-390-escuro.jpg) · [B, 390, claro](capturas/app/casa/casa-b-390-claro.jpg) | Primeira rodada, esperando o Jean |
+| **Casa** | I (o início), AV (o aviso que pede ação), H (A casa agiu), A1 (o ambiente), A2 (o aparelho) | Saiu do site; o HTML aprovado é o commit `c79d374` do `avxautomacao` | [390, escuro](capturas/app/casa/casa-a-390-escuro.jpg) · [390, claro](capturas/app/casa/casa-a-390-claro.jpg) · [820, escuro](capturas/app/casa/casa-a-820-escuro.jpg) · [820, claro](capturas/app/casa/casa-a-820-claro.jpg) | **Aprovada** em 03/12/2026, a variante A, sem ajustes (DEC-149) |
 | O gêmeo 3D | G | — | — | Prancheta própria, depois do teste num Android de entrada (DEC-144) |
 | Cenas | C, C1, C2, C3 | — | — | A próxima |
 | Segurança | S, S1 a S4 | — | — | Depois de Cenas |
@@ -45,22 +48,23 @@ item 7):
 - **A1:** normal e vazio.
 - **A2:** normal e o aparelho sem resposta.
 
-Cada tela diz de que trecho do fluxograma veio e os toques. Na variante A, nenhuma muda o fluxo: os toques são os da árvore (a cena
+Cada tela diz de que trecho do fluxograma veio e os toques. Nenhuma muda o fluxo: os toques são os da árvore (a cena
 favorita a 1, a luz e o clima a 2, trancar pelo aviso a 2).
 
-**As duas variantes do início.** As duas têm as mesmas telas, ações e toques:
+**A variante aprovada.** A prancheta mostrou duas variantes do início; o Jean aprovou a **A (a lista)**: os ambientes
+em lista, com o estado de agora em palavras, como na linha I da árvore. A B (um resumo da casa no alto) saiu, com as
+capturas dela (DEC-149).
 
-- **A (a lista):** os ambientes em lista, com o estado de agora em palavras. É a mais perto do fluxograma.
-- **B (o resumo):** um resumo da casa no alto (as portas, as luzes, o alarme), como a pesquisa sugere na seção 2,
-  item 3, e os ambientes em blocos de dois. O resumo é **conteúdo novo** no início: a linha I da árvore não o tem.
-  Se o Jean escolher a B, uma DEC nova põe o resumo na linha I do [arvore.md](../fluxo/arvore.md), antes do código.
+**A correção de texto** (DEC-149, pela DEC-019): no aviso da cena nova do mordomo, a frase da captura "ela só existe
+com o seu sim" passa, no código, a "ela já está pronta para usar e só roda sozinha com o seu sim".
 
 **O que o design decidiu, dentro do fluxo:**
 
 - O mordomo fica no topo de toda tela, a 1 toque (DEC-066), e a barra de baixo tem só as quatro seções: Casa, Cenas,
   Segurança e Ajustes. O morador com limites também tem as quatro: na Segurança, ele encontra só as câmeras dos
   ambientes liberados e o alerta que está acontecendo (DEC-026, DEC-069).
-- A página de componentes mostrava "Início" e "Mordomo" na barra. Ela foi corrigida no mesmo PR para as quatro seções.
+- A página de componentes mostra a barra com as quatro seções e, desde a aprovação, as peças das telas da Casa (o
+  topo, a cena favorita, o passo, o link como alvo).
 - As favoritas são a ação principal do início: a cena ligada mostra "Ligada", além da borda. O aviso fica acima delas,
   e a ação dele é um botão comum, para o início ter uma ação principal só.
 - O alerta aparece só como fundo de selo e como borda do aviso (DEC-148). O estado vem sempre em palavra.
@@ -68,5 +72,4 @@ favorita a 1, a luz e o clima a 2, trancar pelo aviso a 2).
 
 ## Questões abertas para o Jean
 
-Nenhuma questão nova. A escolha entre as variantes A e B e a lista do que muda são a aprovação da prancheta, e não uma
-questão.
+Nenhuma. A escolha da variante e a lista do que muda são a aprovação de cada prancheta, e não uma questão.
