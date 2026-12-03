@@ -17,48 +17,8 @@ Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-142 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-117). As próximas nascem no fluxograma
+As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As próximas nascem no fluxograma
 (`docs/fluxo/`) e nos planos (`docs/planos/`), no fim de cada documento.
-
-- **Q-143** (planos/projeto-inteiro) Onde o App AVX roda?
-  *Sugestão:* um app web instalável (PWA), servido pela própria Central: dentro de casa, o celular fala direto com a
-  Central, sem internet (DEC-015); de fora, pelo acesso de fora, desenhado no `arquitetura.md`. Sem loja de apps no
-  começo; o código fica neste repositório, numa pasta própria.
-- **Q-144** (planos/projeto-inteiro) Como a Central é montada?
-  *Sugestão:* o Home Assistant OS no Raspberry, com o Postgres local como complemento dele (o histórico e as tabelas da
-  casa, DEC-009), o cliente do túnel apontado para o Headscale (ADR 0010) e uma integração própria da AVX, que serve o
-  App AVX e fala com o mordomo. A configuração fica numa pasta `central/` deste repositório, com o mesmo cuidado do
-  `n8n/` (nada de segredo no arquivo).
-- **Q-145** (planos/projeto-inteiro) Qual a lista de compras da casa de teste?
-  *Sugestão:* a Central (Raspberry Pi 5 de 8 GB, SSD de 256 GB, fonte oficial, caixa com ventilação, nobreak pequeno e
-  o rádio Zigbee); um AVX-Touchpad, um AVX-H&T, um AVX-MMWave, um AVX-Socket e um AVX-Curtain, se houver cortina;
-  um sensor de fumaça e um de abertura; a fechadura, se ele quiser testar a porta. A sessão monta a lista com os modelos
-  do catálogo e os preços, num PR, para o Jean aprovar antes de comprar.
-- **Q-146** (planos/projeto-inteiro) Na instalação de teste, o Jean é o instalador e o titular ao mesmo tempo?
-  *Sugestão:* sim, só na casa de teste: ele se credencia como instalador (DEC-030), monta a casa e depois se entrega
-  a casa pelo código (DEC-111). Fica registrado que é uma exceção da casa de teste.
-- **Q-147** (fluxo/instalacao) As ações de "Montar a casa" (adicionar um aparelho: 5 toques; pôr um aparelho no lugar do gêmeo: 6) e
-  criar um ambiente pelo titular (4, em J9) podem passar da meta da DEC-013?
-  *Sugestão:* sim, todas as ações de "Montar a casa" ficam como exceção, como as da DEC-117: são trabalho do
-  instalador, só na casa em instalação, e a tela some na entrega. Criar um ambiente pelo titular, que é raro, entra
-  na mesma exceção da DEC-117.
-- **Q-148** (planos/projeto-inteiro) Como a AVX cobra o sinal, o restante e a mensalidade?
-  *Sugestão:* o sinal e o restante por Pix ou boleto da conta da AVX, conferidos à mão pela venda no começo (DEC-101);
-  a mensalidade por uma plataforma de cobrança recorrente com Pix e cartão, numa conta da AVX, ligada ao servidor pelo
-  n8n (o pagamento libera ou para o mordomo na nuvem e o acesso de fora, DEC-032, DEC-060). A plataforma entra na
-  Política, e a escolha vem num PR com as opções, os preços e a data.
-- **Q-149** (planos/projeto-inteiro) A assinatura pelo gov.br é integrada ao sistema?
-  *Sugestão:* não no começo: o PDF do contrato (e o do termo de entrega) é gerado pelo painel, assinado pelas partes no
-  portal do gov.br e guardado no volume do projeto `avx` (DEC-109); o painel anota só a data e o nome do arquivo.
-- **Q-150** (planos/projeto-inteiro) A casa de teste das ondas de atualização (DEC-010) é a casa do Jean?
-  *Sugestão:* sim: toda versão nova roda primeiro na Central da casa do Jean, por pelo menos 7 dias, antes de ir em
-  ondas às outras; com mais clientes, entra uma Central só de teste na base da AVX.
-- **Q-151** (planos/projeto-inteiro) Na unidade sem morador final (DEC-114), quem assina o termo de entrega, e quando começa a garantia?
-  *Sugestão:* a incorporadora assina o termo da unidade instalada, e a garantia começa nessa data, como no contrato
-  com ela; o morador final, quando informado, só recebe o código de entrada (DEC-111).
-- **Q-152** (planos/cadastro-clientes) Por quanto tempo fica no cadastro o arquiteto que indicou um cliente (DEC-025), se ele mesmo não comprou?
-  *Sugestão:* enquanto o cliente indicado estiver no cadastro (pelo prazo dele), porque o `indicado_por` é parte da
-  venda; depois, pelo prazo de quem não comprou. É o que a `avx.limpeza_cadastro` faz até a resposta (DEC-118).
 
 ## Respondidas
 
@@ -207,3 +167,13 @@ reusado.
 - Q-140 → DEC-115
 - Q-141 → DEC-116
 - Q-142 → DEC-117
+- Q-143 → DEC-120
+- Q-144 → DEC-121
+- Q-145 → DEC-122
+- Q-146 → DEC-123
+- Q-147 → DEC-124
+- Q-148 → DEC-125
+- Q-149 → DEC-126
+- Q-150 → DEC-127
+- Q-151 → DEC-128
+- Q-152 → DEC-129

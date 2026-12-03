@@ -148,7 +148,8 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 | --- | --- | --- | --- | --- | --- | --- |
 | `mensalidade` | Se a casa tem a mensalidade (o mordomo na nuvem e o acesso de fora), quem paga (o titular) e a situação (DEC-011, DEC-032) | AVX | Pessoa, Sistema | T, A | Sis | P |
 
-O serviço de cobrança e o que acontece no atraso ficam para o `venda.md`.
+O serviço de cobrança é o Asaas, numa conta só da AVX (DEC-125); o que acontece no atraso é a DEC-060 (a regra de
+chegar e sair para) e a DEC-032 (o mordomo na nuvem e o acesso de fora param).
 
 ## 8. O que é sensível
 
