@@ -5,7 +5,8 @@ Este plano leva ao banco `avx` do projeto da AVX no Dokploy duas tabelas: o **pr
 formato do [plano do cadastro](cadastro-clientes.md), para o Jean aprovar e para o orquestrador montar o passo a passo.
 É o PR 14a do [plano do projeto inteiro](projeto-inteiro.md).
 
-**Situação: espera a aprovação do Jean.** Nenhuma tabela é criada antes disso. O banco `avx`, o usuário `avx_n8n` e o
+**Situação: aprovado pelo Jean em 03/12/2026, com todas as sugestões (DEC-162).** Nenhuma tabela existe ainda: a ordem
+é a da seção 6. O banco `avx`, o usuário `avx_n8n` e o
 pipeline de SQL já existem (DEC-106, DEC-118): este plano só acrescenta um `sql/` novo. Os caminhos estão no
 [arquitetura.md](../fluxo/arquitetura.md) ("Os caminhos": o projeto da casa e o resumo dos números). Os nomes vêm do
 [dados.md](../fluxo/dados.md): o `projeto_casa`, na seção 3, e a lista do que sai da casa, na seção 9.
@@ -79,7 +80,9 @@ esperado: a consulta devolve as Centrais de todas as casas onde ele aparece.
 ### `avx.arquivos_a_apagar`: os arquivos que saem do volume
 
 Quando uma linha de `projetos_casa` sai, por cascata da limpeza (a `avx.limpeza_cadastro` do `sql/002`) ou de outro
-jeito, um gatilho (`AFTER DELETE`) anota aqui os nomes do gêmeo e da planta. O mesmo gatilho roda quando uma versão nova troca o `arquivo_gemeo` ou o `arquivo_planta` (`AFTER UPDATE OF arquivo_gemeo, arquivo_planta`) e anota o nome antigo, se ele mudou; a anotação usa `ON CONFLICT DO NOTHING`. Sem isso, os nomes se perderiam no
+jeito, um gatilho (`AFTER DELETE`) anota aqui os nomes do gêmeo e da planta. O mesmo tipo de gatilho fica em
+`avx.propostas` e `avx.vendas` (do `sql/002`) e anota o PDF da proposta (`arquivo`) e o do contrato
+(`contrato_arquivo`) quando a linha sai ou o arquivo é trocado (DEC-162). O mesmo gatilho roda quando uma versão nova troca o `arquivo_gemeo` ou o `arquivo_planta` (`AFTER UPDATE OF arquivo_gemeo, arquivo_planta`) e anota o nome antigo, se ele mudou; a anotação usa `ON CONFLICT DO NOTHING`. Sem isso, os nomes se perderiam no
 `DELETE` e os arquivos ficariam no volume. A limpeza diária (o workflow 02) lê esta lista depois de chamar a
 `avx.limpeza_cadastro`, apaga cada arquivo do volume e tira o nome da lista. O `sql/002` já foi aplicado e não é
 editado: a função de limpeza continua a mesma, e o gatilho fica no `sql/003`.
@@ -99,6 +102,8 @@ editado: a função de limpeza continua a mesma, e o gatilho fica no `sql/003`.
 | `avx.centrais_do_numero(resumo, chave_versao)` | O workflow das frases prontas (faixa 20) | Devolve o `central_no` de cada casa onde o resumo aparece, e nada mais: nem o número da casa vendida nem nome. Com ele, o n8n pergunta ao Headscale se aquela Central está ligada (DEC-139) e escolhe a frase. O "sem saber de que casa" da DEC-147 vale para o cálculo do resumo, que é o mesmo em toda a frota. |
 | `avx.arquivos_pendentes()` e `avx.arquivo_apagado(arquivo)` | A limpeza diária (o workflow 02) | Lê a lista dos arquivos a apagar do volume e tira cada nome depois de apagar o arquivo. |
 | `avx.apagar_resumos(casa)` | O "entregar a casa" (P6) | Apaga os resumos daquela casa (seção 4). |
+| `avx.passar_projeto(casa_antiga, casa_nova)` | O "entregar a casa" (P6), quando há a casa vendida do novo dono | Passa o projeto à casa vendida do novo dono, sem os dados do anterior (DEC-162). |
+| `avx.limpar_plantas()` e `avx.limpar_resumos_velhos(chave_versao)` | A limpeza diária (o workflow 02) | Tira o nome da planta 30 dias depois do termo de entrega, para o arquivo sair do volume, e apaga os resumos de chave velha 30 dias depois da troca (DEC-162). |
 
 ## 3. Quem lê e quem grava
 
@@ -117,15 +122,16 @@ editado: a função de limpeza continua a mesma, e o gatilho fica no `sql/003`.
   comprou: o contrato e a garantia, mais 5 anos depois do fim da garantia (DEC-031, DEC-108). O "entregar a casa" **não**
   apaga o projeto, que fica para o novo dono (DEC-050). Quando a limpeza diária (o workflow 02) apaga a casa vendida, o
   projeto, os arquivos e os resumos saem junto. Os arquivos saem pelo próprio workflow, porque o banco não apaga arquivo.
-- **A planta** é dado da casa e revela a vida de quem mora nela (LGPD). Ela fica pelo mesmo prazo do projeto. A
-  sugestão está na seção 8: apagar a planta depois da entrega e guardar só o gêmeo.
+- **A planta** é dado da casa e revela a vida de quem mora nela (LGPD). Ela **sai 30 dias depois do termo de entrega**;
+  fica só o gêmeo, que basta para reinstalar (DEC-162).
 - **O resumo dos números** vale enquanto a pessoa for titular ou moradora daquela casa. A Central manda a lista nova a
   cada mudança, e quem saiu sai da lista.
-- **O "entregar a casa"** passa a apagar todos os resumos daquela casa, porque o dono antigo não pode receber as frases
-  prontas da casa nova. Isso acrescenta um item ao que o reset apaga (DEC-134), e depende do Jean (seção 8).
+- **O "entregar a casa"** apaga todos os resumos daquela casa, porque o dono antigo não pode receber as frases prontas
+  da casa nova. O item entrou no que o reset apaga (DEC-134, DEC-162), no `frota.md` e no `dados.md`, seção 10. Se já
+  houver a casa vendida do novo dono, o projeto passa a ela (DEC-162).
 - **Quando a chave muda** (DEC-147), cada Central manda a lista de novo, e os resumos da chave velha daquela casa saem
-  quando a lista nova chega. Uma casa fora do ar nessa hora fica com os resumos velhos, que já não batem com nada; um
-  prazo máximo para apagá-los de todas as casas depende do Jean (seção 8).
+  quando a lista nova chega. Uma casa fora do ar nessa hora fica com os resumos velhos, que já não batem com nada: os
+  de todas as casas saem **30 dias depois da troca** (DEC-162).
 - **A cópia da VPS** guarda o apagado até a cópia girar. A Política diz isso, como no cadastro.
 
 ## 5. A Política
@@ -144,7 +150,8 @@ e não na Política do site. A linha nova diz:
   - o projeto, para reinstalar a casa como foi entregue se a Central falhar;
   - o resumo, para avisar pelo WhatsApp que o mordomo está parado quando a casa cai;
   - a base legal de cada um (a sugestão: a execução do contrato e da garantia para o projeto, art. 7º, V; o legítimo
-    interesse para o resumo, art. 7º, IX) é tarefa jurídica do Jean (seção 8);
+    interesse para o resumo, art. 7º, IX) é tarefa jurídica do Jean (DEC-162), e a linha já está no
+    [rascunho da Política do produto](../juridico/politica-de-privacidade-produto.md) (DEC-164);
 - **por quanto tempo:** a seção 4;
 - **como pedir para ver, corrigir ou apagar:** pelo `privacidade@`. O projeto da casa de quem comprou fica pelos prazos
   do contrato.
@@ -157,7 +164,7 @@ e não na Política do site. A linha nova diz:
 flowchart TD
   A[Jean aprova este plano] --> P1[PR 1 · avxautomacao-sistema<br/>sql/003_projeto_casa.sql: as três tabelas, o gatilho,<br/>a coluna central_no e as funções]
   P1 --> P2[PR 2 · avxautomacao-sistema<br/>os workflows: receber pelo túnel na faixa 30<br/>e conferir o resumo na faixa 20]
-  P2 --> T[Teste na casa de teste, só com dados inventados: a Central manda um projeto<br/>e uma lista de resumos de mentira; se o Jean aprovar, o reset apaga os resumos]
+  P2 --> T[Teste na casa de teste, só com dados inventados: a Central manda um projeto<br/>e uma lista de resumos de mentira; o reset apaga os resumos]
   T --> P3[PR 3 · avxautomacao<br/>a linha na Política do produto]
   P3 --> R[A gravação de verdade começa]
 ```
@@ -178,30 +185,33 @@ flowchart TD
 - **O resumo de um número tem pouca entropia.** Um número de celular tem poucas combinações. Sem a chave, o HMAC não se
   desfaz; com a chave, dá para testar todos os números. Por isso a chave nunca vai ao banco.
 - **A planta e o gêmeo são o desenho da casa**, na mesma VPS de todos os projetos (ADR 0011). Se a VPS for invadida,
-  saem o cadastro e as plantas juntos. Guardar a planta pelo menor tempo possível reduz o risco (seção 8).
+  saem o cadastro e as plantas juntos. Por isso a planta sai 30 dias depois da entrega (DEC-162).
 - **O projeto guarda os nomes dos ambientes e dos aparelhos**, e um nome pode revelar quem mora ali (por exemplo, "Quarto
   do Theo"). A Central não manda os dados das pessoas (DEC-113), mas o titular escolhe os nomes dos ambientes. A Política diz
   isso.
 - **O projeto fica preso à casa vendida do primeiro comprador.** A limpeza apaga a casa vendida pelo prazo de quem comprou
   (DEC-031, DEC-108), e o projeto sai junto, mesmo que outra família more na casa desde o "entregar a casa" (DEC-050).
-  Isso segue a DEC-140; o que fazer com a casa revendida depende do Jean (seção 8).
+  Por isso, no "entregar a casa", o projeto passa à casa vendida do novo dono, quando houver uma (DEC-162).
 - **O banco é dividido** com o n8n e com o cadastro, como no [plano do cadastro](cadastro-clientes.md) (seção 7). O
   projeto em JSON é pequeno, mas os arquivos ocupam o volume, por isso o tamanho fica de olho.
 
-## 8. O que depende do Jean
+## 8. O que o Jean decidiu, e o que falta
 
-- **Aprovar este plano.**
-- **A planta depois da entrega.** Sugestão: apagar a planta 30 dias depois do termo de entrega e guardar só o gêmeo, que
-  basta para reinstalar.
-- **Só a última versão do projeto.** Sugestão: uma linha por casa, sempre a mais recente. Guardar as versões antigas
-  dobraria o que fica com a AVX sem ajudar a reinstalar.
-- **A base legal do resumo dos números** (legítimo interesse ou execução do contrato): tarefa jurídica do Jean, para a
-  linha da Política.
-- **A base legal do projeto da casa** (a sugestão: a execução do contrato e da garantia): tarefa jurídica do Jean.
-- **O "entregar a casa" apaga os resumos** daquela casa. Se o Jean aprovar, o `frota.md` ("O entregar a casa") e o
-  `dados.md` (seção 10) ganham esse item num PR seguinte, antes dos workflows.
-- **O prazo para os resumos da chave velha.** Sugestão: apagar os de todas as casas 30 dias depois da troca da chave.
-- **A casa revendida.** Sugestão: no "entregar a casa", o projeto passa à casa vendida do novo dono, quando houver
-  uma; até lá, fica com a do primeiro comprador.
-- **O volume no n8n.** O n8n precisa do volume do projeto `avx` montado no contêiner dele para gravar o gêmeo e a planta,
-  como o PDF da DEC-109. É uma mudança no Compose, feita à mão pelo Jean, com o passo a passo do orquestrador.
+Aprovado em 03/12/2026, com todas as sugestões (DEC-162):
+
+- **a planta** sai 30 dias depois do termo de entrega, e fica só o gêmeo;
+- **só a última versão do projeto**, uma linha por casa;
+- **o "entregar a casa" apaga os resumos** daquela casa (no `frota.md` e no `dados.md`, seção 10);
+- **os resumos da chave velha** saem 30 dias depois da troca, em todas as casas;
+- **a casa revendida:** no "entregar a casa", o projeto passa à casa vendida do novo dono, quando houver uma;
+- **a leitura da DEC-147:** o "sem saber de que casa" vale para o cálculo do resumo, e o n8n recebe do banco só o
+  `central_no` das casas onde o resumo aparece (DEC-139);
+- **o gatilho do `sql/003`** também anota os PDFs da proposta e do contrato.
+
+Falta, do Jean:
+
+- **as bases legais** do projeto da casa e do resumo dos números: tarefa jurídica dele, na revisão da Política do
+  produto (DEC-164);
+- **o volume no n8n:** o n8n precisa do volume do projeto `avx` montado no contêiner dele, para gravar o gêmeo, a planta
+  e os PDFs (DEC-109). É uma mudança no Compose, feita à mão pelo Jean, com o passo a passo do orquestrador, antes do
+  PR 2 da seção 6.

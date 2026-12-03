@@ -137,11 +137,11 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 | `central_no` | O nó da Central no túnel da frota, com a etiqueta `central` e a chave dela (ADR 0010); o Headscale diz se ele está ligado e a hora em que foi visto por último (DEC-139) | AVX | Sistema | S, A | A | — |
 | `chave_mordomo` | A chave da OpenAI só daquela Central, para o mordomo falar direto com a OpenAI; a AVX a cria e apaga com a mensalidade (DEC-136, DEC-146). Fica na Central, fora de qualquer tela | Central | Sistema | Sis | Sis | — |
 | `central_codigo` | O código da Central: "AVX-" e 4 algarismos (como AVX-0142); o titular o vê em J7 e o manda ao `sac@`, e o suporte acha a Central por ele em P1, sem ler o cadastro (DEC-132, DEC-160) | AVX | Sistema | S, A; T (em J7) | A | — |
-| `sinais_tecnicos` | Ligada, espaço, temperatura, versão, internet (DEC-010); nada do que acontece na casa | AVX | Sistema | S, A; T (um resumo simples); I (só da Central que instala, até a entrega) (DEC-034) | Sis | — |
+| `sinais_tecnicos` | Ligada, espaço, temperatura, versão, internet (DEC-010); nada do que acontece na casa; guardados 90 dias, e todos saem no "entregar a casa" (DEC-134, DEC-164) | AVX | Sistema | S, A; T (um resumo simples); I (só da Central que instala, até a entrega) (DEC-034) | Sis | — |
 | `atualizacao_central` | A versão da Central, a anterior (para voltar) e se a versão passou na casa de teste; sem ondas (DEC-010, DEC-133) | AVX | Sistema | S, A | A | — |
 | `instalador_credenciado` | O parceiro, o credenciamento e as casas que ele está instalando (DEC-030) | AVX | Pessoa | A | A | P |
 | `acesso_equipe` | Quem da equipe da AVX tem qual papel (venda, suporte, administrador) (DEC-029) | AVX | Pessoa | A | A | P |
-| `projeto_casa` | O projeto da casa: aparelhos, ambientes, cenas de entrega e o gêmeo, para reinstalar se precisar (DEC-017); chega à AVX pelo túnel da frota na entrega e a cada mudança, e o renomear do titular também o atualiza (DEC-113); continua na AVX depois do "entregar a casa" (DEC-038) | AVX | Instalação | S, A | I, A | P |
+| `projeto_casa` | O projeto da casa: aparelhos, ambientes, cenas de entrega e o gêmeo, para reinstalar se precisar (DEC-017); chega à AVX pelo túnel da frota na entrega e a cada mudança, e o renomear do titular também o atualiza (DEC-113); continua na AVX depois do "entregar a casa" (DEC-038) e passa à casa vendida do novo dono, quando houver; só a última versão; a planta sai 30 dias depois do termo de entrega (DEC-162) | AVX | Instalação | S, A | I, A | P |
 
 **Não existe registro** de quem da AVX entrou numa Central (DEC-041).
 
@@ -179,29 +179,31 @@ consentimento (DEC-039).
 | `camera_foto` (a foto do momento) | OpenAI; pelo WhatsApp, também a conversa na Evolution | Responder a uma pergunta sobre a câmera; pelo App AVX, não é guardada | DEC-035, DEC-052 |
 | A `conversa_whatsapp` (só o texto, e as fotos pedidas por lá) | WhatsApp, pela **Evolution própria da AVX**, que **guarda** as conversas para sempre, até o "entregar a casa" ou até a pessoa sair da casa ou retirar o consentimento (DEC-061) | Atender pelo WhatsApp | DEC-018, DEC-043, DEC-053 |
 | A `localizacao_celular` (chegou ou saiu) | Do celular para a Central (pelo acesso de fora: sem a mensalidade, a regra não funciona, DEC-060; pelo portão do servidor da AVX e pelo túnel, DEC-137); pelo contexto completo, também à OpenAI (DEC-035) | As regras de chegar e sair | DEC-045 |
-| Os avisos (tentativa desconhecida, o que o mordomo fez, cena nova, convite feito pelo mordomo, e os dos sensores de segurança, que não se desligam nem silenciam), conforme as `preferencias_avisos` | O celular de quem escolheu: pela notificação do App AVX (cifrada pela Central; o servidor da AVX e o serviço da Apple ou do Google só repassam, DEC-138) e pelo WhatsApp | Avisar | DEC-028, DEC-040, DEC-044, DEC-051, DEC-081, DEC-083 |
+| Os avisos (tentativa desconhecida, o que o mordomo fez, cena nova, convite feito pelo mordomo, e os dos sensores de segurança, que não se desligam nem silenciam), conforme as `preferencias_avisos` | O celular de quem escolheu: pela notificação do App AVX (cifrada pela Central; o servidor da AVX e o serviço da Apple ou do Google só repassam, DEC-138) e pelo WhatsApp, pela Evolution da AVX, que os guarda como as conversas, até o "entregar a casa" (DEC-164) | Avisar | DEC-028, DEC-040, DEC-044, DEC-051, DEC-081, DEC-083 |
 | O mesmo que o App AVX mostra e comanda dentro de casa, só na hora do uso, sem guardar nada fora | O portão do servidor da AVX, que repassa pelo túnel sem guardar (DEC-137) | O acesso de fora | DEC-032, DEC-042 |
 | As frases prontas do mordomo quando a casa está sem internet ou a OpenAI está fora do ar (sem nada da casa) | O WhatsApp de titulares e moradores, pelo n8n e pela Evolution da AVX | Dizer que o mordomo está parado | DEC-088 |
 | O resumo de cada número de titular e morador (não o número nem o nome), mandado sempre que a lista de pessoas muda | O n8n da AVX, que guarda só o HMAC no banco `avx` (DEC-140) | Saber, com a casa fora do ar, a quem mandar as frases prontas | DEC-091, DEC-140 |
 | A cidade da casa (nunca o endereço) | Um serviço de previsão grátis e sem conta, consultado pelo Home Assistant | O tempo lá fora, para o mordomo, as cortinas e o clima | DEC-089 |
+| O endereço da Central na rede da casa (um número interno da rede, sem nada da casa), quando ele muda | O servidor da AVX, que o escreve num registro público de nomes, ligado ao código da Central (DEC-137) | O App AVX achar a Central dentro de casa | DEC-145, DEC-164 |
 | `sinais_tecnicos` | Painel técnico da AVX, pelo túnel da frota (DEC-141) | Saúde da frota e atualizações | DEC-010, DEC-023 |
 | O `projeto_casa` (aparelhos, ambientes, cenas de entrega e o gêmeo) | AVX, na instalação e a cada mudança, pelo túnel, para o banco `avx` (DEC-140) | Reinstalar a casa se precisar | DEC-017 |
 
 ## 10. O que o "entregar a casa" apaga (DEC-038)
 
 **Reset total:** apaga **tudo** da Central, **inclusive as cenas de entrega** (DEC-012, DEC-038), e as conversas
-daquela casa na Evolution (DEC-043); a Central fica pronta para o novo dono, que a recebe com uma chave nova no túnel e
+daquela casa na Evolution, com os avisos mandados pelo WhatsApp (DEC-043, DEC-164), e os resumos dos números daquela
+casa, no banco `avx` (DEC-162); a Central fica pronta para o novo dono, que a recebe com uma chave nova no túnel e
 o projeto da casa recarregado (DEC-012, DEC-050). O nó da Central no túnel é removido (DEC-023). A tabela abaixo lista o que fica
 **fora da Central**; os outros dados da AVX ligados àquela casa (a `mensalidade`, os `sinais_tecnicos`) ficam para
 o `frota.md`.
 
 | Fica | Base |
 | --- | --- |
-| O `projeto_casa`, na AVX, para reinstalar se precisar | DEC-017, DEC-038 |
+| O `projeto_casa`, na AVX, para reinstalar se precisar; passa à casa vendida do novo dono, quando houver | DEC-017, DEC-038, DEC-162 |
 | O cadastro de clientes, na AVX, pelos prazos dele | DEC-031 |
 
 ## Questões abertas para o Jean
 
 As Q-060 a Q-072 viraram as DEC-034 a DEC-044, as Q-086 e Q-087, as DEC-059 e DEC-060, e a Q-091, a DEC-064. O dado
-novo `lembranca` veio da DEC-087, e o `convite`, da DEC-096; o `fechadura_estado`, da DEC-153; o `central_codigo`, da DEC-160; as linhas novas da seção 9 vieram das DEC-089 e DEC-091.
+novo `lembranca` veio da DEC-087, e o `convite`, da DEC-096; o `fechadura_estado`, da DEC-153; o `central_codigo`, da DEC-160; as linhas novas da seção 9 vieram das DEC-089, DEC-091 e DEC-164.
 Nenhuma em aberto.

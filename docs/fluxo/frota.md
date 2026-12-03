@@ -104,7 +104,8 @@ administrador, tudo.
 ## Os sinais técnicos e a Central sem sinal
 
 - Cada Central manda os **sinais técnicos** ao painel **pelo túnel** (DEC-010, DEC-023): ligada, espaço, temperatura,
-  versão, internet. Nada do que acontece na casa.
+  versão, internet. Nada do que acontece na casa, e nada de "há quanto tempo ligada" (DEC-160). Ficam **90 dias** no
+  servidor (DEC-164).
 - **O titular** vê um **resumo simples** da saúde da Central, em Ajustes › A Central (J7, DEC-034); o instalador vê os
   sinais daquela Central até a entrega (na unidade sem morador final, até o fim da instalação, DEC-114).
 - **A Central sem sinal** (sem internet, desligada ou com defeito): a casa segue funcionando, porque é local-first
@@ -171,20 +172,22 @@ sequenceDiagram
   A->>P: confere e faz, com confirmação
   P->>C: reset total (DEC-038)
   C->>C: apaga tudo, inclusive as cenas de entrega
-  P->>P: apaga as conversas daquela casa na Evolution (DEC-043), os sinais técnicos e a assinatura do Asaas (DEC-134) e remove o nó do túnel (DEC-023)
-  Note over P: o projeto da casa fica na AVX (DEC-017)
+  P->>P: apaga as conversas e os avisos daquela casa na Evolution (DEC-043, DEC-164), os sinais técnicos, a assinatura do Asaas (DEC-134) e os resumos dos números (DEC-162), e remove o nó do túnel (DEC-023)
+  Note over P: o projeto da casa fica na AVX (DEC-017) e passa à casa vendida do novo dono, quando houver (DEC-162)
 ```
 
 - O titular pede (J8, DEC-029); o administrador faz (P6). É **reset total**: apaga tudo da Central, inclusive as cenas de
   entrega (DEC-038), as conversas daquela casa na Evolution (DEC-043) e o nó da Central no túnel (DEC-023).
-- O **projeto da casa** continua na AVX (DEC-017, DEC-038).
+- O **projeto da casa** continua na AVX (DEC-017, DEC-038); se já houver a casa vendida do novo dono, passa a ela, sem os
+  dados do anterior (DEC-162).
 - **O novo dono:** a Central volta ao túnel com uma **chave nova**, a AVX recarrega o projeto da casa e o novo titular
   entra como numa entrega (DEC-050); se a casa mudou, vai um instalador.
 - **O prazo:** o administrador faz o pedido em **até 15 dias** (como o prazo de acesso da LGPD, art. 19). Enquanto
   espera, o titular vê em J8 que o pedido foi feito e **pode desistir ali**; o pedido fica no início do painel até ser
   feito (DEC-134).
-- **No reset**, a **assinatura do Asaas** daquela casa é **cancelada** e os **sinais técnicos** guardados daquela
-  Central **saem do servidor**; a casa vendida fica no cadastro pelo prazo de quem comprou (DEC-031, DEC-134).
+- **No reset**, a **assinatura do Asaas** daquela casa é **cancelada**, os **sinais técnicos** guardados daquela
+  Central **saem do servidor**, os **resumos dos números** daquela casa saem do banco `avx` (DEC-162) e os **avisos pelo
+  WhatsApp** saem da Evolution com as conversas (DEC-164); a casa vendida fica no cadastro pelo prazo de quem comprou (DEC-031, DEC-134).
 
 ## A mensalidade e a frota
 

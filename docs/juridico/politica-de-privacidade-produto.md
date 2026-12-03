@@ -13,20 +13,19 @@ formulário. Os Termos de Uso estão em [termos-de-uso-produto.md](termos-de-uso
 
 - O texto que o cliente vai ler está nas seções numeradas. Entre colchetes, `[Base: …]`, vem a decisão ou o ADR de
   onde a cláusula sai; os colchetes saem na versão publicada.
-- Três marcas, que também saem na versão publicada:
+- Duas marcas, que também saem na versão publicada:
 
 > [!WARNING]
 > **Risco registrado:** uma decisão do Jean com um risco escrito na DEC. O texto conta o risco com clareza; o Jean
 > confere se a forma basta.
 
-> [!IMPORTANT]
-> **Decisão do Jean:** um ponto que o fluxograma ainda não decidiu. Vem com a sugestão desta sessão.
-
 > [!NOTE]
 > **Revisão jurídica:** um ponto decidido em que a forma ou a base legal precisam da leitura do Jean como advogado.
 
-- O plano do projeto da casa foi aprovado pelo Jean em 03/12/2026 com todas as sugestões; o registro dele como DEC fica
-  para a sessão principal. Onde ele entra, a base é "plano do projeto da casa, aprovado em 03/12/2026".
+- Os pontos de negócio que este rascunho deixou para o Jean decidir foram decididos em 03/12/2026, como sugerido, e já
+  estão no texto: os do plano do projeto da casa na DEC-162 e os deste rascunho na DEC-164. Dois deles se conferem na
+  publicação (o prazo da OpenAI e o serviço do tempo). Três pontos viraram questões: as Q-179 e Q-180, aqui, e a Q-181,
+  nos Termos.
 
 ---
 
@@ -37,9 +36,7 @@ moradores, as crianças da casa, os hóspedes e os funcionários. Ela cobre a Ce
 mordomo, os avisos, o atendimento pelo WhatsApp, o acesso da AVX às Centrais, a cobrança e o projeto da casa. O site e o
 formulário de contato têm a [Política do site](https://avxautomacao.com.br/privacidade.html).
 
-> [!IMPORTANT]
-> **Decisão do Jean:** a razão social, o CNPJ e o endereço da AVX que aparecem aqui. **Sugestão:** os mesmos do
-> contrato, preenchidos na publicação.
+A AVX é [a razão social, o CNPJ e o endereço, os mesmos do contrato, preenchidos na publicação]. `[Base: DEC-164]`
 
 ## 2. Quem decide sobre os dados
 
@@ -125,9 +122,8 @@ da AVX. `[Base: DEC-015; ADR 0013, item 6]`
 > [!NOTE]
 > **Revisão jurídica:** o consentimento do mordomo é de **quem pede**, mas o contexto completo leva também os nomes e o
 > histórico **dos outros**: de um morador que não consentiu, da criança e a presença de hóspedes (art. 7º, I; art. 11,
-> I; art. 14). **Decisão do Jean, com a sugestão desta sessão:** tirar do contexto os dados de quem não deu o
-> consentimento do mordomo (a pessoa aparece só como "um morador"), ou escolher outra base legal para os dados dos
-> outros.
+> I; art. 14). **Em aberto, na Q-179:** tirar do contexto os dados de quem não deu o consentimento do mordomo (a
+> pessoa aparece só como "um morador"), ou escolher outra base legal para os dados dos outros.
 
 > [!WARNING]
 > **Risco registrado (DEC-035, DEC-045, DEC-064):** a localização do celular ("chegou" ou "saiu") é usada nas regras e,
@@ -142,7 +138,7 @@ túnel). `[Base: DEC-053, ADR 0011, ADR 0012]` Lá ficam:
 - **o cadastro de clientes:** nome, contato, o endereço da obra (depois do aceite da proposta, ou antes só para a
   visita técnica), a proposta, o contrato e o termo de entrega `[Base: DEC-031, DEC-099, DEC-105, DEC-108, DEC-109]`;
 - **a casa vendida** e o nó da Central no túnel, para achar a Central certa `[Base: DEC-135]`;
-- **o projeto da casa** `[Base: DEC-140, plano do projeto da casa]`;
+- **o projeto da casa** `[Base: DEC-140, DEC-162]`;
 - **o resumo dos números:** um código feito de cada número de titular e morador com uma chave secreta da AVX. A AVX
   não guarda o número nem o nome, mas o código continua sendo dado pessoal `[Base: DEC-091, DEC-140, DEC-147]`;
 - **os sinais técnicos** de cada Central `[Base: DEC-010]`;
@@ -157,8 +153,8 @@ O que passa pelo **portão** do App AVX fora de casa e os **avisos cifrados** pa
 ## 5. Para quê, e com que base legal
 
 > [!NOTE]
-> **Revisão jurídica:** a coluna "Base legal" inteira é sugestão desta sessão. As do projeto da casa e do resumo dos
-> números foram aprovadas com o plano do projeto da casa em 03/12/2026.
+> **Revisão jurídica:** a coluna "Base legal" inteira é sugestão desta sessão, inclusive as do projeto da casa e do
+> resumo dos números, que o plano aprovado (DEC-162) deixou como tarefa jurídica do Jean.
 
 | Para quê | Os dados | Base legal sugerida (LGPD) |
 | --- | --- | --- |
@@ -192,10 +188,10 @@ A AVX trata como sensíveis a **voz**, a **imagem** e a **biometria**. `[Base: D
   `[Base: DEC-014]`
 - **A presença:** os sensores percebem que há alguém num ambiente, mas não identificam quem é. `[Base: DEC-012]`
 
-> [!IMPORTANT]
-> **Decisão do Jean:** por quanto tempo a OpenAI guarda o áudio, o pedido e a foto (a DEC-020 manda a Política dizer).
-> **Sugestão:** conferir os termos da API da OpenAI na data da publicação e escrever o prazo e se ela usa os dados para
-> treinar; pelo que esta sessão sabe, até hoje a API guarda por até 30 dias para monitorar abuso e não treina com eles,
+> [!NOTE]
+> **Na publicação (DEC-164):** por quanto tempo a OpenAI guarda o áudio, o pedido e a foto (a DEC-020 manda a Política
+> dizer) se confere nos termos da API da OpenAI na data da publicação, com o prazo e se ela usa os dados para treinar;
+> pelo que esta sessão sabe, até hoje a API guarda por até 30 dias para monitorar abuso e não treina com eles,
 > mas isso **não foi conferido** nesta sessão. Conferir também a opção de não guardar nada (a retenção zero da API) e se há ordem judicial de preservação valendo.
 
 ## 7. Os consentimentos
@@ -232,7 +228,7 @@ dela ficam paradas na Central, sem ir à OpenAI, e ela pode apagá-las. `[Base: 
 > [!NOTE]
 > **Revisão jurídica:** o art. 14, § 1º, pede o consentimento de **um dos pais ou do responsável legal**, e o titular
 > nem sempre é (a criança pode ser filha de outro morador). **Sugestão:** o titular declara, ao dar o consentimento, que
-> é o responsável legal, ou o consentimento passa a ser do pai ou da mãe que mora na casa.
+> é o responsável legal, ou o consentimento passa a ser do pai ou da mãe que mora na casa. **Em aberto, na Q-180.**
 
 > [!WARNING]
 > **Risco registrado (DEC-052):** a foto de uma câmera pedida pelo WhatsApp pode mostrar um hóspede ou um funcionário,
@@ -240,9 +236,9 @@ dela ficam paradas na Central, sem ir à OpenAI, e ela pode apagá-las. `[Base: 
 > consentimento deles.
 
 > [!NOTE]
-> **Revisão jurídica:** o texto pronto de aviso para hóspedes e funcionários ainda não foi escrito. **Sugestão:** três
-> frases (a casa percebe presença sem identificar; tem câmeras em tais lugares; uma foto pedida pelo WhatsApp fica
-> guardada), escritas junto com a publicação desta Política.
+> **Na publicação (DEC-164):** o texto pronto de aviso para hóspedes e funcionários são três frases (a casa percebe
+> presença sem identificar; tem câmeras em tais lugares; uma foto pedida pelo WhatsApp fica guardada), escritas junto
+> com a publicação desta Política.
 
 ## 9. O acesso da AVX à Central
 
@@ -292,10 +288,10 @@ lê só até a entrega. `[Base: DEC-030, DEC-034, DEC-049, DEC-104, DEC-105, DEC
 | O cadastro de quem não comprou | Até 2 anos depois do último contato | DEC-031 |
 | O cadastro de quem comprou, a proposta, o contrato e o termo de entrega | Enquanto houver contrato e garantia, mais 5 anos depois do fim da garantia (**revisão jurídica**: confirmar o prazo fiscal, DEC-108) | DEC-031, DEC-108, DEC-109 |
 | O endereço da obra | Pelos prazos do cadastro; o instalador o lê só até a entrega | DEC-099, DEC-105 |
-| O projeto da casa | Enquanto existir a casa vendida no cadastro; fica só a última versão | DEC-017, DEC-038, DEC-140, plano do projeto da casa |
-| A planta da casa | Até 30 dias depois da entrega | plano do projeto da casa |
-| O resumo dos números | Até a lista de pessoas da casa mudar, até o "entregar a casa" ou até a casa vendida sair do cadastro; o feito com uma chave trocada sai em até 30 dias | DEC-091, DEC-147, plano do projeto da casa |
-| Os sinais técnicos | Até o "entregar a casa" | DEC-134 |
+| O projeto da casa | Enquanto existir a casa vendida no cadastro; fica só a última versão | DEC-017, DEC-038, DEC-140, DEC-162 |
+| A planta da casa | Até 30 dias depois da entrega | DEC-162 |
+| O resumo dos números | Até a lista de pessoas da casa mudar, até o "entregar a casa" ou até a casa vendida sair do cadastro; o feito com uma chave trocada sai em até 30 dias | DEC-091, DEC-147, DEC-162 |
+| Os sinais técnicos | 90 dias; no "entregar a casa", saem todos | DEC-134, DEC-164 |
 | As notificações e o acesso de fora | Não são guardados no servidor | DEC-042, DEC-138 |
 | Os e-mails ao `sac@` e ao `privacidade@`, no Resend | 30 dias | DEC-065 |
 
@@ -309,10 +305,6 @@ lê só até a entrega. `[Base: DEC-030, DEC-034, DEC-049, DEC-104, DEC-105, DEC
 
 O que é apagado do servidor da AVX continua na cópia de segurança do servidor até essa cópia ser substituída pela
 seguinte. `[Base: plano do projeto da casa, seções 4 e 7; plano do cadastro de clientes]`
-
-> [!IMPORTANT]
-> **Decisão do Jean:** por quanto tempo os sinais técnicos ficam no servidor enquanto a casa tem titular (hoje, o
-> fluxograma só diz que saem no "entregar a casa"). **Sugestão:** 90 dias, o bastante para ver uma falha que volta.
 
 ## 11. Com quem os dados são compartilhados
 
@@ -333,10 +325,10 @@ A AVX não vende dados. Usa estes serviços para o produto funcionar:
 As conversas e as fotos do WhatsApp ficam também no WhatsApp e no celular de quem conversou, fora do alcance do
 "entregar a casa". `[Base: DEC-043, DEC-052]`
 
-> [!IMPORTANT]
-> **Decisão do Jean:** o nome, o país e o que guarda o serviço de previsão do tempo. **Sugestão:** fica em "a definir"
-> até ele ser escolhido, na construção do mordomo (DEC-089), e entra numa versão nova desta Política antes do primeiro
-> cliente.
+> [!NOTE]
+> **Na publicação (DEC-164):** o nome, o país e o que guarda o serviço de previsão do tempo entram quando ele for
+> escolhido, na construção do mordomo (DEC-089), numa versão desta Política anterior ao primeiro cliente; até lá,
+> "a definir".
 
 ## 12. Transferência para fora do Brasil
 
@@ -361,20 +353,11 @@ Dentro da casa, sem pedir à AVX: `[Base: DEC-037, DEC-087, DEC-039]`
 - o titular pede o "entregar a casa", que apaga tudo da Central, as conversas daquela casa na Evolution e os resumos
   dos números, apaga a chave da OpenAI daquela Central, cancela a mensalidade no Asaas, tira os sinais técnicos do
   servidor e remove a Central do túnel. O pedido é feito em até 15 dias, e o titular pode desistir enquanto espera.
-  `[Base: DEC-012, DEC-038, DEC-043, DEC-134, DEC-146, plano do projeto da casa]`
+  `[Base: DEC-012, DEC-038, DEC-043, DEC-134, DEC-146, DEC-162]`
 
 O que fica na AVX depois do "entregar a casa": o projeto da casa, para reinstalar se precisar, e o cadastro, pelos
-prazos da seção 10. `[Base: DEC-017, DEC-031, DEC-038]`
-
-> [!IMPORTANT]
-> **Decisão do Jean (do plano do projeto da casa):** o "entregar a casa" também apaga os resumos dos números daquela
-> casa. A sugestão foi aprovada com o plano em 03/12/2026; o registro fica para a sessão principal, que muda também o
-> fluxo (`frota.md` e a seção 10 do `dados.md`). Este texto já está escrito assim.
-
-> [!IMPORTANT]
-> **Decisão do Jean (do plano do projeto da casa):** a casa revendida. O projeto da casa passa à casa vendida do novo
-> dono (aprovado com o plano em 03/12/2026). **Sugestão para o texto:** "Quando a casa é vendida, o projeto da casa
-> passa ao novo dono, sem os dados do anterior".
+prazos da seção 10. Quando a casa é vendida, o projeto da casa passa ao novo dono, sem os dados do anterior.
+`[Base: DEC-017, DEC-031, DEC-038, DEC-162]`
 
 ## 14. Segurança
 
@@ -409,18 +392,14 @@ prazos da seção 10. `[Base: DEC-017, DEC-031, DEC-038]`
 
 ## 15. Mudanças nesta Política
 
-Quando a Política mudar, a AVX avisa o titular no App AVX e por e-mail antes de a versão nova valer. Cada versão tem um
-número e uma data no topo.
-
-> [!IMPORTANT]
-> **Decisão do Jean:** quanto tempo antes a AVX avisa uma mudança. **Sugestão:** 30 dias, e na hora quando a mudança
-> for exigida por lei.
+Quando a Política mudar, a AVX avisa o titular no App AVX e por e-mail **30 dias** antes de a versão nova valer, ou na
+hora, quando a mudança for exigida por lei. Cada versão tem um número e uma data no topo. `[Base: DEC-164]`
 
 ---
 
 ## O que falta para publicar
 
 1. A revisão jurídica do Jean, ponto por ponto (as marcas acima).
-2. As decisões marcadas como "Decisão do Jean".
+2. O que se confere na publicação (o prazo da OpenAI e o serviço do tempo) e as Q-179 e Q-180.
 3. A página no site (`avxautomacao`), com a versão e a data, e o link a partir do App AVX e dos Termos.
 4. A ordem do plano do projeto da casa: a gravação do projeto e dos resumos só começa depois desta Política publicada.

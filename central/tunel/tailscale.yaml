@@ -4,8 +4,8 @@
 # Os nomes das opções são os do complemento do Tailscale da comunidade do Home Assistant; conferir no primeiro
 # Raspberry (central/LEIA-ME.md).
 
-# O Headscale da AVX, no projeto avx do Dokploy. O endereço ainda não existe: entra quando o Jean montar o Headscale
-# (plano do projeto inteiro, seção 4, item 3).
+# O Headscale da AVX, no projeto avx do Dokploy, no endereço automático do Dokploy, como o n8n (DEC-163). O endereço
+# ainda não existe: entra quando o Jean montar o Headscale (plano do projeto inteiro, seção 4, item 3).
 login_server: https://HEADSCALE-DA-AVX
 
 # A etiqueta da Central. Pelas regras do ADR 0013, só o servidor da AVX fala com ela, e só na porta da integração;

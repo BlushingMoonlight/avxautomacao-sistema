@@ -4,7 +4,101 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-162**.
+Próximo número livre: **DEC-165**.
+
+## DEC-164 — O rascunho da Política e dos Termos do produto, e as decisões de negócio dele
+
+Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. O **rascunho** da
+[Política de Privacidade](juridico/politica-de-privacidade-produto.md) e dos [Termos de Uso](juridico/termos-de-uso-produto.md)
+do produto (PR 22 do plano do projeto inteiro, feito por uma segunda sessão e mergeado pelo orquestrador no #47)
+**saiu**, em `docs/juridico/`, e **espera a revisão jurídica do Jean** (DEC-016) antes de ir ao site. Todas as decisões
+de negócio que o rascunho deixou para o Jean foram **aprovadas como sugerido**, e os textos já as seguem:
+
+- **a empresa:** a razão social, o CNPJ e o endereço são os do contrato, preenchidos na publicação;
+- **os Termos são uma página pública**, com versão e data, e o contrato de cada venda os cita pela versão;
+- **no atraso do restante, só a mensalidade espera:** ela começa depois do pagamento, com a multa e os juros da lei; a
+  garantia continua começando na data do termo (DEC-112); os meios de pagamento ficam na cobrança (PR 20);
+- **o que fica fora da garantia**, além do aparelho que não é do catálogo (DEC-049): o aparelho do catálogo comprado
+  depois e instalado por quem não é credenciado, o mau uso, o surto elétrico, a água fora de aparelho feito para isso, a
+  mudança por quem não é credenciado, as pilhas e baterias, e o roteador e a internet do cliente (completa a DEC-011);
+- **a mensalidade:** o valor fica na proposta e no App AVX; ela para depois de **10 dias** de atraso, com aviso antes;
+  o titular cancela no App AVX (DEC-157), e o cancelamento vale **no fim do mês pago**; o reajuste é anual, com **30
+  dias** de aviso;
+- **a Central nova é paga pela AVX** quando o SSD morre dentro da garantia (completa a DEC-132);
+- **as responsabilidades** da seção 16 dos Termos: a AVX responde pelo projeto, pela instalação e pelos aparelhos do
+  catálogo, nos limites do CDC; não responde pela internet e pelo roteador do cliente, pelos serviços de terceiros nem
+  pelos aparelhos de fora do catálogo; o cliente cuida do celular e do código de entrada;
+- **a mudança nos textos** é avisada com **30 dias**, e quem não aceitar os Termos novos cancela a mensalidade sem custo;
+- **os sinais técnicos** ficam **90 dias** no servidor, e todos saem no "entregar a casa" (completa a DEC-134);
+- **o serviço do tempo e o prazo de guarda da OpenAI** se conferem na publicação e entram no texto (DEC-020, DEC-089);
+- **o aviso a hóspedes e funcionários** (DEC-093): três frases prontas, escritas com a publicação;
+- **o arrependimento:** **7 dias** da assinatura, com a **devolução do sinal** (CDC, art. 49).
+
+**No fluxograma**, o [dados.md](fluxo/dados.md) passa a dizer dois pontos que a Política precisou dizer: o
+**endereço da Central na rede da casa** (DEC-145) sai da casa e vai ao servidor da AVX, que o escreve num registro
+público (seção 9), e os **avisos pelo WhatsApp** ficam guardados na Evolution, como as conversas, e o reset também os
+apaga (seções 9 e 10).
+
+**Ficam em aberto**, como questões: o contexto que vai à OpenAI com dados de quem não consentiu, da criança e de
+hóspedes (Q-179); quem dá o consentimento da criança (Q-180); o App AVX lembrar todo mês de testar a sirene e os
+sensores (Q-181). **O que a revisão jurídica pode reabrir** (o acesso sem registro da DEC-041, o acesso que o cliente
+não corta da DEC-016, os sensores que ninguém testa das DEC-073 e DEC-075 e o "é da casa" da DEC-012) fica para a
+leitura do Jean; se alguma virar questão, ele diz.
+
+## DEC-163 — A pasta central/: o Headscale no endereço automático, e as regras da Central
+
+Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. A pasta [`central/`](../central/LEIA-ME.md) (PR 13 do plano
+do projeto inteiro, feita por uma segunda sessão e mergeada pelo orquestrador no #46) fica como está, com:
+
+- **o Headscale no endereço automático do Dokploy**, como o n8n (DEC-054), e **não** em `headscale.avxautomacao.com.br`:
+  nada entra no DNS para ele, e o `login_server` do cliente do túnel é esse endereço, escrito quando o Jean montar o
+  Headscale.
+
+Aprovadas como **regras da Central**:
+
+- **nunca religar o `default_config`** do Home Assistant, porque ele liga o Nabu Casa (ADR 0010) e os avisos que vêm
+  de fora;
+- **a câmera fora do histórico** (DEC-035): o histórico nunca guarda a imagem nem o estado da câmera;
+- **o histórico guardado por dias** (cerca de 10 anos no `recorder`), e a **limpeza pelo disco cheio** (DEC-047) entra
+  com a integração da AVX, no PR 15 ou no PR 17;
+- **a porta da integração separada da tela de administração** do Home Assistant, para a regra do túnel (ADR 0013) não
+  deixar o servidor chegar à tela de administração; resolvida no PR 15 ou no PR 17;
+- **a voz local, o bluetooth e o app do Home Assistant** (`conversation` e `assist_pipeline`, `bluetooth`,
+  `mobile_app`) ficam fora e voltam no PR que os usar, com a razão;
+- **as regras de acesso do Headscale** (a ACL do ADR 0013) entram num arquivo deste repositório quando o Jean montar o
+  Headscale, com o passo a passo do orquestrador.
+
+**O complemento do Postgres e a integração do rádio Zigbee** ganham uma DEC curta depois do teste no primeiro
+Raspberry.
+
+## DEC-162 — Aprovado o plano do projeto da casa e do resumo dos números
+
+Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. O [plano do projeto da casa](planos/projeto-da-casa.md)
+(PR 14a do plano do projeto inteiro, feito por uma segunda sessão e mergeado pelo orquestrador no #45) está
+**aprovado, com todas as sugestões**, como a DEC-106 foi para o cadastro:
+
+- **a planta sai 30 dias depois do termo de entrega**; fica só o gêmeo, que basta para reinstalar;
+- **só a última versão do projeto**: uma linha por casa vendida;
+- **o "entregar a casa" apaga os resumos dos números daquela casa**, porque o dono antigo não pode receber as frases
+  prontas da casa nova; o item entra na lista do reset (muda a DEC-134), no [frota.md](fluxo/frota.md) ("O entregar a
+  casa") e no [dados.md](fluxo/dados.md) (seção 10);
+- **os resumos da chave velha saem 30 dias depois da troca da chave** (DEC-147), em todas as casas, mesmo nas que
+  estavam fora do ar na troca;
+- **a casa revendida:** no "entregar a casa", o projeto passa à casa vendida do novo dono, quando houver uma; até lá,
+  fica com a do primeiro comprador;
+- **o volume dos arquivos** (o gêmeo, a planta e os PDFs da DEC-109) é montado no contêiner do n8n pelo Jean, no
+  Compose, com o passo a passo do orquestrador;
+- **a leitura da DEC-147:** o "sem saber de que casa" vale para o cálculo do resumo, que é o mesmo em toda a frota;
+  para a DEC-139 funcionar, o n8n recebe do banco o `central_no` das casas onde o resumo aparece, e nada mais;
+- **o gatilho do `sql/003`** que anota os arquivos a apagar do volume passa a anotar também os **PDFs da proposta e do
+  contrato** (`avx.propostas.arquivo` e `avx.vendas.contrato_arquivo`, do `sql/002`), que hoje se perdem quando a
+  limpeza apaga em cascata.
+
+**As bases legais** (a execução do contrato e da garantia para o projeto, art. 7º, V; o legítimo interesse para o
+resumo, art. 7º, IX) são **tarefa jurídica do Jean** (DEC-016), na leitura da Política do produto (DEC-164).
+
+A ordem é a da seção 6 do plano: o `sql/003`, depois os workflows (dentro do PR 14), o teste só com dados inventados e,
+por último, a linha na Política do produto; a gravação de verdade só começa depois dela.
 
 ## DEC-161 — O site novo está aprovado, na variante A, com o Início inteiro
 
@@ -318,7 +412,7 @@ banco `avx`), e a casa vendida guarda o **nó da Central** no túnel (`central_n
 começou ou parou, o n8n segue esse caminho até a Central e liga ou desliga o mordomo na nuvem e o acesso de fora daquela
 casa (DEC-032, DEC-060, DEC-125).
 
-## DEC-134 — O "entregar a casa": até 15 dias, o desistir em J8, e o que sai no reset
+## DEC-134 — O "entregar a casa": até 15 dias, o desistir em J8, e o que sai no reset (completada pelas DEC-162 e DEC-164)
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-157 (como sugerido). O administrador faz o pedido em **até 15 dias** (como o prazo de acesso da
 LGPD, art. 19). Enquanto espera, o titular vê em J8 que o pedido foi feito e **pode desistir ali** (J8 ganha o

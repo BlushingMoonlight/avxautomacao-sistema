@@ -80,10 +80,10 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-060 | A mensalidade (o mordomo na nuvem e o acesso de fora), pelo Asaas | T | J6 | DEC-011, DEC-032, DEC-125, DEC-135, DEC-157 | 13 | desenhada |
+| F-060 | A mensalidade (o mordomo na nuvem e o acesso de fora), pelo Asaas; para depois de 10 dias de atraso, com aviso antes; o cancelamento em J6 vale no fim do mês pago | T | J6 | DEC-011, DEC-032, DEC-125, DEC-135, DEC-157, DEC-164 | 13 | desenhada |
 | F-061 | A saúde da Central (o resumo simples) | T | J7 | DEC-034 | 5, 6 | desenhada |
 | F-062 | Criar, mudar e renomear ambientes | T (depois da entrega) | J9 | DEC-048, DEC-124 | 6 | desenhada |
-| F-063 | Pedir o "entregar a casa" (reset total), e desistir enquanto espera | T pede ou desiste; A faz, em até 15 dias | J8; P6 (o reset confirmado escrevendo o código da Central) | DEC-029, DEC-038, DEC-134, DEC-160 | 6, 7 | desenhada |
+| F-063 | Pedir o "entregar a casa" (reset total), e desistir enquanto espera | T pede ou desiste; A faz, em até 15 dias | J8; P6 (o reset confirmado escrevendo o código da Central) | DEC-029, DEC-038, DEC-134, DEC-160, DEC-162, DEC-164 | 6, 7 | desenhada |
 
 ## 7. A venda e o cadastro
 
@@ -105,21 +105,21 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | F-080 | Passar a casa vendida ao instalador | A | P4a | DEC-104 | 7 | desenhada |
-| F-081 | Preparar a Central na base | A | painel; a Central | DEC-110 | 5, 9 | desenhada |
+| F-081 | Preparar a Central na base (a pasta `central/` e as regras dela) | A | painel; a Central | DEC-110, DEC-121, DEC-163 | 5, 9 | desenhada |
 | F-082 | O gêmeo montado pela equipe, pela planta | equipe da AVX | painel | DEC-115 | 12 | desenhada |
 | F-083 | "Montar a casa": aparelhos, câmeras, sensores, o lugar no gêmeo | I | J11 | DEC-116, DEC-124 | 6 | desenhada |
 | F-084 | Testar porta, fechadura e alarme | I | S | DEC-030, DEC-073 | 5 | desenhada |
 | F-085 | A entrega: o código na casa e o termo de entrega | I; T | a entrada; P4a | DEC-111, DEC-112 | 6, 7 | desenhada |
 | F-086 | A unidade instalada, sem titular | A; a incorporadora | P4a | DEC-114, DEC-128 | 7 | desenhada |
-| F-087 | O projeto da casa guardado pela AVX | sistema | túnel; banco `avx` | DEC-017, DEC-113, DEC-140 | 4, 5 | desenhada (as tabelas esperam o plano próprio, DEC-140) |
-| F-088 | Reinstalar a casa pelo projeto quando a Central morre (o SSD) | A; I numa visita | P4a | DEC-017, DEC-049, DEC-132 | 5, 7 | desenhada |
+| F-087 | O projeto da casa guardado pela AVX (só a última versão; a planta sai 30 dias depois da entrega; na casa revendida, passa ao novo dono) | sistema | túnel; banco `avx` | DEC-017, DEC-113, DEC-140, DEC-162 | 4, 5 | desenhada (o plano foi aprovado, DEC-162) |
+| F-088 | Reinstalar a casa pelo projeto quando a Central morre (o SSD; na garantia, a AVX paga a Central nova) | A; I numa visita | P4a | DEC-017, DEC-049, DEC-132, DEC-164 | 5, 7 | desenhada |
 
 ## 9. A frota
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | F-090 | O painel da AVX, com a entrada da equipe (endereço com HTTPS, e-mail da AVX e verificação em duas etapas); cada papel só encontra as seções dele (a venda, Clientes; o suporte, Início e Centrais) | S, A, V | P; P7 | DEC-029, DEC-130, DEC-160 | 7 | desenhada |
-| F-091 | Os sinais técnicos de cada Central | S, A | P1, P1a | DEC-010, DEC-141 | 5, 7 | desenhada |
+| F-091 | Os sinais técnicos de cada Central, guardados 90 dias | S, A | P1, P1a | DEC-010, DEC-141, DEC-164 | 5, 7 | desenhada |
 | F-092 | Entrar na Central para consertar, pelo servidor da AVX, sem registro | S, A | P1a | DEC-029, DEC-041, DEC-130, DEC-141 | 7, 9 | desenhada |
 | F-093 | As atualizações: primeiro na casa do Jean, depois para todas de uma vez, de madrugada, com a volta sozinha à versão anterior | A | P2, P2a; P1a | DEC-010, DEC-127, DEC-133 | 15 | desenhada |
 | F-094 | Credenciar instaladores e reabrir o acesso para visitas | A | P5; P4a | DEC-030, DEC-049; Q-178 | 7 | desenhada; o que o credenciamento pede depende de questão (Q-178) |
@@ -138,4 +138,5 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 ## Questões abertas para o Jean
 
 Nenhuma nova. As funcionalidades que dependem de questão citam as do [frota.md](frota.md) (a Q-178) e do
-[arquitetura.md](arquitetura.md).
+[arquitetura.md](arquitetura.md). As Q-179 a Q-181, do rascunho jurídico, ainda não mudam nenhuma funcionalidade; se a
+Q-181 for aprovada, entra uma nova (o lembrete de testar a sirene e os sensores).
