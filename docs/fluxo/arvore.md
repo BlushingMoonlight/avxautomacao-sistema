@@ -192,5 +192,20 @@ para o titular (DEC-082), só no App AVX (DEC-081; [mordomo.md](mordomo.md)); a 
 ## Questões abertas para o Jean
 
 As Q-094 a Q-102 viraram as DEC-066 a DEC-073; as Q-109 e Q-113, que mudaram a árvore, as DEC-083 e DEC-087;
-as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097; a Q-141 (a tela J11), a DEC-116; a Q-147, a DEC-124. Nenhuma em
-aberto.
+as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097; a Q-141 (a tela J11), a DEC-116; a Q-147, a DEC-124.
+
+A prancheta de Cenas (o design) achou duas lacunas, também em [questoes-abertas.md](../questoes-abertas.md):
+
+- **Q-171** Onde cada pessoa escolhe as suas cenas favoritas do início (até 4, DEC-067)?
+  A árvore diz que as favoritas são de cada pessoa, mas não diz onde ela as escolhe.
+  *Sugestão:* na própria cena (C1), "nas suas favoritas", ligado ou desligado: Cenas › a cena › favorita, **3 toques**.
+  Com 4 já escolhidas, o app pede para tirar uma antes. O "escolher as favoritas" do início vazio leva à lista de Cenas.
+  O morador com limites também escolhe as dele, entre as cenas dos ambientes liberados.
+- **Q-172** Onde se muda e onde se apaga uma cena, e quem apaga cada tipo?
+  A DEC-027 diz que o titular e o morador criam e mudam cenas, e o [casa.md](casa.md) (seção 3) diz que a cena
+  pode ser apagada, mas a árvore não diz onde.
+  *Sugestão:* na própria cena (C1): "mudar a cena" abre a C2 com os estados dela; "apagar a cena" fica no fim, separado,
+  com confirmação. Quem muda e apaga: a cena de uma pessoa, o titular e o morador adulto; a do mordomo, o titular; a de
+  entrega, o titular (o instalador, só até a entrega). O morador com limites, nenhuma. Isso restringe em parte a
+  DEC-027 (pela qual o morador cria e muda cenas): a resposta "como sugerido" a muda na cena do mordomo e na de entrega.
+
