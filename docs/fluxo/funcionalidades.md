@@ -39,7 +39,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-021 | Armar e desarmar o alarme na própria Segurança, com confirmação | T, M | S, S2 | DEC-096 | 5, 6 | desenhada |
 | F-022 | A foto da câmera na hora, sem vídeo ao vivo | T, M, L (só ambientes liberados) | S3; M | DEC-035, DEC-052, DEC-070 | 5, 8 | desenhada |
 | F-023 | Os sensores de segurança: a sirene local e o aviso que não se desliga | todos os adultos; L vê | S4; AV | DEC-051, DEC-069 | 5 | desenhada |
-| F-024 | Desligar a sirene | T | S4 | DEC-062 | 5, 6 | desenhada |
+| F-024 | Desligar a sirene | T | S4 | DEC-062; Q-174 | 5, 6 | desenhada; o que é desligar e a quantos toques depende de questão (Q-174) |
 | F-025 | O aviso da casa vazia destrancada ou desarmada | T, M | AV | DEC-095 | 5, 6 | desenhada |
 
 ## 3. As regras e as cenas da instalação

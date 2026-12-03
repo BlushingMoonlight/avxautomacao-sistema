@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-173**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-175**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -20,7 +20,20 @@ Entre parênteses, o documento de onde a questão veio.
 As Q-001 a Q-172 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-151). As próximas nascem no fluxograma
 (`docs/fluxo/`), nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
 
-Nenhuma em aberto agora.
+- **Q-173** (design/pranchetas) Na Segurança, as palavras da porta e do alarme são as da fechadura e do armar?
+  A árvore diz que a porta está "aberta ou fechada" e se abre ou fecha (S, S1) e que o alarme está "ligado, desligado
+  ou disparado" (S2), mas as jornadas 4 e 8, a DEC-095 e a Casa aprovada falam em trancar, porta destrancada e alarme
+  desarmado; e "abertura" (a porta aberta de verdade) é um dos sensores de segurança (S4).
+  *Sugestão:* a porta mostra o estado da fechadura (trancada ou destrancada) e a ação é trancar ou destrancar; o alarme
+  está armado, desarmado ou disparado, e a ação é armar ou desarmar. A porta aberta de verdade fica com o sensor de
+  abertura, em S4. As linhas S, S1 e S2 da árvore passam a usar essas palavras; os toques não mudam.
+- **Q-174** (design/pranchetas) O que é "desligar a sirene" (DEC-062), e a quantos toques?
+  A DEC-062 deixa a titular desligar a sirene, com o risco de ninguém ouvir o alerta numa emergência, mas não diz se é
+  calar a que está tocando agora ou deixar a sirene desligada para as próximas vezes, nem o caminho.
+  *Sugestão:* em S4, a sirene mostra o estado (ligada, desligada ou tocando) e, no fim e separado, "desligar a sirene",
+  com confirmação e o risco escrito antes do sim (regra 7). Desligada, ela fica assim até a titular ligar de novo, e a
+  que estiver tocando para na hora. Segurança › Sensores de segurança › desligar › confirmar, **4 toques**, como
+  exceção à meta da DEC-013, pelo mesmo motivo do apagar uma cena (DEC-151).
 
 ## Respondidas
 
