@@ -79,7 +79,8 @@ A Política do site foi corrigida na versão **2026-12-v1** (DEC-058), quando o 
 RXSync. A troca do formulário para o n8n da AVX (DEC-053, [plano](../planos/projeto-proprio.md)) mudou a Política de
 novo na versão **2026-12-v3** (avxautomacao#9): sai a RXSync, entra o n8n da AVX e o e-mail ao `sac@` (DEC-055), enviado
 pelo domínio da AVX no **Resend** (DEC-063). Os avisos antigos da AVX saíram da Central RXSync em 01/12/2026
-(DEC-079), e a Política **2026-12-v4** (avxautomacao, 02/12/2026) diz que eles já foram apagados.
+(DEC-079), e a Política **2026-12-v4** (avxautomacao, 02/12/2026) diz que eles já foram apagados. A **2026-12-v5** diz que o
+contato do formulário fica no cadastro de clientes da AVX, pelos prazos da DEC-031 e da DEC-108 (DEC-119).
 
 A Política do site vale só para o site; o que o produto trata (o mordomo, o tempo lá fora, o resumo dos números) entra
 na Política do produto, antes do primeiro cliente, pela lista acima.

@@ -52,12 +52,11 @@ Cortinas & Persianas · Multimídia · AI Security.
 
 ## 2. Cadastro de clientes (fica na AVX)
 
-Quem pediu proposta, comprou ou indicou (DEC-022). Hoje o formulário do site vai ao n8n da AVX
-([plano](../planos/projeto-proprio.md), DEC-053) e não vira cadastro: o workflow 10 manda o aviso por e-mail ao `sac@`,
-sem guardar o contato (DEC-074). Nada passa pelo RXSync, e os avisos antigos da AVX saíram da Central RXSync (DEC-079).
-O cadastro fica no banco `avx` do projeto `avx` do Dokploy, separado do banco do n8n (DEC-098, DEC-118, ADR 0012), pelo
-[plano](../planos/cadastro-clientes.md), aprovado na DEC-106; a coluna **Fica** desta seção diz **AVX**: esse banco. As
-tabelas existem; a gravação pelo formulário liga no PR seguinte do plano. O caminho até ele está no [venda.md](venda.md).
+Quem pediu proposta, comprou ou indicou (DEC-022). O formulário do site vai ao workflow 10 do n8n da AVX, que manda o
+aviso por e-mail ao `sac@` e, depois que ele sai, grava o contato no cadastro (DEC-119). O cadastro fica no banco `avx`
+do projeto `avx` do Dokploy, separado do banco do n8n (DEC-098, DEC-118, ADR 0012), pelo
+[plano](../planos/cadastro-clientes.md); a coluna **Fica** desta seção diz **AVX**: esse banco. O caminho até ele está
+no [venda.md](venda.md). Nada passa pelo RXSync (DEC-079).
 
 | Nome | O que é | Fica | Origem | Lê | Grava | Sens. |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -4,7 +4,27 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-119**.
+Próximo número livre: **DEC-120**.
+
+## DEC-119 — O formulário grava no cadastro; a limpeza diária; a Política 2026-12-v5
+
+Registrada em 02/12/2026. Aplica a parte 2 do [plano do cadastro de clientes](planos/cadastro-clientes.md) (DEC-106,
+DEC-118).
+
+- **O workflow 10 grava o contato** no cadastro (`avx.gravar_contato`), **depois que o e-mail ao `sac@` sai**: um
+  cliente por e-mail, e cada envio. Se o e-mail não sai, nada é gravado e a pessoa tenta de novo. Se só a gravação
+  falha, a pessoa vê o ok (o e-mail saiu) e o 01 avisa o `sac@`. A lista dos tipos de projeto do 10 fica só
+  residencial (DEC-102).
+- **O workflow `02 - Sistema - Limpeza do cadastro`**, todo dia às 3h37, chama a `avx.limpeza_cadastro` (os prazos da
+  DEC-031 e da DEC-108).
+- **O workflow `03 - Sistema - Pedido do titular`** (LGPD, art. 18): um formulário do n8n que só abre para quem está
+  logado no n8n da AVX (o Jean, com a verificação em duas etapas), para ver, corrigir ou apagar o cadastro de uma pessoa
+  pelo e-mail, quando ela pede pelo `privacidade@`. A resposta vai sempre ao e-mail do cadastro. Nada da execução fica
+  guardado.
+- **A Política do site 2026-12-v5** (`avxautomacao`) diz que o contato fica no cadastro, no banco da AVX na Hostinger,
+  no Brasil, pelos prazos, e que as cópias de segurança guardam o apagado só até serem substituídas.
+- **A ordem:** o PR do `sql/` (DEC-118) entra e aplica os SQL; o id da credencial `Postgres (cadastro AVX)` entra
+  neste PR antes do Merge; este PR entra e é publicado; logo depois, no mesmo dia, a Política entra.
 
 ## DEC-118 — O banco do cadastro e o pipeline de SQL; sai a DEC-077
 

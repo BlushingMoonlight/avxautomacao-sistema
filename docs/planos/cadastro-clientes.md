@@ -62,7 +62,7 @@ backup da VPS e os mesmos prazos, e o banco guarda só o nome do arquivo (DEC-10
 | Instalador | só o nome e o celular do morador final e o endereço da obra da casa que instala, até a entrega | — | DEC-034, DEC-105 |
 | Incorporadora e arquiteto | nada depois da venda | — | DEC-025 |
 | Workflow de limpeza | as datas | apaga o vencido | DEC-031 |
-| Workflow 03, o pedido do titular (só o Jean, logado no n8n) | o cadastro de uma pessoa, pelo e-mail | corrige o nome, o celular, a UF ou a cidade; apaga quem não comprou nem indicou quem comprou | LGPD, art. 18 |
+| Workflow 03, o pedido do titular (só o Jean, logado no n8n; DEC-119) | o cadastro de uma pessoa, pelo e-mail | corrige o nome, o celular, a UF ou a cidade; apaga quem não comprou nem indicou quem comprou | LGPD, art. 18 |
 
 O painel da AVX (a seção "Clientes") é desenhado no `frota.md` e construído pelo [plano do projeto
 inteiro](projeto-inteiro.md) (DEC-107). Até ele existir, a venda segue pelo e-mail do `sac@`, e o banco só recebe o que o
@@ -112,7 +112,7 @@ flowchart TD
 1. **PR 1** (DEC-118) traz de volta o que a DEC-077 tirou: o `sql/` (`001_sistema.sql`, o aplicador, e
    `002_cadastro.sql`, as tabelas e as funções), o workflow `00 - Sistema - Aplicar SQL (GitHub)` e o token de
    publicação, como no `toada-sistema`. O passo a passo do Jean está em [`sql/LEIA-ME.md`](../../sql/LEIA-ME.md).
-2. **PR 2** muda o workflow 10 (a partir de uma cópia nova do n8n) para gravar o contato, além do e-mail, e cria o
+2. **PR 2** (DEC-119) muda o workflow 10 (a partir de uma cópia nova do n8n) para gravar o contato, além do e-mail, e cria o
    workflow de limpeza, na faixa 00 (DEC-057).
 3. **PR 3**, no site: a Política nova. **Ordem do Merge:** o PR 1, o PR 2 publicado, e então o PR 3, no mesmo dia em
    que a gravação começa.

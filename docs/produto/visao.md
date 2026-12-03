@@ -25,8 +25,8 @@ funciona com ou sem internet.
   que a casa fez sozinha ("A casa agiu").
 - **O simulador de projeto** (`catalogo.html`): o visitante cria ambientes, escolhe dispositivos e pede a proposta.
 - **A entrada de clientes:** o formulário do site, que vai ao workflow 10 do n8n da própria AVX e avisa por e-mail ao
-  `sac@`, sem guardar o contato (ADR 0011, DEC-053, DEC-074; [plano](../planos/projeto-proprio.md)). Nada passa pelo
-  RXSync (DEC-079).
+  `sac@` e grava o contato no cadastro de clientes, no banco da AVX (ADR 0011, DEC-053, DEC-074, DEC-119;
+  [plano](../planos/projeto-proprio.md)). Nada passa pelo RXSync (DEC-079).
 
 ## Para quem é (DEC-005, DEC-024 a DEC-032)
 
