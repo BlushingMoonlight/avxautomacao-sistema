@@ -105,7 +105,8 @@ flowchart TD
 - **O titular** vê um **resumo simples** da saúde da Central, em Ajustes › A Central (J7, DEC-034); o instalador vê os
   sinais daquela Central até a entrega (na unidade sem morador final, até o fim da instalação, DEC-114).
 - **A Central sem sinal** (sem internet, desligada ou com defeito): a casa segue funcionando, porque é local-first
-  (DEC-004). **Depois de 24 horas sem sinal**, a Central aparece no início do painel (P) e o suporte recebe um e-mail
+  (DEC-004). **Depois de 24 horas sem sinal** (a hora em que o Headscale viu o nó dela
+  por último, DEC-139), a Central aparece no início do painel (P) e o suporte recebe um e-mail
   no `sac@`, pelo workflow de falhas, sem dado da casa. **O titular não é avisado** pela AVX: o App AVX dentro de casa
   já mostra a saúde da Central (J7) (DEC-131).
 

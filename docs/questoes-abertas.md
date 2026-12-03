@@ -10,61 +10,16 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-168**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-170**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-158 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-135). As próximas nascem no fluxograma
+As Q-001 a Q-164 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-141). As próximas nascem no fluxograma
 (`docs/fluxo/`), nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
 
-- **Q-159** (fluxo/arquitetura) O pedido ao mordomo vai da Central direto à OpenAI, ou passa pelo servidor da AVX?
-  *Sugestão:* passa pelo n8n da AVX, pelo túnel: a chave da OpenAI fica só no servidor (nunca em cada Central), o
-  servidor confere a mensalidade e o consentimento antes de mandar, e nada do pedido fica guardado no servidor (a
-  execução não é salva, nem no sucesso nem no erro, e o workflow 01 não copia o conteúdo). Sem internet, o mordomo
-  para, como hoje (DEC-015). O que muda: o servidor passa a ver, em trânsito, o contexto completo (nomes, histórico e
-  a foto), e a linha da OpenAI no `dados.md` §9 e a Política passam a dizer "passa pelo n8n da AVX"; e uma queda da
-  VPS ou do Headscale para o mordomo de todas as casas. Isso também muda o item 4 do ADR 0010 (pela proposta que virou o ADR, em [propostas/adr-acesso-frota.md](propostas/adr-acesso-frota.md), o mordomo não
-  passa pelo túnel) e entra na proposta de ADR da Q-164.
-- **Q-160** (fluxo/arquitetura) Por onde o App AVX chega à Central fora de casa?
-  *Sugestão:* por um "portão" no servidor da AVX: o celular entra com a conta da pessoa, o portão confere a mensalidade
-  (DEC-032) e o papel (o morador com limites não tem acesso de fora, DEC-026) e repassa, pelo túnel, à Central daquela
-  casa, sem guardar nada (DEC-042). O celular não entra no túnel da frota, que é só das Centrais e da equipe
-  (ADR 0010). Também: **um endereço só do App AVX, com HTTPS, dentro e fora de casa**, porque o app instalável e o push
-  valem por endereço (no iPhone, só com o app na tela inicial) e uma página com HTTPS não chama a Central sem HTTPS na
-  rede da casa. *Sugestão:* cada Central com um nome próprio debaixo de um domínio da AVX e um certificado de verdade,
-  que dentro de casa aponta para a Central e fora aponta para o portão; sem internet, o app abre pelo que ficou
-  guardado no celular. Se for preciso um domínio novo ou mexer no DNS, isso vai ao Jean (hoje o servidor usa o
-  endereço automático, DEC-054). Passar pelo túnel também muda o item 4 do ADR 0010 (entra na proposta da Q-164).
-- **Q-161** (fluxo/arquitetura) Como os avisos chegam ao celular?
-  *Sugestão:* pelas notificações do próprio navegador (o push do app web instalável, DEC-120): a Central manda o aviso
-  ao servidor da AVX pelo túnel, e o servidor o entrega ao serviço da Apple ou do Google, só com o texto do aviso e sem
-  guardar. O conteúdo vai cifrado pela própria Central até o navegador, e o servidor só repassa: nem a AVX nem a Apple
-  ou o Google leem o texto; a chave do push (VAPID) fica no servidor, como credencial do n8n. Pelo WhatsApp, pela
-  Evolution, onde o aviso fica guardado como conversa (DEC-040, DEC-043).
-- **Q-162** (fluxo/arquitetura) Como o servidor sabe que a casa caiu (DEC-088)?
-  *Sugestão:* cada Central manda um sinal pelo túnel a cada 5 minutos (junto com os sinais técnicos); sem sinal há
-  mais de 10 minutos, o n8n trata a casa como sem conexão e responde pelo WhatsApp com a frase pronta. Quando a OpenAI
-  não responde, o n8n usa a outra frase. Mais simples, sem sinal novo: perguntar ao Headscale se o nó da Central está
-  ligado, ou tratar como queda a falha do n8n ao chamar a Central. A queda que avisa o `sac@` (DEC-131) continua sendo
-  a de 24 horas; esta, de 10 minutos, só troca a resposta do WhatsApp.
-- **Q-163** (fluxo/arquitetura) Onde o servidor guarda o projeto da casa e o resumo dos números?
-  *Sugestão:* no banco `avx`, em tabelas novas (`projetos_casa`, ligada à casa vendida, e `numeros_resumo`, só o
-  resumo de cada número de titular e morador, DEC-091), por um `sql/` novo, como o cadastro (ADR 0012). O projeto da
-  casa entra em JSON, sem nenhum dado de pessoa; o gêmeo e a planta, que são grandes e revelam a casa, como arquivo
-  guardado no servidor da AVX, ligado à mesma linha. O resumo de cada número é um HMAC com uma chave secreta guardada
-  como credencial do n8n (um resumo simples de celular se desfaz testando todos os números). Tabela nova é mudança de
-  banco: precisa de um plano aprovado, como o do cadastro (DEC-098, DEC-106), e de linha nova na Política. O projeto
-  fica enquanto existir a casa vendida (DEC-017, DEC-038).
-- **Q-164** (fluxo/arquitetura) Como o n8n fala com a Central de uma casa (para o WhatsApp, os avisos, as atualizações e o acesso de fora)?
-  *Sugestão:* o servidor da AVX entra no túnel do Headscale como mais um nó, com a etiqueta `servidor`, e as regras do
-  Headscale ficam assim: `servidor` → `central` só na porta da integração da AVX; `central` → `servidor` só na porta
-  de entrada do n8n (para o projeto da casa, o resumo dos números, os sinais técnicos, o sinal de vida e os avisos);
-  Central com Central, nunca. Isso muda as regras (ACL) do ADR 0010, que hoje deixam só os aparelhos da AVX falarem
-  com as Centrais, e, se as Q-159 e Q-160 forem pelo túnel, também o item 4 (o que para sem túnel). Se for aceito,
-  vira uma proposta de ADR só, junto com a do painel com HTTPS (DEC-130), para o orquestrador.
 - **Q-165** (design/pesquisa) O App AVX segue o visual do sistema do celular (o vidro da Apple, as cores dinâmicas do Google) ou tem
   visual próprio?
   *Sugestão:* visual próprio, pelo padrão de marca da AVX. Do celular, só o que não muda com a moda: as bordas seguras,
@@ -79,6 +34,18 @@ As Q-001 a Q-158 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-135). As 
   *Sugestão:* uma casa simples, sem sombra, com o estado dos aparelhos marcado. Quando o celular for fraco ou pedir
   menos movimento, o gêmeo abre como a planta vista de cima, com os mesmos toques. O teste fica num celular Android de
   entrada, antes da prancheta do gêmeo ser aprovada.
+
+- **Q-168** (fluxo/arquitetura) Como o App AVX acha a Central dentro de casa quando a internet cai?
+  *Sugestão:* a Central responde pelo próprio nome dentro da casa: o roteador da casa passa a perguntar os nomes à
+  Central (com um segundo endereço de reserva, para a casa não ficar sem internet se a Central parar), e a Central
+  responde `<código>.casa.avxautomacao.com.br` com o endereço dela na rede da casa. Assim, sem internet, o app abre
+  pelo que ficou guardado no celular e acha a Central pelo mesmo nome. O instalador configura o roteador na montagem
+  (DEC-116). Sem isso, sem internet, o app não acha a Central, e a casa segue pelos keypads, pela voz local e pelas
+  regras.
+- **Q-169** (fluxo/arquitetura) Aprova a proposta da chave do mordomo em cada Central (no
+  [arquitetura.md](fluxo/arquitetura.md), "A chave do mordomo em cada Central")?
+  *Sugestão:* sim: um projeto só do mordomo na OpenAI, uma chave por Central criada e apagada pelo n8n, a mensalidade
+  apagando a chave na OpenAI quando para e criando outra quando volta.
 
 ## Respondidas
 
@@ -243,3 +210,9 @@ reusado.
 - Q-156 → DEC-133
 - Q-157 → DEC-134
 - Q-158 → DEC-135
+- Q-159 → DEC-136
+- Q-160 → DEC-137
+- Q-161 → DEC-138
+- Q-162 → DEC-139
+- Q-163 → DEC-140
+- Q-164 → DEC-141

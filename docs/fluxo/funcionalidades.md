@@ -26,9 +26,9 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-007 | "A casa agiu" e desfazer em 1 toque | T, M | H | DEC-008, DEC-044 | 6 | desenhada |
 | F-008 | Os avisos que pedem ação, um por vez, no início | T, M, L (o de segurança) | AV | DEC-069, DEC-095, DEC-097 | 6 | desenhada |
 | F-009 | O horário de silêncio dos avisos | T, M, L | J3 | DEC-083 | 6 | desenhada |
-| F-010 | Escolher os avisos e por onde (App AVX, WhatsApp) | T, M, L (só App AVX) | J3 | DEC-040 | 6 | depende de questão (Q-161) |
-| F-011 | O acesso de fora (a mesma árvore, de fora de casa) | T, M (com a mensalidade) | todas; Q-160 | DEC-032, DEC-042 | 4, 5, 6 | depende de questão (Q-160) |
-| F-012 | Funcionar sem internet (tudo menos o mordomo e o acesso de fora) | todos | a casa | DEC-015 | 5 | desenhada |
+| F-010 | Escolher os avisos e por onde (App AVX, WhatsApp) | T, M, L (só App AVX) | J3 | DEC-040, DEC-138 | 6 | desenhada |
+| F-011 | O acesso de fora (a mesma árvore, de fora de casa) | T, M (com a mensalidade) | todas; o portão | DEC-032, DEC-042, DEC-137, DEC-141 | 4, 5, 6 | desenhada |
+| F-012 | Funcionar sem internet (tudo menos o mordomo e o acesso de fora) | todos | a casa | DEC-015; Q-168 | 5 | desenhada; o App AVX sem internet depende de questão (Q-168) |
 | F-013 | O histórico da casa (os estados, a presença, o que o mordomo fez, o consumo), na Central até o disco encher; o titular apaga antes | T apaga; o mordomo e as regras leem | a Central | DEC-037, DEC-047 | 5 | desenhada |
 
 ## 2. A segurança
@@ -48,20 +48,20 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | --- | --- | --- | --- | --- | --- | --- |
 | F-030 | Ligar, mudar e desligar regras (quando, se, faça) | T | J2, J2a; M (só no App AVX) | DEC-008, DEC-045, DEC-082 | 5, 6 | desenhada |
 | F-031 | As automações da instalação, ligadas desde a entrega | I monta; T desliga | J2 | DEC-046 | 5 | desenhada |
-| F-032 | A regra de chegar e sair, com a localização e a mensalidade | T; cada pessoa consente | J2a | DEC-045, DEC-059, DEC-060, DEC-064 | 5, 6 | depende de questão (Q-160) |
+| F-032 | A regra de chegar e sair, com a localização e a mensalidade | T; cada pessoa consente | J2a | DEC-045, DEC-059, DEC-060, DEC-064, DEC-137 | 5, 6 | desenhada |
 | F-033 | As cenas de entrega | I | C2 | DEC-030 | 5 | desenhada |
 
 ## 4. O mordomo
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-040 | Conversar por texto e voz, a 1 toque de qualquer tela | T, M, L | M | DEC-007, DEC-066 | 8 | depende de questão (Q-159) |
-| F-041 | O mordomo pelo WhatsApp (sem porta, fechadura nem alarme) | T, M | WhatsApp | DEC-018, DEC-053 | 8, 9 | depende de questão (Q-164) |
+| F-040 | Conversar por texto e voz, a 1 toque de qualquer tela | T, M, L | M | DEC-007, DEC-066, DEC-136; Q-169 | 8 | depende de questão (Q-169) |
+| F-041 | O mordomo pelo WhatsApp (sem porta, fechadura nem alarme) | T, M | WhatsApp | DEC-018, DEC-053, DEC-141 | 8, 9 | desenhada |
 | F-042 | Criar cenas da rotina (no máximo uma por semana; roda só com o sim do titular) | mordomo; T aprova | C3; AV | DEC-008, DEC-019, DEC-085 | 8 | desenhada |
 | F-043 | Lembrar o que a pessoa conta de si; ver, corrigir e apagar | T, M, L (só vê) | J10; J1a | DEC-087, DEC-090 | 8 | desenhada |
 | F-044 | Convidar e renomear pela voz, só no App AVX | T, M; T renomeia | M | DEC-071, DEC-081 | 8 | desenhada |
 | F-045 | O tempo lá fora, com só a cidade | todos | M | DEC-084, DEC-089 | 8 | desenhada |
-| F-046 | As frases prontas pelo WhatsApp quando a casa cai ou a OpenAI está fora | T, M | WhatsApp | DEC-088, DEC-091 | 4, 8 | depende de questão (Q-162) |
+| F-046 | As frases prontas pelo WhatsApp quando a casa cai ou a OpenAI está fora | T, M | WhatsApp | DEC-088, DEC-091, DEC-139 | 4, 8 | desenhada |
 | F-047 | A resposta neutra a número desconhecido, e o aviso ao titular | desconhecido; T | WhatsApp; J3 | DEC-028 | 8 | desenhada |
 | F-048 | Dar nome ao mordomo | T, M, L | J5 | DEC-008 | 6 | desenhada |
 
@@ -111,7 +111,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-084 | Testar porta, fechadura e alarme | I | S | DEC-030, DEC-073 | 5 | desenhada |
 | F-085 | A entrega: o código na casa e o termo de entrega | I; T | a entrada; P4a | DEC-111, DEC-112 | 6, 7 | desenhada |
 | F-086 | A unidade instalada, sem titular | A; a incorporadora | P4a | DEC-114, DEC-128 | 7 | desenhada |
-| F-087 | O projeto da casa guardado pela AVX | sistema | túnel; Q-163 | DEC-017, DEC-113 | 4, 5 | depende de questão (Q-163) |
+| F-087 | O projeto da casa guardado pela AVX | sistema | túnel; banco `avx` | DEC-017, DEC-113, DEC-140 | 4, 5 | desenhada (as tabelas esperam o plano próprio, DEC-140) |
 | F-088 | Reinstalar a casa pelo projeto quando a Central morre (o SSD) | A; I numa visita | P4a | DEC-017, DEC-049, DEC-132 | 5, 7 | desenhada |
 
 ## 9. A frota
@@ -119,8 +119,8 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | F-090 | O painel da AVX, com a entrada da equipe (endereço com HTTPS, e-mail da AVX e verificação em duas etapas) | S, A, V | P; P7 | DEC-029, DEC-130 | 7 | desenhada |
-| F-091 | Os sinais técnicos de cada Central | S, A | P1, P1a | DEC-010 | 5, 7 | depende de questão (Q-164) |
-| F-092 | Entrar na Central para consertar, pelo servidor da AVX, sem registro | S, A | P1a | DEC-029, DEC-041, DEC-130; Q-164 | 7, 9 | depende de questão (Q-164) |
+| F-091 | Os sinais técnicos de cada Central | S, A | P1, P1a | DEC-010, DEC-141 | 5, 7 | desenhada |
+| F-092 | Entrar na Central para consertar, pelo servidor da AVX, sem registro | S, A | P1a | DEC-029, DEC-041, DEC-130, DEC-141 | 7, 9 | desenhada |
 | F-093 | As atualizações: primeiro na casa do Jean, depois para todas de uma vez, de madrugada, com a volta sozinha à versão anterior | A | P2, P2a; P1a | DEC-010, DEC-127, DEC-133 | 15 | desenhada |
 | F-094 | Credenciar instaladores e reabrir o acesso para visitas | A | P5; P4a | DEC-030, DEC-049 | 7 | desenhada |
 | F-095 | O túnel da frota (Headscale) | sistema | servidor; a Central | DEC-023, ADR 0010 | 9 | desenhada |

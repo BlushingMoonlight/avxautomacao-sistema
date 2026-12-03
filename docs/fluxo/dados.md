@@ -133,7 +133,8 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 
 | Nome | O que é | Fica | Origem | Lê | Grava | Sens. |
 | --- | --- | --- | --- | --- | --- | --- |
-| `central_no` | O nó da Central no túnel da frota, com a etiqueta `central` e a chave dela (ADR 0010) | AVX | Sistema | S, A | A | — |
+| `central_no` | O nó da Central no túnel da frota, com a etiqueta `central` e a chave dela (ADR 0010); o Headscale diz se ele está ligado e a hora em que foi visto por último (DEC-139) | AVX | Sistema | S, A | A | — |
+| `chave_mordomo` | A chave da OpenAI só daquela Central, para o mordomo falar direto com a OpenAI; a AVX a cria e apaga com a mensalidade (DEC-136; a proposta, Q-169). Fica na Central, fora de qualquer tela | Central | Sistema | Sis | Sis | — |
 | `sinais_tecnicos` | Ligada, espaço, temperatura, versão, internet (DEC-010); nada do que acontece na casa | AVX | Sistema | S, A; T (um resumo simples); I (só da Central que instala, até a entrega) (DEC-034) | Sis | — |
 | `atualizacao_central` | A versão da Central, a anterior (para voltar) e se a versão passou na casa de teste; sem ondas (DEC-010, DEC-133) | AVX | Sistema | S, A | A | — |
 | `instalador_credenciado` | O parceiro, o credenciamento e as casas que ele está instalando (DEC-030) | AVX | Pessoa | A | A | P |
@@ -171,18 +172,18 @@ consentimento (DEC-039).
 
 | O que sai | Para onde | Para quê | Base |
 | --- | --- | --- | --- |
-| `pedido_audio` (só o áudio do pedido, sem nome) | OpenAI | Virar texto | DEC-020 |
-| `pedido_texto` com o contexto completo, **inclusive nomes e histórico** e a `lembranca` de quem pediu | OpenAI | O mordomo entender e responder de um jeito mais pessoal | DEC-009, DEC-035, DEC-087 |
+| `pedido_audio` (só o áudio do pedido, sem nome) | OpenAI, direto da Central (DEC-136) | Virar texto | DEC-020 |
+| `pedido_texto` com o contexto completo, **inclusive nomes e histórico** e a `lembranca` de quem pediu | OpenAI, direto da Central, com a chave daquela casa (DEC-136) | O mordomo entender e responder de um jeito mais pessoal | DEC-009, DEC-035, DEC-087 |
 | `camera_foto` (a foto do momento) | OpenAI; pelo WhatsApp, também a conversa na Evolution | Responder a uma pergunta sobre a câmera; pelo App AVX, não é guardada | DEC-035, DEC-052 |
 | A `conversa_whatsapp` (só o texto, e as fotos pedidas por lá) | WhatsApp, pela **Evolution própria da AVX**, que **guarda** as conversas para sempre, até o "entregar a casa" ou até a pessoa sair da casa ou retirar o consentimento (DEC-061) | Atender pelo WhatsApp | DEC-018, DEC-043, DEC-053 |
-| A `localizacao_celular` (chegou ou saiu) | Do celular para a Central (pelo acesso de fora: sem a mensalidade, a regra não funciona, DEC-060; o caminho é desenhado no `arquitetura.md`); pelo contexto completo, também à OpenAI (DEC-035) | As regras de chegar e sair | DEC-045 |
-| Os avisos (tentativa desconhecida, o que o mordomo fez, cena nova, convite feito pelo mordomo, e os dos sensores de segurança, que não se desligam nem silenciam), conforme as `preferencias_avisos` | O celular de quem escolheu: pela notificação do App AVX (o serviço de notificações da Apple ou do Google) e pelo WhatsApp | Avisar | DEC-028, DEC-040, DEC-044, DEC-051, DEC-081, DEC-083 |
-| O mesmo que o App AVX mostra e comanda dentro de casa, só na hora do uso, sem guardar nada fora | O caminho do acesso de fora (desenhado em `arquitetura.md`) | O acesso de fora | DEC-032, DEC-042 |
+| A `localizacao_celular` (chegou ou saiu) | Do celular para a Central (pelo acesso de fora: sem a mensalidade, a regra não funciona, DEC-060; pelo portão do servidor da AVX e pelo túnel, DEC-137); pelo contexto completo, também à OpenAI (DEC-035) | As regras de chegar e sair | DEC-045 |
+| Os avisos (tentativa desconhecida, o que o mordomo fez, cena nova, convite feito pelo mordomo, e os dos sensores de segurança, que não se desligam nem silenciam), conforme as `preferencias_avisos` | O celular de quem escolheu: pela notificação do App AVX (cifrada pela Central; o servidor da AVX e o serviço da Apple ou do Google só repassam, DEC-138) e pelo WhatsApp | Avisar | DEC-028, DEC-040, DEC-044, DEC-051, DEC-081, DEC-083 |
+| O mesmo que o App AVX mostra e comanda dentro de casa, só na hora do uso, sem guardar nada fora | O portão do servidor da AVX, que repassa pelo túnel sem guardar (DEC-137) | O acesso de fora | DEC-032, DEC-042 |
 | As frases prontas do mordomo quando a casa está sem internet ou a OpenAI está fora do ar (sem nada da casa) | O WhatsApp de titulares e moradores, pelo n8n e pela Evolution da AVX | Dizer que o mordomo está parado | DEC-088 |
-| O resumo de cada número de titular e morador (não o número nem o nome), mandado sempre que a lista de pessoas muda | O n8n da AVX | Saber, com a casa fora do ar, a quem mandar as frases prontas | DEC-091 |
+| O resumo de cada número de titular e morador (não o número nem o nome), mandado sempre que a lista de pessoas muda | O n8n da AVX, que guarda só o HMAC no banco `avx` (DEC-140) | Saber, com a casa fora do ar, a quem mandar as frases prontas | DEC-091, DEC-140 |
 | A cidade da casa (nunca o endereço) | Um serviço de previsão grátis e sem conta, consultado pelo Home Assistant | O tempo lá fora, para o mordomo, as cortinas e o clima | DEC-089 |
-| `sinais_tecnicos` | Painel técnico da AVX, pelo túnel da frota | Saúde da frota e atualizações | DEC-010, DEC-023 |
-| O `projeto_casa` (aparelhos, ambientes, cenas de entrega e o gêmeo) | AVX, na instalação | Reinstalar a casa se precisar | DEC-017 |
+| `sinais_tecnicos` | Painel técnico da AVX, pelo túnel da frota (DEC-141) | Saúde da frota e atualizações | DEC-010, DEC-023 |
+| O `projeto_casa` (aparelhos, ambientes, cenas de entrega e o gêmeo) | AVX, na instalação e a cada mudança, pelo túnel, para o banco `avx` (DEC-140) | Reinstalar a casa se precisar | DEC-017 |
 
 ## 10. O que o "entregar a casa" apaga (DEC-038)
 
