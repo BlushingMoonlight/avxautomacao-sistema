@@ -83,7 +83,7 @@ pegar é o que não muda com a moda:
 - seguir o claro ou o escuro do aparelho;
 - reduzir as animações quando o celular pede.
 
-Isso vira a **Q-165**.
+O Jean decidiu assim: visual próprio, pelo padrão de marca (DEC-142).
 
 ## 4. O App AVX como app web instalável
 
@@ -128,7 +128,8 @@ Isso vira a **Q-165**.
    Vermelho AVX como texto. Isso entra no conferidor dos tokens (PR 9).
 3. **O estado nunca só pela cor.** Uma luz acesa e uma porta aberta mostram o estado também em palavra, porque o
    vermelho já é o acento da marca e não pode ser o único sinal de alerta.
-4. **O movimento é pouco e desliga** quando o celular pede menos movimento. O gêmeo 3D (seção 8) também respeita isso.
+4. **O movimento é pouco e desliga** quando o celular pede menos movimento. O gêmeo 3D (seção 8) também respeita isso:
+   perde as animações e continua em 3D (DEC-144).
 
 ## 6. Claro e escuro
 
@@ -146,7 +147,7 @@ Isso vira a **Q-165**.
   própria paleta, sem cor nova.
 - **O painel técnico** é ferramenta de trabalho, com muito texto pequeno; o claro lê melhor.
 
-Os três viram a **Q-166**.
+O Jean decidiu assim, nos três (DEC-143).
 
 ## 7. O mordomo
 
@@ -177,10 +178,12 @@ coisa que a casa fez sozinha diz **por quê** e oferece o desfazer ali mesmo. Na
 já garante isso: o ambiente se abre também pela lista do início (A1). Para o design:
 
 - uma casa simples, sem sombra e sem luz realista;
-- o estado dos aparelhos marcado sobre a planta;
-- uma volta para a planta vista de cima quando o celular é fraco ou pede menos movimento.
+- o estado dos aparelhos marcado sobre a casa;
+- **sempre em 3D**: quando o celular pede menos movimento, saem as animações (a câmera que voa, as transições), não o
+  3D.
 
-O desempenho só se confirma num celular de verdade. Isso vira a **Q-167**.
+O desempenho só se confirma num celular de verdade: o gêmeo é testado num Android de entrada antes de a prancheta ser
+aprovada. O Jean decidiu assim, sem a planta vista de cima como troca (DEC-144).
 
 ## 9. O painel técnico
 
@@ -222,13 +225,14 @@ falta: a marca já tem o espaçamento fechado para os títulos grandes (-.025em)
 
 ## 12. O que isso vira nos tokens e nos componentes (o PR 9)
 
-Proposta para o próximo PR, que depende das respostas às Q-165 a Q-167:
+O que o próximo PR faz, com as respostas do Jean às Q-165 a Q-167 (DEC-142 a DEC-144):
 
 1. **O piso de acessibilidade:**
    - a WCAG 2.2 AA e a NBR 17225;
    - alvo de toque de 44 px;
    - contraste de 4,5:1 para texto e de 3:1 para texto grande e controles, conferido por um script, par por par.
-2. **Os modos claro e escuro**, conforme a Q-166, com os mesmos nomes de token e só os valores trocando.
+2. **Os modos claro e escuro** (DEC-143), com os mesmos nomes de token e só os valores trocando: o site só no escuro;
+   o App AVX nos dois, seguindo o celular; o painel nos dois, começando no claro.
 3. **O movimento:** um token de tempo curto, com o easing da marca, que vai a zero quando o celular pede menos
    movimento.
 4. **O estado sempre em palavra**, além da cor. O alerta de interface separado do acento da marca.
@@ -244,21 +248,9 @@ Proposta para o próximo PR, que depende das respostas às Q-165 a Q-167:
 8. **A explicação antes do pedido de avisos**, no lugar de J3.
 9. **O "antes":** as capturas do `app.html` atual (a demonstração do site), para comparar com as pranchetas.
 
+Os tokens e os componentes saíram no `avxautomacao` (`assets/design/` e a página `prototipo/componentes/`). As
+capturas, em 390 e 820 px, em cada superfície e modo, estão em [capturas/componentes/](capturas/componentes/).
+
 ## Questões abertas para o Jean
 
-Também em [questoes-abertas.md](../questoes-abertas.md).
-
-- **Q-165** O App AVX segue o visual do sistema do celular (o vidro da Apple, as cores dinâmicas do Google) ou tem
-  visual próprio?
-  *Sugestão:* visual próprio, pelo padrão de marca da AVX. Do celular, só o que não muda com a moda: as bordas seguras,
-  o claro ou o escuro do aparelho e o pedido de menos movimento. Assim o app não fica com cara de cópia nem atrasado a
-  cada mudança da Apple ou do Google.
-- **Q-166** Claro e escuro: o que cada superfície tem?
-  *Sugestão:*
-  - o site novo, só o escuro da marca, como hoje;
-  - o App AVX, os dois, seguindo o celular, com o claro feito do `--paper` e do `--bone` da paleta, sem cor nova;
-  - o painel técnico, os dois, começando no claro, que lê melhor o texto pequeno.
-- **Q-167** O gêmeo 3D num celular fraco.
-  *Sugestão:* uma casa simples, sem sombra, com o estado dos aparelhos marcado. Quando o celular for fraco ou pedir
-  menos movimento, o gêmeo abre como a planta vista de cima, com os mesmos toques. O teste fica num celular Android de
-  entrada, antes da prancheta do gêmeo ser aprovada.
+Nenhuma. As Q-165 a Q-167 viraram as DEC-142 a DEC-144.
