@@ -89,11 +89,11 @@ flowchart TD
 | **C1** | Cena | O que ela liga; se roda sozinha (o sim do titular); "nas suas favoritas", ligado ou desligado (até 4; com 4, pede para tirar uma antes); "mudar a cena", que abre a C2 com os estados dela; no fim, separado, "apagar a cena", com confirmação | Ligar | DEC-019, DEC-150, DEC-151 |
 | **C2** | Criar cena (ou mudar, vinda da C1) | Os estados escolhidos, ambiente por ambiente | Salvar | DEC-027, DEC-151 |
 | **C3** | Cenas que o mordomo criou | As que esperam o sim do titular | Dar o sim (titular) | DEC-008, DEC-019 |
-| **S** | Segurança | As portas, cada uma com o estado e o abrir ou fechar ali mesmo (com confirmação); o alarme, com o estado e o armar ou desarmar ali mesmo (com confirmação); as câmeras; os sensores | Abrir ou fechar uma porta, **com confirmação** | DEC-008, DEC-027, DEC-096 |
-| **S1** | Uma porta | Aberta ou fechada, o último "abriu" e "não abriu" | Abrir ou fechar, **com confirmação** | DEC-008, DEC-014, DEC-027 |
-| **S2** | Alarme | Ligado, desligado ou disparado | Armar ou desarmar, **com confirmação** (também ali mesmo, em S) | DEC-008, DEC-027, DEC-096 |
+| **S** | Segurança | As portas, cada uma com o estado (trancada ou destrancada) e o trancar ou destrancar ali mesmo (com confirmação); o alarme, com o estado (armado, desarmado ou disparado) e o armar ou desarmar ali mesmo (com confirmação); as câmeras; os sensores | Trancar ou destrancar uma porta, **com confirmação** | DEC-008, DEC-027, DEC-096, DEC-153 |
+| **S1** | Uma porta | Trancada ou destrancada, o último "abriu" e "não abriu" | Trancar ou destrancar, **com confirmação** | DEC-008, DEC-014, DEC-027, DEC-153 |
+| **S2** | Alarme | Armado, desarmado ou disparado | Armar ou desarmar, **com confirmação** (também ali mesmo, em S) | DEC-008, DEC-027, DEC-096, DEC-153 |
 | **S3** | Câmeras | As câmeras do cliente; sem vídeo ao vivo | Pedir a foto de agora ao mordomo (DEC-070) | DEC-035, DEC-052 |
-| **S4** | Sensores de segurança | Fumaça, gás, inundação, abertura; a sirene (o titular pode desligar) | Ver o que disparou | DEC-051, DEC-062 |
+| **S4** | Sensores de segurança | Fumaça, gás, inundação, abertura (a porta aberta de verdade); a sirene, ligada, desligada ou tocando; no fim, separado, "desligar a sirene" (só o titular, com confirmação e o risco escrito antes do sim) | Ver o que disparou | DEC-051, DEC-062, DEC-153, DEC-154 |
 | **M** | Conversa com o mordomo | A conversa da própria pessoa (só a dela) | Falar ou escrever | DEC-007, DEC-034 |
 | **J** | Ajustes | "Convidar alguém" (titular e morador adulto); os assuntos J1 a J5, J10, J6, J7 e J9, nesta ordem; na casa em instalação, para o instalador, "Montar a casa" (J11) primeiro; o "entregar a casa" (J8) no fim | Abrir o assunto | DEC-024, DEC-116 |
 | **J1** | Pessoas | Titulares e moradores; os convites pendentes, cada um com o prazo (7 dias), o reenviar (quem convidou) e o cancelar (o titular); convidar; no fim, compartilhar o aviso para hóspedes e funcionários (titular e morador adulto) | Convidar | DEC-024, DEC-033, DEC-093, DEC-096 |
@@ -125,7 +125,7 @@ vai para o [instalacao.md](instalacao.md) (o titular, na entrega) e para o [jorn
 | C3 | sim | não | não | não |
 | S1, S2 e as portas em S | sim | sim | não | testar (DEC-030) |
 | S3 | sim | sim | só as câmeras dos ambientes liberados | não |
-| S4 | sim, e desligar a sirene (DEC-062) | ver | vê o alerta que está acontecendo, sem mexer na sirene (DEC-069) | não testa (DEC-073) |
+| S4 | sim, e desligar a sirene (DEC-062, DEC-154) | ver | vê o alerta que está acontecendo, sem mexer na sirene (DEC-069) | não testa (DEC-073) |
 | M | sim | sim | só pelo App AVX | não |
 | J1 | sim | convidar, reenviar o próprio convite e compartilhar o aviso para hóspedes (DEC-093, DEC-096) | não | não |
 | J1a | sim, inclusive os consentimentos do morador com limites (DEC-072) | não | não | não |
@@ -161,10 +161,11 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Falar com o mordomo | o mordomo, de qualquer tela | 1 (mais o pedido) | todo dia ✓ |
 | Ver "A casa agiu" e desfazer | I › A casa agiu › desfazer | 2 | ✓ |
 | Aprovar a cena nova do mordomo | I › o aviso › dar o sim | 2 | ✓ |
-| Abrir a porta | Segurança › abrir a porta › confirmar | 3 | resto ✓ |
+| Trancar ou destrancar a porta | Segurança › trancar ou destrancar › confirmar | 3 | resto ✓ (DEC-153) |
 | Armar ou desarmar o alarme | Segurança › armar › confirmar | 3 | resto ✓ (DEC-096) |
 | Trancar ou armar a partir do aviso da casa vazia | I › o aviso › confirmar | 2 | ✓ (DEC-095) |
 | Pedir a foto de uma câmera | Segurança › Câmeras › pedir a foto | 3 | resto ✓ |
+| Desligar a sirene (titular) | Segurança › Sensores de segurança › desligar › confirmar | 4 | exceção (DEC-154) |
 | Desligar uma automação da instalação | Ajustes › Regras › desligar na lista | 3 | resto ✓ |
 | Convidar um morador | Ajustes › Convidar alguém › o celular › enviar (abre o compartilhar do celular, DEC-092; os toques dentro dele ficam fora da conta) | 4 | exceção (DEC-071) |
 | Compartilhar o aviso para hóspedes e funcionários | Ajustes › Pessoas › compartilhar | 3 | resto ✓ (DEC-093) |
@@ -197,8 +198,5 @@ para o titular (DEC-082), só no App AVX (DEC-081; [mordomo.md](mordomo.md)); a 
 As Q-094 a Q-102 viraram as DEC-066 a DEC-073; as Q-109 e Q-113, que mudaram a árvore, as DEC-083 e DEC-087;
 as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097; a Q-141 (a tela J11), a DEC-116; a Q-147, a DEC-124. As Q-171 e Q-172,
 que a prancheta de Cenas achou (onde escolher as favoritas, onde mudar e apagar uma cena), viraram as DEC-150 e
-DEC-151.
-
-A prancheta de Segurança (o design) achou duas lacunas desta árvore, em
-[questoes-abertas.md](../questoes-abertas.md) e no [índice das pranchetas](../design/pranchetas.md): a **Q-173** (as
-palavras da porta e do alarme em S, S1 e S2) e a **Q-174** (o que é desligar a sirene em S4, e a quantos toques).
+DEC-151; as Q-173 e Q-174, da prancheta de Segurança (as palavras da porta e do alarme, o desligar da sirene),
+as DEC-153 e DEC-154. Não há questão em aberto nesta árvore.

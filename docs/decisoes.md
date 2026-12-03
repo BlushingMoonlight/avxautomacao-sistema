@@ -4,7 +4,44 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-153**.
+Próximo número livre: **DEC-156**.
+
+## DEC-155 — A seção Segurança do App AVX está aprovada, na variante A
+
+Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. O Jean escolheu a **variante A (a lista)** da prancheta da
+seção Segurança (S, S1, S2, S3 e S4), **sem ajustes**. Com isso, como na Casa e em Cenas (DEC-149, DEC-152):
+
+- a variante B (um bloco para cada porta e para o alarme) sai, e as portas e o alarme seguem o padrão de lista do App
+  AVX (o nome abre o item, o estado em palavra embaixo, a ação à direita);
+- o "A confirmar" sai, porque as Q-173 e Q-174 viraram as DEC-153 e DEC-154 como sugerido, e o desenho fica o da
+  sugestão;
+- a prancheta sai do site: o desenho aprovado fica nas [capturas da variante A](design/capturas/app/seguranca/) e no
+  histórico do `avxautomacao` (o commit da prancheta sem o "A confirmar"), e o código da seção (PR 15 do plano) nasce
+  dos componentes e das capturas;
+- a próxima prancheta é a de **Ajustes**, a pedido do Jean, e a do mordomo (M) vem depois dela.
+
+## DEC-154 — Desligar a sirene: no fim dos sensores, e ela fica desligada
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-174 (como sugerido). Detalha a DEC-062.
+
+- Em S4, a sirene mostra o estado: **ligada, desligada ou tocando**.
+- No fim e separado, "desligar a sirene", só para o titular, **com confirmação e o risco escrito antes do sim** (regra 7
+  da [árvore](fluxo/arvore.md); o risco da DEC-062).
+- **Desligada, ela fica assim até o titular ligar de novo**, e a que estiver tocando para na hora. O aviso aos adultos
+  continua sem poder ser desligado (DEC-051, DEC-062), e o mordomo não desliga (DEC-086).
+- Segurança › Sensores de segurança › desligar › confirmar, **4 toques**, como exceção à meta da DEC-013, pelo mesmo
+  motivo do apagar uma cena (DEC-151).
+
+## DEC-153 — As palavras da porta e do alarme
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-173 (como sugerido).
+
+- **A porta** mostra o estado da fechadura: **trancada ou destrancada**; a ação é **trancar ou destrancar**, sempre com
+  confirmação (DEC-008).
+- **O alarme** está **armado, desarmado ou disparado**; a ação é **armar ou desarmar**, sempre com confirmação.
+- **A porta aberta de verdade** fica com o sensor de abertura, em S4.
+- As linhas S, S1 e S2 da [árvore](fluxo/arvore.md), as jornadas e o [dicionário](fluxo/dados.md) passam a usar essas
+  palavras; os toques não mudam.
 
 ## DEC-152 — A seção Cenas do App AVX está aprovada, na variante A
 
@@ -812,7 +849,7 @@ pelo Resend na região São Paulo, com o prazo de guarda da Q-093.~~ (**Substitu
 São Paulo só define por onde os e-mails saem; os dados ficam nos Estados Unidos; e a Política já foi corrigida, versão
 2026-12-v2.)
 
-## DEC-062 — O titular pode desligar a sirene; o aviso não se desliga
+## DEC-062 — O titular pode desligar a sirene; o aviso não se desliga (detalhada pela DEC-154)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-089. O **titular pode desligar a sirene** dos
 sensores de segurança (DEC-051). O **aviso** a todos os moradores adultos **continua sem poder ser desligado**.

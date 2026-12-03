@@ -176,7 +176,7 @@ todo dia é ligar uma cena, acender ou apagar uma luz, mudar o clima e abrir ou 
 | Acender ou apagar uma luz (todo dia) | 1 aperto, onde houver tecla | 1 frase (mordomo) | 2 |
 | Mudar o clima (todo dia) | Depende do projeto | 1 frase (mordomo) | 2 para 1 grau |
 | Abrir ou fechar uma cortina (todo dia) | Depende do projeto | 1 frase (mordomo) | 2 |
-| Abrir a porta (o resto: até 3) | — | 2 frases (o pedido e a confirmação), nunca pelo WhatsApp (DEC-008, DEC-018) | 3, com a confirmação |
+| Trancar ou destrancar a porta (o resto: até 3) | — | 2 frases (o pedido e a confirmação), nunca pelo WhatsApp (DEC-008, DEC-018) | 3, com a confirmação |
 | Armar o alarme (o resto: até 3) | — | 2 frases, nunca pelo WhatsApp | 3, com a confirmação, na própria Segurança (DEC-096) |
 
 A conta no App AVX é a da [árvore](arvore.md) (DEC-066 a DEC-071).

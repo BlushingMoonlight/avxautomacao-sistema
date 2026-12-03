@@ -51,7 +51,7 @@ seguirem.
 
 - **No App AVX**, ele está a **1 toque de qualquer tela** (tela M, DEC-066). Quando a conversa é aberta de uma tela,
   ele sabe de onde a pessoa veio: "apaga aqui", dito no ambiente Sala, vale para a Sala.
-- **Pelo WhatsApp**, ele atende pela **Evolution da AVX** (DEC-018, DEC-053). Lá, ele **não abre porta, fechadura nem
+- **Pelo WhatsApp**, ele atende pela **Evolution da AVX** (DEC-018, DEC-053). Lá, ele **não tranca nem destranca a porta e não mexe no
   alarme** (DEC-018).
 - **As assistentes de mercado** comandam as cenas (DEC-007), mas **não são o mordomo**: não passam pela OpenAI nem
   pela conversa.
@@ -121,8 +121,8 @@ flowchart TD
 | Perguntar por que a casa fez algo | Titular e morador (DEC-044) | App AVX e WhatsApp | 1 | Lê "A casa agiu"; para o morador, sem quem pediu |
 | Desfazer o que ele fez | Titular e morador, que veem "A casa agiu" (DEC-044) | App AVX e WhatsApp; o que mexe em porta, fechadura ou alarme, só no App AVX e com o sim (DEC-018, DEC-027) | 1 | E 1 toque em "A casa agiu" (DEC-008) |
 | Pedir a foto de uma câmera | Titular e morador; o morador com limites, só nos ambientes liberados (DEC-052) | App AVX e WhatsApp | 1 | Sem vídeo ao vivo. No App AVX a foto não é guardada; pelo WhatsApp, fica na conversa (DEC-035, DEC-052) |
-| Criar ou mudar uma cena | Titular e morador (DEC-027) | App AVX e WhatsApp | 2 (o pedido e o sim do que ele montou) | O morador com limites não cria (DEC-026) |
-| Abrir a porta, trancar ou destrancar a fechadura, armar ou desarmar o alarme | Titular e morador (DEC-027) | **Só no App AVX** (DEC-018) | 2 (o pedido e o sim) | Sempre com confirmação (DEC-008) |
+| Criar ou mudar uma cena | Titular e morador; o morador muda só as das pessoas (DEC-027, DEC-151) | App AVX e WhatsApp | 2 (o pedido e o sim do que ele montou) | O morador com limites não cria (DEC-026) |
+| Trancar ou destrancar a porta, armar ou desarmar o alarme (DEC-153) | Titular e morador (DEC-027) | **Só no App AVX** (DEC-018) | 2 (o pedido e o sim) | Sempre com confirmação (DEC-008) |
 | Convidar um morador | Titular e morador (DEC-024) | **Só no App AVX** (DEC-081) | 2 (o pedido com o nome, o celular e o papel, e o sim; 3 se o papel faltar) | Pela voz, DEC-071; o titular recebe um aviso (DEC-081) |
 | Renomear um ambiente | Titular (DEC-048) | **Só no App AVX** (DEC-081) | 2 (o pedido e o sim) | Pela voz, DEC-071 |
 | Ligar, mudar ou desligar uma regra | Só o titular (DEC-027) | **Só no App AVX** (DEC-082) | 2 (o pedido e o sim do que ele montou) | Ele repete a regra (quando, se, faça) em uma frase; ela aparece em Ajustes › Regras |
@@ -199,7 +199,7 @@ automações da instalação, que já vêm ligadas e o titular desliga se quiser
 
 ## 7. O que ele nunca faz
 
-- **Pelo WhatsApp, nunca** abre a porta, tranca ou destranca a fechadura, nem arma ou desarma o alarme (DEC-018).
+- **Pelo WhatsApp, nunca** tranca ou destranca a porta, nem arma ou desarma o alarme (DEC-018, DEC-153).
 - **Nunca** mexe em porta, fechadura ou alarme **sem o sim** de quem pediu (DEC-008).
 - **Nunca** responde a um número desconhecido com algo da casa (DEC-028).
 - **Nunca** mostra ou comanda, para o morador com limites, o que não foi liberado; ele também nunca atende essa pessoa
