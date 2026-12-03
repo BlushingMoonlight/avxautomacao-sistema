@@ -22,7 +22,7 @@ seção Cenas (C, C1, C2 e C3), **sem ajustes**. Com isso, como na Casa (DEC-149
 
 ## DEC-151 — Mudar e apagar uma cena, na própria cena
 
-Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-172 (como sugerido). Muda em parte a DEC-027.
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-172 (como sugerido). Substitui em parte a DEC-027.
 
 - **Onde:** na própria cena (C1). "Mudar a cena" abre a C2 com os estados dela; "apagar a cena" fica no fim, separado,
   com confirmação (regra 7 da [árvore](fluxo/arvore.md)).
@@ -31,7 +31,7 @@ Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-172 (com
   - a cena do mordomo: o titular;
   - a cena de entrega: o titular (o instalador, só até a entrega, DEC-030);
   - o morador com limites: nenhuma (DEC-026).
-- **A DEC-027 muda em parte:** o morador adulto continua criando cenas e mudando as das pessoas, mas não muda nem apaga
+- **A DEC-027 fica substituída em parte:** o morador adulto continua criando cenas e mudando as das pessoas, mas não muda nem apaga
   a cena do mordomo nem a de entrega.
 - **Os toques**, consequência do caminho aprovado: apagar é Cenas › a cena › apagar › confirmar, **4 toques**, e mudar
   é Cenas › a cena › mudar › os estados › salvar, **4, mais 1 por estado**, como montar a cena de entrega (DEC-117).
@@ -1131,14 +1131,14 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-052.
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-051. Quem manda mensagem de um número que não
 é de titular nem de morador recebe uma **resposta neutra, sem nada da casa**, e **o titular é avisado da tentativa**.
 
-## DEC-027 — Porta, fechadura, alarme e cenas: titular e morador adulto (mudada em parte pela DEC-151)
+## DEC-027 — Porta, fechadura, alarme e cenas: titular e morador adulto (substituída em parte pela DEC-151)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-054 e Q-055.
 
 - **Porta, fechadura e alarme (Q-054):** o titular e o morador adulto, **sempre com confirmação** (DEC-008) e **nunca
   pelo WhatsApp** (DEC-018).
-- **Cenas (Q-055):** o titular e o morador criam e mudam cenas (o morador com limites não, DEC-026). (**Mudada em
-  parte pela DEC-151:** o morador não muda nem apaga a cena do mordomo nem a de entrega.) **Só o titular**
+- **Cenas (Q-055):** o titular e o morador criam e mudam cenas (o morador com limites não, DEC-026). (**Substituída
+  em parte pela DEC-151:** o morador não muda nem apaga a cena do mordomo nem a de entrega.) **Só o titular**
   liga as regras em que o mordomo age sozinho e aprova as cenas criadas pelo mordomo (DEC-008, DEC-019).
 
 ## DEC-026 — O morador com limites (criança)
