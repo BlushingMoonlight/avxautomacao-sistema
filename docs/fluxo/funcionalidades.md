@@ -6,28 +6,30 @@ O último documento do fluxograma (etapa 3, Issue #1; peça 1 do [plano do proje
 plano** em que ela é construída. Para o Jean conferir que nada ficou de fora e para as sessões do Claude saberem o que
 construir.
 
-Toda mudança que acrescenta, tira ou muda uma funcionalidade atualiza esta lista no mesmo PR. Sem visual (regra de
-[LEIA-ME.md](LEIA-ME.md)).
+Toda mudança que acrescenta, tira ou muda uma funcionalidade atualiza esta lista no mesmo PR, como o resto do
+fluxograma (a regra do `saas-standards` e do [LEIA-ME.md](LEIA-ME.md)). Sem visual.
 
-**O estado:** **construída** (no ar), **desenhada** (no fluxograma, esperando a peça) ou **depende de questão** (a
-questão aberta que a decide). As peças são as da seção 1 do [plano](../planos/projeto-inteiro.md).
+**O estado:** **construída** (no ar), **desenhada** (no fluxograma, esperando a peça) ou **depende de questão** (uma
+questão aberta decide como ela funciona ou por onde passa). As peças são as da seção 1 do
+[plano](../planos/projeto-inteiro.md); "antes do plano" é o que já estava no ar antes dele.
 
 ## 1. A casa no dia a dia (App AVX, keypad, voz)
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | F-001 | Ligar uma cena (favorita, da lista, pelo keypad, pela voz) | T, M, L (só nos ambientes liberados) | I, C, C1; keypad; M | DEC-007, DEC-067 | 5, 6 | desenhada |
-| F-002 | Acender, apagar e ajustar um aparelho | T, M, L | A1, A2; M | DEC-013 | 5, 6 | desenhada |
-| F-003 | Mudar o clima e mexer nas cortinas | T, M, L | A1; M | DEC-013 | 5, 6 | desenhada |
+| F-002 | Acender, apagar e ajustar um aparelho | T, M, L | A1, A2; M | DEC-006, DEC-007 | 5, 6 | desenhada |
+| F-003 | Mudar o clima e mexer nas cortinas | T, M, L | A1; M | DEC-006, DEC-007 | 5, 6 | desenhada |
 | F-004 | Ver o gêmeo 3D e abrir um ambiente por ele | T, M, L | G | DEC-006, DEC-068 | 12 | desenhada |
 | F-005 | Criar e mudar cenas | T, M | C2 | DEC-027 | 6 | desenhada |
 | F-006 | Uma cena que tranca a porta ou arma o alarme, com o sim antes | T, M | C2; AV | DEC-094, DEC-097 | 5, 6 | desenhada |
 | F-007 | "A casa agiu" e desfazer em 1 toque | T, M | H | DEC-008, DEC-044 | 6 | desenhada |
 | F-008 | Os avisos que pedem ação, um por vez, no início | T, M, L (o de segurança) | AV | DEC-069, DEC-095, DEC-097 | 6 | desenhada |
 | F-009 | O horário de silêncio dos avisos | T, M, L | J3 | DEC-083 | 6 | desenhada |
-| F-010 | Escolher os avisos e por onde (App AVX, WhatsApp) | T, M, L (só App AVX) | J3 | DEC-040 | 6 | desenhada |
-| F-011 | O acesso de fora (a mesma árvore, de fora de casa) | T, M (com a mensalidade) | todas; Q-160 | DEC-032, DEC-042 | 4, 5, 6 | depende de questão |
+| F-010 | Escolher os avisos e por onde (App AVX, WhatsApp) | T, M, L (só App AVX) | J3 | DEC-040 | 6 | depende de questão (Q-161) |
+| F-011 | O acesso de fora (a mesma árvore, de fora de casa) | T, M (com a mensalidade) | todas; Q-160 | DEC-032, DEC-042 | 4, 5, 6 | depende de questão (Q-160) |
 | F-012 | Funcionar sem internet (tudo menos o mordomo e o acesso de fora) | todos | a casa | DEC-015 | 5 | desenhada |
+| F-013 | O histórico da casa (os estados, a presença, o que o mordomo fez, o consumo), na Central até o disco encher; o titular apaga antes | T apaga; o mordomo e as regras leem | a Central | DEC-037, DEC-047 | 5 | desenhada |
 
 ## 2. A segurança
 
@@ -46,15 +48,15 @@ questão aberta que a decide). As peças são as da seção 1 do [plano](../plan
 | --- | --- | --- | --- | --- | --- | --- |
 | F-030 | Ligar, mudar e desligar regras (quando, se, faça) | T | J2, J2a; M (só no App AVX) | DEC-008, DEC-045, DEC-082 | 5, 6 | desenhada |
 | F-031 | As automações da instalação, ligadas desde a entrega | I monta; T desliga | J2 | DEC-046 | 5 | desenhada |
-| F-032 | A regra de chegar e sair, com a localização e a mensalidade | T; cada pessoa consente | J2a | DEC-045, DEC-059, DEC-060, DEC-064 | 5, 6 | desenhada |
+| F-032 | A regra de chegar e sair, com a localização e a mensalidade | T; cada pessoa consente | J2a | DEC-045, DEC-059, DEC-060, DEC-064 | 5, 6 | depende de questão (Q-160) |
 | F-033 | As cenas de entrega | I | C2 | DEC-030 | 5 | desenhada |
 
 ## 4. O mordomo
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-040 | Conversar por texto e voz, a 1 toque de qualquer tela | T, M, L | M | DEC-007, DEC-066 | 8 | desenhada |
-| F-041 | O mordomo pelo WhatsApp (sem porta, fechadura nem alarme) | T, M | WhatsApp | DEC-018, DEC-053 | 8, 9 | desenhada |
+| F-040 | Conversar por texto e voz, a 1 toque de qualquer tela | T, M, L | M | DEC-007, DEC-066 | 8 | depende de questão (Q-159) |
+| F-041 | O mordomo pelo WhatsApp (sem porta, fechadura nem alarme) | T, M | WhatsApp | DEC-018, DEC-053 | 8, 9 | depende de questão (Q-164) |
 | F-042 | Criar cenas da rotina (no máximo uma por semana; roda só com o sim do titular) | mordomo; T aprova | C3; AV | DEC-008, DEC-019, DEC-085 | 8 | desenhada |
 | F-043 | Lembrar o que a pessoa conta de si; ver, corrigir e apagar | T, M, L (só vê) | J10; J1a | DEC-087, DEC-090 | 8 | desenhada |
 | F-044 | Convidar e renomear pela voz, só no App AVX | T, M; T renomeia | M | DEC-071, DEC-081 | 8 | desenhada |
@@ -78,24 +80,25 @@ questão aberta que a decide). As peças são as da seção 1 do [plano](../plan
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-060 | A mensalidade (o mordomo na nuvem e o acesso de fora), pelo Asaas | T | J6 | DEC-011, DEC-032, DEC-125 | 13 | desenhada |
+| F-060 | A mensalidade (o mordomo na nuvem e o acesso de fora), pelo Asaas | T | J6 | DEC-011, DEC-032, DEC-125 | 13 | depende de questão (Q-158) |
 | F-061 | A saúde da Central (o resumo simples) | T | J7 | DEC-034 | 5, 6 | desenhada |
 | F-062 | Criar, mudar e renomear ambientes | T (depois da entrega) | J9 | DEC-048, DEC-124 | 6 | desenhada |
-| F-063 | Pedir o "entregar a casa" (reset total) | T pede; A faz | J8; P6 | DEC-029, DEC-038 | 6, 7 | desenhada |
+| F-063 | Pedir o "entregar a casa" (reset total) | T pede; A faz | J8; P6 | DEC-029, DEC-038 | 6, 7 | depende de questão (Q-157) |
 
 ## 7. A venda e o cadastro
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-070 | O simulador do site e o resumo em PDF | visitante | `catalogo.html` | DEC-011 | já existe | construída |
+| F-070 | O simulador do site e o resumo em PDF | visitante | `catalogo.html` | DEC-011 | antes do plano | construída |
 | F-071 | O formulário do site, só residencial, com o e-mail ao `sac@` | visitante | site; workflow 10 | DEC-074, DEC-102 | 2 | construída |
-| F-072 | O contato guardado no cadastro de clientes | sistema | workflow 10; banco `avx` | DEC-098, DEC-119 | 2 | construída depois do #26 |
-| F-073 | A limpeza do cadastro pelos prazos | sistema | workflow 02 | DEC-031, DEC-108 | 2 | construída depois do #26 |
-| F-074 | O pedido do titular: ver, corrigir, apagar | A | workflow 03 | DEC-119 | 2 | construída depois do #26 |
+| F-072 | O contato guardado no cadastro de clientes | sistema | workflow 10; banco `avx` | DEC-098, DEC-119 | 2 | construída |
+| F-073 | A limpeza do cadastro pelos prazos | sistema | workflow 02 | DEC-031, DEC-108 | 2 | construída |
+| F-074 | O pedido do titular: ver, corrigir, apagar | A | workflow 03 | DEC-119 | 2 | construída |
 | F-075 | A visita técnica e a proposta em PDF, por 15 dias | V | P3, P3a | DEC-099, DEC-100 | 7 | desenhada |
 | F-076 | O contrato e o termo pelo gov.br (fora do sistema) | V, A; o cliente | P3a; P4a | DEC-100, DEC-112, DEC-126 | 14 | desenhada |
 | F-077 | O sinal e o restante pelo Asaas | V; o cliente | P3a | DEC-101, DEC-125 | 13 | desenhada |
 | F-078 | A incorporadora: uma proposta por empreendimento | V | P3a | DEC-103 | 7 | desenhada |
+| F-079 | A incorporadora ou o arquiteto informa o morador final, que vira titular na entrega | V, A; o comprador | P3a; P4a | DEC-025 | 7 | desenhada |
 
 ## 8. A instalação e a entrega
 
@@ -108,26 +111,29 @@ questão aberta que a decide). As peças são as da seção 1 do [plano](../plan
 | F-084 | Testar porta, fechadura e alarme | I | S | DEC-030, DEC-073 | 5 | desenhada |
 | F-085 | A entrega: o código na casa e o termo de entrega | I; T | a entrada; P4a | DEC-111, DEC-112 | 6, 7 | desenhada |
 | F-086 | A unidade instalada, sem titular | A; a incorporadora | P4a | DEC-114, DEC-128 | 7 | desenhada |
-| F-087 | O projeto da casa guardado pela AVX | sistema | túnel; Q-163 | DEC-017, DEC-113 | 4, 5 | depende de questão |
+| F-087 | O projeto da casa guardado pela AVX | sistema | túnel; Q-163 | DEC-017, DEC-113 | 4, 5 | depende de questão (Q-163) |
+| F-088 | Reinstalar a casa pelo projeto quando a Central morre (o SSD) | A; I numa visita | P4a | DEC-017, DEC-049 | 5, 7 | depende de questão (Q-155) |
 
 ## 9. A frota
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-090 | O painel da AVX, com a entrada da equipe | S, A, V | P; Q-153 | DEC-029 | 7 | depende de questão |
-| F-091 | Os sinais técnicos de cada Central | S, A | P1, P1a | DEC-010 | 5, 7 | desenhada |
-| F-092 | Entrar na Central para consertar, sem registro | S, A | P1a | DEC-029, DEC-041 | 7, 9 | desenhada |
-| F-093 | As atualizações em ondas, primeiro na casa do Jean | A | P2, P2a | DEC-010, DEC-127; Q-156 | 15 | depende de questão |
+| F-090 | O painel da AVX, com a entrada da equipe | S, A, V | P; Q-153 | DEC-029 | 7 | depende de questão (Q-153) |
+| F-091 | Os sinais técnicos de cada Central | S, A | P1, P1a | DEC-010 | 5, 7 | depende de questão (Q-164) |
+| F-092 | Entrar na Central para consertar, sem registro | S, A | P1a | DEC-029, DEC-041 | 7, 9 | depende de questão (Q-153) |
+| F-093 | As atualizações em ondas, primeiro na casa do Jean | A | P2, P2a | DEC-010, DEC-127; Q-156 | 15 | depende de questão (Q-156) |
 | F-094 | Credenciar instaladores e reabrir o acesso para visitas | A | P5; P4a | DEC-030, DEC-049 | 7 | desenhada |
 | F-095 | O túnel da frota (Headscale) | sistema | servidor; a Central | DEC-023, ADR 0010 | 9 | desenhada |
+| F-096 | A Central sem sinal: no início do painel e um e-mail ao `sac@` | S, A | P, P1 | DEC-010 | 4, 7 | depende de questão (Q-154) |
+| F-097 | O suporte acha a Central de um titular pelo código dela | S; T manda o código | P1; J7 | DEC-029, DEC-034 | 7 | depende de questão (Q-155) |
 
 ## 10. O sistema
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-100 | As falhas por e-mail ao `sac@` | sistema | workflow 01 | DEC-076 | já existe | construída |
-| F-101 | O SQL aplicado pelo GitHub, uma vez só | sistema | workflow 00 | DEC-118 | 2 | construída depois do #25 |
-| F-102 | A cópia diária do n8n no GitHub | sistema | Action | DEC-056 | já existe | construída |
+| F-100 | As falhas por e-mail ao `sac@` | sistema | workflow 01 | DEC-076 | antes do plano | construída |
+| F-101 | O SQL aplicado pelo GitHub, uma vez só | sistema | workflow 00 | DEC-118 | 2 | construída |
+| F-102 | A cópia diária do n8n no GitHub | sistema | Action | DEC-056 | antes do plano | construída |
 
 ## Questões abertas para o Jean
 
