@@ -65,7 +65,7 @@ DEC-053, o ADR 0011) e na
 | [instalacao.md](instalacao.md) | Da casa vendida à casa entregue: o projeto, a instalação, o gêmeo e a primeira conta |
 | [frota.md](frota.md) | Como a AVX acompanha, atualiza e dá suporte às centrais sem ver a vida da casa, e o "entregar a casa" |
 | [arquitetura.md](arquitetura.md) | O que roda na casa e o que roda na nuvem, o banco local, o projeto guardado pela AVX (DEC-017) e o acesso remoto (ADR 0010) |
-| `funcionalidades.md` | A lista única de tudo o que o produto faz, com a entrega de cada item |
+| [funcionalidades.md](funcionalidades.md) | A lista única de tudo o que o produto faz, quem usa, onde fica, a peça do plano que o constrói e o estado de cada item |
 
 ## Termos usados
 
