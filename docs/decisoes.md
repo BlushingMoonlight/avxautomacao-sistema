@@ -22,7 +22,9 @@ App AVX fica na pasta [`app/`](../app/LEIA-ME.md) deste repositório e começa p
 - **nada da casa no celular:** o estado vive na memória enquanto o app está aberto; o service worker guarda só as
   telas, para o app abrir sem internet (DEC-015);
 - **o teste das telas** (Action "Conferir o App AVX") abre cada tela em cada estado, papel, tamanho e modo, confere a
-  régua da pesquisa de design e conta os toques da árvore.
+  régua da pesquisa de design e conta os toques da árvore;
+- **o botão do gêmeo (G) fica fora do início** até a peça 12, que traz o gêmeo 3D depois do teste num Android de
+  entrada (DEC-144): o app não mostra caminho que ainda não leva a lugar nenhum.
 
 ## DEC-170 — O mordomo aprovado na variante B (os balões)
 

@@ -6,7 +6,12 @@ import { esc } from '../texto.js';
 
 const SECOES = [['casa', 'Casa', '#/'], ['cenas', 'Cenas', '#/cenas'], ['seguranca', 'Segurança', '#/seguranca'], ['ajustes', 'Ajustes', '#/ajustes']];
 
-export function moldura({ nome, apoio = '', secao = 'casa', voltar = null, corpo, mordomo = true }) {
+// O instalador não tem o mordomo (a árvore, "O que cada papel encontra", linha M); o app diz quem entrou
+let comMordomo = true;
+export function quemEntrou(papel) { comMordomo = papel !== 'instalador'; }
+
+// O apoio já vem pronto em HTML (com os números marcados): quem chama escapa o texto que vem da Central
+export function moldura({ nome, apoio = '', secao = 'casa', voltar = null, corpo, mordomo = comMordomo }) {
   const v = voltar ? `<a class="link link--alvo" href="${esc(voltar[0])}">${esc(voltar[1])}</a>` : '';
   const m = mordomo ? '<a class="botao" href="#/mordomo">Mordomo</a>' : '';
   const barra = SECOES.map(([id, rotulo, href]) =>

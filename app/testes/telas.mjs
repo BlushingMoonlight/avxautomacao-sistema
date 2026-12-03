@@ -161,6 +161,11 @@ const textos = p => p.evaluate(() => document.querySelector('#app').textContent)
   if (!/Fumaça|fumaça/.test(await textos(p))) falha('o aviso de segurança não vem primeiro');
   await p.close();
 }
+{
+  const p = await abrir('papel=instalador');
+  if (await p.$('#app a[href="#/mordomo"]')) falha('o instalador vê o mordomo, que a árvore não dá a ele');
+  await p.close();
+}
 if (!falhas) ok('o que cada papel encontra é o da árvore');
 
 // ---------- 3. Os toques da árvore e os comandos ----------
@@ -213,6 +218,20 @@ await toques('cenario=lembrete', '#/', ['#app .aviso a', '#app [data-valor="disp
   else ok('a titular renomeia um aparelho');
   await p.close();
 }
+{
+  // Um nome com marcação aparece como texto, nunca vira HTML (o nome vem da Central e de quem renomeia)
+  const p = await abrir('', '#/aparelho/luz-teto/nome');
+  await p.fill('#app input[name="nome"]', '<b>Luz</b>');
+  await p.click('#app .botao--principal');
+  await p.waitForTimeout(100);
+  const h1 = await p.textContent('#app h1');
+  await p.goto(`${BASE}?#/ambiente/living`); await p.waitForSelector('#app h1');
+  if (h1 !== '<b>Luz</b>' || await p.$('#app b')) falha('um nome com marcação virou HTML');
+  else ok('um nome com marcação aparece como texto');
+  await p.close();
+}
+await toques('', '#/ambiente/living', ['#app [aria-label="Ajustar Luz do teto"]', '#app a[href="#/aparelho/luz-teto/nome"]'],
+  async p => !!(await p.$('#app input[name="nome"]')), 'Do ambiente ao renomear, pelo "Ajustar"', 2);
 {
   const p = await abrir('rede=central-fora');
   if (!/A Central não respondeu/.test(await textos(p))) falha('a Central fora do ar não mostra o erro');

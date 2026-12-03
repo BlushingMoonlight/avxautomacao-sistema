@@ -87,9 +87,10 @@ function avisoNoInicio(a, papel) {
 
 // ---------- I · O início ----------
 
-export function inicio({ estado, erro }) {
+export function inicio({ estado, erro, ultimo }) {
   if (erro || !estado) {
-    return moldura({ nome: 'App AVX', corpo: `<div class="estado">
+    // O topo guarda a casa e a pessoa da última vez que a Central respondeu, só na memória
+    return moldura({ nome: ultimo ? ultimo.casa.nome : 'App AVX', apoio: ultimo ? esc(saudacao(ultimo.pessoa.nome, ultimo.pessoa.papel)) : '', corpo: `<div class="estado">
       <p class="estado__titulo">A Central não respondeu</p>
       <p class="estado__texto">A casa continua funcionando pelos interruptores e pelos keypads. Tente de novo em instantes.</p>
       <button class="botao botao--principal" type="button" data-acao="tentar">Tentar de novo</button></div>` });
@@ -148,7 +149,7 @@ export function silencio({ estado }) {
   if (!estado) return inicio({ estado });
   const itens = estado.silencio.map(s => `<li class="lista__linha">
     <div class="lista__texto"><span class="lista__nome">${esc(s.texto)}</span><span class="lista__detalhe">${quando(s.quando)}</span></div>
-    ${s.abre ? `<a class="botao" href="${esc(s.abre)}">Ver</a>` : ''}</li>`).join('');
+    ${s.abre && s.abre.startsWith('#/') ? `<a class="botao" href="${esc(s.abre)}">Ver</a>` : ''}</li>`).join('');
   const corpo = itens ? `<ul class="lista">${itens}</ul>` : `<div class="estado"><p class="estado__titulo">Nada chegou no silêncio</p>
     <p class="estado__texto">Os avisos que chegam entre o fim e o começo do horário de silêncio esperam aqui.</p></div>`;
   return moldura({ nome: 'No horário de silêncio', apoio: 'Esperando você', voltar: ['#/', 'Casa'], corpo });
@@ -315,7 +316,7 @@ export function aparelho({ estado, resultado }, id, passo) {
   // Renomear: só a titular (DEC-048)
   if (passo === 'nome' && titular) {
     const erro = resultado && !resultado.ok;
-    return moldura({ nome: x.nome, apoio: a.nome, voltar: [`#/aparelho/${x.id}`, x.nome], corpo: `
+    return moldura({ nome: x.nome, apoio: esc(a.nome), voltar: [`#/aparelho/${x.id}`, x.nome], corpo: `
       <form class="grupo" data-acao="renomear" data-id="${esc(x.id)}">
         <label class="campo${erro ? ' campo--erro' : ''}"><span class="rotulo">Nome</span>
           <input class="campo__entrada" name="nome" type="text" value="${esc(x.nome)}" maxlength="40" autocomplete="off" required>
@@ -326,7 +327,7 @@ export function aparelho({ estado, resultado }, id, passo) {
   }
 
   if (!x.responde) {
-    return moldura({ nome: x.nome, apoio: a.nome, voltar, corpo: `
+    return moldura({ nome: x.nome, apoio: esc(a.nome), voltar, corpo: `
       <span class="selo selo--alerta">Sem resposta</span>
       <p class="texto-2">${esc(comArtigo(x))} não respondeu desde as ${num(hora(x.desde))}. Pode estar sem energia. Se continuar, fale com a AVX.</p>
       <button class="botao botao--principal botao--largo" type="button" data-acao="tentar">Tentar de novo</button>` });
@@ -357,5 +358,5 @@ export function aparelho({ estado, resultado }, id, passo) {
     partes.push(`<section class="grupo" aria-labelledby="g-nome"><h2 class="rotulo" id="g-nome">Nome</h2>
       <div class="fileira"><span>${esc(x.nome)}</span>${titular ? `<a class="link link--alvo" href="#/aparelho/${esc(x.id)}/nome">Renomear</a>` : ''}</div></section>`);
   }
-  return moldura({ nome: x.nome, apoio: a.nome, voltar, corpo: partes.join('') });
+  return moldura({ nome: x.nome, apoio: esc(a.nome), voltar, corpo: partes.join('') });
 }
