@@ -120,7 +120,7 @@ vai para o [instalacao.md](instalacao.md) (o titular, na entrega) e para o [jorn
 | I, G, A1, A2 | tudo | tudo | só os ambientes liberados (DEC-026, DEC-034) | tudo, até a entrega |
 | H (A casa agiu) | sim | sim (DEC-044) | não (DEC-034) | não |
 | AV | todos os avisos | os de segurança (DEC-051) e o da casa vazia (DEC-095); a parte de uma cena que espera confirmação, junto do da casa vazia (DEC-094, DEC-097) | vê na tela o alerta de segurança que está acontecendo, sem aviso no celular (DEC-069) | não |
-| C, C1 | sim; muda e apaga todas (DEC-151) | sim; muda e apaga só as cenas das pessoas (DEC-151) | só as cenas dos ambientes liberados, sem mudar nem apagar; escolhe as próprias favoritas entre elas (DEC-150) | só as cenas de entrega, até a entrega |
+| C, C1 | sim; muda e apaga todas (DEC-151) | sim; muda e apaga só as cenas das pessoas (DEC-151) | só as cenas dos ambientes liberados, sem mudar nem apagar; escolhe as próprias favoritas entre elas (DEC-150) | só as cenas de entrega: cria, muda e apaga até a entrega (DEC-151) |
 | C2 | sim | sim | não | sim (cenas de entrega) |
 | C3 | sim | não | não | não |
 | S1, S2 e as portas em S | sim | sim | não | testar (DEC-030) |
