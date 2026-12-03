@@ -27,8 +27,9 @@ flowchart LR
 - **O Postgres, o banco e o usuário** são os do cadastro (seção 1 do [plano do cadastro](cadastro-clientes.md)). Não
   entra Postgres novo, banco novo nem usuário novo. Também não entram porta pública nem Adminer (ADR 0012, item 3).
 - **As duas tabelas ficam ligadas à casa vendida** (`avx.casas_vendidas`, do `sql/002`). Pela DEC-135, o servidor acha
-  a casa vendida pelo nó da Central no túnel (`central_no`). Este plano supõe essa coluna em `casas_vendidas`, que entra
-  no PR 14 (os workflows do servidor). Se este plano for aplicado antes, a coluna entra no `sql/` dele.
+  a casa vendida pelo nó da Central no túnel (`central_no`). Essa coluna entra no `sql/` deste plano:
+  `ADD COLUMN IF NOT EXISTS central_no text UNIQUE`, para que um nó leve a uma casa só. No "entregar a casa", a Central
+  volta ao túnel com uma chave nova (DEC-050), e o `central_no` daquela casa vendida é trocado.
 - **O gêmeo e a planta** são arquivos. Ficam num volume do projeto `avx` no Dokploy, como o PDF da proposta (DEC-109),
   com o backup da VPS. O banco guarda só o nome de cada arquivo (DEC-140).
 - **A chave do resumo** fica no n8n, como credencial, e em cada Central, só na integração da AVX (DEC-147). Ela nunca
@@ -52,12 +53,12 @@ entregue (DEC-017).
 | Coluna | Tipo | O que guarda (o comentário no SQL) |
 | --- | --- | --- |
 | `casa_vendida_id` | `bigint`, chave, `REFERENCES avx.casas_vendidas (id) ON DELETE CASCADE` | A casa vendida dona do projeto. Quando a casa vendida sai pelo prazo dela, o projeto sai junto (DEC-031, DEC-140). |
-| `projeto` | `jsonb`, até 1 MB | O `projeto_casa`: os aparelhos, os ambientes, as cenas de entrega e o lugar de cada aparelho no gêmeo (DEC-017). Leva os nomes que o titular deu aos ambientes e aos aparelhos (DEC-113), nunca nome de pessoa, número, endereço nem nada da vida da casa. |
-| `versao` | `integer`, começa em 1 | Sobe a cada envio. A Central manda junto a versão que conhece, e uma versão mais velha não apaga a mais nova. |
-| `origem` | `text`, uma destas: `entrega`, `equipe`, `visita`, `renomear`, `planta` | Por que mudou: a entrega (DEC-113), uma mudança da equipe (DEC-048), uma visita (DEC-049), o titular renomeou (DEC-113) ou a equipe montou o gêmeo pela planta antes da instalação (DEC-115). |
-| `arquivo_gemeo` | `text`, até 200 letras | O nome do arquivo do gêmeo 3D no volume do projeto `avx` (DEC-140). |
-| `arquivo_planta` | `text`, até 200 letras | O nome do arquivo da planta no volume, quando a equipe montou o gêmeo por ela (DEC-115). |
-| `recebido_em` | `timestamptz` | Quando o servidor recebeu esta versão. |
+| `projeto` | `jsonb NOT NULL`, até 1 MB (`CHECK (octet_length(projeto::text) <= 1048576)`) | O `projeto_casa`: os aparelhos, os ambientes, as cenas de entrega e o lugar de cada aparelho no gêmeo (DEC-017). Não leva os dados das pessoas da casa ([dados.md](../fluxo/dados.md), seção 3), número, endereço nem nada da vida da casa. Os nomes dos ambientes e dos aparelhos são os que o titular deu (DEC-113) e podem citar alguém (seção 7). |
+| `versao` | `integer NOT NULL CHECK (versao >= 1)` | Sobe a cada envio. A Central manda junto a versão que conhece, e uma versão mais velha não apaga a mais nova. |
+| `origem` | `text NOT NULL`, uma destas: `entrega`, `equipe`, `visita`, `renomear`, `planta` | Por que mudou: a entrega (DEC-113), uma mudança da equipe (DEC-048), uma visita (DEC-049), o titular renomeou (DEC-113) ou a equipe montou o gêmeo pela planta antes da instalação (DEC-115). |
+| `arquivo_gemeo` | `text CHECK (arquivo_gemeo ~ '^[A-Za-z0-9._-]{1,120}$')` | O nome do arquivo do gêmeo 3D no volume do projeto `avx` (DEC-140). É o mesmo padrão dos arquivos do `sql/002`: sem barra nem "..", para que apagar o arquivo nunca alcance outra pasta. |
+| `arquivo_planta` | `text CHECK (arquivo_planta ~ '^[A-Za-z0-9._-]{1,120}$')` | O nome do arquivo da planta no volume, quando a equipe montou o gêmeo por ela (DEC-115). |
+| `recebido_em` | `timestamptz NOT NULL DEFAULT now()` | Quando o servidor recebeu esta versão. |
 
 ### `avx.numeros_resumo`: o resumo dos números
 
@@ -66,13 +67,27 @@ fora do ar (DEC-088, DEC-091). A tabela não guarda o número nem o nome.
 
 | Coluna | Tipo | O que guarda (o comentário no SQL) |
 | --- | --- | --- |
-| `casa_vendida_id` | `bigint`, `REFERENCES avx.casas_vendidas (id) ON DELETE CASCADE` | A casa de onde veio o resumo. |
-| `resumo` | `text`, 64 letras hexadecimais (`^[0-9a-f]{64}$`) | O HMAC-SHA256 do número, só com os algarismos e com o código do país, calculado pela Central com a chave da frota (DEC-091, DEC-147). |
-| `chave_versao` | `integer` | Com qual chave o resumo foi calculado. A chave é trocada em todas as Centrais se uma for aberta ou roubada (DEC-147); o resumo de chave velha deixa de valer. |
-| `recebido_em` | `timestamptz` | Quando chegou. |
+| `casa_vendida_id` | `bigint NOT NULL`, `REFERENCES avx.casas_vendidas (id) ON DELETE CASCADE` | A casa de onde veio o resumo. |
+| `resumo` | `text NOT NULL`, 64 letras hexadecimais (`CHECK (resumo ~ '^[0-9a-f]{64}$')`) | O HMAC-SHA256 do número, só com os algarismos e com o código do país, calculado pela Central com a chave da frota (DEC-091, DEC-147). |
+| `chave_versao` | `integer NOT NULL CHECK (chave_versao >= 1)` | Com qual chave o resumo foi calculado. A chave é trocada em todas as Centrais se uma for aberta ou roubada (DEC-147), e o resumo de chave velha deixa de valer. A versão atual fica no n8n, junto da credencial da chave, e nunca no banco. |
+| `recebido_em` | `timestamptz NOT NULL DEFAULT now()` | Quando chegou. |
 
-A chave é `(casa_vendida_id, resumo)`, e o índice em `resumo` serve para a consulta do WhatsApp. O mesmo número em duas
-casas dá o mesmo resumo, e isso é esperado: a consulta só responde se o número é de alguém de alguma casa da AVX.
+A chave primária `(casa_vendida_id, resumo)` serve para a troca da lista de cada casa. O índice em
+`(resumo, chave_versao)` serve para a consulta do WhatsApp. O mesmo número em duas casas dá o mesmo resumo, e isso é
+esperado: a consulta devolve as Centrais de todas as casas onde ele aparece.
+
+### `avx.arquivos_a_apagar`: os arquivos que saem do volume
+
+Quando uma linha de `projetos_casa` sai, por cascata da limpeza (a `avx.limpeza_cadastro` do `sql/002`) ou de outro
+jeito, um gatilho (`AFTER DELETE`) anota aqui os nomes do gêmeo e da planta. Sem isso, os nomes se perderiam no
+`DELETE` e os arquivos ficariam no volume. A limpeza diária (o workflow 02) lê esta lista depois de chamar a
+`avx.limpeza_cadastro`, apaga cada arquivo do volume e tira o nome da lista. O `sql/002` já foi aplicado e não é
+editado: a função de limpeza continua a mesma, e o gatilho fica no `sql/003`.
+
+| Coluna | Tipo | O que guarda (o comentário no SQL) |
+| --- | --- | --- |
+| `arquivo` | `text NOT NULL`, chave, com o mesmo padrão dos nomes | O nome do arquivo a apagar do volume. |
+| `anotado_em` | `timestamptz NOT NULL DEFAULT now()` | Quando o gatilho anotou. |
 
 ### As funções
 
@@ -81,19 +96,19 @@ casas dá o mesmo resumo, e isso é esperado: a consulta só responde se o núme
 | `avx.gravar_projeto(casa, versao, origem, projeto, arquivo_gemeo, arquivo_planta)` | O workflow que recebe o projeto pelo túnel | Grava a versão nova e recusa a mais velha. |
 | `avx.ler_projeto(casa)` | O painel, em P4a ("reinstalar pelo projeto da casa"), e a preparação de uma Central nova (DEC-110, DEC-132) | Devolve o projeto e os nomes dos arquivos. |
 | `avx.trocar_resumos(casa, chave_versao, resumos text[])` | O workflow que recebe os resumos pelo túnel | Troca a lista inteira daquela casa numa transação só. A Central sempre manda a lista toda (DEC-091). |
-| `avx.numero_e_de_casa(resumo, chave_versao)` | O workflow das frases prontas (faixa 20) | Diz sim ou não, sem dizer de que casa. |
+| `avx.centrais_do_numero(resumo, chave_versao)` | O workflow das frases prontas (faixa 20) | Devolve o `central_no` de cada casa onde o resumo aparece, e nada mais: nem o número da casa vendida nem nome. Com ele, o n8n pergunta ao Headscale se aquela Central está ligada (DEC-139) e escolhe a frase. O "sem saber de que casa" da DEC-147 vale para o cálculo do resumo, que é o mesmo em toda a frota. |
+| `avx.arquivos_pendentes()` e `avx.arquivo_apagado(arquivo)` | A limpeza diária (o workflow 02) | Lê a lista dos arquivos a apagar do volume e tira cada nome depois de apagar o arquivo. |
 | `avx.apagar_resumos(casa)` | O "entregar a casa" (P6) | Apaga os resumos daquela casa (seção 4). |
 
 ## 3. Quem lê e quem grava
 
 | Quem | Lê | Grava | Base |
 | --- | --- | --- | --- |
-| A Central, pela integração da AVX | — | O projeto, na entrega e a cada mudança, e a lista de resumos, quando muda uma pessoa. Sempre pelo túnel e pelo n8n, nunca direto no banco | DEC-113, DEC-091, DEC-141 |
+| A Central, pela integração da AVX (o instalador, na instalação; a equipe e as visitas, depois) | — | O projeto, na entrega e a cada mudança, e a lista de resumos, quando muda uma pessoa. Sempre pelo túnel e pelo n8n, nunca direto no banco | DEC-113, DEC-091, DEC-141; `projeto_casa` gravado por I e A no [dados.md](../fluxo/dados.md) |
 | O workflow que recebe pelo túnel (faixa 30, "Casa e frota", DEC-057) | — | `projetos_casa`, `numeros_resumo` e os arquivos no volume | DEC-140 |
-| O workflow das frases prontas (faixa 20, "Mordomo") | Só o sim ou não da `avx.numero_e_de_casa` | — | DEC-088, DEC-091 |
-| Administrador (o Jean), no painel | O projeto da casa, em P4a | Prepara a Central nova com o projeto (DEC-110, DEC-132) | DEC-029, DEC-034 |
-| A equipe que monta o gêmeo pela planta | A planta e o gêmeo da casa que monta | O projeto antes da instalação, `origem = planta` | DEC-115 |
-| Suporte | Nada destas tabelas: acha a Central pelo código (DEC-132) e não lê o cadastro | — | DEC-029, DEC-034 |
+| O workflow das frases prontas (faixa 20, "Mordomo") | Só os `central_no` da `avx.centrais_do_numero` | — | DEC-088, DEC-091, DEC-139 |
+| Administrador (o Jean), no painel | O projeto da casa, em P4a, com a planta e o gêmeo | Monta o gêmeo pela planta antes da instalação (`origem = planta`, DEC-115) e prepara a Central nova com o projeto (DEC-110, DEC-132) | DEC-029, DEC-034; `projeto_casa` lido e gravado por A |
+| Suporte | O projeto da casa da Central que atende (para consertar sem mudar a planta, DEC-048); nunca os resumos nem o cadastro | — | `projeto_casa` lido por S no [dados.md](../fluxo/dados.md); DEC-132 |
 | Venda, instalador, incorporadora e arquiteto | Nada destas tabelas | — | DEC-025, DEC-029, DEC-034 |
 
 ## 4. Por quanto tempo (LGPD)
@@ -105,9 +120,12 @@ casas dá o mesmo resumo, e isso é esperado: a consulta só responde se o núme
 - **A planta** é dado da casa e revela a vida de quem mora nela (LGPD). Ela fica pelo mesmo prazo do projeto. A
   sugestão está na seção 8: apagar a planta depois da entrega e guardar só o gêmeo.
 - **O resumo dos números** vale enquanto a pessoa for titular ou moradora daquela casa. A Central manda a lista nova a
-  cada mudança, e quem saiu sai da lista. O "entregar a casa" apaga todos os resumos daquela casa, porque o dono antigo
-  não pode receber as frases prontas da casa nova. Quando a chave muda (DEC-147), cada Central manda a lista de novo, e
-  os resumos da chave velha são apagados na mesma hora.
+  cada mudança, e quem saiu sai da lista.
+- **O "entregar a casa"** passa a apagar todos os resumos daquela casa, porque o dono antigo não pode receber as frases
+  prontas da casa nova. Isso acrescenta um item ao que o reset apaga (DEC-134), e depende do Jean (seção 8).
+- **Quando a chave muda** (DEC-147), cada Central manda a lista de novo, e os resumos da chave velha daquela casa saem
+  quando a lista nova chega. Uma casa fora do ar nessa hora fica com os resumos velhos, que já não batem com nada; um
+  prazo máximo para apagá-los de todas as casas depende do Jean (seção 8).
 - **A cópia da VPS** guarda o apagado até a cópia girar. A Política diz isso, como no cadastro.
 
 ## 5. A Política
@@ -119,14 +137,14 @@ e não na Política do site. A linha nova diz:
 - **o que é guardado:**
   - o projeto da casa: os aparelhos, os ambientes com os nomes que o titular deu, as cenas de entrega, o gêmeo e, até a
     entrega, a planta;
-  - o resumo de cada número de titular e morador. O resumo é um código que não deixa voltar ao número, e a AVX não
-    guarda o número nem o nome;
+  - o resumo de cada número de titular e morador: um código feito do número com uma chave secreta da AVX. A AVX não
+    guarda o número nem o nome, mas o código continua sendo dado pessoal (LGPD, art. 12 e art. 13, § 4º);
 - **onde:** no banco e no servidor da AVX, na Hostinger, no Brasil;
 - **para quê:**
-  - o projeto, para reinstalar a casa como foi entregue se a Central falhar. A base é a execução do contrato e da
-    garantia (art. 7º, V, da LGPD);
-  - o resumo, para avisar pelo WhatsApp que o mordomo está parado quando a casa cai. A base é o legítimo interesse
-    (art. 7º, IX). A escolha da base é tarefa jurídica do Jean;
+  - o projeto, para reinstalar a casa como foi entregue se a Central falhar;
+  - o resumo, para avisar pelo WhatsApp que o mordomo está parado quando a casa cai;
+  - a base legal de cada um (a sugestão: a execução do contrato e da garantia para o projeto, art. 7º, V; o legítimo
+    interesse para o resumo, art. 7º, IX) é tarefa jurídica do Jean (seção 8);
 - **por quanto tempo:** a seção 4;
 - **como pedir para ver, corrigir ou apagar:** pelo `privacidade@`. O projeto da casa de quem comprou fica pelos prazos
   do contrato.
@@ -139,16 +157,19 @@ e não na Política do site. A linha nova diz:
 flowchart TD
   A[Jean aprova este plano] --> P1[PR 1 · avxautomacao-sistema<br/>sql/003_projeto_casa.sql: as duas tabelas e as funções]
   P1 --> P2[PR 2 · avxautomacao-sistema<br/>os workflows: receber pelo túnel na faixa 30<br/>e conferir o resumo na faixa 20]
-  P2 --> P3[PR 3 · avxautomacao<br/>a linha na Política do produto]
-  P3 --> T[Teste na casa de teste: a Central manda um projeto<br/>e uma lista de resumos inventados, e o reset apaga os resumos]
+  P2 --> T[Teste na casa de teste, só com dados inventados: a Central manda um projeto<br/>e uma lista de resumos de mentira, e o reset apaga os resumos]
+  T --> P3[PR 3 · avxautomacao<br/>a linha na Política do produto]
+  P3 --> R[A gravação de verdade começa]
 ```
 
 1. **PR 1:** o `sql/003_projeto_casa.sql`, publicado pelo pipeline de SQL (o workflow 00, DEC-118). Pode entrar logo
    depois da aprovação, porque as tabelas vazias não tratam dado.
 2. **PR 2:** os workflows, dentro do PR 14 do plano do projeto inteiro. Dependem do túnel (ADR 0013, o Headscale) e da
    coluna `central_no` (DEC-135). A limpeza diária (o workflow 02) passa a apagar também os arquivos do volume.
-3. **PR 3:** a linha na Política do produto, no site, antes de a primeira Central mandar dado (PR 22).
-4. **O teste:** na casa de teste, a do Jean, com números inventados. Nunca com dado de cliente.
+3. **O teste:** na casa de teste, a do Jean, só com um projeto e números inventados. Nada da casa de verdade é gravado
+   antes da Política.
+4. **PR 3:** a linha na Política do produto, no site (PR 22). Só depois dela uma Central manda dado de verdade, também a
+   da casa do Jean.
 
 ## 7. Riscos
 
@@ -161,6 +182,9 @@ flowchart TD
 - **O projeto guarda os nomes dos ambientes e dos aparelhos**, e um nome pode revelar quem mora ali (por exemplo, "Quarto
   do Theo"). A Central não manda nome de pessoa (DEC-113), mas o titular escolhe os nomes dos ambientes. A Política diz
   isso.
+- **O projeto fica preso à casa vendida do primeiro comprador.** A limpeza apaga a casa vendida pelo prazo de quem comprou
+  (DEC-031, DEC-108), e o projeto sai junto, mesmo que outra família more na casa desde o "entregar a casa" (DEC-050).
+  Isso segue a DEC-140; o que fazer com a casa revendida depende do Jean (seção 8).
 - **O banco é dividido** com o n8n e com o cadastro, como no [plano do cadastro](cadastro-clientes.md) (seção 7). O
   projeto em JSON é pequeno, mas os arquivos ocupam o volume, por isso o tamanho fica de olho.
 
@@ -173,4 +197,11 @@ flowchart TD
   dobraria o que fica com a AVX sem ajudar a reinstalar.
 - **A base legal do resumo dos números** (legítimo interesse ou execução do contrato): tarefa jurídica do Jean, para a
   linha da Política.
-- **O "entregar a casa" apaga os resumos** daquela casa. A lista de hoje está na DEC-134 e no `frota.md`.
+- **A base legal do projeto da casa** (a sugestão: a execução do contrato e da garantia): tarefa jurídica do Jean.
+- **O "entregar a casa" apaga os resumos** daquela casa. Se o Jean aprovar, o `frota.md` ("O entregar a casa") e o
+  `dados.md` (seção 10) ganham esse item num PR seguinte, antes dos workflows.
+- **O prazo para os resumos da chave velha.** Sugestão: apagar os de todas as casas 30 dias depois da troca da chave.
+- **A casa revendida.** Sugestão: no "entregar a casa", o projeto passa à casa vendida do novo dono, quando houver
+  uma; até lá, fica com a do primeiro comprador.
+- **O volume no n8n.** O n8n precisa do volume do projeto `avx` montado no contêiner dele para gravar o gêmeo e a planta,
+  como o PDF da DEC-109. É uma mudança no Compose, feita à mão pelo Jean, com o passo a passo do orquestrador.
