@@ -137,7 +137,7 @@ palavra, o link como alvo). O que ela mostra, na ordem da [árvore](../fluxo/arv
   separado); o morador adulto; o morador com limites; o instalador, com "Montar a casa" primeiro e sem o mordomo
   (regra 8); sem internet.
 - **JC, convidar alguém:** a titular, com o papel; o morador adulto, só como morador; o erro no celular.
-- **J1, pessoas:** a titular, com o convite pendente e o cancelar; o morador adulto, com o reenviar do convite dele; o
+- **J1, pessoas:** a titular, com o convite pendente e o cancelar; o morador adulto, só com os convites dele e o reenviar (regra 8); o
   compartilhar o aviso para hóspedes e funcionários (DEC-093, DEC-096).
 - **J1a, uma pessoa:** o morador com limites (papel, ambientes liberados, os consentimentos dele, o que o mordomo lembra
   dele, DEC-072, DEC-087); o morador adulto, com o passar a titularidade (DEC-033); tirar e passar, com confirmação.
@@ -145,8 +145,8 @@ palavra, o link como alvo). O que ela mostra, na ordem da [árvore](../fluxo/arv
   morador, só para ler; o instalador; uma regra, com o celular de cada um (DEC-064).
 - **J3, avisos:** a titular, com o de segurança que não se desliga e o horário de silêncio (DEC-051, DEC-083); o morador
   com limites, só no App AVX (DEC-026).
-- **J4, consentimentos:** os três, cada um com o que autoriza (DEC-039, DEC-059); retirar, com o que apaga (DEC-061);
-  o morador com limites, que só vê.
+- **J4, consentimentos:** os três, cada um com o que autoriza e o dar ou retirar ali mesmo (DEC-039, DEC-059); o
+  morador com limites, que só vê.
 - **J5, o nome do mordomo**, com e sem nome; **J10, o que o mordomo lembra:** a lista, corrigir, vazio e o morador com
   limites, que só vê.
 - **J6, mensalidade:** ativa, parada e sem mensalidade, com o que ela libera e sem preço; **J7, a Central:** o resumo
@@ -177,4 +177,4 @@ A escolha da variante e a lista do que muda são a aprovação de cada prancheta
 fluxograma que as pranchetas acharam viraram decisões: as Q-171 e Q-172, da prancheta de Cenas, as DEC-150 e DEC-151; as
 Q-173 e Q-174, da prancheta de Segurança, as DEC-153 e DEC-154. Da prancheta de Ajustes, duas lacunas da
 [árvore](../fluxo/arvore.md), também em [questoes-abertas.md](../questoes-abertas.md): a Q-175 (o que tem a tela JC) e
-a Q-176 (o cancelar da mensalidade em J6).
+a Q-176 (o cancelar da mensalidade em J6). Da revisão de Segurança, a Q-177 (onde ligar a sirene de novo).

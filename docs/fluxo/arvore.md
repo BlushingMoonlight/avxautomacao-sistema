@@ -203,4 +203,5 @@ as DEC-153 e DEC-154.
 
 A prancheta de Ajustes (o design) achou duas lacunas desta árvore, em [questoes-abertas.md](../questoes-abertas.md) e no
 [índice das pranchetas](../design/pranchetas.md): a **Q-175** (o que tem a tela JC, que não tem linha na tabela) e a
-**Q-176** (se a titular cancela a mensalidade em J6).
+**Q-176** (se a titular cancela a mensalidade em J6); e, da revisão, a **Q-177** (onde a titular liga a sirene de
+novo, em S4).

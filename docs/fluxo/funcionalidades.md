@@ -39,7 +39,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-021 | Armar e desarmar o alarme na própria Segurança, com confirmação | T, M | S, S2 | DEC-096 | 5, 6 | desenhada |
 | F-022 | A foto da câmera na hora, sem vídeo ao vivo | T, M, L (só ambientes liberados) | S3; M | DEC-035, DEC-052, DEC-070 | 5, 8 | desenhada |
 | F-023 | Os sensores de segurança: a sirene local e o aviso que não se desliga | todos os adultos; L vê | S4; AV | DEC-051, DEC-069 | 5 | desenhada |
-| F-024 | Desligar a sirene | T | S4 | DEC-062, DEC-154 | 5, 6 | desenhada |
+| F-024 | Desligar a sirene (e ligar de novo) | T | S4 | DEC-062, DEC-154; Q-177 | 5, 6 | desenhada; onde ligar de novo depende de questão (Q-177) |
 | F-025 | O aviso da casa vazia destrancada ou desarmada | T, M | AV | DEC-095 | 5, 6 | desenhada |
 
 ## 3. As regras e as cenas da instalação
@@ -70,7 +70,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | F-050 | Entrar pelo celular com um código | todos | a entrada | DEC-024 | 6 | desenhada |
-| F-051 | Convidar (pelo compartilhar do celular; vale 7 dias) | T, M | J, J1 | DEC-024, DEC-092, DEC-096 | 6 | desenhada |
+| F-051 | Convidar (pelo compartilhar do celular; vale 7 dias) | T, M | J, JC, J1 | DEC-024, DEC-092, DEC-096; Q-175 | 6 | desenhada; o que tem a tela JC depende de questão (Q-175) |
 | F-052 | Tirar um morador; passar a titularidade | T | J1a | DEC-033, DEC-096 | 6 | desenhada |
 | F-053 | O morador com limites: os ambientes liberados e os consentimentos pelo titular | T | J1a | DEC-026, DEC-034, DEC-072 | 6 | desenhada |
 | F-054 | Os consentimentos, um por finalidade, no primeiro uso | cada pessoa | J4 | DEC-039, DEC-059 | 6 | desenhada |
