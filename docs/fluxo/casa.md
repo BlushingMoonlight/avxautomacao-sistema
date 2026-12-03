@@ -26,7 +26,7 @@ flowchart TD
 
 | Parte | O que é | Nasce | Muda |
 | --- | --- | --- | --- |
-| **Central** | O Raspberry Pi 5 com o Home Assistant e o Postgres local (DEC-006, DEC-009) | Na instalação | Nas atualizações em ondas (DEC-010) |
+| **Central** | O Raspberry Pi 5 com o Home Assistant e o Postgres local (DEC-006, DEC-009) | Na instalação | Nas atualizações, para todas de uma vez (DEC-010, DEC-133) |
 | **Ambiente** | Cada cômodo ou área da casa | O instalador monta, a partir do projeto (DEC-030) | Depois da entrega, o titular cria e muda (a equipe da AVX, a pedido dele) (DEC-034) |
 | **Aparelho** | Cada aparelho do catálogo fechado, num ambiente e numa categoria (DEC-006) | O instalador liga à Central | Aparelho do cliente, sem garantia; do catálogo comprado depois, numa visita (DEC-049) |
 | **Estado** | Como cada aparelho está agora (ligado, aberto, temperatura) | O próprio aparelho informa | A cada comando ou mudança |
@@ -147,7 +147,7 @@ stateDiagram-v2
   EmInstalacao --> Entregue: o titular entra pelo celular (DEC-024, DEC-111)
   EmInstalacao --> InstaladaSemTitular: pronta, sem o morador final (DEC-114)
   InstaladaSemTitular --> Entregue: o morador final informado, o código do administrador (DEC-114)
-  Entregue --> Entregue: uso, cenas, regras, atualizações em ondas
+  Entregue --> Entregue: uso, cenas, regras, atualizações
   Entregue --> Reinstalada: o SSD morre (DEC-017)
   Reinstalada --> Entregue: volta como foi entregue
   Entregue --> Zerada: entregar a casa (DEC-038)

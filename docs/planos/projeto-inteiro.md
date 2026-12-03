@@ -28,7 +28,7 @@ DEC-106).
 | 12 | **O gêmeo 3D** | A tela do gêmeo (G) no App AVX e a ferramenta com que a equipe da AVX monta o gêmeo pela planta (DEC-115) | O App AVX e o painel técnico | Aprovar o protótipo |
 | 13 | **A cobrança** | O sinal e o restante por Pix ou boleto (DEC-101) e a mensalidade (DEC-011, DEC-032), pelo Asaas (DEC-125) | O n8n da AVX e a conta do Asaas | Abrir a conta da AVX no Asaas (seção 4) |
 | 14 | **A assinatura pelo gov.br** | O contrato (DEC-100) e o termo de entrega (DEC-112) | Fora do sistema, no começo (DEC-126) | Assinar pelo gov.br |
-| 15 | **As atualizações em ondas** | A versão testada numa casa de teste e liberada em ondas (DEC-010) | Servidor da AVX e as Centrais | A casa de teste é a dele (DEC-127) |
+| 15 | **As atualizações** | A versão testada numa casa de teste e liberada para todas de uma vez (DEC-010, DEC-133) | Servidor da AVX e as Centrais | A casa de teste é a dele (DEC-127) |
 | 16 | **A Política e os Termos completos** | A [lista jurídica](../juridico/politica-e-termos.md) virando os textos do produto, antes do primeiro cliente | O `avxautomacao` | A revisão jurídica (tarefa do Jean) |
 
 ## 2. A ordem
@@ -52,7 +52,7 @@ flowchart TD
   D --> G3
   G3 --> APP
   S --> COB[13. A cobrança<br/>a conta da AVX no Asaas]
-  CE --> ON[15. As atualizações em ondas]
+  CE --> ON[15. As atualizações]
   F --> J[16. A Política e os Termos<br/>a revisão do Jean]
   APP --> T[11. A instalação de teste<br/>na casa do Jean]
   COB --> T
@@ -92,7 +92,7 @@ dizem a ordem do Merge.
 | 18 | O site novo | site | 3 | PR 12 |
 | 19 | O gêmeo 3D: a tela no App AVX e a ferramenta da equipe | sistema | 12 | PRs 10, 11 e 13 |
 | 20 | A cobrança: o sinal, o restante e a mensalidade | sistema | 13 | PR 14 e a conta de teste do Asaas |
-| 21 | As atualizações em ondas: a versão, a casa de teste e a liberação | sistema | 15 | PRs 13 e 14 |
+| 21 | As atualizações: a versão, a casa de teste, a liberação para todas e a volta sozinha | sistema | 15 | PRs 13 e 14 |
 | 22 | A Política e os Termos do produto | site | 16 | PRs 6 e 7, e a revisão jurídica |
 | 23 | A instalação de teste: o roteiro, o que deu certo e o que mudar | sistema | 11 | Todos acima |
 
@@ -135,7 +135,7 @@ A casa do Jean faz todo o caminho do [instalacao.md](../fluxo/instalacao.md): a 
 montagem da casa (DEC-116), as cenas de entrega, os testes, o projeto da casa guardado pela AVX (DEC-113) e a entrega
 pelo código (DEC-111). Depois, as [jornadas](../fluxo/jornadas.md) uma a uma, e o que não funcionar vira questão ou PR.
 Nela, o Jean é instalador e titular ao mesmo tempo, como exceção da casa de teste (DEC-123), e ela é também a casa
-de teste das atualizações em ondas (DEC-127).
+de teste das atualizações (DEC-127, DEC-133).
 
 ## 6. Riscos
 

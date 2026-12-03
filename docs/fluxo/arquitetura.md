@@ -110,11 +110,11 @@ Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, A
 | **O sinal de vida** | Central → túnel → servidor (Q-162) | Só a hora do último sinal | DEC-088 |
 | **O resumo dos números** | Central → túnel → n8n, quando muda um titular ou morador (Q-163) | O resumo de cada número | DEC-091 |
 | **O projeto da casa** | Central → túnel → servidor (Q-163, Q-164) | Sim, na AVX | DEC-017, DEC-113 |
-| **As atualizações** | Servidor → túnel → Central, em ondas (Q-164) | Não | DEC-010, DEC-127 |
-| **O suporte** | O aparelho da equipe → túnel → Central, sem registro (Q-153) | Não | DEC-029, DEC-041 |
+| **As atualizações** | Servidor → túnel → Central, para todas de uma vez (DEC-133; Q-164) | Não | DEC-010, DEC-127 |
+| **O suporte** | O painel (HTTPS) → servidor da AVX → túnel → Central, sem registro (Q-164) | Não | DEC-029, DEC-041, DEC-130 |
 | **O tempo lá fora** | Central → serviço de previsão, só a cidade | Não | DEC-089 |
 | **O formulário do site** | Site → n8n (workflow 10) → Resend e banco `avx` | Sim, o cadastro | DEC-074, DEC-119 |
-| **A cobrança** | n8n ↔ Asaas; o aviso de pagamento libera ou para o mordomo na nuvem e o acesso de fora | Sim, no Asaas e no banco `avx` (Q-158) | DEC-060, DEC-125 |
+| **A cobrança** | n8n ↔ Asaas; o aviso de pagamento libera ou para o mordomo na nuvem e o acesso de fora | Sim, no Asaas e no banco `avx`: a assinatura → a casa vendida → `central_no` | DEC-060, DEC-125, DEC-135 |
 
 ## O que o servidor nunca guarda
 
@@ -156,7 +156,7 @@ Também em [questoes-abertas.md](../questoes-abertas.md).
   *Sugestão:* cada Central manda um sinal pelo túnel a cada 5 minutos (junto com os sinais técnicos); sem sinal há
   mais de 10 minutos, o n8n trata a casa como sem conexão e responde pelo WhatsApp com a frase pronta. Quando a OpenAI
   não responde, o n8n usa a outra frase. Mais simples, sem sinal novo: perguntar ao Headscale se o nó da Central está
-  ligado, ou tratar como queda a falha do n8n ao chamar a Central. A queda que avisa o `sac@` (Q-154) continua sendo
+  ligado, ou tratar como queda a falha do n8n ao chamar a Central. A queda que avisa o `sac@` (DEC-131) continua sendo
   a de 24 horas; esta, de 10 minutos, só troca a resposta do WhatsApp.
 - **Q-163** Onde o servidor guarda o projeto da casa e o resumo dos números?
   *Sugestão:* no banco `avx`, em tabelas novas (`projetos_casa`, ligada à casa vendida, e `numeros_resumo`, só o
@@ -172,4 +172,4 @@ Também em [questoes-abertas.md](../questoes-abertas.md).
   de entrada do n8n (para o projeto da casa, o resumo dos números, os sinais técnicos, o sinal de vida e os avisos);
   Central com Central, nunca. Isso muda as regras (ACL) do ADR 0010, que hoje deixam só os aparelhos da AVX falarem
   com as Centrais, e, se as Q-159 e Q-160 forem pelo túnel, também o item 4 (o que para sem túnel). Se for aceito,
-  vira uma proposta de ADR só, junto com a dos papéis da equipe (Q-153), para o orquestrador.
+  vira uma proposta de ADR só, junto com a do painel com HTTPS (DEC-130), para o orquestrador.
