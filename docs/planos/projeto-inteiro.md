@@ -94,7 +94,7 @@ dizem a ordem do Merge.
 | 19 | O gêmeo 3D: a tela no App AVX e a ferramenta da equipe | sistema | 12 | PRs 10, 11 e 13 |
 | 20 | A cobrança: o sinal, o restante e a mensalidade | sistema | 13 | PR 14 e a conta de teste do Asaas |
 | 21 | As atualizações: a versão, a casa de teste, a liberação para todas e a volta sozinha | sistema | 15 | PRs 13 e 14 |
-| 22 | A Política e os Termos do produto | site | 16 | PRs 6 e 7, e a revisão jurídica |
+| 22 | A Política e os Termos do produto: o rascunho saiu em [`docs/juridico/`](../juridico/politica-de-privacidade-produto.md) (a [Política](../juridico/politica-de-privacidade-produto.md) e os [Termos](../juridico/termos-de-uso-produto.md)), e a página no site espera a revisão jurídica | sistema, depois site | 16 | PRs 6 e 7, e a revisão jurídica |
 | 23 | A instalação de teste: o roteiro, o que deu certo e o que mudar | sistema | 11 | Todos acima |
 
 ## 4. O que o Jean compra e faz à mão

@@ -5,6 +5,11 @@ produto** (DEC-015), juntada das decisões. Escrita em 01/12/2026, para o Jean (
 sessão que escrever os textos no `avxautomacao`. Os textos de hoje (`privacidade.html` e `termos.html`, versão
 2026-10-v1) cobrem só o site e o formulário; nada do produto está neles ainda.
 
+**Os rascunhos dos textos do produto** (03/12/2026, PR 22 do [plano do projeto inteiro](../planos/projeto-inteiro.md))
+estão em [politica-de-privacidade-produto.md](politica-de-privacidade-produto.md) e
+[termos-de-uso-produto.md](termos-de-uso-produto.md), com cada ponto que depende de decisão ou de revisão jurídica
+marcado. Eles cobrem toda esta lista e esperam a revisão jurídica do Jean antes de ir ao site.
+
 Cada item diz a decisão de onde vem. Os marcados com **risco** são decisões do Jean com um risco registrado na DEC: o
 texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 
