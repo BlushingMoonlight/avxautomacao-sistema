@@ -4,7 +4,55 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-130**.
+Próximo número livre: **DEC-136**.
+
+## DEC-135 — A assinatura do Asaas acha a Central pela casa vendida
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-158 (como sugerido). A assinatura do Asaas guarda o número da **casa vendida** (o `id` dela no
+banco `avx`), e a casa vendida guarda o **nó da Central** no túnel (`central_no`). Quando o Asaas avisa que a mensalidade
+começou ou parou, o n8n segue esse caminho até a Central e liga ou desliga o mordomo na nuvem e o acesso de fora daquela
+casa (DEC-032, DEC-060, DEC-125).
+
+## DEC-134 — O "entregar a casa": até 15 dias, o desistir em J8, e o que sai no reset
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-157 (como sugerido). O administrador faz o pedido em **até 15 dias** (como o prazo de acesso da
+LGPD, art. 19). Enquanto espera, o titular vê em J8 que o pedido foi feito e **pode desistir ali** (J8 ganha o
+"desistir"); o pedido fica no início do painel até ser feito. **No reset**, a assinatura do Asaas daquela casa é
+**cancelada** e os **sinais técnicos** guardados daquela Central **saem do servidor**; a casa vendida fica no cadastro
+pelo prazo de quem comprou (DEC-031). Completa a DEC-038.
+
+## DEC-133 — A atualização vai para todas as Centrais de uma vez, sem ondas
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-156, **não como sugerido**: o **administrador libera**, e a versão vai para **todas as Centrais de
+uma vez**, depois dos **7 dias na casa de teste** (DEC-127), **sem ondas**. A atualização roda **de madrugada, no
+horário de cada casa**. Cada Central guarda a versão anterior e **volta para ela sozinha** se não subir certo; o
+administrador também pode mandar voltar, pelo painel. Substitui o "em ondas" da DEC-010 e da DEC-127.
+
+## DEC-132 — O suporte acha a Central pelo código dela; o SSD que morre volta pelo projeto
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-155 (como sugerido). O suporte acha a Central pelo **código da Central**, que o titular vê em
+Ajustes › A Central (J7) e manda no e-mail ao `sac@`; o suporte não lê o cadastro (DEC-029, DEC-034). Se o titular não
+souber o código, o administrador acha a casa em P4a e passa ao suporte só o código. **Quando o SSD morre**, o
+administrador prepara uma Central nova na base com o projeto da casa (como na DEC-110) e manda um instalador numa
+**visita** (DEC-049); em P4a, "reinstalar pelo projeto da casa". O que a família criou depois da entrega se perde
+(DEC-017).
+
+## DEC-131 — A Central sem sinal por 24 horas aparece no painel e vai ao `sac@`
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-154 (como sugerido). Depois de **24 horas sem sinal**, a Central aparece no **início do painel** (P)
+e o suporte recebe um **e-mail no `sac@`**, pelo workflow de falhas, sem dado da casa. **O titular não é avisado** pela
+AVX: a casa segue funcionando (DEC-004), e o App AVX dentro de casa já mostra a saúde da Central (J7).
+
+## DEC-130 — O painel da AVX num endereço normal, com papéis separados dentro dele
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-153, **não como sugerido**: o painel da AVX tem um **endereço normal, com HTTPS**, e **não fica só no
+túnel**. Cada pessoa da equipe entra com o **e-mail da AVX** e a **verificação em duas etapas**. Os papéis são
+separados **dentro do painel** (P7, `acesso_equipe`): a **venda** não chega às casas (só a seção "Clientes", DEC-029);
+só o **suporte** e o **administrador** chegam às Centrais, e chegam **pelo servidor da AVX**, que repassa pelo túnel; o
+aparelho da equipe não entra no túnel. Enquanto não há equipe, **o Jean faz os três papéis**. As ações de **4 toques**
+do painel (liberar uma versão, credenciar, passar a casa, reabrir para visita) ficam como **exceção** à meta da
+DEC-013, por serem trabalho de vez em quando, com confirmação nas que não voltam atrás, como as da DEC-071, da DEC-096
+e da DEC-117. O que isso muda nas regras do túnel (ADR 0010) vai na proposta de ADR do servidor no túnel.
 
 ## DEC-129 — O arquiteto que indicou fica enquanto o indicado estiver no cadastro
 
@@ -19,10 +67,10 @@ Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-151 (com
 **incorporadora assina o termo de entrega** da unidade, e a **garantia começa nessa data**, como no contrato com ela;
 o morador final, quando informado, só recebe o código de entrada (DEC-111). Completa a DEC-112.
 
-## DEC-127 — A casa de teste das ondas é a casa do Jean
+## DEC-127 — A casa de teste das atualizações é a casa do Jean (as ondas, substituídas pela DEC-133)
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-150 (como sugerido). Toda versão nova roda primeiro na **Central da casa do
-Jean**, por **pelo menos 7 dias**, antes de ir em ondas às outras (DEC-010); com mais clientes, entra uma Central só de
+Jean**, por **pelo menos 7 dias**, antes de ir ~~em ondas~~ às outras (DEC-010; desde a DEC-133, para todas de uma vez); com mais clientes, entra uma Central só de
 teste na base da AVX.
 
 ## DEC-126 — O gov.br fora do sistema, no começo
@@ -1087,7 +1135,7 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-020 a Q
 
 - **Acesso da AVX (Q-020):** sem Nabu Casa e sem abrir porta no roteador do cliente; então, **um túnel que sai da
   Central**. O jeito exato virou o **ADR 0010** do `saas-standards` (Headscale), aplicado na DEC-023.
-- **Atualizações (Q-021):** a AVX testa numa casa de teste e libera em ondas.
+- **Atualizações (Q-021):** a AVX testa numa casa de teste e libera ~~em ondas~~ para todas de uma vez (substituído em parte pela DEC-133).
 - **Saúde da frota (Q-022):** um painel da AVX com os sinais técnicos de cada Central.
 - **O cliente não pode cortar o acesso da AVX (Q-023).** Decisão do Jean. O risco (CDC e LGPD) ficou como tarefa
   jurídica do Jean na DEC-016.

@@ -108,7 +108,7 @@ flowchart TD
 | **J7** | A Central | Um resumo simples da saúde da Central | — (só leitura) | DEC-034 |
 | **J9** | Ambientes | Os ambientes da casa: criar, mudar e renomear (o titular, depois da entrega); a planta e o lugar dos aparelhos, só pela equipe da AVX, a pedido dele | Renomear ou criar | DEC-034, DEC-048 |
 | **J11** | Montar a casa | Só na casa em instalação, só o instalador; some na entrega. Os ambientes, cada um com "adicionar aparelho" (do catálogo ou do cliente, DEC-049) e "pôr no lugar" no gêmeo (montado pela equipe da AVX pela planta, DEC-115); as câmeras do cliente; os sensores de segurança | Adicionar um aparelho | DEC-006, DEC-049, DEC-115, DEC-116 |
-| **J8** | Entregar a casa | O que o reset total apaga e o que fica | Pedir (titular), com confirmação | DEC-029, DEC-038 |
+| **J8** | Entregar a casa | O que o reset total apaga e o que fica; depois do pedido, que ele foi feito e o prazo de até 15 dias | Pedir (titular), com confirmação; desistir do pedido enquanto espera | DEC-029, DEC-038, DEC-134 |
 
 **A entrada** fica fora da árvore: o celular e o código (DEC-024); o convite abre a entrada do morador. O passo a passo
 vai para o [instalacao.md](instalacao.md) (o titular, na entrega) e para o [jornadas.md](jornadas.md) (o morador convidado, jornada 1).
@@ -135,7 +135,7 @@ vai para o [instalacao.md](instalacao.md) (o titular, na entrega) e para o [jorn
 | J10 | a própria lista; a do morador com limites, em J1a (DEC-087) | a própria lista | vê a própria lista, não muda (DEC-087) | não |
 | J6 | sim | não | não | não |
 | J7 | o resumo simples | não | não | os sinais técnicos daquela Central, até a entrega |
-| J8 | pedir | não | não | não |
+| J8 | pedir e desistir (DEC-134) | não | não | não |
 | J9 | sim, depois da entrega | não | não | sim, na casa em instalação |
 | J11 | não | não | não | sim, só na casa em instalação; some na entrega (DEC-116) |
 | Fora de casa (acesso de fora) | sim, com a mensalidade | sim, se adulto (DEC-032) | não (DEC-026) | não |

@@ -80,10 +80,10 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-060 | A mensalidade (o mordomo na nuvem e o acesso de fora), pelo Asaas | T | J6 | DEC-011, DEC-032, DEC-125 | 13 | depende de questão (Q-158) |
+| F-060 | A mensalidade (o mordomo na nuvem e o acesso de fora), pelo Asaas | T | J6 | DEC-011, DEC-032, DEC-125, DEC-135 | 13 | desenhada |
 | F-061 | A saúde da Central (o resumo simples) | T | J7 | DEC-034 | 5, 6 | desenhada |
 | F-062 | Criar, mudar e renomear ambientes | T (depois da entrega) | J9 | DEC-048, DEC-124 | 6 | desenhada |
-| F-063 | Pedir o "entregar a casa" (reset total) | T pede; A faz | J8; P6 | DEC-029, DEC-038 | 6, 7 | depende de questão (Q-157) |
+| F-063 | Pedir o "entregar a casa" (reset total), e desistir enquanto espera | T pede ou desiste; A faz, em até 15 dias | J8; P6 | DEC-029, DEC-038, DEC-134 | 6, 7 | desenhada |
 
 ## 7. A venda e o cadastro
 
@@ -112,20 +112,20 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-085 | A entrega: o código na casa e o termo de entrega | I; T | a entrada; P4a | DEC-111, DEC-112 | 6, 7 | desenhada |
 | F-086 | A unidade instalada, sem titular | A; a incorporadora | P4a | DEC-114, DEC-128 | 7 | desenhada |
 | F-087 | O projeto da casa guardado pela AVX | sistema | túnel; Q-163 | DEC-017, DEC-113 | 4, 5 | depende de questão (Q-163) |
-| F-088 | Reinstalar a casa pelo projeto quando a Central morre (o SSD) | A; I numa visita | P4a | DEC-017, DEC-049 | 5, 7 | depende de questão (Q-155) |
+| F-088 | Reinstalar a casa pelo projeto quando a Central morre (o SSD) | A; I numa visita | P4a | DEC-017, DEC-049, DEC-132 | 5, 7 | desenhada |
 
 ## 9. A frota
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-090 | O painel da AVX, com a entrada da equipe | S, A, V | P; Q-153 | DEC-029 | 7 | depende de questão (Q-153) |
+| F-090 | O painel da AVX, com a entrada da equipe (endereço com HTTPS, e-mail da AVX e verificação em duas etapas) | S, A, V | P; P7 | DEC-029, DEC-130 | 7 | desenhada |
 | F-091 | Os sinais técnicos de cada Central | S, A | P1, P1a | DEC-010 | 5, 7 | depende de questão (Q-164) |
-| F-092 | Entrar na Central para consertar, sem registro | S, A | P1a | DEC-029, DEC-041 | 7, 9 | depende de questão (Q-153) |
-| F-093 | As atualizações em ondas, primeiro na casa do Jean | A | P2, P2a | DEC-010, DEC-127; Q-156 | 15 | depende de questão (Q-156) |
+| F-092 | Entrar na Central para consertar, pelo servidor da AVX, sem registro | S, A | P1a | DEC-029, DEC-041, DEC-130 | 7, 9 | desenhada |
+| F-093 | As atualizações: primeiro na casa do Jean, depois para todas de uma vez, de madrugada, com a volta sozinha à versão anterior | A | P2, P2a; P1a | DEC-010, DEC-127, DEC-133 | 15 | desenhada |
 | F-094 | Credenciar instaladores e reabrir o acesso para visitas | A | P5; P4a | DEC-030, DEC-049 | 7 | desenhada |
 | F-095 | O túnel da frota (Headscale) | sistema | servidor; a Central | DEC-023, ADR 0010 | 9 | desenhada |
-| F-096 | A Central sem sinal: no início do painel e um e-mail ao `sac@` | S, A | P, P1 | DEC-010 | 4, 7 | depende de questão (Q-154) |
-| F-097 | O suporte acha a Central de um titular pelo código dela | S; T manda o código | P1; J7 | DEC-029, DEC-034 | 7 | depende de questão (Q-155) |
+| F-096 | A Central sem sinal há 24 horas: no início do painel e um e-mail ao `sac@`; o titular não é avisado | S, A | P, P1 | DEC-010, DEC-131 | 4, 7 | desenhada |
+| F-097 | O suporte acha a Central de um titular pelo código dela | S; T manda o código | P1; J7 | DEC-029, DEC-034, DEC-132 | 7 | desenhada |
 
 ## 10. O sistema
 

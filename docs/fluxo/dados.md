@@ -135,7 +135,7 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 | --- | --- | --- | --- | --- | --- | --- |
 | `central_no` | O nó da Central no túnel da frota, com a etiqueta `central` e a chave dela (ADR 0010) | AVX | Sistema | S, A | A | — |
 | `sinais_tecnicos` | Ligada, espaço, temperatura, versão, internet (DEC-010); nada do que acontece na casa | AVX | Sistema | S, A; T (um resumo simples); I (só da Central que instala, até a entrega) (DEC-034) | Sis | — |
-| `onda_atualizacao` | Em que onda de atualização a Central está, e se passou na casa de teste (DEC-010) | AVX | Sistema | S, A | A | — |
+| `atualizacao_central` | A versão da Central, a anterior (para voltar) e se a versão passou na casa de teste; sem ondas (DEC-010, DEC-133) | AVX | Sistema | S, A | A | — |
 | `instalador_credenciado` | O parceiro, o credenciamento e as casas que ele está instalando (DEC-030) | AVX | Pessoa | A | A | P |
 | `acesso_equipe` | Quem da equipe da AVX tem qual papel (venda, suporte, administrador) (DEC-029) | AVX | Pessoa | A | A | P |
 | `projeto_casa` | O projeto da casa: aparelhos, ambientes, cenas de entrega e o gêmeo, para reinstalar se precisar (DEC-017); chega à AVX pelo túnel da frota na entrega e a cada mudança, e o renomear do titular também o atualiza (DEC-113); continua na AVX depois do "entregar a casa" (DEC-038) | AVX | Instalação | S, A | I, A | P |

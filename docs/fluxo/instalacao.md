@@ -53,8 +53,8 @@ flowchart TD
   dedicado, com o **Home Assistant** e o **Postgres local** (DEC-006, DEC-009).
 - Ela entra no **túnel da frota** com **uma chave própria**, com a etiqueta `central` (DEC-023, ADR 0010); a partir daí,
   manda os **sinais técnicos** ao painel da AVX (DEC-010). Uma Central nunca alcança outra.
-- **A AVX prepara a Central na base**, antes de ir à casa: a versão testada do sistema (a mesma da onda de
-  atualizações), a chave própria do túnel e a conferência de que ela aparece no painel. Quem faz é o administrador; o
+- **A AVX prepara a Central na base**, antes de ir à casa: a versão testada do sistema (a mesma liberada
+  para todas), a chave própria do túnel e a conferência de que ela aparece no painel. Quem faz é o administrador; o
   instalador só a liga na casa (DEC-110).
 
 ## 3. O instalador na casa

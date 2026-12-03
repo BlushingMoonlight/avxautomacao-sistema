@@ -131,7 +131,8 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   é o **ADR 0010** do `saas-standards` (DEC-023): o Headscale no Dokploy da VPS, o cliente do Tailscale em cada
   Central, uma chave por Central e as regras com a etiqueta `central` (uma Central nunca alcança outra). A comparação
   das opções está em [propostas/adr-acesso-frota.md](../propostas/adr-acesso-frota.md).
-- As atualizações são testadas numa casa de teste e liberadas **em ondas**.
+- As atualizações são testadas numa casa de teste e liberadas **para todas as Centrais de uma vez**, de madrugada, com
+  a volta sozinha à versão anterior se algo der errado (DEC-133).
 - Um **painel da AVX** mostra os sinais técnicos de cada Central.
 - **O cliente não pode cortar o acesso da AVX** (DEC-010). O risco com o CDC e a LGPD é tarefa jurídica do Jean
   (DEC-016).
@@ -188,6 +189,5 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-153 a Q-158, da [frota](../fluxo/frota.md), e as Q-159 a Q-164, da
-[arquitetura](../fluxo/arquitetura.md).
+As Q-001 a Q-158 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-135). Em aberto, em
+[questoes-abertas.md](../questoes-abertas.md): as Q-159 a Q-164, da [arquitetura](../fluxo/arquitetura.md).

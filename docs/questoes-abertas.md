@@ -17,45 +17,9 @@ Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As próximas nascem no fluxograma
+As Q-001 a Q-158 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-135). As próximas nascem no fluxograma
 (`docs/fluxo/`), nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
 
-- **Q-153** (fluxo/frota) Como a equipe entra no painel, quem faz cada papel enquanto não há equipe, e as contas de 4 toques do painel
-  ficam como exceção?
-  *Sugestão:* o painel fica no servidor da AVX e só abre pela rede do Headscale (ADR 0010), sem endereço público: só os
-  aparelhos da equipe, cadastrados no Headscale, chegam a ele, e as regras (ACL) do Headscale separam os papéis: a venda
-  chega ao painel, mas não às Centrais (DEC-029: "nada das casas"); só o suporte e o administrador chegam às Centrais
-  (cabe no item 3 do ADR 0010). Dentro, cada pessoa entra com o e-mail da AVX e a
-  verificação em duas etapas. O administrador dá e tira o papel numa tela "Equipe" (P7), ao lado de Instaladores
-  (`acesso_equipe`). Enquanto não há equipe, o Jean faz os três papéis. As ações de 4 toques do painel (liberar a onda,
-  credenciar, passar a casa, reabrir para visita) ficam como exceção, por serem trabalho de vez em quando, com
-  confirmação nas que não voltam atrás.
-- **Q-154** (fluxo/frota) O que a AVX faz quando uma Central fica sem sinal, e o titular é avisado?
-  *Sugestão:* depois de 24 horas sem sinal, a Central aparece no início do painel, e o suporte recebe um e-mail no
-  `sac@` (pelo workflow de falhas, sem dado da casa). O titular não é avisado pela AVX: a casa segue funcionando, e o
-  App AVX dentro de casa já mostra a saúde da Central (J7).
-- **Q-155** (fluxo/frota) Como o suporte acha a Central de um titular que escreve ao `sac@`, e quem reinstala a casa quando o SSD
-  morre?
-  *Sugestão:* pelo **código da Central**, que o titular vê em Ajustes › A Central (J7) e manda no e-mail; o suporte não
-  lê o cadastro (DEC-029, DEC-034). Se o titular não souber o código, o administrador acha a casa em P4a e passa ao
-  suporte só o código. Quando o SSD morre, o administrador prepara uma Central nova na base com o projeto da casa
-  (como na DEC-110) e manda um instalador numa visita (DEC-049); em P4a, "reinstalar pelo projeto da casa".
-- **Q-156** (fluxo/frota) Como são as ondas de atualização, e quem as libera?
-  *Sugestão:* o administrador libera. Depois dos 7 dias na casa de teste, uma onda com 10% das Centrais (no mínimo 1),
-  esperando 3 dias, e depois o resto. Cada Central guarda a versão anterior e volta para ela sozinha se não subir certo
-  depois da atualização; o administrador também pode mandar voltar, pelo painel. A atualização roda de madrugada, no
-  horário da casa.
-- **Q-157** (fluxo/frota) O "entregar a casa": quanto tempo o administrador tem, o que o titular vê enquanto espera, e o que acontece
-  com a mensalidade e os sinais técnicos daquela casa?
-  *Sugestão:* até 15 dias, como o prazo de acesso da LGPD (art. 19). Enquanto espera, o titular vê em J8 que o pedido
-  foi feito e pode desistir ali (o que acrescenta o "desistir" à tela J8 da árvore); o pedido aparece no início do
-  painel até ser feito. No reset, a assinatura do Asaas daquela casa é cancelada (o titular não paga mais) e os sinais
-  técnicos guardados daquela Central saem do servidor; a casa vendida fica no cadastro pelo prazo de quem comprou
-  (DEC-031).
-- **Q-158** (fluxo/frota) Como o servidor da AVX liga a assinatura do Asaas à Central certa?
-  *Sugestão:* pela casa vendida: a assinatura do Asaas guarda o número da casa vendida (o `id` dela no banco `avx`), e
-  a casa vendida guarda o nó da Central no túnel (`central_no`). Quando o Asaas avisa, o n8n acha a Central por esse
-  caminho e manda liberar ou parar o mordomo na nuvem e o acesso de fora.
 - **Q-159** (fluxo/arquitetura) O pedido ao mordomo vai da Central direto à OpenAI, ou passa pelo servidor da AVX?
   *Sugestão:* passa pelo n8n da AVX, pelo túnel: a chave da OpenAI fica só no servidor (nunca em cada Central), o
   servidor confere a mensalidade e o consentimento antes de mandar, e nada do pedido fica guardado no servidor (a
@@ -84,7 +48,7 @@ As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As 
   *Sugestão:* cada Central manda um sinal pelo túnel a cada 5 minutos (junto com os sinais técnicos); sem sinal há
   mais de 10 minutos, o n8n trata a casa como sem conexão e responde pelo WhatsApp com a frase pronta. Quando a OpenAI
   não responde, o n8n usa a outra frase. Mais simples, sem sinal novo: perguntar ao Headscale se o nó da Central está
-  ligado, ou tratar como queda a falha do n8n ao chamar a Central. A queda que avisa o `sac@` (Q-154) continua sendo
+  ligado, ou tratar como queda a falha do n8n ao chamar a Central. A queda que avisa o `sac@` (DEC-131) continua sendo
   a de 24 horas; esta, de 10 minutos, só troca a resposta do WhatsApp.
 - **Q-163** (fluxo/arquitetura) Onde o servidor guarda o projeto da casa e o resumo dos números?
   *Sugestão:* no banco `avx`, em tabelas novas (`projetos_casa`, ligada à casa vendida, e `numeros_resumo`, só o
@@ -100,7 +64,7 @@ As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As 
   de entrada do n8n (para o projeto da casa, o resumo dos números, os sinais técnicos, o sinal de vida e os avisos);
   Central com Central, nunca. Isso muda as regras (ACL) do ADR 0010, que hoje deixam só os aparelhos da AVX falarem
   com as Centrais, e, se as Q-159 e Q-160 forem pelo túnel, também o item 4 (o que para sem túnel). Se for aceito,
-  vira uma proposta de ADR só, junto com a dos papéis da equipe (Q-153), para o orquestrador.
+  vira uma proposta de ADR só, junto com a do painel com HTTPS (DEC-130), para o orquestrador.
 - **Q-165** (design/pesquisa) O App AVX segue o visual do sistema do celular (o vidro da Apple, as cores dinâmicas do Google) ou tem
   visual próprio?
   *Sugestão:* visual próprio, pelo padrão de marca da AVX. Do celular, só o que não muda com a moda: as bordas seguras,
@@ -273,3 +237,9 @@ reusado.
 - Q-150 → DEC-127
 - Q-151 → DEC-128
 - Q-152 → DEC-129
+- Q-153 → DEC-130
+- Q-154 → DEC-131
+- Q-155 → DEC-132
+- Q-156 → DEC-133
+- Q-157 → DEC-134
+- Q-158 → DEC-135
