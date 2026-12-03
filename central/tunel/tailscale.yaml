@@ -1,0 +1,25 @@
+# As opções do complemento do Tailscale no Home Assistant OS da Central (DEC-023, ADR 0010, ADR 0013), para quem
+# prepara a Central na base (DEC-110). Coladas na aba de configuração do complemento.
+# Nenhuma chave aqui: a chave de cada Central é criada no Headscale, uma por Central, e usada só no registro.
+# Os nomes das opções são os do complemento do Tailscale da comunidade do Home Assistant; conferir no primeiro
+# Raspberry (central/LEIA-ME.md).
+
+# O Headscale da AVX, no projeto avx do Dokploy. O endereço ainda não existe: entra quando o Jean montar o Headscale
+# (plano do projeto inteiro, seção 4, item 3).
+login_server: https://HEADSCALE-DA-AVX
+
+# A etiqueta da Central. Pelas regras do ADR 0013, só o servidor da AVX fala com ela, e só na porta da integração;
+# uma Central nunca alcança outra. Só o administrador do Headscale põe a etiqueta (tagOwners).
+tags:
+  - tag:central
+
+# A Central só disca para fora e não oferece nada à rede do túnel.
+accept_dns: false
+accept_routes: false
+advertise_exit_node: false
+advertise_connector: false
+advertise_routes: []
+taildrop: false
+
+# O Home Assistant não é publicado por fora do túnel (nada de "funnel" nem de "serve").
+share_homeassistant: disabled

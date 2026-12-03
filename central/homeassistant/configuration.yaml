@@ -1,0 +1,52 @@
+# A configuração do Home Assistant da Central da AVX (DEC-121), para quem prepara a Central na base (DEC-110).
+# Vai para a pasta /config do Home Assistant OS. Nenhum segredo aqui: cada "!secret" vem do secrets.yaml da própria
+# Central, feito a partir do secrets.exemplo.yaml desta pasta e nunca guardado no repositório.
+# Nada aqui foi testado num Raspberry: o que só dá para conferir com ele na mão está no central/LEIA-ME.md.
+
+homeassistant:
+  # O nome é o código da Central (AVX-0000), nunca o nome do cliente (DEC-132, DEC-137).
+  name: !secret codigo_central
+  time_zone: America/Sao_Paulo
+  country: BR
+  language: pt-BR
+  unit_system: metric
+  currency: BRL
+  # A cidade, para a previsão do tempo (DEC-089). Nunca o endereço: o ponto é o centro da cidade.
+  latitude: !secret latitude_cidade
+  longitude: !secret longitude_cidade
+  # Dentro de casa, o App AVX chega pelo nome da Central (DEC-137, DEC-145). De fora, pelo portão, nunca direto.
+  internal_url: !secret endereco_central
+
+# Só as integrações que a casa usa. Fica fora o "default_config", porque ele liga o "cloud" (o Nabu Casa, que a AVX não
+# usa, ADR 0010) e o "homeassistant_alerts" (que busca avisos na internet). A análise de uso (analytics) fica desligada
+# na primeira tela do Home Assistant.
+config:
+history:
+logbook:
+energy:
+sun:
+system_health:
+backup:
+dhcp:
+ssdp:
+usb:
+zeroconf:
+
+# O histórico vai para o Postgres local (DEC-009), nunca para fora da casa (DEC-017).
+recorder:
+  db_url: !secret recorder_db_url
+  # Os dias de histórico guardados. 10 é o padrão do Home Assistant; o prazo da casa é decisão do Jean (a confirmar).
+  purge_keep_days: 10
+  # A câmera não vai ao histórico: a imagem só passa na hora, quando o morador pede (DEC-035).
+  exclude:
+    domains:
+      - camera
+
+# O certificado comum debaixo de casa.avxautomacao.com.br (DEC-137), que o servidor renova e manda pelo túnel.
+http:
+  ssl_certificate: /ssl/fullchain.pem
+  ssl_key: /ssl/privkey.pem
+  # O resto do http (o que o portão e o servidor alcançam pelo túnel) vem com a integração da AVX (PR 15 e PR 17).
+
+logger:
+  default: warning
