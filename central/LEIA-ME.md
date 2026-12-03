@@ -5,7 +5,7 @@ da AVX (o AVX-Pro-Server): o Raspberry Pi 5 de 8 GB com SSD, nobreak pequeno e r
 **Home Assistant OS**, o **Postgres local** e o **cliente do túnel** apontado para o Headscale da AVX (DEC-121,
 ADR 0010, ADR 0013). Ela tem o mesmo cuidado do `n8n/`: **nenhum segredo** em arquivo.
 
-**Situação: arquivos prontos, nada montado.** O Headscale, o DNS e as compras ainda não existem (plano do projeto
+**Situação: arquivos prontos, nada montado; aprovados pelo Jean em 03/12/2026, com as regras da DEC-163.** O Headscale, o DNS e as compras ainda não existem (plano do projeto
 inteiro, seção 4). Nenhum arquivo daqui foi testado num Raspberry; o que só dá para testar com ele na mão está na última
 seção.
 
@@ -46,7 +46,7 @@ Quem faz é o administrador (DEC-110), com o passo a passo do orquestrador. Este
    `automations.yaml`, o `scripts.yaml` e o `scenes.yaml` (se ainda não existirem), fazer o `secrets.yaml` pelo modelo
    e reiniciar.
 5. Instalar o complemento do Tailscale, colar as opções do [`tailscale.yaml`](tunel/tailscale.yaml) e registrar a
-   Central no Headscale, só dela. Ainda não se sabe se o complemento aceita uma chave de registro nas opções; se não
+   Central no Headscale da AVX (no endereço automático do Dokploy, DEC-163), só dela. Ainda não se sabe se o complemento aceita uma chave de registro nas opções; se não
    aceitar, o registro é pelo link da tela do complemento e o `headscale nodes register` no servidor. Ela aparece com
    a etiqueta `central`, e o nó não pode expirar no Headscale.
 6. Quando o certificado chegar em `/ssl` pelo servidor (DEC-137), ligar o HTTPS: tirar o `#` do bloco `http:` do
@@ -55,7 +55,14 @@ Quem faz é o administrador (DEC-110), com o passo a passo do orquestrador. Este
 
 ## O que nunca fazer
 
+As regras da Central (DEC-163) entram aqui.
+
 - Pôr senha, chave ou o `secrets.yaml` de verdade no repositório.
+- Religar o `default_config` do Home Assistant: ele liga o Nabu Casa e os avisos que vêm de fora.
+- Pôr a câmera no histórico (DEC-035): nem a imagem nem o estado dela.
+- Religar a voz local, o bluetooth ou o app do Home Assistant fora do PR que os usar, com a razão.
+- Deixar a integração da AVX na mesma porta da tela de administração do Home Assistant: a regra do túnel (ADR 0013)
+  precisa separar as duas (no PR 15 ou no PR 17).
 - Ligar o Nabu Casa (o `cloud` do Home Assistant) ou qualquer acesso de fora que não seja o túnel (ADR 0010).
 - Abrir porta no roteador do cliente (ADR 0010, item 2).
 - Usar o nome do cliente no nome da Central, no Home Assistant ou no túnel (DEC-137).
@@ -80,11 +87,13 @@ Nada disto foi testado: depende do Raspberry, do SSD e do rádio Zigbee comprado
 6. **As opções do complemento do Tailscale** (os nomes podem mudar com a versão), o `login_server` apontado para o
    Headscale, a etiqueta `central`, o registro (com chave nas opções ou pelo link), o nó que não expira, o
    `userspace_networking` desligado (a Central alcança o servidor pelo túnel) e nenhuma rota da casa anunciada.
-7. **As regras do túnel (ADR 0013):** o servidor alcança a Central só na porta da integração, e uma Central não alcança
+7. **As regras do túnel (ADR 0013),** que ficam num arquivo deste repositório quando o Jean montar o Headscale
+   (DEC-163): o servidor alcança a Central só na porta da integração, e uma Central não alcança
    outra. Isso se testa com duas Centrais, ou uma Central e um aparelho de teste com outra etiqueta.
 8. **A casa sem internet** (DEC-015): o Home Assistant, o histórico e os aparelhos seguem funcionando com o cabo da
    internet tirado.
-9. **O rádio Zigbee:** qual integração usar com ele fica para quando ele estiver na mão.
-10. **O histórico até o disco encher** (DEC-047): o `recorder` só apaga por dias, então a limpeza pelo disco cheio se
-    testa com a integração da AVX (PR 15 e PR 17).
+9. **O rádio Zigbee:** qual integração usar com ele fica para quando ele estiver na mão; a escolha vira uma DEC curta,
+   como a do complemento do Postgres (item 2) (DEC-163).
+10. **O histórico até o disco encher** (DEC-047): o `recorder` só apaga por dias, então a limpeza pelo disco cheio entra
+    com a integração da AVX e se testa com ela (PR 15 ou PR 17, DEC-163).
 11. **O backup só no SSD** (DEC-017): nenhum lugar de guarda fora da Central configurado.

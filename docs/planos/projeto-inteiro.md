@@ -84,9 +84,9 @@ dizem a ordem do Merge.
 | 10 | As pranchetas do App AVX, uma seção por PR (o índice em [`docs/design/pranchetas.md`](../design/pranchetas.md)) | site e sistema (as capturas) | 3 | PR 9 |
 | 11 | As pranchetas do painel técnico: aprovadas (DEC-160); a prancheta sai do site no PR 16 | site | 3 | PR 9 |
 | 12 | As pranchetas do site novo: aprovadas (DEC-161); a prancheta sai do site no PR 18 | site | 3 | PR 9 |
-| 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, na pasta [`central/`](../../central/LEIA-ME.md) (DEC-121); os arquivos estão prontos, e a montagem espera o Headscale e as compras | sistema | 5 | PR 6, o ADR 0013 (DEC-141), o Headscale e as compras |
+| 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, na pasta [`central/`](../../central/LEIA-ME.md) (DEC-121, DEC-163); os arquivos estão prontos, e a montagem espera o Headscale e as compras | sistema | 5 | PR 6, o ADR 0013 (DEC-141), o Headscale e as compras |
 | 14 | Os workflows do servidor: a frota, os avisos, a assinatura, o portão do App AVX | sistema | 4 | PRs 5 e 6, o ADR 0013 (DEC-141), o DNS (seção 4) e o PR 14a |
-| 14a | O plano das tabelas `projetos_casa` e `numeros_resumo`, com a linha nova na Política (DEC-140): [projeto-da-casa.md](projeto-da-casa.md), que espera a aprovação do Jean | sistema | 4 | O ok do Jean ao plano |
+| 14a | O plano das tabelas `projetos_casa` e `numeros_resumo`, com a linha nova na Política (DEC-140): [projeto-da-casa.md](projeto-da-casa.md), aprovado (DEC-162) | sistema | 4 | — |
 | 15 | O App AVX, uma seção por PR, a partir das pranchetas aprovadas | sistema, numa pasta própria (DEC-120) | 6 | PRs 10 e 13 |
 | 16 | O painel técnico, a partir das pranchetas aprovadas | sistema e site | 7 | PRs 11 e 14 |
 | 17 | O mordomo: a Central, a chave de cada casa e os workflows 20 | sistema | 8 | PRs 6 e 13, a DEC-146, a OpenAI e a Evolution |
@@ -94,7 +94,7 @@ dizem a ordem do Merge.
 | 19 | O gêmeo 3D: a tela no App AVX e a ferramenta da equipe | sistema | 12 | PRs 10, 11 e 13 |
 | 20 | A cobrança: o sinal, o restante e a mensalidade | sistema | 13 | PR 14 e a conta de teste do Asaas |
 | 21 | As atualizações: a versão, a casa de teste, a liberação para todas e a volta sozinha | sistema | 15 | PRs 13 e 14 |
-| 22 | A Política e os Termos do produto: o rascunho saiu em [`docs/juridico/`](../juridico/politica-de-privacidade-produto.md) (a [Política](../juridico/politica-de-privacidade-produto.md) e os [Termos](../juridico/termos-de-uso-produto.md)), e a página no site espera a revisão jurídica | sistema, depois site | 16 | PRs 6 e 7, e a revisão jurídica |
+| 22 | A Política e os Termos do produto: o rascunho saiu em [`docs/juridico/`](../juridico/politica-de-privacidade-produto.md) (a [Política](../juridico/politica-de-privacidade-produto.md) e os [Termos](../juridico/termos-de-uso-produto.md)), as decisões de negócio dele foram tomadas (DEC-164), e a página no site espera a revisão jurídica | sistema, depois site | 16 | PRs 6 e 7, e a revisão jurídica |
 | 23 | A instalação de teste: o roteiro, o que deu certo e o que mudar | sistema | 11 | Todos acima |
 
 ## 4. O que o Jean compra e faz à mão
@@ -114,8 +114,9 @@ dizem a ordem do Merge.
    `postgres`), a credencial `Token do deploy (GitHub)` no n8n e o segredo `DEPLOY_TOKEN` no GitHub (o passo a passo
    está em [`sql/LEIA-ME.md`](../../sql/LEIA-ME.md)). **Feito** em 02/12/2026; a variável foi para o serviço certo em 03/12/2026, e a
    publicação aplicou o `sql/001` e o `sql/002`.
-3. O **Headscale** no projeto `avx` do Dokploy (ADR 0010), com as regras do ADR 0013 (DEC-141), e a **chave da
-   API** dele só como credencial do n8n, para o n8n saber se cada Central está ligada (DEC-139).
+3. O **Headscale** no projeto `avx` do Dokploy (ADR 0010), no **endereço automático do Dokploy**, como o n8n, sem
+   nome no DNS (DEC-163), com as regras do ADR 0013 (DEC-141) num arquivo deste repositório, e a **chave da API** dele
+   só como credencial do n8n, para o n8n saber se cada Central está ligada (DEC-139).
 4. A **Evolution** no projeto `avx` e o número do WhatsApp do mordomo (DEC-053).
 5. A **conta da OpenAI** da AVX (ADR 0011, item 3), com **um projeto só do mordomo** e a **chave de administrador**,
    só como credencial do n8n, para criar e apagar a chave de cada Central (DEC-136, DEC-146).

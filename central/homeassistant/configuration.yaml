@@ -17,10 +17,10 @@ homeassistant:
   # Dentro de casa, o App AVX chega pelo nome da Central (DEC-137, DEC-145). De fora, pelo portão, nunca direto.
   internal_url: !secret endereco_central
 
-# Só as integrações que a casa usa. Fica fora o "default_config", porque ele liga o "cloud" (o Nabu Casa, que a AVX não
+# Só as integrações que a casa usa. Regra da Central (DEC-163): nunca religar o "default_config", porque ele liga o "cloud" (o Nabu Casa, que a AVX não
 # usa, ADR 0010) e o "homeassistant_alerts" (que busca avisos na internet). Junto com ele saem também "conversation" e
 # "assist_pipeline" (a voz local), "mobile_app", "bluetooth", "stream" e "go2rtc", "webhook", "media_source" e "my":
-# cada um volta aqui quando uma peça precisar dele (a voz e a integração da AVX, PR 15 e PR 17; algum aparelho por
+# cada um volta aqui no PR da peça que precisar dele, com a razão (DEC-163) (a voz e a integração da AVX, PR 15 e PR 17; algum aparelho por
 # bluetooth). A análise de uso (analytics) continua ligada por padrão e é desligada na primeira tela.
 # As automações, os scripts e as cenas sobem mesmo sem o default_config; os três "!include" abaixo leem o que é feito
 # pela tela.
@@ -49,7 +49,7 @@ recorder:
   # cheio entra com a integração da AVX (PR 15 e PR 17).
   purge_keep_days: 3650
   # O histórico guarda só o estado da câmera, nunca a imagem. A exclusão tira até esse estado, que a casa não usa;
-  # a imagem só passa na hora, quando o morador pede (DEC-035).
+  # a imagem só passa na hora, quando o morador pede (DEC-035). Regra da Central (DEC-163).
   exclude:
     domains:
       - camera

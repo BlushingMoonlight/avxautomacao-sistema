@@ -18,13 +18,14 @@ As mesmas marcas da Política, que saem na versão publicada:
 
 - `[Base: …]`: a decisão ou o ADR de onde a cláusula sai;
 - **Risco registrado**: uma decisão do Jean com risco escrito na DEC, que o texto conta com clareza;
-- **Decisão do Jean**: um ponto ainda não decidido, com a sugestão desta sessão;
 - **Revisão jurídica**: um ponto decidido em que a forma ou a validade precisam da leitura do Jean como advogado.
 
-> [!IMPORTANT]
-> **Decisão do Jean:** se estes Termos ficam como página pública citada pelo contrato, ou se as cláusulas entram no
-> próprio contrato de cada venda. **Sugestão:** os dois. O contrato traz o preço, os prazos e a casa, e cita estes Termos
-> (com a versão) para o resto. Assim, uma mudança nos Termos vale para os contratos novos sem reescrever os antigos.
+Os pontos de negócio que este rascunho deixou para o Jean decidir foram decididos em 03/12/2026, como sugerido (DEC-162
+e DEC-164), e já estão no texto. Um ponto virou questão: a Q-181 (o lembrete de testar a sirene e os sensores).
+
+**Estes Termos são uma página pública**, com versão e data. O contrato de cada venda traz o preço, os prazos e a casa, e
+cita estes Termos pela versão para o resto; uma mudança nos Termos vale para os contratos novos sem reescrever os
+antigos. `[Base: DEC-164]`
 
 ---
 
@@ -34,9 +35,7 @@ A AVX projeta, instala e mantém a automação da casa do cliente. Estes Termos 
 para o titular e os moradores da casa que usam o App AVX e o mordomo, e para a incorporadora que compra para um
 empreendimento. `[Base: DEC-005, DEC-025]`
 
-> [!IMPORTANT]
-> **Decisão do Jean:** a razão social, o CNPJ e o endereço da AVX. **Sugestão:** os mesmos do contrato, preenchidos na
-> publicação.
+A AVX é [a razão social, o CNPJ e o endereço, os mesmos do contrato, preenchidos na publicação]. `[Base: DEC-164]`
 
 ## 2. As palavras destes Termos
 
@@ -61,17 +60,15 @@ empreendimento. `[Base: DEC-005, DEC-025]`
    representante dela, e cada unidade é uma casa. `[Base: DEC-100, DEC-103, DEC-126]`
 4. O projeto e a instalação são pagos com um **sinal na assinatura** e o **restante na entrega**, pelo **Asaas**. A
    mensalidade é à parte (seção 8). `[Base: DEC-011, DEC-101, DEC-125]`
-
-> [!IMPORTANT]
-> **Decisão do Jean:** os meios de pagamento (Pix, boleto ou cartão), o que acontece se o restante não for pago na
-> entrega, e a multa e os juros de atraso. **Sugestão:** os meios ficam no PR da cobrança (DEC-125); no atraso do
-> restante, a mensalidade só começa depois do pagamento, com a multa e os juros do Código Civil e do CDC. A garantia
-> continua começando na data do termo de entrega (DEC-112), porque adiá-la mudaria essa decisão e é frágil no CDC.
+5. Os meios de pagamento ficam na cobrança. **Se o restante não for pago na entrega, só a mensalidade espera:** ela
+   começa depois do pagamento, com a multa e os juros do Código Civil e do CDC. A garantia continua começando na data do
+   termo de entrega. `[Base: DEC-112, DEC-125, DEC-164]`
+6. **O arrependimento:** a visita, a proposta por e-mail e a assinatura pelo gov.br acontecem fora do estabelecimento da
+   AVX, e o contratante pode desistir em **7 dias** da assinatura, com a **devolução do sinal**. `[Base: CDC, art. 49;
+   DEC-164]`
 
 > [!NOTE]
-> **Revisão jurídica:** o direito de arrependimento (CDC, art. 49). A visita, a proposta por e-mail e a assinatura pelo
-> gov.br acontecem fora do estabelecimento da AVX. **Sugestão:** dizer que o contratante pode desistir em 7 dias da
-> assinatura, com a devolução do sinal, e conferir se a instalação já começada muda isso.
+> **Revisão jurídica:** o arrependimento do item 6 (CDC, art. 49): conferir se a instalação já começada muda isso.
 
 ## 4. A instalação e a entrega
 
@@ -103,14 +100,14 @@ Os **5 anos de garantia com check-ups anuais inclusos** cobrem: `[Base: DEC-011,
 Ficam **fora** da garantia: `[Base: DEC-049, DEC-011]`
 
 - os aparelhos que o cliente já tinha e **não são do catálogo**: entram na casa se a Central os aceitar, **sem garantia
-  da AVX**.
-
-> [!IMPORTANT]
-> **Decisão do Jean:** o resto do que fica fora (a DEC-011 diz que "o que fica fora vai escrito nos Termos", e isso
-> ainda não foi decidido). **Sugestão:** o aparelho do catálogo comprado depois da entrega e instalado por
-> quem não é credenciado (a DEC-049 só diz que a AVX o instala por credenciado, não que perde a garantia), mau uso, queda ou surto de energia da rede elétrica, umidade e água fora de
-> aparelho feito para isso, mudança na instalação por quem não é da AVX ou credenciado, pilhas e baterias, e o
-> roteador e a internet do cliente.
+  da AVX**;
+- o aparelho do catálogo comprado depois da entrega e **instalado por quem não é credenciado**;
+- o **mau uso**;
+- a queda ou o **surto de energia** da rede elétrica;
+- a umidade e a **água** fora de aparelho feito para isso;
+- a **mudança na instalação** por quem não é da AVX nem credenciado;
+- as **pilhas e baterias**;
+- o **roteador e a internet** do cliente. `[Base: DEC-011, DEC-164]`
 
 > [!NOTE]
 > **Revisão jurídica:** a garantia legal (CDC, art. 26) corre junto com a contratual (art. 50). Conferir a redação para
@@ -172,12 +169,10 @@ isso no App AVX). `[Base: DEC-012, DEC-093]`
 4. Quando a mensalidade para, o mordomo na nuvem e o acesso de fora daquela casa param; quando volta, voltam. A casa
    segue funcionando.
 5. O "entregar a casa" cancela a assinatura daquela casa. `[Base: DEC-134]`
-
-> [!IMPORTANT]
-> **Decisão do Jean:** o valor da mensalidade e onde ele fica escrito, quantos dias de atraso até parar, como o titular
-> cancela e o reajuste. **Sugestão:** o valor fica na proposta e no App AVX, não nestes Termos; para depois de 10 dias
-> de atraso, com aviso ao titular antes; o cancelamento é no App AVX, a qualquer hora, valendo no fim do mês pago; o
-> reajuste é anual, por um índice escrito, com aviso de 30 dias.
+6. **O valor** fica na proposta e no App AVX, não nestes Termos.
+7. **O atraso:** a mensalidade para depois de **10 dias** de atraso, com aviso ao titular antes.
+8. **O cancelamento** é no App AVX, a qualquer hora, em Ajustes › Mensalidade, e vale **no fim do mês pago**.
+9. **O reajuste** é anual, por um índice escrito, com aviso de **30 dias**. `[Base: DEC-157, DEC-164]`
 
 ## 9. Os sensores de segurança
 
@@ -204,7 +199,8 @@ isso no App AVX). `[Base: DEC-012, DEC-093]`
 > o risco ao cliente não tira a responsabilidade da AVX se o sensor que ela instalou falhar. **Sugestão:** escrever o
 > risco como informação clara (art. 6º, III), recomendar que o titular teste a sirene e os sensores todo mês, e
 > dizer que os sensores da AVX **não substituem** o detector exigido pelo condomínio, pelos bombeiros ou pela norma do
-> imóvel. A decisão de não testar continua do Jean; esta sessão só aponta o ponto.
+> imóvel. A decisão de não testar continua do Jean. **Em aberto, na Q-181:** o App AVX lembrar o titular, todo mês, de
+> testar a sirene e os sensores.
 
 ## 10. A casa sem internet
 
@@ -260,9 +256,8 @@ Quando a casa cai, a AVX avisa pelo WhatsApp quem escreve ao mordomo, com uma fr
 > **Risco registrado (DEC-017, DEC-047):** se o disco da Central morrer, o histórico e o que a família criou depois da
 > entrega (cenas, regras, ajustes) **se perdem**. Quando o disco enche, a Central apaga sozinha o histórico mais antigo.
 
-> [!IMPORTANT]
-> **Decisão do Jean:** quem paga a Central nova quando o disco morre dentro da garantia. **Sugestão:** a AVX, porque a
-> Central é aparelho do catálogo (seção 5).
+4. **Quando o disco morre dentro da garantia, a AVX paga a Central nova**, porque a Central é aparelho do catálogo
+   (seção 5). `[Base: DEC-132, DEC-164]`
 
 ## 13. Atualizações
 
@@ -295,17 +290,14 @@ sozinha se a nova não subir certo. `[Base: DEC-010, DEC-127, DEC-133]`
 5. A Central volta para o novo titular com uma chave nova no túnel e o projeto da casa recarregado. Se a casa mudou,
    vai um instalador.
 
-> [!IMPORTANT]
-> **Decisão do Jean:** o reset apagar os resumos dos números (o item 3) foi aprovado com o plano do projeto da casa em
-> 03/12/2026. O registro e a mudança no fluxograma ficam para a sessão principal; este texto já está escrito assim.
+`[Base: DEC-038, DEC-134, DEC-162]`
 
 ## 16. Responsabilidades
 
-> [!IMPORTANT]
-> **Decisão do Jean:** a seção inteira. **Sugestão:** (a) a AVX responde pelo projeto, pela instalação e pelos
-> aparelhos do catálogo, nos limites do CDC; (b) não responde pela internet e pelo roteador do cliente, pelos serviços
-> de terceiros fora do controle dela (a OpenAI, o WhatsApp, a Apple ou o Google, o Asaas) nem pelos aparelhos que não
-> são do catálogo; (c) o cliente cuida do acesso ao próprio celular e não passa o código de entrada a ninguém.
+1. A AVX responde pelo projeto, pela instalação e pelos aparelhos do catálogo, nos limites do CDC.
+2. A AVX não responde pela internet e pelo roteador do cliente, pelos serviços de terceiros fora do controle dela (a
+   OpenAI, o WhatsApp, a Apple ou o Google, o Asaas) nem pelos aparelhos que não são do catálogo.
+3. O cliente cuida do acesso ao próprio celular e não passa o código de entrada a ninguém. `[Base: DEC-164]`
 
 > [!NOTE]
 > **Revisão jurídica:** no contrato de consumo, a limitação de responsabilidade tem os limites do art. 25 e do art. 51,
@@ -313,12 +305,9 @@ sozinha se a nova não subir certo. `[Base: DEC-010, DEC-127, DEC-133]`
 
 ## 17. Mudanças nestes Termos
 
-Quando estes Termos mudarem, a AVX avisa o titular no App AVX e por e-mail antes de a versão nova valer. Cada versão
-tem um número e uma data no topo.
-
-> [!IMPORTANT]
-> **Decisão do Jean:** quanto tempo antes a AVX avisa, e se o titular pode cancelar a mensalidade sem custo se não
-> aceitar. **Sugestão:** 30 dias, e sim.
+Quando estes Termos mudarem, a AVX avisa o titular no App AVX e por e-mail **30 dias** antes de a versão nova valer.
+Quem não aceitar os Termos novos cancela a mensalidade **sem custo**. Cada versão tem um número e uma data no topo.
+`[Base: DEC-164]`
 
 ## 18. Lei e foro
 
@@ -336,5 +325,5 @@ O atendimento é pelo `sac@avxautomacao.com.br`; os assuntos de dados, pelo `pri
 ## O que falta para publicar
 
 1. A revisão jurídica do Jean, ponto por ponto.
-2. As decisões marcadas como "Decisão do Jean".
+2. A Q-181 (o lembrete de testar a sirene e os sensores).
 3. A página no site (`avxautomacao`), com a versão e a data, e o contrato da venda citando a versão.
