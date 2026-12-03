@@ -48,11 +48,10 @@ AVX: a casa segue funcionando (DEC-004), e o App AVX dentro de casa já mostra a
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-153, **não como sugerido**: o painel da AVX tem um **endereço normal, com HTTPS**, e **não fica só no
 túnel**. Cada pessoa da equipe entra com o **e-mail da AVX** e a **verificação em duas etapas**. Os papéis são
 separados **dentro do painel** (P7, `acesso_equipe`): a **venda** não chega às casas (só a seção "Clientes", DEC-029);
-só o **suporte** e o **administrador** chegam às Centrais, e chegam **pelo servidor da AVX**, que repassa pelo túnel; o
-aparelho da equipe não entra no túnel. Enquanto não há equipe, **o Jean faz os três papéis**. As ações de **4 toques**
+só o **suporte** e o **administrador** chegam às Centrais, e chegam **pelo servidor da AVX**, que repassa pelo túnel. Enquanto não há equipe, **o Jean faz os três papéis**. As ações de **4 toques**
 do painel (liberar uma versão, credenciar, passar a casa, reabrir para visita) ficam como **exceção** à meta da
 DEC-013, por serem trabalho de vez em quando, com confirmação nas que não voltam atrás, como as da DEC-071, da DEC-096
-e da DEC-117. O que isso muda nas regras do túnel (ADR 0010) vai na proposta de ADR do servidor no túnel.
+e da DEC-117. O que isso muda nas regras do túnel (ADR 0010) está na Q-164.
 
 ## DEC-129 — O arquiteto que indicou fica enquanto o indicado estiver no cadastro
 
@@ -1129,7 +1128,7 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-024 a Q
   próprio entra no fluxograma da Fase 1); o formulário segue pelo workflow 41 do RXSync (recurso compartilhado) até a
   entrega que o substituir (a troca terminou: DEC-079).
 
-## DEC-010 — A frota: túnel que sai da Central, atualização em ondas, painel técnico
+## DEC-010 — A frota: túnel que sai da Central, atualização em ondas, painel técnico (as ondas, substituídas pela DEC-133)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-020 a Q-023.
 

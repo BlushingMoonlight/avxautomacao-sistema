@@ -25,7 +25,7 @@ flowchart LR
   end
   C -- sinais técnicos, pelo túnel --> PN
   C -- projeto da casa, na entrega e a cada mudança --> DB
-  PN -- suporte entra pelo túnel, sem registro --> C
+  PN -- suporte, pelo servidor e pelo túnel, sem registro --> C
   PN -- atualização, para todas de uma vez --> C
   X[A vida da casa:<br/>quem está, o que fez,<br/>câmeras] -. não aparece no painel .- C
 ```
@@ -57,8 +57,8 @@ O administrador é o Jean (DEC-029). **Enquanto não há equipe, o Jean faz os t
 entra com o **e-mail da AVX** e a **verificação em duas etapas**, e o papel dela (P7) decide o que ela alcança:
 
 - a **venda** chega só à seção "Clientes", nunca às casas;
-- o **suporte** e o **administrador** chegam às Centrais **pelo servidor da AVX**, que repassa pelo túnel; o aparelho
-  da equipe não entra no túnel (o que muda no ADR 0010 vai na proposta de ADR do servidor no túnel).
+- o **suporte** e o **administrador** chegam às Centrais **pelo servidor da AVX**, que repassa pelo túnel (o que isso muda nas regras do ADR 0010
+  está na Q-164).
 
 ## A árvore do painel
 

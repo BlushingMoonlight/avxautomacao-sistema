@@ -120,7 +120,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | --- | --- | --- | --- | --- | --- | --- |
 | F-090 | O painel da AVX, com a entrada da equipe (endereço com HTTPS, e-mail da AVX e verificação em duas etapas) | S, A, V | P; P7 | DEC-029, DEC-130 | 7 | desenhada |
 | F-091 | Os sinais técnicos de cada Central | S, A | P1, P1a | DEC-010 | 5, 7 | depende de questão (Q-164) |
-| F-092 | Entrar na Central para consertar, pelo servidor da AVX, sem registro | S, A | P1a | DEC-029, DEC-041, DEC-130 | 7, 9 | desenhada |
+| F-092 | Entrar na Central para consertar, pelo servidor da AVX, sem registro | S, A | P1a | DEC-029, DEC-041, DEC-130; Q-164 | 7, 9 | depende de questão (Q-164) |
 | F-093 | As atualizações: primeiro na casa do Jean, depois para todas de uma vez, de madrugada, com a volta sozinha à versão anterior | A | P2, P2a; P1a | DEC-010, DEC-127, DEC-133 | 15 | desenhada |
 | F-094 | Credenciar instaladores e reabrir o acesso para visitas | A | P5; P4a | DEC-030, DEC-049 | 7 | desenhada |
 | F-095 | O túnel da frota (Headscale) | sistema | servidor; a Central | DEC-023, ADR 0010 | 9 | desenhada |
