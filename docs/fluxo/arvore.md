@@ -205,4 +205,7 @@ as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097; a Q-
 que a prancheta de Cenas achou (onde escolher as favoritas, onde mudar e apagar uma cena), viraram as DEC-150 e
 DEC-151; as Q-173 e Q-174, da prancheta de Segurança (as palavras da porta e do alarme, o desligar da sirene),
 as DEC-153 e DEC-154; as Q-175 a Q-177, da prancheta de Ajustes e da revisão de Segurança (a tela JC, o
-cancelar da mensalidade, o ligar da sirene), as DEC-156 a DEC-158. Nenhuma em aberto.
+cancelar da mensalidade, o ligar da sirene), as DEC-156 a DEC-158.
+
+A prancheta do mordomo achou uma lacuna da tela M, em [questoes-abertas.md](../questoes-abertas.md) e no
+[índice das pranchetas](../design/pranchetas.md): a **Q-182** (se a pessoa apaga a própria conversa, e onde).
