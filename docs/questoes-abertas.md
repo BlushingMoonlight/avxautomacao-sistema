@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-153**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-159**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -19,6 +19,30 @@ Entre parênteses, o documento de onde a questão veio.
 
 As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As próximas nascem no fluxograma
 (`docs/fluxo/`) e nos planos (`docs/planos/`), no fim de cada documento.
+
+- **Q-153** (fluxo/frota) Como a equipe entra no painel, e onde se dá e tira o acesso dela?
+  *Sugestão:* o painel fica no servidor da AVX e só abre pela rede do Headscale (ADR 0010), sem endereço público: só os
+  aparelhos da equipe, cadastrados no Headscale, chegam a ele. Dentro, cada pessoa entra com o e-mail da AVX e a
+  verificação em duas etapas. O administrador dá e tira o papel (venda, suporte, administrador) numa tela "Equipe", ao
+  lado de Instaladores (`acesso_equipe`).
+- **Q-154** (fluxo/frota) O que a AVX faz quando uma Central fica sem sinal, e o titular é avisado?
+  *Sugestão:* depois de 24 horas sem sinal, a Central aparece no início do painel, e o suporte recebe um e-mail no
+  `sac@` (pelo workflow de falhas, sem dado da casa). O titular não é avisado pela AVX: a casa segue funcionando, e o
+  App AVX dentro de casa já mostra a saúde da Central (J7).
+- **Q-155** (fluxo/frota) Como o suporte acha a Central de um titular que escreve ao `sac@`?
+  *Sugestão:* pela casa vendida (P4a), que liga o cliente do cadastro à Central dela. Se o e-mail de quem escreve não é
+  o do cadastro, o suporte pede o código da Central, que o titular vê em Ajustes › A Central (J7).
+- **Q-156** (fluxo/frota) Como são as ondas de atualização?
+  *Sugestão:* depois dos 7 dias na casa de teste, uma onda com 10% das Centrais (no mínimo 1), esperando 3 dias, e depois
+  o resto. Cada Central guarda a versão anterior e volta para ela sozinha se não subir certo depois da atualização; o
+  administrador também pode mandar voltar, pelo painel. A atualização roda de madrugada, no horário da casa.
+- **Q-157** (fluxo/frota) Quanto tempo o administrador tem para fazer o "entregar a casa", e o que o titular vê enquanto espera?
+  *Sugestão:* até 15 dias, o mesmo prazo da LGPD para os pedidos do titular. Enquanto espera, o titular vê em J8 que o
+  pedido foi feito e pode desistir; o pedido aparece no início do painel até ser feito.
+- **Q-158** (fluxo/frota) Como o servidor da AVX liga a assinatura do Asaas à Central certa?
+  *Sugestão:* pela casa vendida: a assinatura do Asaas guarda o número da casa vendida (o `id` dela no banco `avx`), e
+  a casa vendida guarda o nó da Central no túnel (`central_no`). Quando o Asaas avisa, o n8n acha a Central por esse
+  caminho e manda liberar ou parar o mordomo na nuvem e o acesso de fora.
 
 ## Respondidas
 
