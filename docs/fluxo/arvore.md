@@ -172,10 +172,10 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Apagar um item do que o mordomo lembra | Ajustes › O que o mordomo lembra › apagar | 3 | resto ✓ |
 | Entregar a casa | Ajustes › Entregar a casa › pedir › confirmar | 4 | exceção (DEC-071) |
 | Renomear um ambiente | Ajustes › Ambientes › o ambiente › o nome novo | 4 | exceção (DEC-071) |
-| Criar um ambiente (instalador) | Ajustes › Ambientes › criar › o nome | 4 | exceção (DEC-117) |
+| Criar um ambiente (instalador ou titular) | Ajustes › Ambientes › criar › o nome | 4 | exceção (DEC-117, DEC-124) |
 | Montar uma cena de entrega (instalador) | Cenas › Criar cena › o nome › os estados › salvar | 4, mais 1 por estado | exceção (DEC-117) |
-| Adicionar um aparelho (instalador) | Ajustes › Montar a casa › o ambiente › adicionar aparelho › o aparelho | 5 | passa da meta: Q-147 |
-| Pôr um aparelho no lugar (instalador) | Ajustes › Montar a casa › o ambiente › pôr no lugar › o aparelho › o lugar no gêmeo | 6 | passa da meta: Q-147 |
+| Adicionar um aparelho (instalador) | Ajustes › Montar a casa › o ambiente › adicionar aparelho › o aparelho | 5 | exceção (DEC-124) |
+| Pôr um aparelho no lugar (instalador) | Ajustes › Montar a casa › o ambiente › pôr no lugar › o aparelho › o lugar no gêmeo | 6 | exceção (DEC-124) |
 
 Pela voz, as ações de todo dia são **1 frase**, e o mordomo também faz o convite e o renomear (DEC-071), e as regras
 para o titular (DEC-082), só no App AVX (DEC-081; [mordomo.md](mordomo.md)); a porta, **2** (o pedido e a confirmação), nunca pelo WhatsApp
@@ -192,5 +192,5 @@ para o titular (DEC-082), só no App AVX (DEC-081; [mordomo.md](mordomo.md)); a 
 ## Questões abertas para o Jean
 
 As Q-094 a Q-102 viraram as DEC-066 a DEC-073; as Q-109 e Q-113, que mudaram a árvore, as DEC-083 e DEC-087;
-as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097; a Q-141 (a tela J11), a DEC-116. Em
-aberto, a Q-147, do [instalacao.md](instalacao.md).
+as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097; a Q-141 (a tela J11), a DEC-116; a Q-147, a DEC-124. Nenhuma em
+aberto.

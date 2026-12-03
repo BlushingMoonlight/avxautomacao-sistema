@@ -86,5 +86,5 @@ Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e 
 [casa.md](casa.md) e [arvore.md](arvore.md) estão todas respondidas (a Q-103, que veio da DEC-073, virou a DEC-075); as de
 [mordomo.md](mordomo.md), as Q-106 a Q-114, viraram as DEC-080 a DEC-088, e as Q-115 a Q-117, as DEC-089 a DEC-091; as de [jornadas.md](jornadas.md), as Q-118 a Q-122, viraram
 as DEC-092 a DEC-096. A Q-123, da [arvore.md](arvore.md), virou a DEC-097, e as Q-124 a Q-131, do [venda.md](venda.md), as DEC-098 a
-DEC-105; as Q-135 a Q-142, do [instalacao.md](instalacao.md), as DEC-110 a DEC-117. Em aberto, a Q-147, do
-[instalacao.md](instalacao.md).
+DEC-105; as Q-135 a Q-142, do [instalacao.md](instalacao.md), as DEC-110 a DEC-117, e a Q-147, a DEC-124. Nenhuma em
+aberto.

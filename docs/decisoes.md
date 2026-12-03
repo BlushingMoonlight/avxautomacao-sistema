@@ -4,7 +4,75 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-120**.
+Próximo número livre: **DEC-130**.
+
+## DEC-129 — O arquiteto que indicou fica enquanto o indicado estiver no cadastro
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-152 (como sugerido). O arquiteto que indicou um cliente (DEC-025) e não comprou
+**fica no cadastro enquanto o cliente indicado estiver lá** (pelo prazo dele), porque o `indicado_por` é parte da venda;
+depois, pelo prazo de quem não comprou (DEC-031). É o que a `avx.limpeza_cadastro` e a `avx.apagar_cliente` já fazem
+(DEC-118).
+
+## DEC-128 — Na unidade sem morador final, a incorporadora assina o termo
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-151 (como sugerido). Na unidade **instalada, sem titular** (DEC-114), a
+**incorporadora assina o termo de entrega** da unidade, e a **garantia começa nessa data**, como no contrato com ela;
+o morador final, quando informado, só recebe o código de entrada (DEC-111). Completa a DEC-112.
+
+## DEC-127 — A casa de teste das ondas é a casa do Jean
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-150 (como sugerido). Toda versão nova roda primeiro na **Central da casa do
+Jean**, por **pelo menos 7 dias**, antes de ir em ondas às outras (DEC-010); com mais clientes, entra uma Central só de
+teste na base da AVX.
+
+## DEC-126 — O gov.br fora do sistema, no começo
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-149 (como sugerido). A assinatura pelo gov.br **não é integrada** no começo: o
+PDF do contrato (e o do termo de entrega) é gerado pelo painel, assinado pelas partes no portal do gov.br e guardado no
+volume do projeto `avx` (DEC-109); o painel anota só a data e o nome do arquivo.
+
+## DEC-125 — A cobrança pelo Asaas, numa conta só da AVX
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-148, **não como sugerido**: a cobrança é pelo **Asaas**, numa **conta só da
+AVX**, como no RXSync (sem dividir a conta, ADR 0011, item 3). O sinal e o restante (DEC-101) e a mensalidade
+(DEC-011, DEC-032) saem por ele, por Pix, boleto e, na mensalidade, também cartão. O n8n da AVX fala com o Asaas pela
+API e recebe os avisos de pagamento, que liberam ou param o mordomo na nuvem e o acesso de fora (DEC-032, DEC-060). O
+Asaas entra na Política. O que o Jean abre e quando está no [plano do projeto inteiro](planos/projeto-inteiro.md)
+(seção 4).
+
+## DEC-124 — As ações de "Montar a casa" são exceção de toques
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-147 (como sugerido). Todas as ações de **"Montar a casa"** (adicionar um
+aparelho, 5 toques; pôr um aparelho no lugar do gêmeo, 6) ficam como **exceção** à meta da DEC-013, como as da
+DEC-117: são trabalho do instalador, só na casa em instalação, e a tela some na entrega. **Criar um ambiente pelo
+titular** (4 toques, em J9) entra na mesma exceção da DEC-117.
+
+## DEC-123 — Na casa de teste, o Jean é instalador e titular
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-146 (como sugerido). Só na casa de teste: como administrador (DEC-029), o Jean
+se credencia como instalador (DEC-030), monta a casa e depois se entrega a casa pelo código (DEC-111). Fica registrado
+que é uma exceção da casa de teste.
+
+## DEC-122 — A lista de compras da casa de teste
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-145 (como sugerido). A casa de teste leva a Central (Raspberry Pi 5 de 8 GB, SSD
+de 256 GB, fonte oficial, caixa com ventilação, nobreak pequeno e o rádio Zigbee); um AVX-Touchpad, um AVX-H&T, um
+AVX-MMWave, um AVX-Socket e um AVX-Curtain, se houver cortina; um sensor de fumaça e um de abertura; a fechadura, se o
+Jean quiser testar a porta. A sessão monta a lista com os modelos do catálogo e os preços, num PR, para o Jean aprovar
+antes de comprar.
+
+## DEC-121 — A Central: Home Assistant OS, Postgres local, túnel e a integração da AVX
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-144 (como sugerido). O **Home Assistant OS** no Raspberry, com o **Postgres
+local** como complemento dele (o histórico e as tabelas da casa, DEC-009), o **cliente do túnel** apontado para o
+Headscale (ADR 0010) e uma **integração própria da AVX**, que serve o App AVX e fala com o mordomo. A configuração fica
+numa pasta `central/` deste repositório, com o mesmo cuidado do `n8n/` (nada de segredo no arquivo).
+
+## DEC-120 — O App AVX é um app web instalável, servido pela Central
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-143 (como sugerido). O App AVX é um **app web instalável (PWA)**, **servido pela
+própria Central**: dentro de casa, o celular fala direto com a Central, sem internet (DEC-015); de fora, pelo acesso de
+fora, desenhado no `arquitetura.md`. Sem loja de apps no começo; o código fica neste repositório, numa pasta própria.
 
 ## DEC-119 — O formulário grava no cadastro; a limpeza diária; a Política 2026-12-v5
 
@@ -35,7 +103,7 @@ na DEC-106. **Substitui a DEC-077** (sem banco no servidor, sem `sql/`, sem toke
   `avx.sql_aplicados`) e o `002_cadastro.sql` (as 5 tabelas do plano, a `avx.gravar_contato`, a `avx.limpeza_cadastro` e o pedido do titular:
   `avx.ver_cliente`, `avx.corrigir_cliente` e `avx.apagar_cliente`, LGPD, art. 18). A gravação nunca põe dado da pessoa
   na mensagem de erro; a limpeza conta o último contato pelo formulário e pela última proposta, e não apaga quem
-  indicou alguém que ainda está no cadastro (Q-152).
+  indicou alguém que ainda está no cadastro (DEC-129).
   Tudo no esquema `avx` do banco `avx`, com o `avx_n8n` como dono (ADR 0012).
 - **O workflow `00 - Sistema - Aplicar SQL (GitHub)`**, adaptado do 00 do Toada: aplica cada arquivo uma vez só,
   inteiro ou nada, e só com o token de publicação (a credencial `Token do deploy (GitHub)` e o segredo `DEPLOY_TOKEN`)
@@ -89,7 +157,7 @@ projeto. O que a família cria depois (cenas, regras, histórico) **nunca vai** 
 Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-137 (como sugerido). A entrega tem um **termo de entrega** assinado pelo
 **gov.br** (como o contrato, DEC-100), com a lista dos aparelhos, das cenas de entrega e das automações. A **data do
 termo** é o começo dos "5 anos de garantia com check-ups anuais inclusos" e do prazo de quem comprou (DEC-031). O
-restante do pagamento vence nessa data (DEC-101).
+restante do pagamento vence nessa data (DEC-101). (A **DEC-128** diz quem assina na unidade sem morador final.)
 
 ## DEC-111 — O código de entrega, na própria casa
 

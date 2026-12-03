@@ -126,7 +126,8 @@ sequenceDiagram
 - **A tela "Montar a casa" some** na entrega (DEC-116).
 - **Na incorporadora, sem o morador final informado,** a unidade fica **instalada, sem titular**, só com os sinais
   técnicos, e o acesso do instalador fecha ao fim da instalação. Quando a incorporadora informar, a entrega acontece
-  com o código gerado pelo administrador (DEC-114).
+  com o código gerado pelo administrador (DEC-114). Nesse caso, quem assina o termo de entrega da unidade é a
+  incorporadora, e a garantia começa nessa data (DEC-128).
 
 ## 6. Depois da entrega
 
@@ -146,21 +147,15 @@ As contas são as da [árvore](arvore.md), na coluna do instalador (a casa em in
 | --- | --- | --- | --- |
 | Criar um ambiente | Instalador | Ajustes › Ambientes › criar › o nome | 4 (exceção, DEC-117) |
 | Montar uma cena de entrega | Instalador | Cenas › Criar cena › o nome › os estados › salvar | 4, mais 1 por estado (exceção, DEC-117) |
-| Adicionar um aparelho | Instalador | Ajustes › Montar a casa › o ambiente › adicionar aparelho › o aparelho | 5: passa da meta, Q-147 |
-| Pôr um aparelho no lugar | Instalador | Ajustes › Montar a casa › o ambiente › pôr no lugar › o aparelho › o lugar no gêmeo | 6: passa da meta, Q-147 |
+| Adicionar um aparelho | Instalador | Ajustes › Montar a casa › o ambiente › adicionar aparelho › o aparelho | 5: exceção (DEC-124) |
+| Pôr um aparelho no lugar | Instalador | Ajustes › Montar a casa › o ambiente › pôr no lugar › o aparelho › o lugar no gêmeo | 6: exceção (DEC-124) |
 | Testar a porta | Instalador | Segurança › abrir a porta › confirmar | 3 |
 | Entrar como titular | Morador final | o celular › o código › entrar (DEC-111) | 3 |
 | Desligar uma automação da instalação | Titular | Ajustes › Regras › desligar na lista | 3 |
 
 Criar um ambiente e montar uma cena de entrega passam da meta de 3 (DEC-013) e são exceções aceitas (DEC-117). As
-ações de "Montar a casa" são do instalador, só na casa em instalação (DEC-116); a conta delas é a Q-147.
+ações de "Montar a casa" são do instalador, só na casa em instalação (DEC-116); elas são exceção à meta (DEC-124).
 
 ## Questões abertas para o Jean
 
-As Q-135 a Q-142 viraram as DEC-110 a DEC-117. Também em [questoes-abertas.md](../questoes-abertas.md):
-
-- **Q-147** As ações de "Montar a casa" (adicionar um aparelho: 5 toques; pôr um aparelho no lugar do gêmeo: 6) e
-  criar um ambiente pelo titular (4, em J9) podem passar da meta da DEC-013?
-  *Sugestão:* sim, todas as ações de "Montar a casa" ficam como exceção, como as da DEC-117: são trabalho do
-  instalador, só na casa em instalação, e a tela some na entrega. Criar um ambiente pelo titular, que é raro, entra
-  na mesma exceção da DEC-117.
+Nenhuma. As Q-135 a Q-142 viraram as DEC-110 a DEC-117, e a Q-147, a DEC-124.

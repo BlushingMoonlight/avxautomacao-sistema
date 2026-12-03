@@ -37,6 +37,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | O projeto da casa (aparelhos, ambientes, cenas de entrega e o gêmeo) fica com a AVX, também depois do "entregar a casa" | DEC-017, DEC-038 |
 | A transferência internacional (OpenAI, WhatsApp, Apple ou Google) | DEC-009, DEC-015 |
 | Os e-mails `@avxautomacao.com.br` (envio e recebimento, como o `sac@` e o `privacidade@`) passam pelo Resend, no domínio da AVX: saem pela região São Paulo, e os dados ficam nos Estados Unidos (transferência internacional); quem lê os recebidos é o Jean, no painel do Resend (feito na Política 2026-12-v2) | DEC-063, DEC-065 |
+| A cobrança (o sinal, o restante e a mensalidade) passa pelo **Asaas**, numa conta só da AVX: o nome, o CPF ou CNPJ, o e-mail e os dados do pagamento de quem paga; o Asaas avisa o n8n da AVX quando o pagamento entra | DEC-125 |
 | Onde ficam os serviços da AVX: o n8n e a Evolution próprios, na Hostinger, no Brasil | DEC-053 |
 | O n8n da AVX guarda só um resumo de cada número de titular e morador (não o número nem o nome), para as frases prontas pelo WhatsApp | DEC-091 |
 | O tempo lá fora: a cidade da casa (nunca o endereço) vai a um serviço de previsão grátis e sem conta; o nome do serviço, o país e o que ele guarda entram quando ele for escolhido, na construção do mordomo | DEC-089 |
