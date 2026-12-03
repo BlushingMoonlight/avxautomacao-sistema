@@ -62,7 +62,7 @@ As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As 
   execução não é salva, nem no sucesso nem no erro, e o workflow 01 não copia o conteúdo). Sem internet, o mordomo
   para, como hoje (DEC-015). O que muda: o servidor passa a ver, em trânsito, o contexto completo (nomes, histórico e
   a foto), e a linha da OpenAI no `dados.md` §9 e a Política passam a dizer "passa pelo n8n da AVX"; e uma queda da
-  VPS ou do Headscale para o mordomo de todas as casas. Isso também muda o item 4 do ADR 0010 (hoje o mordomo não
+  VPS ou do Headscale para o mordomo de todas as casas. Isso também muda o item 4 do ADR 0010 (pela proposta que virou o ADR, em [propostas/adr-acesso-frota.md](propostas/adr-acesso-frota.md), o mordomo não
   passa pelo túnel) e entra na proposta de ADR da Q-164.
 - **Q-160** (fluxo/arquitetura) Por onde o App AVX chega à Central fora de casa?
   *Sugestão:* por um "portão" no servidor da AVX: o celular entra com a conta da pessoa, o portão confere a mensalidade
@@ -93,7 +93,7 @@ As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As 
   guardado no servidor da AVX, ligado à mesma linha. O resumo de cada número é um HMAC com uma chave secreta guardada
   como credencial do n8n (um resumo simples de celular se desfaz testando todos os números). Tabela nova é mudança de
   banco: precisa de um plano aprovado, como o do cadastro (DEC-098, DEC-106), e de linha nova na Política. O projeto
-  fica enquanto existir a casa vendida (DEC-113).
+  fica enquanto existir a casa vendida (DEC-017, DEC-038).
 - **Q-164** (fluxo/arquitetura) Como o n8n fala com a Central de uma casa (para o WhatsApp, os avisos, as atualizações e o acesso de fora)?
   *Sugestão:* o servidor da AVX entra no túnel do Headscale como mais um nó, com a etiqueta `servidor`, e as regras do
   Headscale ficam assim: `servidor` → `central` só na porta da integração da AVX; `central` → `servidor` só na porta

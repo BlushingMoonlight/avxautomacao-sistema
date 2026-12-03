@@ -101,7 +101,7 @@ Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, A
 | **O App AVX dentro de casa** | Celular → Central, pela rede da casa | Não | DEC-015, DEC-120 |
 | **O App AVX fora de casa** | Q-160 | Não, só na hora do uso | DEC-032, DEC-042 |
 | **Um pedido ao mordomo** | Central → OpenAI, direto ou pelo n8n (Q-159) | Não (a OpenAI guarda pelo prazo dela, na Política) | DEC-009, DEC-035 |
-| **O mordomo pelo WhatsApp** | WhatsApp → Evolution → n8n → Central (Q-164) → OpenAI, e a volta | A conversa, na Evolution | DEC-018, DEC-043 |
+| **O mordomo pelo WhatsApp** | WhatsApp → Evolution → n8n → Central (Q-164) → OpenAI, e a volta | A conversa e as fotos, na Evolution | DEC-018, DEC-043, DEC-052 |
 | **As frases prontas** (a casa caiu) | WhatsApp → Evolution → n8n, que confere o resumo do número e responde | O resumo de cada número | DEC-088, DEC-091; Q-162 |
 | **Os avisos no celular** | Central → servidor da AVX → Apple ou Google (Q-161) | Não | DEC-040 |
 | **Os avisos pelo WhatsApp** | Central → túnel → n8n → Evolution → WhatsApp (Q-164) | Sim, na Evolution, como conversa | DEC-040, DEC-043 |
@@ -134,7 +134,7 @@ Também em [questoes-abertas.md](../questoes-abertas.md).
   execução não é salva, nem no sucesso nem no erro, e o workflow 01 não copia o conteúdo). Sem internet, o mordomo
   para, como hoje (DEC-015). O que muda: o servidor passa a ver, em trânsito, o contexto completo (nomes, histórico e
   a foto), e a linha da OpenAI no `dados.md` §9 e a Política passam a dizer "passa pelo n8n da AVX"; e uma queda da
-  VPS ou do Headscale para o mordomo de todas as casas. Isso também muda o item 4 do ADR 0010 (hoje o mordomo não
+  VPS ou do Headscale para o mordomo de todas as casas. Isso também muda o item 4 do ADR 0010 (pela proposta que virou o ADR, em [propostas/adr-acesso-frota.md](../propostas/adr-acesso-frota.md), o mordomo não
   passa pelo túnel) e entra na proposta de ADR da Q-164.
 - **Q-160** Por onde o App AVX chega à Central fora de casa?
   *Sugestão:* por um "portão" no servidor da AVX: o celular entra com a conta da pessoa, o portão confere a mensalidade
@@ -165,7 +165,7 @@ Também em [questoes-abertas.md](../questoes-abertas.md).
   guardado no servidor da AVX, ligado à mesma linha. O resumo de cada número é um HMAC com uma chave secreta guardada
   como credencial do n8n (um resumo simples de celular se desfaz testando todos os números). Tabela nova é mudança de
   banco: precisa de um plano aprovado, como o do cadastro (DEC-098, DEC-106), e de linha nova na Política. O projeto
-  fica enquanto existir a casa vendida (DEC-113).
+  fica enquanto existir a casa vendida (DEC-017, DEC-038).
 - **Q-164** Como o n8n fala com a Central de uma casa (para o WhatsApp, os avisos, as atualizações e o acesso de fora)?
   *Sugestão:* o servidor da AVX entra no túnel do Headscale como mais um nó, com a etiqueta `servidor`, e as regras do
   Headscale ficam assim: `servidor` → `central` só na porta da integração da AVX; `central` → `servidor` só na porta
