@@ -18,7 +18,7 @@ seção Casa (I, AV, H, A1 e A2), **sem ajustes**. Com isso:
 - a prancheta sai do site, para não haver duas cópias da mesma tela: o desenho aprovado fica nas
   [capturas da variante A](design/capturas/app/casa/) e no histórico do `avxautomacao` (o commit `c79d374`), e o
   código da seção (PR 15 do plano) nasce dos componentes e das capturas;
-- uma correção de texto, que segue a DEC-019 e não muda o desenho: no aviso da cena nova do mordomo (AV), a frase
+- uma correção de texto **da sessão, fora da aprovação do Jean**, porque a DEC-019 manda e não muda o desenho: no aviso da cena nova do mordomo (AV), a frase
   "ela só existe com o seu sim" passa a "ela já está pronta para usar e só roda sozinha com o seu sim".
 
 ## DEC-148 — O alerta no modo claro fica como está, sem tom novo
