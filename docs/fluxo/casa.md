@@ -78,7 +78,7 @@ stateDiagram-v2
   Pronta --> RodaSozinha: o titular dá o sim (DEC-019)
   DeEntrega --> Pronta
   DePessoa --> Pronta
-  Pronta --> Apagada: quem pode desfaz
+  Pronta --> Apagada: quem pode apaga, na própria cena (DEC-151)
   RodaSozinha --> Pronta: o titular tira o sim
 ```
 

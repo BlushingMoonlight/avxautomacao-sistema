@@ -26,8 +26,8 @@ O código da seção (PR 15 do plano) nasce dos componentes e das capturas. O "a
 | --- | --- | --- | --- | --- |
 | **Casa** | I (o início), AV (o aviso que pede ação), H (A casa agiu), A1 (o ambiente), A2 (o aparelho) | Saiu do site; o HTML aprovado é o commit `c79d374` do `avxautomacao` | [390, escuro](capturas/app/casa/casa-a-390-escuro.jpg) · [390, claro](capturas/app/casa/casa-a-390-claro.jpg) · [820, escuro](capturas/app/casa/casa-a-820-escuro.jpg) · [820, claro](capturas/app/casa/casa-a-820-claro.jpg) | **Aprovada** em 03/12/2026, a variante A, sem ajustes (DEC-149) |
 | O gêmeo 3D | G | — | — | Prancheta própria, depois do teste num Android de entrada (DEC-144) |
-| **Cenas** | C (a lista), C1 (a cena), C2 (criar cena), C3 (as cenas que o mordomo criou) | `https://avxautomacao.com.br/prototipo/app/cenas/` | [A, 390, escuro](capturas/app/cenas/cenas-a-390-escuro.jpg) · [A, 390, claro](capturas/app/cenas/cenas-a-390-claro.jpg) · [A, 820, escuro](capturas/app/cenas/cenas-a-820-escuro.jpg) · [A, 820, claro](capturas/app/cenas/cenas-a-820-claro.jpg) · [B, 390, escuro](capturas/app/cenas/cenas-b-390-escuro.jpg) · [B, 390, claro](capturas/app/cenas/cenas-b-390-claro.jpg) | Primeira rodada, esperando o Jean (e as Q-171 e Q-172) |
-| Segurança | S, S1 a S4 | — | — | Depois de Cenas |
+| **Cenas** | C (a lista), C1 (a cena), C2 (criar ou mudar uma cena), C3 (as cenas que o mordomo criou) | Saiu do site; o HTML aprovado é o commit `6f75b7e` do `avxautomacao` | [390, escuro](capturas/app/cenas/cenas-a-390-escuro.jpg) · [390, claro](capturas/app/cenas/cenas-a-390-claro.jpg) · [820, escuro](capturas/app/cenas/cenas-a-820-escuro.jpg) · [820, claro](capturas/app/cenas/cenas-a-820-claro.jpg) | **Aprovada** em 03/12/2026, a variante A, sem ajustes (DEC-152) |
+| Segurança | S, S1 a S4 | — | — | A próxima |
 | O mordomo | M | — | — | Depois de Segurança |
 | Ajustes | J, JC, J1 a J11 | — | — | Por último |
 
@@ -78,9 +78,10 @@ Montada só com os componentes, inclusive as peças que vieram da Casa aprovada.
 - **C, a lista:** normal (as cenas pela origem: da entrega, da família e do mordomo, com o aviso da cena que espera o
   sim); o erro quando uma parte da cena não respondeu; sem internet; fora de casa; o morador com limites (só as cenas
   dos ambientes liberados, sem criar); e o instalador na casa em instalação, ainda sem cenas de entrega.
-- **C1, a cena:** normal; a do mordomo, que roda sozinha, com o "tirar o sim" da titular (jornada 10); a que tranca a
-  porta e arma o alarme, com o sim antes (DEC-094, 1 toque a mais; a de entrega não tranca); apagar, com confirmação; e
-  o morador com limites, que só liga.
+- **C1, a cena:** normal, com o "nas suas favoritas", o "mudar a cena" e, no fim, o "apagar a cena" (DEC-150,
+  DEC-151); a do mordomo, que roda sozinha, com o "tirar o sim" da titular (jornada 10); a que tranca a porta e arma o
+  alarme, com o sim antes (DEC-094, 1 toque a mais; a de entrega não tranca); apagar, com confirmação; e o morador com
+  limites, que liga e escolhe as próprias favoritas.
 - **C2, criar cena:** normal, ambiente por ambiente, com a parte da porta e do alarme só para a titular e o morador
   adulto; o erro sem nome; e a cena de entrega, do instalador.
 - **C3:** a cena que espera o sim da titular (jornada 9) e o vazio.
@@ -88,18 +89,14 @@ Montada só com os componentes, inclusive as peças que vieram da Casa aprovada.
 Os toques são os da árvore: ligar outra cena a 2, aprovar a cena do mordomo a 2, a cena de entrega a 4, mais 1 por
 estado.
 
-**As duas variantes da lista (C):**
+**A variante aprovada.** A prancheta mostrou duas variantes da lista; o Jean aprovou a **A (a lista)**: cada cena
+numa linha, com "Ligar" à direita, e o nome abre a cena, como a lista dos ambientes do início. A B (os blocos) saiu,
+com as capturas dela, e a lista virou o padrão do App AVX na página de componentes (DEC-152).
 
-- **A (a lista):** cada cena numa linha, com "Ligar" à direita, e o nome abre a cena, como a lista dos ambientes do
-  início;
-- **B (os blocos):** cada cena num bloco que liga com 1 toque, como as favoritas do início, com um "Ver" embaixo.
-
-**O que depende de resposta:** onde cada pessoa escolhe as favoritas (Q-171) e onde muda e apaga uma cena (Q-172). A
-C1 mostra a sugestão das duas, marcada "A confirmar"; se a resposta for outra, só essa parte muda.
+**As Q-171 e Q-172** viraram as DEC-150 e DEC-151, como sugerido: o "A confirmar" saiu da C1, e o desenho ficou o da
+sugestão. Pela DEC-150, a C1 do morador com limites ganhou o "nas suas favoritas".
 
 ## Questões abertas para o Jean
 
-A escolha da variante e a lista do que muda são a aprovação de cada prancheta, e não uma questão. Da prancheta de
-Cenas, duas lacunas do fluxograma, na [árvore](../fluxo/arvore.md) e em
-[questoes-abertas.md](../questoes-abertas.md): a Q-171 (onde escolher as favoritas) e a Q-172 (onde mudar e apagar uma
-cena).
+A escolha da variante e a lista do que muda são a aprovação de cada prancheta, e não uma questão. As lacunas do
+fluxograma que as pranchetas acharam viraram decisões: as Q-171 e Q-172, da prancheta de Cenas, as DEC-150 e DEC-151.

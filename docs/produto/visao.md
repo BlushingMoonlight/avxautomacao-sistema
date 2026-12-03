@@ -189,5 +189,5 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-170 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-147). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-171 e Q-172, da [árvore](../fluxo/arvore.md).
+As Q-001 a Q-172 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-151). Nenhuma está em aberto agora; as
+próximas entram em [questoes-abertas.md](../questoes-abertas.md).

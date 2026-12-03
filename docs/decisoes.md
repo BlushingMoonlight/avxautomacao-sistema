@@ -4,7 +4,49 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-150**.
+Próximo número livre: **DEC-153**.
+
+## DEC-152 — A seção Cenas do App AVX está aprovada, na variante A
+
+Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. O Jean escolheu a **variante A (a lista)** da prancheta da
+seção Cenas (C, C1, C2 e C3), **sem ajustes**. Com isso, como na Casa (DEC-149):
+
+- a variante B (os blocos) sai, e a linha C da [árvore](fluxo/arvore.md) fica como está;
+- a lista de cenas (o nome que abre a cena, à esquerda, e o "Ligar" à direita) passa a ser o padrão de lista do App AVX
+  e entra na página de componentes do `avxautomacao`;
+- o "A confirmar" sai da C1, porque as Q-171 e Q-172 viraram as DEC-150 e DEC-151 como sugerido, e o desenho fica o
+  da sugestão;
+- a prancheta sai do site: o desenho aprovado fica nas [capturas da variante A](design/capturas/app/cenas/) e no
+  histórico do `avxautomacao` (o commit da prancheta sem o "A confirmar"), e o código da seção (PR 15 do plano) nasce
+  dos componentes e das capturas.
+
+## DEC-151 — Mudar e apagar uma cena, na própria cena
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-172 (como sugerido). Muda em parte a DEC-027.
+
+- **Onde:** na própria cena (C1). "Mudar a cena" abre a C2 com os estados dela; "apagar a cena" fica no fim, separado,
+  com confirmação (regra 7 da [árvore](fluxo/arvore.md)).
+- **Quem muda e apaga cada tipo:**
+  - a cena de uma pessoa: o titular e o morador adulto;
+  - a cena do mordomo: o titular;
+  - a cena de entrega: o titular (o instalador, só até a entrega, DEC-030);
+  - o morador com limites: nenhuma (DEC-026).
+- **A DEC-027 muda em parte:** o morador adulto continua criando cenas e mudando as das pessoas, mas não muda nem apaga
+  a cena do mordomo nem a de entrega.
+- **Os toques**, consequência do caminho aprovado: apagar é Cenas › a cena › apagar › confirmar, **4 toques**, e mudar
+  é Cenas › a cena › mudar › os estados › salvar, **4, mais 1 por estado**, como montar a cena de entrega (DEC-117).
+  Os dois ficam como exceções à meta da DEC-013, pelo mesmo motivo das outras (o apagar não volta atrás e fica no fim e
+  separado, como o tirar um morador da DEC-096).
+
+## DEC-150 — As favoritas se escolhem na própria cena
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-171 (como sugerido).
+
+- Cada pessoa escolhe as suas favoritas do início (até 4, DEC-067) **na própria cena (C1)**: "nas suas favoritas",
+  ligado ou desligado. Cenas › a cena › favorita, **3 toques**.
+- Com 4 já escolhidas, o App AVX pede para tirar uma antes.
+- O "escolher as favoritas" do início vazio leva à lista de Cenas (C).
+- O morador com limites também escolhe as dele, entre as cenas dos ambientes liberados (DEC-026).
 
 ## DEC-149 — A seção Casa do App AVX está aprovada, na variante A
 
@@ -1089,13 +1131,14 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-052.
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-051. Quem manda mensagem de um número que não
 é de titular nem de morador recebe uma **resposta neutra, sem nada da casa**, e **o titular é avisado da tentativa**.
 
-## DEC-027 — Porta, fechadura, alarme e cenas: titular e morador adulto
+## DEC-027 — Porta, fechadura, alarme e cenas: titular e morador adulto (mudada em parte pela DEC-151)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-054 e Q-055.
 
 - **Porta, fechadura e alarme (Q-054):** o titular e o morador adulto, **sempre com confirmação** (DEC-008) e **nunca
   pelo WhatsApp** (DEC-018).
-- **Cenas (Q-055):** o titular e o morador criam e mudam cenas (o morador com limites não, DEC-026). **Só o titular**
+- **Cenas (Q-055):** o titular e o morador criam e mudam cenas (o morador com limites não, DEC-026). (**Mudada em
+  parte pela DEC-151:** o morador não muda nem apaga a cena do mordomo nem a de entrega.) **Só o titular**
   liga as regras em que o mordomo age sozinho e aprova as cenas criadas pelo mordomo (DEC-008, DEC-019).
 
 ## DEC-026 — O morador com limites (criança)
