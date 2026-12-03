@@ -45,23 +45,26 @@ item 7):
 - **A1:** normal e vazio.
 - **A2:** normal e o aparelho sem resposta.
 
-Cada tela diz de que trecho do fluxograma veio e os toques. Nenhuma muda o fluxo: os toques são os da árvore (a cena
+Cada tela diz de que trecho do fluxograma veio e os toques. Na variante A, nenhuma muda o fluxo: os toques são os da árvore (a cena
 favorita a 1, a luz e o clima a 2, trancar pelo aviso a 2).
 
-**As duas variantes do início.** As duas seguem o mesmo fluxo e só mudam o jeito de mostrar:
+**As duas variantes do início.** As duas têm as mesmas telas, ações e toques:
 
 - **A (a lista):** os ambientes em lista, com o estado de agora em palavras. É a mais perto do fluxograma.
 - **B (o resumo):** um resumo da casa no alto (as portas, as luzes, o alarme), como a pesquisa sugere na seção 2,
-  item 3, e os ambientes em blocos de dois.
+  item 3, e os ambientes em blocos de dois. O resumo é **conteúdo novo** no início: a linha I da árvore não o tem.
+  Se o Jean escolher a B, uma DEC nova põe o resumo na linha I do [arvore.md](../fluxo/arvore.md), antes do código.
 
 **O que o design decidiu, dentro do fluxo:**
 
 - O mordomo fica no topo de toda tela, a 1 toque (DEC-066), e a barra de baixo tem só as quatro seções: Casa, Cenas,
-  Segurança e Ajustes. Para o morador com limites, a Segurança não aparece (DEC-026).
+  Segurança e Ajustes. O morador com limites também tem as quatro: na Segurança, ele encontra só as câmeras dos
+  ambientes liberados e o alerta que está acontecendo (DEC-026, DEC-069).
 - A página de componentes mostrava "Início" e "Mordomo" na barra. Ela foi corrigida no mesmo PR para as quatro seções.
 - As favoritas são a ação principal do início: a cena ligada mostra "Ligada", além da borda. O aviso fica acima delas,
   e a ação dele é um botão comum, para o início ter uma ação principal só.
 - O alerta aparece só como fundo de selo e como borda do aviso (DEC-148). O estado vem sempre em palavra.
+- Todo alvo de toque tem no mínimo 44 px, inclusive os links soltos (o "voltar", "A casa agiu", "Renomear").
 
 ## Questões abertas para o Jean
 
