@@ -41,6 +41,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-023 | Os sensores de segurança: a sirene local e o aviso que não se desliga | todos os adultos; L vê | S4; AV | DEC-051, DEC-069 | 5 | desenhada |
 | F-024 | Desligar a sirene (e ligar de novo) | T | S4 | DEC-062, DEC-154, DEC-158 | 5, 6 | desenhada |
 | F-025 | O aviso da casa vazia destrancada ou desarmada | T, M | AV | DEC-095 | 5, 6 | desenhada |
+| F-026 | O lembrete de testar a sirene e os sensores, uma vez por mês, com o caminho para S4; desliga em J3 | T | AV; J3 | DEC-168 | 5, 6 | desenhada |
 
 ## 3. As regras e as cenas da instalação
 
@@ -55,7 +56,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-040 | Conversar por texto e voz, a 1 toque de qualquer tela | T, M, L | M | DEC-007, DEC-066, DEC-136, DEC-146 | 8 | desenhada |
+| F-040 | Conversar por texto e voz, a 1 toque de qualquer tela; à OpenAI vai o contexto só de quem consentiu | T, M, L | M | DEC-007, DEC-066, DEC-136, DEC-146, DEC-166 | 8 | desenhada |
 | F-041 | O mordomo pelo WhatsApp (sem porta, fechadura nem alarme) | T, M | WhatsApp | DEC-018, DEC-053, DEC-141 | 8, 9 | desenhada |
 | F-042 | Criar cenas da rotina (no máximo uma por semana; roda só com o sim do titular) | mordomo; T aprova | C3; AV | DEC-008, DEC-019, DEC-085 | 8 | desenhada |
 | F-043 | Lembrar o que a pessoa conta de si; ver, corrigir e apagar | T, M, L (só vê) | J10; J1a | DEC-087, DEC-090 | 8 | desenhada |
@@ -64,6 +65,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-046 | As frases prontas pelo WhatsApp quando a casa cai ou a OpenAI está fora | T, M | WhatsApp | DEC-088, DEC-091, DEC-139, DEC-147 | 4, 8 | desenhada |
 | F-047 | A resposta neutra a número desconhecido, e o aviso ao titular | desconhecido; T | WhatsApp; J3 | DEC-028 | 8 | desenhada |
 | F-048 | Dar nome ao mordomo | T, M, L | J5 | DEC-008 | 6 | desenhada |
+| F-049 | Apagar a própria conversa com o mordomo, com confirmação | T, M, L (cada um a sua) | M | DEC-169 | 6, 8 | desenhada |
 
 ## 5. As pessoas e os consentimentos
 
@@ -72,7 +74,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-050 | Entrar pelo celular com um código | todos | a entrada | DEC-024 | 6 | desenhada |
 | F-051 | Convidar (pelo compartilhar do celular; vale 7 dias) | T, M | J, JC, J1 | DEC-024, DEC-092, DEC-096, DEC-156 | 6 | desenhada |
 | F-052 | Tirar um morador; passar a titularidade | T | J1a | DEC-033, DEC-096 | 6 | desenhada |
-| F-053 | O morador com limites: os ambientes liberados e os consentimentos pelo titular | T | J1a | DEC-026, DEC-034, DEC-072 | 6 | desenhada |
+| F-053 | O morador com limites: os ambientes liberados e os consentimentos pelo responsável legal (o titular, se declarar que é; se não, o pai ou a mãe que mora na casa) | T; o pai ou a mãe | J1a | DEC-026, DEC-034, DEC-072, DEC-167 | 6 | desenhada |
 | F-054 | Os consentimentos, um por finalidade, no primeiro uso | cada pessoa | J4 | DEC-039, DEC-059 | 6 | desenhada |
 | F-055 | O aviso pronto para hóspedes e funcionários | T, M | J1 | DEC-012, DEC-093 | 6 | desenhada |
 
@@ -122,7 +124,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-091 | Os sinais técnicos de cada Central, guardados 90 dias | S, A | P1, P1a | DEC-010, DEC-141, DEC-164 | 5, 7 | desenhada |
 | F-092 | Entrar na Central para consertar, pelo servidor da AVX, sem registro | S, A | P1a | DEC-029, DEC-041, DEC-130, DEC-141 | 7, 9 | desenhada |
 | F-093 | As atualizações: primeiro na casa do Jean, depois para todas de uma vez, de madrugada, com a volta sozinha à versão anterior | A | P2, P2a; P1a | DEC-010, DEC-127, DEC-133 | 15 | desenhada |
-| F-094 | Credenciar instaladores e reabrir o acesso para visitas | A | P5; P4a | DEC-030, DEC-049; Q-178 | 7 | desenhada; o que o credenciamento pede depende de questão (Q-178) |
+| F-094 | Credenciar instaladores (o documento com foto, o CNPJ, a NR-10 válida e o contrato) e reabrir o acesso para visitas | A | P5; P4a | DEC-030, DEC-049, DEC-165 | 7 | desenhada |
 | F-095 | O túnel da frota (Headscale) | sistema | servidor; a Central | DEC-023, ADR 0010 | 9 | desenhada |
 | F-096 | A Central sem sinal há 24 horas: no início do painel e um e-mail ao `sac@`; o titular não é avisado | S, A | P, P1 | DEC-010, DEC-131 | 4, 7 | desenhada |
 | F-097 | O suporte acha a Central de um titular pelo código dela ("AVX-" e 4 algarismos), pela busca no alto de P1 | S; T manda o código | P1; J7 | DEC-029, DEC-034, DEC-132, DEC-160 | 7 | desenhada |
@@ -137,6 +139,6 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 
 ## Questões abertas para o Jean
 
-Nenhuma nova. As funcionalidades que dependem de questão citam as do [frota.md](frota.md) (a Q-178) e do
-[arquitetura.md](arquitetura.md). As Q-179 a Q-181, do rascunho jurídico, ainda não mudam nenhuma funcionalidade; se a
-Q-181 for aprovada, entra uma nova (o lembrete de testar a sirene e os sensores).
+Nenhuma. As Q-178 a Q-182 viraram as DEC-165 a DEC-169: a F-094 diz o que o credenciamento pede, a F-040 o contexto
+de quem consentiu, a F-053 o consentimento da criança, e entraram a F-026 (o lembrete de testar a sirene e os
+sensores) e a F-049 (apagar a própria conversa).

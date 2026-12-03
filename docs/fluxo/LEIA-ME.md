@@ -89,6 +89,7 @@ as DEC-092 a DEC-096. A Q-123, da [arvore.md](arvore.md), virou a DEC-097, e as 
 DEC-105; as Q-135 a Q-142, do [instalacao.md](instalacao.md), as DEC-110 a DEC-117, e a Q-147, a DEC-124; as Q-153 a Q-158, do [frota.md](frota.md), as DEC-130 a DEC-135; as Q-159 a Q-164, do [arquitetura.md](arquitetura.md), as DEC-136 a DEC-141, e as Q-168
 a Q-170, as DEC-145 a DEC-147; as Q-171 e Q-172, da [arvore.md](arvore.md), as DEC-150 e DEC-151; as Q-173 e Q-174,
 da prancheta de Segurança, sobre a [arvore.md](arvore.md), as DEC-153 e DEC-154; as Q-175 a Q-177, da
-prancheta de Ajustes, sobre a [arvore.md](arvore.md), as DEC-156 a DEC-158. Em aberto, a Q-178, da prancheta do painel, sobre o
-[frota.md](frota.md), e as Q-179 a Q-181, do rascunho jurídico ([`docs/juridico/`](../juridico/politica-e-termos.md)); a Q-182, da
-prancheta do mordomo, sobre a [arvore.md](arvore.md).
+prancheta de Ajustes, sobre a [arvore.md](arvore.md), as DEC-156 a DEC-158; a Q-178, da prancheta do painel, sobre o
+[frota.md](frota.md), a DEC-165; as Q-179 a Q-181, do rascunho jurídico ([`docs/juridico/`](../juridico/politica-e-termos.md)), sobre o
+[mordomo.md](mordomo.md), o [dados.md](dados.md) e a [arvore.md](arvore.md), as DEC-166 a DEC-168; e a Q-182, da
+prancheta do mordomo, sobre a [arvore.md](arvore.md), a DEC-169. Nenhuma em aberto.

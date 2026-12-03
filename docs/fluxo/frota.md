@@ -93,7 +93,7 @@ flowchart TD
 | **P3a** | Um cliente | Os contatos, as propostas, a venda; o pedido do titular fica no workflow 03 (DEC-119) | Nova proposta | V, A | DEC-099 a DEC-101 |
 | **P4** | Casas vendidas | Cada casa vendida: o estado (vendida, em instalação, instalada sem titular, entregue), o instalador | Abrir uma casa | A | DEC-104, DEC-114 |
 | **P4a** | Uma casa vendida | O morador final, o endereço da obra, o instalador, o termo de entrega, o projeto da casa, o código da Central; reabrir o acesso para uma visita; reinstalar pelo projeto da casa (DEC-132); gerar o código de entrega | Passar ao instalador (a casa vendida) ou reabrir para visita (a entregue) | A | DEC-049, DEC-104, DEC-105, DEC-111, DEC-112, DEC-132 |
-| **P5** | Instaladores | Os instaladores credenciados e as casas de cada um | Credenciar um instalador | A | DEC-030 |
+| **P5** | Instaladores | Os instaladores credenciados e as casas de cada um; no credenciamento, o documento com foto (só conferido), o CNPJ quando for empresa, a NR-10 com a validade e o contrato assinado com a AVX; com a NR-10 vencida, nenhuma casa nova nem visita até a nova | Credenciar um instalador | A | DEC-030, DEC-165 |
 | **P7** | Equipe | Quem da equipe tem qual papel (venda, suporte, administrador) | Dar ou tirar um papel | A | DEC-029, DEC-130 |
 | **P6** | Pedidos de entregar a casa | Os pedidos dos titulares (J8 do App AVX), com o prazo de 15 dias e o que o reset apaga e o que fica | Fazer o reset, com a confirmação mais forte: escrever o código da Central antes (DEC-160) | A | DEC-029, DEC-038, DEC-134, DEC-160 |
 
@@ -217,5 +217,5 @@ DEC-117): são trabalho de vez em quando, com confirmação nas que não voltam 
 
 ## Questões abertas para o Jean
 
-As Q-153 a Q-158 viraram as DEC-130 a DEC-135. Em aberto, da prancheta do painel (DEC-160), em
-[questoes-abertas.md](../questoes-abertas.md): a **Q-178** (o que o credenciamento do instalador pede).
+As Q-153 a Q-158 viraram as DEC-130 a DEC-135, e a Q-178, da prancheta do painel (o que o credenciamento do
+instalador pede), a DEC-165. Nenhuma em aberto.

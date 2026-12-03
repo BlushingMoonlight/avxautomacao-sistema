@@ -8,8 +8,8 @@ sessão que escrever os textos no `avxautomacao`. Os textos de hoje (`privacidad
 **Os rascunhos dos textos do produto** (03/12/2026, PR 22 do [plano do projeto inteiro](../planos/projeto-inteiro.md))
 estão em [politica-de-privacidade-produto.md](politica-de-privacidade-produto.md) e
 [termos-de-uso-produto.md](termos-de-uso-produto.md), com cada ponto de revisão jurídica marcado. Eles cobrem toda
-esta lista. As decisões de negócio que eles pediam foram tomadas em 03/12/2026 (DEC-164), e as Q-179 a Q-181 ficaram
-em aberto; os textos esperam a revisão jurídica do Jean antes de ir ao site.
+esta lista. As decisões de negócio que eles pediam foram tomadas em 03/12/2026 (DEC-164), e as Q-179 a Q-181 viraram
+as DEC-166 a DEC-168; os textos esperam a revisão jurídica do Jean antes de ir ao site.
 
 Cada item diz a decisão de onde vem. Os marcados com **risco** são decisões do Jean com um risco registrado na DEC: o
 texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
@@ -30,7 +30,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 
 | O que dizer | Base |
 | --- | --- |
-| **Risco:** o pedido vai à OpenAI com o **contexto completo, inclusive nomes e histórico** e a lista do que a pessoa contou de si ao mordomo (`lembranca`), que fica na Central e ela vê, corrige e apaga | DEC-035, DEC-087 |
+| **Risco:** o pedido vai à OpenAI com o **contexto completo, inclusive nomes e histórico** e a lista do que a pessoa contou de si ao mordomo (`lembranca`), que fica na Central e ela vê, corrige e apaga; só de quem deu o consentimento do mordomo: quem não deu, a criança e os hóspedes ficam fora | DEC-035, DEC-087, DEC-166 |
 | A voz vira texto na OpenAI (só o áudio do pedido, sem nome), e por quanto tempo a OpenAI guarda o áudio | DEC-020 |
 | **Risco:** a foto da câmera vai à OpenAI na hora em que o morador pergunta; pelo App AVX, não é guardada; **pelo WhatsApp, a imagem fica guardada na Evolution, para sempre** | DEC-035, DEC-052 |
 | **Risco:** a **localização do celular** (chegar e sair) é usada nas regras e, pelo contexto completo, pode ir à OpenAI; tem consentimento próprio de cada pessoa cujo celular a regra usa; sem ele, a regra ignora o celular dela | DEC-035, DEC-045, DEC-059, DEC-064 |
@@ -73,7 +73,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | **Risco:** quando o disco enche, a Central apaga sozinha o histórico mais antigo | DEC-047 |
 | As automações da instalação rodam desde a entrega, e o titular desliga as que não quiser; os sensores de segurança disparam a sirene e avisam todos os adultos, sem poder desligar o aviso | DEC-046, DEC-051 |
 | **Risco:** o titular **pode desligar a sirene** dos sensores de segurança; desligada, ninguém ouve o alerta dentro de casa numa emergência, e o aviso no celular depende de internet | DEC-062 |
-| **Risco:** ninguém testa os sensores de segurança, a sirene nem o aviso, nem o instalador na entrega nem a casa sozinha depois; a sirene ou o aviso podem não funcionar no dia em que precisar, sem ninguém saber | DEC-073, DEC-075 |
+| **Risco:** ninguém testa os sensores de segurança, a sirene nem o aviso, nem o instalador na entrega nem a casa sozinha depois; a sirene ou o aviso podem não funcionar no dia em que precisar, sem ninguém saber; o App AVX lembra o titular, todo mês, de testar | DEC-073, DEC-075, DEC-168 |
 | A regra de chegar e sair só funciona com a mensalidade (usa o acesso de fora) | DEC-060 |
 | O mordomo pelo WhatsApp usa um canal não oficial, que pode ser bloqueado | DEC-018 |
 | Os papéis (titular, morador, morador com limites), quem tira moradores e quem passa a titularidade | DEC-024, DEC-033 |

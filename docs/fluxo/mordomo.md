@@ -21,7 +21,9 @@ seguirem.
 - É **"a casa"**, sem nome. Os moradores podem dar um nome e trocar quando quiserem, em Ajustes › Nome do mordomo
   (DEC-008, `nome_mordomo`).
 - A inteligência é a **OpenAI**, por API, na nuvem (DEC-009). A voz vira texto lá (DEC-020).
-- Com o pedido, vai o **contexto completo**, inclusive nomes e histórico (DEC-035). Só vai o que está na lista fechada
+- Com o pedido, vai o **contexto completo**, inclusive nomes e histórico (DEC-035), **só de quem consentiu**: quem não
+  deu o consentimento do mordomo, a criança e os hóspedes ficam fora, no máximo como "um morador" (DEC-166). Só vai o
+  que está na lista fechada
   do que sai da casa ([dados.md](dados.md), seção 9; DEC-015).
 - Ele precisa de três coisas:
   - **internet**: sem ela, param só ele e o acesso de fora (DEC-015);
@@ -64,12 +66,21 @@ Para responder, o mordomo lê na Central só o que **a pessoa que pediu** pode v
 - **a casa:** os ambientes, os aparelhos e o estado de agora, as cenas e as regras, menos as regras para o morador com
   limites, que não as lê (DEC-034);
 - **a conversa da própria pessoa:** os pedidos e as respostas (`pedido_texto`, `resposta`), guardados como o histórico
-  (DEC-037, DEC-047);
+  (DEC-037, DEC-047), até ela apagar: no fim da conversa, "apagar a conversa", com confirmação, a 3 toques; só a
+  própria pessoa apaga a dela (DEC-169); quando o titular apaga o histórico da casa, as conversas de todos saem junto
+  (DEC-037);
 - **o que a casa fez:** "A casa agiu" (`acao_mordomo`), para explicar o porquê de uma ação;
 - **de onde a pessoa veio:** a tela em que a conversa foi aberta;
-- **as pessoas da casa:** os nomes e os papéis, para respostas pessoais (DEC-035);
+- **as pessoas da casa:** os nomes e os papéis, para respostas pessoais (DEC-035), só de quem deu o consentimento do
+  mordomo (DEC-166);
 - **a rotina:** o uso das cenas e dos aparelhos ao longo dos dias, para criar cenas sozinho (DEC-008);
 - **o que a pessoa contou de si** ("gosto da sala a 23 graus"): a lista dela (`lembranca`), na Central (DEC-087).
+
+**O que vai à OpenAI** (DEC-166): a Central monta o contexto só com os nomes, o histórico e a `lembranca` de quem deu
+o consentimento do mordomo. Quem não deu aparece, no máximo, como "um morador" ("um morador acendeu a sala às 19h"),
+sem nome nem histórico. A **criança** (o morador com limites menor de idade) nunca vai pelo nome, nem com o
+consentimento dado pelo responsável (DEC-167); os **hóspedes**, que o produto não identifica (DEC-012), aparecem só como
+presença ("tem alguém na sala").
 
 Ele **não sabe** o que a pessoa não pode ver. O morador com limites não ouve dele nada de um ambiente que não foi
 liberado, nem as regras, nem "A casa agiu" (DEC-034).
@@ -251,4 +262,6 @@ a resposta neutra (DEC-091).
 
 ## Questões abertas para o Jean
 
-Nenhuma. As Q-106 a Q-114 viraram as DEC-080 a DEC-088, e as Q-115 a Q-117, as DEC-089 a DEC-091.
+Nenhuma. As Q-106 a Q-114 viraram as DEC-080 a DEC-088, e as Q-115 a Q-117, as DEC-089 a DEC-091. A Q-179, do
+rascunho jurídico (o contexto de quem não consentiu), virou a DEC-166, e a Q-182, da prancheta (apagar a própria
+conversa), a DEC-169.
