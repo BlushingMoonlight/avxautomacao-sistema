@@ -92,6 +92,7 @@ export function lista(ctx) {
     const porAmbiente = new Map();
     for (const c of outras) {
       const a = estado.ambientes.find(x => x.id === c.ambientes[0]);
+      if (!a) continue;   // um ambiente que não veio na lista não vira grupo
       if (!porAmbiente.has(a)) porAmbiente.set(a, []);
       porAmbiente.get(a).push(c);
     }
@@ -137,6 +138,8 @@ export function cena(ctx, id, passo) {
   const voltar = ['#/cenas', 'Cenas'];
   const apoio = papel === 'limites' ? esc(c.onde) : esc(estado.casa.nome);
   const falhou = resultado && !resultado.ok ? (resultado.parcial ? emParte(resultado.motivo) : naoDeuCerto(resultado.motivo, false)) : '';
+  // Uma ação principal por tela: quando a cena ligou em parte, o principal é o "Tentar de novo"
+  const principal = resultado && !resultado.ok && resultado.parcial ? '' : ' botao--principal';
 
   if (passo === 'mudar' && podeMudar(c, papel)) return criar(ctx, c);
 
@@ -146,8 +149,8 @@ export function cena(ctx, id, passo) {
     const agora = [c.porta.trancar ? 'trancar' : '', c.porta.armar ? 'armar' : ''].filter(Boolean);
     return moldura({ nome: c.nome, apoio, secao: 'cenas', voltar: [`#/cena/${c.id}`, c.nome], corpo: `${falhou}
       <p class="titulo">${esc(c.nome)} também ${partes}</p>
-      <p class="texto-2">Ligar a cena e ${agora.join(' e ')} agora?</p>
-      <button class="botao botao--principal botao--largo" type="button" data-acao="cena" data-id="${esc(c.id)}" data-valor="com-porta" data-depois="#/cenas">Ligar, ${agora.join(' e ')}</button>
+      <p class="texto-2">Ligar a cena e ${[c.porta.trancar ? 'trancar a porta' : '', c.porta.armar ? 'armar o alarme' : ''].filter(Boolean).join(' e ')} agora?</p>
+      <button class="botao${principal} botao--largo" type="button" data-acao="cena" data-id="${esc(c.id)}" data-valor="com-porta" data-depois="#/cenas">Ligar, ${agora.join(' e ')}</button>
       <button class="botao botao--largo" type="button" data-acao="cena" data-id="${esc(c.id)}" data-valor="sem-porta" data-depois="#/cenas">Ligar sem ${agora.length > 1 ? 'trancar nem armar' : agora[0]}</button>` });
   }
 
@@ -164,8 +167,8 @@ export function cena(ctx, id, passo) {
   partes.push(`<p class="texto-2">${papel === 'limites' ? esc(c.onde) : `${ORIGEM_NOME[c.origem]} · ${esc(c.onde)}`}</p>`);
   if (c.ligada) partes.push('<span class="selo selo--ok">Ligada</span>');
   partes.push(pedePorta(c, papel)
-    ? `<a class="botao botao--principal botao--largo" href="#/cena/${esc(c.id)}/porta">Ligar</a>`
-    : `<button class="botao botao--principal botao--largo" type="button" data-acao="cena" data-id="${esc(c.id)}">Ligar</button>`);
+    ? `<a class="botao${principal} botao--largo" href="#/cena/${esc(c.id)}/porta">Ligar</a>`
+    : `<button class="botao${principal} botao--largo" type="button" data-acao="cena" data-id="${esc(c.id)}">Ligar</button>`);
   const liga = c.estados.map(e => `<li class="lista__linha"><div class="lista__texto"><span class="lista__nome">${esc(e.nome)}</span>
     <span class="lista__detalhe">${comoFica(e)}</span></div></li>`);
   if (c.porta) {
@@ -246,7 +249,8 @@ export function doMordomo(ctx) {
       <p class="estado__titulo">Nenhuma cena esperando o seu sim</p>
       <p class="estado__texto">Quando o mordomo notar uma rotina, ele monta a cena e avisa no início. No máximo uma por semana.</p></div>` });
   }
-  const falhou = resultado && !resultado.ok ? naoDeuCerto(resultado.motivo, true) : '';
+  // Sem o "Tentar de novo": o "Dar o sim" é o mesmo comando e continua a ação principal da tela
+  const falhou = resultado && !resultado.ok ? naoDeuCerto(resultado.motivo, false) : '';
   const porque = esc(a.porque).replace(/(\d+%)/g, '<span class="numero">$1</span>');
   return moldura({ nome: 'Do mordomo', apoio: esc(estado.casa.nome), secao: 'cenas', voltar, corpo: `${falhou}
     <p class="texto-2">O mordomo notou que, ${porque}. A cena já está pronta para usar e só roda sozinha com o seu sim.</p>
