@@ -189,5 +189,5 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-174 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-154). Nenhuma está em aberto agora; as
-próximas entram em [questoes-abertas.md](../questoes-abertas.md).
+As Q-001 a Q-174 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-154). Em aberto, em
+[questoes-abertas.md](../questoes-abertas.md): as Q-175 a Q-177, das [pranchetas](../design/pranchetas.md) de Ajustes e de Segurança.

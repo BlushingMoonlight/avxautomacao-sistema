@@ -88,4 +88,5 @@ Nenhuma neste documento. As de cada documento do fluxograma ficam no fim dele e 
 as DEC-092 a DEC-096. A Q-123, da [arvore.md](arvore.md), virou a DEC-097, e as Q-124 a Q-131, do [venda.md](venda.md), as DEC-098 a
 DEC-105; as Q-135 a Q-142, do [instalacao.md](instalacao.md), as DEC-110 a DEC-117, e a Q-147, a DEC-124; as Q-153 a Q-158, do [frota.md](frota.md), as DEC-130 a DEC-135; as Q-159 a Q-164, do [arquitetura.md](arquitetura.md), as DEC-136 a DEC-141, e as Q-168
 a Q-170, as DEC-145 a DEC-147; as Q-171 e Q-172, da [arvore.md](arvore.md), as DEC-150 e DEC-151; as Q-173 e Q-174,
-da prancheta de Segurança, sobre a [arvore.md](arvore.md), as DEC-153 e DEC-154.
+da prancheta de Segurança, sobre a [arvore.md](arvore.md), as DEC-153 e DEC-154. Em aberto, as Q-175 a Q-177, da
+prancheta de Ajustes, sobre a [arvore.md](arvore.md).

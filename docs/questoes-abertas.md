@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-175**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-178**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -20,7 +20,24 @@ Entre parênteses, o documento de onde a questão veio.
 As Q-001 a Q-174 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-154). As próximas nascem no fluxograma
 (`docs/fluxo/`), nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
 
-Nenhuma em aberto agora.
+- **Q-175** (design/pranchetas) O que tem a tela "Convidar alguém" (JC), que não tem linha na árvore?
+  A árvore liga JC a Ajustes, e a jornada 1 dá o caminho (Ajustes › Convidar alguém › o celular › enviar, 4 toques),
+  mas a tabela das telas não tem a linha JC; e a DEC-081 diz que o convite diz o papel.
+  *Sugestão:* JC tem o celular e o papel (morador, já escolhido, ou morador com limites, que só o titular vê); a ação
+  principal é enviar, que abre o compartilhar do celular (DEC-092). Escolher "com limites" soma 1 toque, e os
+  ambientes liberados se escolhem depois, na pessoa (J1a). O morador adulto convida só como morador. Entra a linha JC
+  na árvore.
+- **Q-176** (design/pranchetas) A titular cancela a mensalidade na própria tela da mensalidade (J6)?
+  A linha J6 da árvore só fala em assinar, mas o [mordomo.md](fluxo/mordomo.md) manda o titular a Ajustes ›
+  Mensalidade para assinar **ou cancelar**.
+  *Sugestão:* sim: em J6, com a mensalidade ativa, "cancelar a mensalidade" fica no fim, com confirmação e o que para
+  escrito antes do sim (o mordomo na nuvem, o acesso de fora e a regra de chegar e sair). Ajustes › Mensalidade ›
+  cancelar › confirmar, **4 toques**, como exceção à meta da DEC-013, pelo mesmo motivo das outras do fim e separado.
+- **Q-177** (design/pranchetas) Onde a titular liga a sirene de novo, depois de desligar?
+  A DEC-154 diz que a sirene fica desligada até a titular ligar de novo, mas a árvore só tem o "desligar a sirene" em
+  S4.
+  *Sugestão:* no mesmo lugar: com a sirene desligada, S4 mostra "Desligada" e, no lugar do desligar, "ligar a sirene",
+  sem confirmação, porque ligar não tira proteção. Segurança › Sensores de segurança › ligar, **3 toques**.
 
 ## Respondidas
 

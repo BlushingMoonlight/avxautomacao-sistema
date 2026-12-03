@@ -199,4 +199,9 @@ As Q-094 a Q-102 viraram as DEC-066 a DEC-073; as Q-109 e Q-113, que mudaram a �
 as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097; a Q-141 (a tela J11), a DEC-116; a Q-147, a DEC-124. As Q-171 e Q-172,
 que a prancheta de Cenas achou (onde escolher as favoritas, onde mudar e apagar uma cena), viraram as DEC-150 e
 DEC-151; as Q-173 e Q-174, da prancheta de Segurança (as palavras da porta e do alarme, o desligar da sirene),
-as DEC-153 e DEC-154. Não há questão em aberto nesta árvore.
+as DEC-153 e DEC-154.
+
+A prancheta de Ajustes (o design) achou duas lacunas desta árvore, em [questoes-abertas.md](../questoes-abertas.md) e no
+[índice das pranchetas](../design/pranchetas.md): a **Q-175** (o que tem a tela JC, que não tem linha na tabela) e a
+**Q-176** (se a titular cancela a mensalidade em J6); e, da revisão, a **Q-177** (onde a titular liga a sirene de
+novo, em S4).

@@ -28,7 +28,7 @@ O código da seção (PR 15 do plano) nasce dos componentes e das capturas. O "a
 | O gêmeo 3D | G | — | — | Prancheta própria, depois do teste num Android de entrada (DEC-144) |
 | **Cenas** | C (a lista), C1 (a cena), C2 (criar ou mudar uma cena), C3 (as cenas que o mordomo criou) | Saiu do site; o HTML aprovado é o commit `6f75b7e` do `avxautomacao` | [390, escuro](capturas/app/cenas/cenas-a-390-escuro.jpg) · [390, claro](capturas/app/cenas/cenas-a-390-claro.jpg) · [820, escuro](capturas/app/cenas/cenas-a-820-escuro.jpg) · [820, claro](capturas/app/cenas/cenas-a-820-claro.jpg) | **Aprovada** em 03/12/2026, a variante A, sem ajustes (DEC-152) |
 | **Segurança** | S (a Segurança), S1 (a porta), S2 (o alarme), S3 (as câmeras), S4 (os sensores de segurança) | Saiu do site; o HTML aprovado é o commit `dcaa262` do `avxautomacao` | [390, escuro](capturas/app/seguranca/seguranca-a-390-escuro.jpg) · [390, claro](capturas/app/seguranca/seguranca-a-390-claro.jpg) · [820, escuro](capturas/app/seguranca/seguranca-a-820-escuro.jpg) · [820, claro](capturas/app/seguranca/seguranca-a-820-claro.jpg) | **Aprovada** em 03/12/2026, a variante A, sem ajustes (DEC-155) |
-| Ajustes | J, JC, J1 a J11 | — | — | A próxima, a pedido do Jean (DEC-155) |
+| **Ajustes** | J (os assuntos), JC (convidar alguém), J1 a J11 | `https://avxautomacao.com.br/prototipo/app/ajustes/` | [A, 390, escuro, 1](capturas/app/ajustes/ajustes-a-390-escuro-1.jpg) · [A, 390, escuro, 2](capturas/app/ajustes/ajustes-a-390-escuro-2.jpg) · [A, 390, claro, 1](capturas/app/ajustes/ajustes-a-390-claro-1.jpg) · [A, 390, claro, 2](capturas/app/ajustes/ajustes-a-390-claro-2.jpg) · [A, 820, escuro, 1](capturas/app/ajustes/ajustes-a-820-escuro-1.jpg) · [A, 820, escuro, 2](capturas/app/ajustes/ajustes-a-820-escuro-2.jpg) · [A, 820, claro, 1](capturas/app/ajustes/ajustes-a-820-claro-1.jpg) · [A, 820, claro, 2](capturas/app/ajustes/ajustes-a-820-claro-2.jpg) · [B, 390, escuro](capturas/app/ajustes/ajustes-b-390-escuro-j.jpg) · [B, 390, claro](capturas/app/ajustes/ajustes-b-390-claro-j.jpg) | Primeira rodada, esperando o Jean (e as Q-175 e Q-176) |
 | O mordomo | M | — | — | Depois de Ajustes |
 
 ## A prancheta da Casa
@@ -128,8 +128,53 @@ Cenas. A B (os blocos) saiu, com as capturas dela, e a lista com o estado entrou
 sugestão. A árvore, as jornadas e o dicionário passaram a usar trancada ou destrancada e armado, desarmado ou
 disparado.
 
+## A prancheta de Ajustes
+
+Montada só com os componentes, inclusive as peças da Casa, de Cenas e de Segurança aprovadas (a lista com o estado em
+palavra, o link como alvo). O que ela mostra, na ordem da [árvore](../fluxo/arvore.md), para cada papel:
+
+- **J, os assuntos:** a titular (convidar alguém no alto, os assuntos na ordem da árvore, o "entregar a casa" no fim e
+  separado); o morador adulto; o morador com limites; o instalador, com "Montar a casa" primeiro e sem o mordomo
+  (regra 8); sem internet.
+- **JC, convidar alguém:** a titular, com o papel; o morador adulto, só como morador; o erro no celular.
+- **J1, pessoas:** a titular, com o convite pendente e o cancelar; o morador adulto, só com os convites dele e o reenviar (regra 8); o
+  compartilhar o aviso para hóspedes e funcionários (DEC-093, DEC-096).
+- **J1a, uma pessoa:** o morador com limites (papel, ambientes liberados, os consentimentos dele, o que o mordomo lembra
+  dele, DEC-072, DEC-087); o morador adulto, com o passar a titularidade (DEC-033); tirar e passar, com confirmação.
+- **J2 e J2a, regras:** a titular, com o ligar e desligar na lista; a regra parada sem a mensalidade (DEC-060); o
+  morador, só para ler; o instalador; uma regra, com o celular de cada um (DEC-064).
+- **J3, avisos:** a titular, com o de segurança que não se desliga e o horário de silêncio (DEC-051, DEC-083); o morador
+  com limites, só no App AVX (DEC-026).
+- **J4, consentimentos:** os três, cada um com o que autoriza e o dar ou retirar ali mesmo (DEC-039, DEC-059); o
+  morador com limites, que só vê.
+- **J5, o nome do mordomo**, com e sem nome; **J10, o que o mordomo lembra:** a lista, corrigir, vazio e o morador com
+  limites, que só vê.
+- **J6, mensalidade:** ativa, parada e sem mensalidade, com o que ela libera e sem preço; **J7, a Central:** o resumo
+  simples e o código da Central para o suporte (DEC-132), sem internet, e os sinais técnicos do instalador.
+- **J9, ambientes:** a lista, criar e renomear; **J11, montar a casa:** os ambientes, um ambiente, adicionar aparelho
+  (do catálogo ou do cliente, DEC-049) e pôr no lugar no gêmeo (um espaço vazio, nunca uma planta de verdade).
+- **J8, entregar a casa:** o que sai e o que fica, o prazo de até 15 dias, confirmar e o pedido feito com o desistir
+  (DEC-038, DEC-134).
+
+Os toques são os da árvore: um assunto a 2; convidar a 4 e tirar um morador a 5 (exceções); compartilhar o aviso, o
+escolher dos avisos e apagar um item do que o mordomo lembra a 3; renomear e criar um ambiente a 4, adicionar um
+aparelho a 5 e pôr no lugar a 6 (exceções); entregar a casa a 4.
+
+**O nome do canal de mensagens.** A prancheta é pública, e o site nunca escreve o nome do canal de mensagens do mordomo:
+nela, o canal aparece como "por mensagem". No código do App AVX, o canal tem o nome dele (DEC-018).
+
+**As duas variantes da lista de assuntos (J):**
+
+- **A (a lista):** os assuntos numa lista só, na ordem da árvore, cada um com como está, em palavra;
+- **B (os grupos):** a mesma ordem, em grupos com rótulo (quem usa, a casa sozinha, você e o mordomo, a casa).
+
+**O que depende de resposta:** o que tem a tela JC (Q-175) e o cancelar da mensalidade (Q-176). As telas mostram a
+sugestão das duas, marcadas "A confirmar"; se a resposta for outra, só essa parte muda.
+
 ## Questões abertas para o Jean
 
 A escolha da variante e a lista do que muda são a aprovação de cada prancheta, e não uma questão. As lacunas do
 fluxograma que as pranchetas acharam viraram decisões: as Q-171 e Q-172, da prancheta de Cenas, as DEC-150 e DEC-151; as
-Q-173 e Q-174, da prancheta de Segurança, as DEC-153 e DEC-154.
+Q-173 e Q-174, da prancheta de Segurança, as DEC-153 e DEC-154. Da prancheta de Ajustes, duas lacunas da
+[árvore](../fluxo/arvore.md), também em [questoes-abertas.md](../questoes-abertas.md): a Q-175 (o que tem a tela JC) e
+a Q-176 (o cancelar da mensalidade em J6). Da revisão de Segurança, a Q-177 (onde ligar a sirene de novo).
