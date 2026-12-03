@@ -8,9 +8,9 @@ Próximo número livre: **DEC-149**.
 
 ## DEC-148 — O alerta no modo claro fica como está, sem tom novo
 
-Resposta do Jean de 03/12/2026, registrada em 03/12/2026. O alerta continua **só como fundo de selo** (`--estado-alerta`), com o texto
-em `--ink` e a palavra do estado escrita, nos dois modos; o aviso que pede ação o marca na borda da esquerda, ao lado do
-selo. **Nenhum tom de alerta próprio** para o modo claro. O perigoso e o erro continuam com o Vermelho AVX como borda,
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. O alerta (`--estado-alerta`) continua **como fundo de selo**, com o texto em
+`--ink` e a palavra do estado escrita, e, no aviso que pede ação, como a borda da esquerda; **nunca como texto nem como
+tom próprio** do modo claro. O perigoso e o erro continuam com o Vermelho AVX como borda,
 sempre com a palavra (`assets/design/componentes.css` do `avxautomacao`).
 
 ## DEC-147 — A chave do resumo dos números vai a cada Central pelo túnel, a mesma para a frota
@@ -19,7 +19,7 @@ Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-170 (com
 cada Central **pelo túnel** (ADR 0013), e ela fica só na integração da AVX, fora do App AVX e de qualquer tela, como a do
 mordomo. A chave é **a mesma para a frota inteira**, porque o n8n compara o resumo do número que escreve no WhatsApp sem
 saber de que casa ele é. Quem abrir uma Central lê a chave; por isso, **se uma Central for aberta ou roubada, a chave é
-trocada em todas**, e cada Central recalcula os resumos dela e os manda de novo. A Central nunca manda o número em si
+trocada em todas** (o que decorre disso: cada Central recalcula os resumos dela e os manda de novo). A Central nunca manda o número em si
 (DEC-091).
 
 ## DEC-146 — Uma chave da OpenAI por Central, criada e apagada pelo n8n
