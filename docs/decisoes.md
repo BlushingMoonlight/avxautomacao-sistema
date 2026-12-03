@@ -4,7 +4,22 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-149**.
+Próximo número livre: **DEC-150**.
+
+## DEC-149 — A seção Casa do App AVX está aprovada, na variante A
+
+Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. O Jean escolheu a **variante A (a lista)** da prancheta da
+seção Casa (I, AV, H, A1 e A2), **sem ajustes**. Com isso:
+
+- a variante B (o resumo da casa no alto) sai, e a linha I da [árvore](fluxo/arvore.md) fica como está;
+- as peças das telas da Casa (o topo com o mordomo, o grupo, a cena favorita, o passo do clima e do brilho, o link
+  como alvo de 44 px) passam a ser **componentes** do `avxautomacao` (`assets/design/componentes.css`), e as telas que
+  vierem depois são montadas com elas;
+- a prancheta sai do site, para não haver duas cópias da mesma tela: o desenho aprovado fica nas
+  [capturas da variante A](design/capturas/app/casa/) e no histórico do `avxautomacao` (o commit `c79d374`), e o
+  código da seção (PR 15 do plano) nasce dos componentes e das capturas;
+- uma correção de texto, que segue a DEC-019 e não muda o desenho: no aviso da cena nova do mordomo (AV), a frase
+  "ela só existe com o seu sim" passa a "ela já está pronta para usar e só roda sozinha com o seu sim".
 
 ## DEC-148 — O alerta no modo claro fica como está, sem tom novo
 
