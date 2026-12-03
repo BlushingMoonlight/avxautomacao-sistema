@@ -62,7 +62,8 @@ entra com o **e-mail da AVX** e a **verificação em duas etapas**, e o papel de
 
 ## A árvore do painel
 
-Os códigos (P, P1) são de trabalho; os nomes que a pessoa lê vêm na etapa de design. As regras são as da árvore do App
+Os códigos (P, P1) são de trabalho. Os nomes que a pessoa lê vieram da etapa de design (DEC-160): Início (P), Centrais
+(P1), Atualizações (P2), Clientes (P3), Casas vendidas (P4), Instaladores (P5), Equipe (P7) e Entregar a casa (P6). As regras são as da árvore do App
 AVX ([arvore.md](arvore.md)): uma ação principal por tela, no máximo 2 níveis, o que pede ação antes, o perigoso no fim.
 
 ```mermaid
@@ -84,7 +85,7 @@ flowchart TD
 | Código | Tela | O que tem, nesta ordem | Ação principal | Quem | Base |
 | --- | --- | --- | --- | --- | --- |
 | **P** | Painel (início) | O que pede ação, um por vez: Central sem sinal há 24 horas (DEC-131), pedido de entregar a casa, versão esperando liberar; depois, a frota em números (ligadas, sem sinal, em cada versão) | Abrir o que pede ação | S, A | DEC-010 |
-| **P1** | As Centrais | Cada Central com o estado de agora (ligada ou sem sinal, a versão), pelo código dela (DEC-132), sem nome de morador nem endereço | Abrir uma Central | S, A | DEC-010, DEC-034 |
+| **P1** | As Centrais | A busca pelo código da Central, no alto (DEC-160); cada Central com o estado de agora (ligada ou sem sinal, a versão), pelo código dela (DEC-132), sem nome de morador nem endereço | Abrir uma Central | S, A | DEC-010, DEC-034, DEC-160 |
 | **P1a** | Uma Central | Os sinais técnicos e a história deles; a versão; entrar para consertar; mandar voltar à versão anterior (DEC-133) | Entrar para consertar | S, A | DEC-023, DEC-029, DEC-041 |
 | **P2** | Atualizações | As versões: a que está na casa de teste e as liberadas | Abrir uma versão | A | DEC-010, DEC-127 |
 | **P2a** | Uma versão | O que muda; quantos dias na casa de teste; quantas Centrais já têm; quais voltaram sozinhas | Liberar para todas (DEC-133) | A | DEC-010, DEC-127 |
@@ -94,9 +95,11 @@ flowchart TD
 | **P4a** | Uma casa vendida | O morador final, o endereço da obra, o instalador, o termo de entrega, o projeto da casa, o código da Central; reabrir o acesso para uma visita; reinstalar pelo projeto da casa (DEC-132); gerar o código de entrega | Passar ao instalador (a casa vendida) ou reabrir para visita (a entregue) | A | DEC-049, DEC-104, DEC-105, DEC-111, DEC-112, DEC-132 |
 | **P5** | Instaladores | Os instaladores credenciados e as casas de cada um | Credenciar um instalador | A | DEC-030 |
 | **P7** | Equipe | Quem da equipe tem qual papel (venda, suporte, administrador) | Dar ou tirar um papel | A | DEC-029, DEC-130 |
-| **P6** | Pedidos de entregar a casa | Os pedidos dos titulares (J8 do App AVX), com o prazo de 15 dias e o que o reset apaga e o que fica | Fazer o reset, com confirmação | A | DEC-029, DEC-038, DEC-134 |
+| **P6** | Pedidos de entregar a casa | Os pedidos dos titulares (J8 do App AVX), com o prazo de 15 dias e o que o reset apaga e o que fica | Fazer o reset, com a confirmação mais forte: escrever o código da Central antes (DEC-160) | A | DEC-029, DEC-038, DEC-134, DEC-160 |
 
-**A equipe e os acessos** (dar e tirar o papel de venda, suporte ou administrador, DEC-029): P7 (DEC-130).
+**A equipe e os acessos** (dar e tirar o papel de venda, suporte ou administrador, DEC-029): P7 (DEC-130). **Cada papel só
+encontra o que é dele** (DEC-160): a venda, só Clientes (P3, P3a); o suporte, só Início e Centrais (P, P1, P1a); o
+administrador, tudo.
 
 ## Os sinais técnicos e a Central sem sinal
 
@@ -127,7 +130,7 @@ sequenceDiagram
 ```
 
 - O titular pede ajuda pelo `sac@` (o canal de contato público) e manda o **código da Central**, que vê em Ajustes ›
-  A Central (J7). O suporte acha a Central por esse código e não lê o cadastro (DEC-029, DEC-034). Se o titular não
+  A Central (J7): "AVX-" e 4 algarismos, como AVX-0142 (`central_codigo`, DEC-160); o suporte o procura no alto de P1. O suporte acha a Central por esse código e não lê o cadastro (DEC-029, DEC-034). Se o titular não
   souber o código, o administrador acha a casa em P4a e passa ao suporte só o código (DEC-132).
 - O suporte **não comanda a casa** e **não fala com o mordomo** (DEC-029). Se o conserto pede mudar a planta ou o lugar
   dos aparelhos, é a equipe, a pedido do titular, e o projeto da casa é atualizado (DEC-048, DEC-113).
@@ -202,7 +205,7 @@ Para a equipe, no painel, a partir do início (P).
 | Credenciar um instalador | A | P › Instaladores › credenciar › os dados › salvar | 4, mais os campos |
 | Passar a casa vendida ao instalador | A | P › Casas vendidas › a casa › passar › o instalador | 4 |
 | Reabrir o acesso para uma visita | A | P › Casas vendidas › a casa › reabrir › confirmar | 4 |
-| Fazer o "entregar a casa" | A | P › o pedido (no início) › fazer › confirmar | 3 |
+| Fazer o "entregar a casa" | A | P › o pedido (no início) › fazer › o código da Central › confirmar | 4 (o código conta como 1) |
 | Reinstalar pelo projeto da casa | A | P › Casas vendidas › a casa › reinstalar › confirmar | 4 |
 | Gerar o código de entrega | A | P › Casas vendidas › a casa › gerar o código | 3 |
 
@@ -211,4 +214,5 @@ DEC-117): são trabalho de vez em quando, com confirmação nas que não voltam 
 
 ## Questões abertas para o Jean
 
-Nenhuma. As Q-153 a Q-158 viraram as DEC-130 a DEC-135.
+As Q-153 a Q-158 viraram as DEC-130 a DEC-135. Em aberto, da prancheta do painel (DEC-160), em
+[questoes-abertas.md](../questoes-abertas.md): a **Q-178** (o que o credenciamento do instalador pede).

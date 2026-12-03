@@ -5,7 +5,7 @@ Para o Jean ver no iPad: as fotos da prancheta do painel técnico (`prototipo/pa
 [`frota.md`](../../../fluxo/frota.md) (a árvore do painel) e, nos clientes, do [`venda.md`](../../../fluxo/venda.md);
 o método é o do ADR 0004 (pesquisa em [`pesquisa.md`](../../pesquisa.md)).
 
-Aprovada pelo Jean em 03/12/2026, na variante A: no largo, as seções numa coluna à esquerda; no celular, atrás de
+Aprovada pelo Jean em 03/12/2026, na variante A (DEC-160): no largo, as seções numa coluna à esquerda; no celular, atrás de
 "Seções".
 
 | Seção | 390 claro | 390 escuro | 820 claro | 820 escuro |

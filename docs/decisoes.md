@@ -4,7 +4,58 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-160**.
+Próximo número livre: **DEC-162**.
+
+## DEC-161 — O site novo está aprovado, na variante A, com o Início inteiro
+
+Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. A prancheta do site novo (PR 12 do
+[plano do projeto inteiro](planos/projeto-inteiro.md), feita por uma segunda sessão e mergeada pelo orquestrador no
+`avxautomacao` #20 e #22 e aqui no #42 e #44) foi aprovada na **variante A**: **o simulador é a ação principal do
+Início**, e pedir a proposta direto fica ao lado. Também aprovados:
+
+- **"Telefone (opcional)"** no formulário, como o site já diz: o [venda.md](fluxo/venda.md) (seção 2) e o
+  [dicionário](fluxo/dados.md) (`cliente_contato`) deixam de dizer "celular";
+- **"Recomeçar o projeto"**, separado das ações de pedir, depois da lista, com a pergunta e as respostas
+  **"Recomeçar"** e **"Agora não"** (apaga o projeto do navegador; 2 toques);
+- **o aviso antes de pedir** quando o resumo passa de 3.000 letras (o limite da mensagem), até o cadastro levar o
+  projeto como dado;
+- **o aviso de cookies como hoje**, com "Recusar" e "Aceitar" do mesmo peso.
+
+**O Início, com as partes que o Jean pediu de volta**, nesta ordem: a promessa, as frases da marca, a linha AVX, a
+demonstração do App AVX, as marcas compatíveis (com a linha de compatibilidade), o portfólio com a valorização (só
+"valorização estimada de até 11,3%*", com a fonte na mesma página), como funciona e a chamada final. **Nenhuma é a ação
+principal**; o simulador continua no centro. A ordem entra no [venda.md](fluxo/venda.md) ("O caminho inteiro").
+
+**O portfólio** só entra no site publicado com o **primeiro projeto real aprovado** pelo Jean, sem construtora; até lá,
+o site em código (PR 18) não mostra a parte do portfólio.
+
+**A prancheta** entra no [índice das pranchetas](design/pranchetas.md), com as capturas de
+[`capturas/site/`](design/capturas/site/LEIA-ME.md), e fica no site como referência até o site novo virar código (PR 18),
+como a do painel (DEC-160).
+
+## DEC-160 — O painel técnico está aprovado, na variante A
+
+Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. A prancheta do painel técnico (PR 11 do
+[plano do projeto inteiro](planos/projeto-inteiro.md), feita por uma segunda sessão e mergeada pelo orquestrador no
+`avxautomacao` #21 e #22 e aqui no #43 e #44) foi aprovada na **variante A**: no largo, as seções numa coluna à
+esquerda, com "Entregar a casa" separado no fim; no celular, as seções ficam atrás de "Seções". Também aprovados:
+
+- **os nomes das seções** (o [frota.md](fluxo/frota.md) deixava para o design): Início (P), Centrais (P1),
+  Atualizações (P2), Clientes (P3), Casas vendidas (P4), Instaladores (P5), Equipe (P7) e Entregar a casa (P6);
+- **o código da Central:** "AVX-" e 4 algarismos (como AVX-0142), o mesmo que o titular vê em Ajustes › A Central
+  (J7) e manda ao `sac@` (DEC-132); entra no [dicionário](fluxo/dados.md) (`central_codigo`) e no `frota.md` ("O
+  suporte");
+- **a busca pelo código** no alto de P1;
+- **o reset (P6) confirmado escrevendo o código da Central**, porque não tem volta, e "Fazer o reset" com a cara do
+  perigo, nunca a da ação principal comum;
+- **cada papel só vê o que é dele:** a venda vê só Clientes; o suporte, só Início e Centrais; o administrador, tudo;
+- **sem "tempo ligada"** nos sinais técnicos: o `sinais_tecnicos` fica como está.
+
+**Em aberto:** os dados do credenciamento do instalador (documento, CNPJ, a NR-10), na Q-178.
+
+**A prancheta** entra no [índice das pranchetas](design/pranchetas.md), com as capturas de
+[`capturas/painel/`](design/capturas/painel/LEIA-ME.md), e sai do site no PR 16 (o painel em código), pela mesma regra
+das pranchetas do App AVX; até lá, fica como referência.
 
 ## DEC-159 — A seção Ajustes do App AVX está aprovada, na variante A
 

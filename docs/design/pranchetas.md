@@ -1,4 +1,4 @@
-# As pranchetas do App AVX
+# As pranchetas do App AVX, do painel e do site
 
 O índice das pranchetas do App AVX (PR 10 do [plano do projeto inteiro](../planos/projeto-inteiro.md)), para o Jean
 aprovar no iPad e para as sessões do Claude construírem depois. É a etapa 3 do método do ADR 0004
@@ -171,9 +171,32 @@ saiu, com as capturas dela, e a lista dos assuntos, com o perigoso no fim, entro
 ficou o da sugestão. A árvore ganhou a linha JC, o cancelar da mensalidade no fim de J6 (4 toques, exceção) e o ligar
 da sirene em S4 (3 toques).
 
+## As pranchetas do painel técnico e do site novo
+
+Feitas por uma segunda sessão pelo mesmo método (PRs 11 e 12 do plano) e aprovadas pelo Jean em 03/12/2026, na
+variante A. Como no App AVX, a prancheta aprovada sai do site, e o que fica é a captura e o commit no histórico do
+`avxautomacao`; aqui, a saída é no PR que faz o código, porque até lá elas são a referência dele.
+
+| Prancheta | Telas | Endereço | Capturas | Situação |
+| --- | --- | --- | --- | --- |
+| **O painel técnico** | P (o início), P1 a P7 ([frota.md](../fluxo/frota.md)) | `https://avxautomacao.com.br/prototipo/painel/` | [as fotos, em 390 e 820 px, claro e escuro](capturas/painel/LEIA-ME.md) | Aprovada em 03/12/2026, na variante A (DEC-160); sai do site no PR 16 (o painel em código) |
+| **O site novo** | O Início, o simulador e o formulário de contato ([venda.md](../fluxo/venda.md)) | `https://avxautomacao.com.br/prototipo/site/` | [as fotos, em 390 e 820 px, no escuro](capturas/site/LEIA-ME.md) | Aprovada em 03/12/2026, na variante A, com o Início inteiro (DEC-161); sai do site no PR 18 (o site novo em código) |
+
+**O painel (DEC-160):** as seções numa coluna à esquerda, no largo, e "Entregar a casa" separado no fim; no celular,
+atrás de "Seções". Os nomes das seções, o código da Central ("AVX-" e 4 algarismos) com a busca no alto das Centrais,
+o reset confirmado escrevendo o código e com a cara do perigo, e cada papel vendo só o que é dele. Em aberto, o que o
+credenciamento do instalador pede (Q-178).
+
+**O site (DEC-161):** o simulador como ação principal do Início; "Telefone (opcional)"; "Recomeçar o projeto" com
+"Recomeçar" e "Agora não"; o aviso antes de pedir com o resumo de mais de 3.000 letras; o aviso de cookies como hoje; e
+o Início com a promessa, as frases da marca, a linha AVX, a demonstração do App AVX, as marcas compatíveis, o portfólio
+com a valorização, como funciona e a chamada final, nenhuma como ação principal. O portfólio só entra no site
+publicado com o primeiro projeto real aprovado.
+
 ## Questões abertas para o Jean
 
 A escolha da variante e a lista do que muda são a aprovação de cada prancheta, e não uma questão. As lacunas do
 fluxograma que as pranchetas acharam viraram decisões: as Q-171 e Q-172, da prancheta de Cenas, as DEC-150 e DEC-151; as
 Q-173 e Q-174, da prancheta de Segurança, as DEC-153 e DEC-154; as Q-175 a Q-177, da prancheta de Ajustes e da revisão
-de Segurança, as DEC-156 a DEC-158.
+de Segurança, as DEC-156 a DEC-158. Do painel, a Q-178 (o que o credenciamento do instalador pede), em
+[questoes-abertas.md](../questoes-abertas.md).

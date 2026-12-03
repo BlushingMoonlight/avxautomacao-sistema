@@ -153,7 +153,7 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   por 15 dias, contrato pelo gov.br, sinal na assinatura e o resto na entrega, por Pix ou boleto (DEC-099 a DEC-101).
   Na incorporadora, uma proposta por empreendimento, e cada unidade é uma casa (DEC-103).
 - **O cadastro de clientes** vai a um banco do projeto `avx` no Dokploy, pelo
-  [plano](../planos/cadastro-clientes.md), que espera a aprovação do Jean (DEC-098).
+  [plano](../planos/cadastro-clientes.md), aprovado pelo Jean (DEC-106).
 
 ## Dados e LGPD (DEC-012, DEC-014, DEC-020, DEC-028, DEC-031, DEC-038, DEC-039)
 
@@ -189,5 +189,5 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-177 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-158). As próximas ficam em
-[questoes-abertas.md](../questoes-abertas.md).
+As Q-001 a Q-177 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-158). Em aberto, em
+[questoes-abertas.md](../questoes-abertas.md): a Q-178, da prancheta do painel.
