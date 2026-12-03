@@ -71,7 +71,7 @@ pesquisa não muda nenhum valor da marca.
 
 | O quê | O que a fonte diz | Tipo | Fonte e data |
 | --- | --- | --- | --- |
-| **Liquid Glass** (Apple) | Uma linguagem só para todos os sistemas da Apple, com um material translúcido que reage ao movimento. Foi a maior mudança visual desde o iOS 7, e os sistemas passaram a ter o número do ano (iOS 26). A Apple foi ajustando o material durante os betas. | Fato (anúncio) | [MacRumors](https://www.macrumors.com/2025/06/09/apple-announces-liquid-glass/), 9 de junho de 2025 |
+| **Liquid Glass** (Apple) | Uma linguagem só para todos os sistemas da Apple, com um material translúcido que reage ao movimento. Os sistemas passaram a ter o número do ano (iOS 26). | Fato (anúncio) | [MacRumors](https://www.macrumors.com/2025/06/09/apple-announces-liquid-glass/) e [Engadget](https://www.engadget.com/wwdc-2025-ios-26-new-liquid-glass-design-and-everything-else-apple-announced-171718769.html), 9 de junho de 2025 |
 | **Material 3 Expressive** (Google) | Animações de mola, mais profundidade, cores dinâmicas e tipografia com mais ênfase. O Google fala em mais de 18 mil participantes nos estudos. Não é um "Material 4". | Fato (anúncio) | [9to5Google](https://9to5google.com/2025/05/13/android-16-material-3-expressive-redesign/), 13 de maio de 2025; [Dezeen](https://www.dezeen.com/2025/05/28/google-ushers-in-age-of-expressive-interfaces-with-material-design-update/amp/), 28 de maio de 2025 |
 
 **Opinião, para a AVX:** nenhum dos dois serve de modelo. O App AVX roda no navegador do iPhone e do Android, e a marca
@@ -110,8 +110,8 @@ Isso vira a **Q-165**.
 | --- | --- | --- | --- |
 | **WCAG 2.2** | Recomendação do W3C desde 5 de outubro de 2023. O critério 2.5.8 (nível AA) pede alvo de toque de no mínimo 24 × 24 px, com exceções. O 2.5.5 (nível AAA) pede 44 × 44 px. | Fato (norma) | [W3C, 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum); [W3C, o que há de novo](https://w3.org/WAI/standards-guidelines/wcag/new-in-22/) |
 | **Apple** | Controles com no mínimo 44 × 44 pontos (no navegador, mais ou menos 44 px). | Fato (guia da Apple) | [Apple Design Tips](https://developer.apple.com/design/tips), lida em 03/12/2026 |
-| **ABNT NBR 17225** | A primeira norma brasileira de acessibilidade web, de 11 de março de 2025, alinhada à WCAG 2.2, com 146 diretrizes entre requisitos e recomendações, consultável de graça no site da ABNT. Não se achou prazo de obrigatoriedade. | Fato (ABNT e imprensa) | [Teletime](https://teletime.com.br/11/03/2025/abnt-lanca-norma-para-aprimorar-a-acessibilidade-de-sites/), 11 de março de 2025; [Agência Gov](https://agenciagov.ebc.com.br/noticias/202503/com-apoio-do-governo-federal-nova-norma-tecnica-da-abnt-e-instituida-para-impulsionar-acessibilidade-digital-no-brasil), março de 2025 |
-| **Lei Brasileira de Inclusão** | O art. 63 da Lei 13.146/2015 pede acessibilidade nos sites de empresas com sede ou representação no Brasil. | Fato (lei; o texto deve ser conferido no Planalto) | [W3C, políticas do Brasil](https://www.w3.org/wai/policies/brazil); [gov.br](https://www.gov.br/governodigital/pt-br/legislacao/acessibilidade) |
+| **ABNT NBR 17225** | A primeira norma brasileira de acessibilidade web, de 11 de março de 2025, com 146 diretrizes entre requisitos e recomendações, alinhada à WCAG 2.2. Não se achou prazo de obrigatoriedade. | Fato (imprensa) | [Teletime](https://teletime.com.br/11/03/2025/abnt-lanca-norma-para-aprimorar-a-acessibilidade-de-sites/), 11 de março de 2025; [Mundo Conectado](https://www.mundoconectado.com.br/internet/abnt-lanca-nova-norma-para-acessibilidade-digital/) (a WCAG 2.2), março de 2025; [Agência Gov](https://agenciagov.ebc.com.br/noticias/202503/com-apoio-do-governo-federal-nova-norma-tecnica-da-abnt-e-instituida-para-impulsionar-acessibilidade-digital-no-brasil), março de 2025 |
+| **Lei Brasileira de Inclusão** | O art. 63 da Lei 13.146/2015 pede acessibilidade nos sites de empresas com sede ou representação no Brasil. | Fato (lei) | [Planalto, Lei 13.146/2015](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm), conferida em 03/12/2026 |
 | **O contraste na WCAG 3** | Ainda sem o cálculo definido. O APCA saiu do rascunho em julho de 2023. A regra que vale continua sendo a da WCAG 2.x. | Fato (rascunho do W3C) e opinião de especialista | [Adrian Roselli](https://adrianroselli.com/2026/04/wcag3-contrast-as-of-april-2026.html), abril de 2026; [W3C, histórico](https://www.w3.org/standards/history/wcag-3.0) |
 | **Menos movimento** | A técnica C39 do W3C: a consulta `prefers-reduced-motion` desliga a animação que não é essencial. Há quem sinta enjoo com movimento. | Fato (norma) | [W3C, C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html); [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries_for_accessibility) |
 
@@ -136,7 +136,7 @@ Isso vira a **Q-165**.
 | --- | --- | --- | --- |
 | **Leitura** | Texto escuro sobre fundo claro é lido melhor, e a vantagem cresce quanto menor a letra. As pessoas, porém, não sentem diferença de leitura entre os dois modos. | Fato (estudo citado pelo NN/g) | [NN/g, dark mode](https://www.nngroup.com/articles/dark-mode/), lida em 03/12/2026 |
 | **Astigmatismo** | É comum ler que quem tem astigmatismo lê pior texto claro sobre fundo escuro. Não se achou estudo controlado em tela de celular. | Indício | [NN/g](https://www.nngroup.com/articles/dark-mode/) e reportagens, lidas em 03/12/2026 |
-| **Luxo** | Num estudo com 81 páginas iniciais de marcas de luxo e um experimento, as páginas de luxo tinham fundo mais escuro, conteúdo ocupando a tela e muito menos elementos, e isso mudava a percepção de exclusividade. | Fato (estudo revisado por pares) | [Emerald, IJRDM](https://www.emerald.com/insight/content/doi/10.1108/IJRDM-01-2013-0013/full/html), 2013 |
+| **Luxo** | Num estudo com 81 páginas iniciais de marcas de luxo e um experimento, as páginas de luxo tinham fundo mais escuro, conteúdo ocupando a tela e muito menos elementos, e isso mudava a percepção de ostentação e de unicidade. | Fato (estudo revisado por pares) | [Emerald, IJRDM](https://www.emerald.com/insight/content/doi/10.1108/IJRDM-01-2013-0013/full/html), 2013 |
 
 **Opinião, para a AVX:**
 
@@ -159,7 +159,7 @@ Os três viram a **Q-166**.
 **Opinião, para a AVX:** o fluxograma já tem o que a pesquisa pede:
 
 - o mordomo a 1 toque de qualquer tela (DEC-066);
-- "a casa agiu" com o desfazer em 1 toque (DEC-044);
+- "a casa agiu" com o desfazer em 1 toque (DEC-008, DEC-044; tela H, F-007);
 - o sim antes de trancar ou armar;
 - o "O que o mordomo lembra" (J10);
 - os consentimentos por pessoa.
@@ -190,7 +190,7 @@ O desempenho só se confirma num celular de verdade. Isso vira a **Q-167**.
 | **Poucos alertas** | No máximo uns dois alertas por painel, para não afogar o que importa; o mais importante, maior e no lugar de mais destaque. | Indício (Stephen Few citado pela documentação do ArcGIS) | [ArcGIS](https://www.fairfaxcounty.gov/euclid/help/en/dashboards/10.9.1/reference/author-effective-dashboards.htm), lida em 03/12/2026 |
 
 **Opinião, para a AVX:** o início do painel (P, no [frota.md](../fluxo/frota.md)) mostra só o que pede ação: a Central
-sem sinal (F-096), o pedido de entregar a casa e a onda de atualização parada. Tudo o mais fica neutro. O Vermelho AVX,
+sem sinal (F-096), o pedido de entregar a casa e a versão esperando liberar. Tudo o mais fica neutro. O Vermelho AVX,
 que é o acento da marca, não serve como alerta no painel. O alerta precisa de um sinal próprio, em palavra e posição, e
 a cor de interface separada da cor da marca, como já acontece nas categorias do catálogo.
 

@@ -18,7 +18,7 @@ Entre parênteses, o documento de onde a questão veio.
 ## Em aberto
 
 As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As próximas nascem no fluxograma
-(`docs/fluxo/`) e nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
+(`docs/fluxo/`), nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
 
 - **Q-153** (fluxo/frota) Como a equipe entra no painel, quem faz cada papel enquanto não há equipe, e as contas de 4 toques do painel
   ficam como exceção?
