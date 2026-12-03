@@ -17,11 +17,11 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-001 | Ligar uma cena (favorita, da lista, pelo keypad, pela voz) | T, M, L (só nos ambientes liberados) | I, C, C1; keypad; M | DEC-007, DEC-067 | 5, 6 | desenhada |
+| F-001 | Ligar uma cena (favorita, da lista, pelo keypad, pela voz) | T, M, L (só nos ambientes liberados) | I, C, C1; keypad; M | DEC-007, DEC-067; Q-171 | 5, 6 | desenhada; onde escolher as favoritas depende de questão (Q-171) |
 | F-002 | Acender, apagar e ajustar um aparelho | T, M, L | A1, A2; M | DEC-006, DEC-007 | 5, 6 | desenhada |
 | F-003 | Mudar o clima e mexer nas cortinas | T, M, L | A1; M | DEC-006, DEC-007 | 5, 6 | desenhada |
 | F-004 | Ver o gêmeo 3D (sempre em 3D, leve) e abrir um ambiente por ele | T, M, L | G | DEC-006, DEC-068, DEC-144 | 12 | desenhada |
-| F-005 | Criar e mudar cenas | T, M | C2 | DEC-027 | 6 | desenhada |
+| F-005 | Criar e mudar cenas | T, M | C2 | DEC-027; Q-172 | 6 | desenhada; onde mudar e apagar depende de questão (Q-172) |
 | F-006 | Uma cena que tranca a porta ou arma o alarme, com o sim antes | T, M | C2; AV | DEC-094, DEC-097 | 5, 6 | desenhada |
 | F-007 | "A casa agiu" e desfazer em 1 toque | T, M | H | DEC-008, DEC-044 | 6 | desenhada |
 | F-008 | Os avisos que pedem ação, um por vez, no início | T, M, L (o de segurança) | AV | DEC-069, DEC-095, DEC-097 | 6 | desenhada |
