@@ -86,7 +86,7 @@ dizem a ordem do Merge.
 | 12 | As pranchetas do site novo | site | 3 | PR 9 |
 | 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, na pasta `central/` (DEC-121) | sistema | 5 | PR 6, o ADR 0013 (DEC-141), o Headscale e as compras |
 | 14 | Os workflows do servidor: a frota, os avisos, a assinatura, o portão do App AVX | sistema | 4 | PRs 5 e 6, o ADR 0013 (DEC-141), o DNS (seção 4) e o PR 14a |
-| 14a | O plano das tabelas `projetos_casa` e `numeros_resumo`, com a linha nova na Política (DEC-140) | sistema | 4 | O ok do Jean ao plano |
+| 14a | O plano das tabelas `projetos_casa` e `numeros_resumo`, com a linha nova na Política (DEC-140): [projeto-da-casa.md](projeto-da-casa.md), que espera a aprovação do Jean | sistema | 4 | O ok do Jean ao plano |
 | 15 | O App AVX, uma seção por PR, a partir das pranchetas aprovadas | sistema, numa pasta própria (DEC-120) | 6 | PRs 10 e 13 |
 | 16 | O painel técnico, a partir das pranchetas aprovadas | sistema e site | 7 | PRs 11 e 14 |
 | 17 | O mordomo: a Central, a chave de cada casa e os workflows 20 | sistema | 8 | PRs 6 e 13, a DEC-146, a OpenAI e a Evolution |
