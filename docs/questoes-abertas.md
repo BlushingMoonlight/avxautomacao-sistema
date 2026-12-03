@@ -17,23 +17,8 @@ Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-164 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-141). As próximas nascem no fluxograma
+As Q-001 a Q-167 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-144). As próximas nascem no fluxograma
 (`docs/fluxo/`), nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
-
-- **Q-165** (design/pesquisa) O App AVX segue o visual do sistema do celular (o vidro da Apple, as cores dinâmicas do Google) ou tem
-  visual próprio?
-  *Sugestão:* visual próprio, pelo padrão de marca da AVX. Do celular, só o que não muda com a moda: as bordas seguras,
-  o claro ou o escuro do aparelho e o pedido de menos movimento. Assim o app não fica com cara de cópia nem atrasado a
-  cada mudança da Apple ou do Google.
-- **Q-166** (design/pesquisa) Claro e escuro: o que cada superfície tem?
-  *Sugestão:*
-  - o site novo, só o escuro da marca, como hoje;
-  - o App AVX, os dois, seguindo o celular, com o claro feito do `--paper` e do `--bone` da paleta, sem cor nova;
-  - o painel técnico, os dois, começando no claro, que lê melhor o texto pequeno.
-- **Q-167** (design/pesquisa) O gêmeo 3D num celular fraco.
-  *Sugestão:* uma casa simples, sem sombra, com o estado dos aparelhos marcado. Quando o celular for fraco ou pedir
-  menos movimento, o gêmeo abre como a planta vista de cima, com os mesmos toques. O teste fica num celular Android de
-  entrada, antes da prancheta do gêmeo ser aprovada.
 
 - **Q-168** (fluxo/arquitetura) Como o App AVX acha a Central dentro de casa quando a internet cai?
   *Sugestão:* a Central responde pelo próprio nome dentro da casa: o roteador da casa passa a perguntar os nomes à
@@ -216,3 +201,6 @@ reusado.
 - Q-162 → DEC-139
 - Q-163 → DEC-140
 - Q-164 → DEC-141
+- Q-165 → DEC-142
+- Q-166 → DEC-143
+- Q-167 → DEC-144

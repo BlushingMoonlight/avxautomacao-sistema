@@ -4,7 +4,27 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-142**.
+Próximo número livre: **DEC-145**.
+
+## DEC-144 — O gêmeo é sempre 3D, leve, e o "reduzir movimento" tira só as animações
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-167, **não como sugerido**: o gêmeo (G) é **sempre 3D**, **sem a planta vista de cima** como troca.
+Ele é **leve**: uma casa simples, sem sombra, com o estado dos aparelhos marcado. É **testado num Android de entrada
+antes de a prancheta do gêmeo ser aprovada**. Quando o celular pede menos movimento, saem **as animações**, não o 3D. O
+ambiente continua abrindo também pela lista do início (A1, DEC-068).
+
+## DEC-143 — Claro e escuro: o site só no escuro; o App AVX e o painel nos dois
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-166 (como sugerido). O **site novo** fica **só no escuro** da marca, como hoje. O **App AVX** tem **os
+dois modos, seguindo o celular**, com o claro feito do `--paper` e do `--bone` da paleta, sem cor nova. O **painel
+técnico** tem **os dois, começando no claro**, que lê melhor o texto pequeno. Os dois modos saem dos mesmos nomes de
+token, só com os valores trocando.
+
+## DEC-142 — O App AVX tem visual próprio, pelo padrão de marca
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-165 (como sugerido). O App AVX tem **visual próprio, pelo padrão de marca** da AVX (o `CLAUDE.md` do
+`avxautomacao`), sem copiar o vidro da Apple nem as cores dinâmicas do Google. Do celular, só o que não muda com a
+moda: as bordas seguras, o claro ou o escuro do aparelho (DEC-143) e o pedido de menos movimento.
 
 ## DEC-141 — O servidor da AVX entra no túnel, com a etiqueta `servidor`
 
