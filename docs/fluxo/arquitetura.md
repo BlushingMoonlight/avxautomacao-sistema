@@ -42,15 +42,19 @@ flowchart LR
     TEMPO[Previsão do tempo]
   end
   C -- túnel que sai da Central --> HS
-  HS --- N8N
-  N8N --> OAI
+  HS -- Q-164 --- N8N
+  C -. Q-159, direto .-> OAI
+  N8N -. Q-159, pelo servidor .-> OAI
   N8N --> RS
   N8N --- AS
-  N8N --> PUSH
+  N8N -- Q-161 --> PUSH
   EVO --- WA
   EVO --- N8N
   C -- só a cidade --> TEMPO
 ```
+
+As linhas com o número de uma questão (Q-159, Q-161, Q-164) são caminhos que ainda dependem da resposta do Jean; a
+Q-159 está desenhada nas duas opções. Os caminhos das Q-159 a Q-164 só ficam firmes quando elas viram DEC.
 
 ## Na casa
 
@@ -63,18 +67,19 @@ flowchart LR
   `central/` deste repositório.
 - **O cliente do túnel**, apontado para o Headscale da AVX, com a chave própria e a etiqueta `central` (DEC-023,
   ADR 0010). A Central só disca para fora; nada entra pelo roteador.
-- **Sem internet**, a casa funciona inteira; param só o mordomo, o acesso de fora e o acesso da AVX (DEC-015).
+- **Sem internet**, a casa funciona inteira; param só o mordomo, o acesso de fora, os avisos no celular e pelo
+  WhatsApp, a previsão do tempo e o acesso da AVX (DEC-015).
 
 ## No servidor da AVX
 
-Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, ADR 0011), no endereço automático
+Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, ADR 0011, ADR 0012), no endereço automático
 (DEC-054).
 
 | Peça | O que faz | Base |
 | --- | --- | --- |
 | **n8n** | Os workflows, nas faixas da DEC-057: 00 Sistema (o SQL, as falhas, a limpeza, o pedido do titular), 10 Site e venda (o formulário), 20 Mordomo, 30 Casa e frota, 40 Avisos, 50 Assinatura | DEC-056, DEC-057, DEC-118, DEC-119 |
-| **Banco `avx`** | O cadastro de clientes e o que o servidor precisa guardar da frota (sem dado da casa) | DEC-098, DEC-118, ADR 0012 |
-| **Evolution** | O WhatsApp do mordomo; guarda as conversas pelo prazo da DEC-061 | DEC-018, DEC-043, DEC-053 |
+| **Banco `avx`** | O cadastro de clientes e o que o servidor precisa guardar da frota, sem dado da casa (Q-163) | DEC-098, DEC-118, ADR 0012 |
+| **Evolution** | O WhatsApp do mordomo; guarda o texto e as fotos da conversa, para sempre, até o entregar a casa ou a pessoa sair ou retirar o consentimento | DEC-018, DEC-043, DEC-052, DEC-053, DEC-061 |
 | **Headscale** | O túnel da frota: as Centrais e os aparelhos da equipe | DEC-023, ADR 0010 |
 | **Painel da AVX** | A frota, os clientes, as casas vendidas, as atualizações ([frota.md](frota.md)) | DEC-010, DEC-029 |
 
@@ -83,7 +88,7 @@ Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, A
 | Serviço | Para quê | O que recebe | Base |
 | --- | --- | --- | --- |
 | **OpenAI** | O mordomo entender, responder e transformar a voz em texto | O pedido com o contexto completo, o áudio, a foto na hora | DEC-009, DEC-020, DEC-035 |
-| **Resend** | Os e-mails da AVX | Os e-mails | DEC-063, DEC-065 |
+| **Resend** | Os e-mails da AVX | Os e-mails, guardados lá por 30 dias, nos EUA | DEC-063, DEC-065 |
 | **Asaas** | A cobrança | Os dados de quem paga | DEC-125 |
 | **Notificações da Apple ou do Google** | Os avisos no celular | O aviso | DEC-040 |
 | **WhatsApp** | O mordomo pelo WhatsApp | As mensagens | DEC-018 |
@@ -95,25 +100,29 @@ Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, A
 | --- | --- | --- | --- |
 | **O App AVX dentro de casa** | Celular → Central, pela rede da casa | Não | DEC-015, DEC-120 |
 | **O App AVX fora de casa** | Q-160 | Não, só na hora do uso | DEC-032, DEC-042 |
-| **Um pedido ao mordomo** | Central → OpenAI, pelo caminho da Q-159 | Não (a OpenAI guarda pelo prazo dela, na Política) | DEC-009, DEC-035 |
+| **Um pedido ao mordomo** | Central → OpenAI, direto ou pelo n8n (Q-159) | Não (a OpenAI guarda pelo prazo dela, na Política) | DEC-009, DEC-035 |
 | **O mordomo pelo WhatsApp** | WhatsApp → Evolution → n8n → Central (Q-164) → OpenAI, e a volta | A conversa, na Evolution | DEC-018, DEC-043 |
 | **As frases prontas** (a casa caiu) | WhatsApp → Evolution → n8n, que confere o resumo do número e responde | O resumo de cada número | DEC-088, DEC-091; Q-162 |
 | **Os avisos no celular** | Central → servidor da AVX → Apple ou Google (Q-161) | Não | DEC-040 |
-| **A localização (chegar e sair)** | Celular → acesso de fora → Central | Não | DEC-045, DEC-060 |
-| **Os sinais técnicos** | Central → túnel → painel | Sim, no servidor (nada da casa) | DEC-010 |
-| **O projeto da casa** | Central → túnel → servidor (Q-163) | Sim, na AVX | DEC-017, DEC-113 |
-| **As atualizações** | Servidor → túnel → Central, em ondas | Não | DEC-010, DEC-127 |
-| **O suporte** | Painel → túnel → Central, sem registro | Não | DEC-029, DEC-041 |
+| **Os avisos pelo WhatsApp** | Central → túnel → n8n → Evolution → WhatsApp (Q-164) | Sim, na Evolution, como conversa | DEC-040, DEC-043 |
+| **A localização (chegar e sair)** | Celular → acesso de fora (Q-160) → Central | Não | DEC-045, DEC-060 |
+| **Os sinais técnicos** | Central → túnel → servidor (Q-164) | Sim, no servidor (nada da casa) | DEC-010 |
+| **O sinal de vida** | Central → túnel → servidor (Q-162) | Só a hora do último sinal | DEC-088 |
+| **O resumo dos números** | Central → túnel → n8n, quando muda um titular ou morador (Q-163) | O resumo de cada número | DEC-091 |
+| **O projeto da casa** | Central → túnel → servidor (Q-163, Q-164) | Sim, na AVX | DEC-017, DEC-113 |
+| **As atualizações** | Servidor → túnel → Central, em ondas (Q-164) | Não | DEC-010, DEC-127 |
+| **O suporte** | O aparelho da equipe → túnel → Central, sem registro (Q-153) | Não | DEC-029, DEC-041 |
 | **O tempo lá fora** | Central → serviço de previsão, só a cidade | Não | DEC-089 |
 | **O formulário do site** | Site → n8n (workflow 10) → Resend e banco `avx` | Sim, o cadastro | DEC-074, DEC-119 |
-| **A cobrança** | n8n ↔ Asaas; o aviso de pagamento libera ou para o mordomo na nuvem e o acesso de fora | Sim, no Asaas e no banco `avx` | DEC-060, DEC-125 |
+| **A cobrança** | n8n ↔ Asaas; o aviso de pagamento libera ou para o mordomo na nuvem e o acesso de fora | Sim, no Asaas e no banco `avx` (Q-158) | DEC-060, DEC-125 |
 
 ## O que o servidor nunca guarda
 
 - **Nada da vida da casa:** quem está, o histórico, as cenas da família, a conversa pelo App AVX, as câmeras. Isso fica
-  na Central (DEC-009, DEC-015, DEC-017).
-- **Nenhuma senha nem chave da casa.** As chaves de fora (OpenAI, Resend, Asaas) ficam só como credenciais no n8n da
-  AVX, nunca nas Centrais nem no GitHub.
+  na Central (DEC-009, DEC-015, DEC-017). A exceção é o WhatsApp: as conversas e as fotos pedidas por ele ficam na
+  Evolution da AVX (DEC-043, DEC-052, DEC-061).
+- **Nenhuma senha nem chave da casa.** As chaves de fora do servidor (Resend, Asaas) ficam só como credenciais no n8n
+  da AVX, nunca nas Centrais nem no GitHub. Onde fica a chave da OpenAI depende da Q-159.
 
 ## Questões abertas para o Jean
 
@@ -122,26 +131,45 @@ Também em [questoes-abertas.md](../questoes-abertas.md).
 - **Q-159** O pedido ao mordomo vai da Central direto à OpenAI, ou passa pelo servidor da AVX?
   *Sugestão:* passa pelo n8n da AVX, pelo túnel: a chave da OpenAI fica só no servidor (nunca em cada Central), o
   servidor confere a mensalidade e o consentimento antes de mandar, e nada do pedido fica guardado no servidor (a
-  execução não é salva). Sem internet, o mordomo para, como hoje (DEC-015).
+  execução não é salva, nem no sucesso nem no erro, e o workflow 01 não copia o conteúdo). Sem internet, o mordomo
+  para, como hoje (DEC-015). O que muda: o servidor passa a ver, em trânsito, o contexto completo (nomes, histórico e
+  a foto), e a linha da OpenAI no `dados.md` §9 e a Política passam a dizer "passa pelo n8n da AVX"; e uma queda da
+  VPS ou do Headscale para o mordomo de todas as casas. Isso também muda o item 4 do ADR 0010 (hoje o mordomo não
+  passa pelo túnel) e entra na proposta de ADR da Q-164.
 - **Q-160** Por onde o App AVX chega à Central fora de casa?
   *Sugestão:* por um "portão" no servidor da AVX: o celular entra com a conta da pessoa, o portão confere a mensalidade
   (DEC-032) e o papel (o morador com limites não tem acesso de fora, DEC-026) e repassa, pelo túnel, à Central daquela
   casa, sem guardar nada (DEC-042). O celular não entra no túnel da frota, que é só das Centrais e da equipe
-  (ADR 0010).
+  (ADR 0010). Também: **um endereço só do App AVX, com HTTPS, dentro e fora de casa**, porque o app instalável e o push
+  valem por endereço (no iPhone, só com o app na tela inicial) e uma página com HTTPS não chama a Central sem HTTPS na
+  rede da casa. *Sugestão:* cada Central com um nome próprio debaixo de um domínio da AVX e um certificado de verdade,
+  que dentro de casa aponta para a Central e fora aponta para o portão; sem internet, o app abre pelo que ficou
+  guardado no celular. Se for preciso um domínio novo ou mexer no DNS, isso vai ao Jean (hoje o servidor usa o
+  endereço automático, DEC-054). Passar pelo túnel também muda o item 4 do ADR 0010 (entra na proposta da Q-164).
 - **Q-161** Como os avisos chegam ao celular?
   *Sugestão:* pelas notificações do próprio navegador (o push do app web instalável, DEC-120): a Central manda o aviso
   ao servidor da AVX pelo túnel, e o servidor o entrega ao serviço da Apple ou do Google, só com o texto do aviso e sem
-  guardar. Pelo WhatsApp, pela Evolution (DEC-040).
+  guardar. O conteúdo vai cifrado pela própria Central até o navegador, e o servidor só repassa: nem a AVX nem a Apple
+  ou o Google leem o texto; a chave do push (VAPID) fica no servidor, como credencial do n8n. Pelo WhatsApp, pela
+  Evolution, onde o aviso fica guardado como conversa (DEC-040, DEC-043).
 - **Q-162** Como o servidor sabe que a casa caiu (DEC-088)?
   *Sugestão:* cada Central manda um sinal pelo túnel a cada 5 minutos (junto com os sinais técnicos); sem sinal há
   mais de 10 minutos, o n8n trata a casa como sem conexão e responde pelo WhatsApp com a frase pronta. Quando a OpenAI
-  não responde, o n8n usa a outra frase.
+  não responde, o n8n usa a outra frase. Mais simples, sem sinal novo: perguntar ao Headscale se o nó da Central está
+  ligado, ou tratar como queda a falha do n8n ao chamar a Central. A queda que avisa o `sac@` (Q-154) continua sendo
+  a de 24 horas; esta, de 10 minutos, só troca a resposta do WhatsApp.
 - **Q-163** Onde o servidor guarda o projeto da casa e o resumo dos números?
   *Sugestão:* no banco `avx`, em tabelas novas (`projetos_casa`, ligada à casa vendida, e `numeros_resumo`, só o
   resumo de cada número de titular e morador, DEC-091), por um `sql/` novo, como o cadastro (ADR 0012). O projeto da
-  casa entra em JSON, sem nenhum dado de pessoa.
+  casa entra em JSON, sem nenhum dado de pessoa; o gêmeo e a planta, que são grandes e revelam a casa, como arquivo
+  guardado no servidor da AVX, ligado à mesma linha. O resumo de cada número é um HMAC com uma chave secreta guardada
+  como credencial do n8n (um resumo simples de celular se desfaz testando todos os números). Tabela nova é mudança de
+  banco: precisa de um plano aprovado, como o do cadastro (DEC-098, DEC-106), e de linha nova na Política. O projeto
+  fica enquanto existir a casa vendida (DEC-113).
 - **Q-164** Como o n8n fala com a Central de uma casa (para o WhatsApp, os avisos, as atualizações e o acesso de fora)?
   *Sugestão:* o servidor da AVX entra no túnel do Headscale como mais um nó, com a etiqueta `servidor`, e as regras do
-  Headscale deixam o `servidor` falar só com a integração da AVX nas Centrais (uma porta só), nunca o contrário fora
-  das respostas. Isso muda as regras (ACL) do ADR 0010, que hoje deixam só os aparelhos da AVX falarem com as Centrais:
-  se for aceito, vira uma proposta de ADR para o orquestrador.
+  Headscale ficam assim: `servidor` → `central` só na porta da integração da AVX; `central` → `servidor` só na porta
+  de entrada do n8n (para o projeto da casa, o resumo dos números, os sinais técnicos, o sinal de vida e os avisos);
+  Central com Central, nunca. Isso muda as regras (ACL) do ADR 0010, que hoje deixam só os aparelhos da AVX falarem
+  com as Centrais, e, se as Q-159 e Q-160 forem pelo túnel, também o item 4 (o que para sem túnel). Se for aceito,
+  vira uma proposta de ADR só, junto com a dos papéis da equipe (Q-153), para o orquestrador.
