@@ -110,7 +110,7 @@ versão 2.40.5. Sem essa variável, o 00 recusa todo pedido.
 No n8n da AVX › **Credentials** › **Create credential**:
 
 - **`Postgres (cadastro AVX)`**, do tipo **Postgres**: **Host** = o mesmo valor de `DB_POSTGRESDB_HOST` do
-  `environment:` do serviço `n8n` no Compose (o nome interno do Postgres); **Database** `avx`; **User** `avx_n8n`;
+  `environment:` do serviço `n8n` no Compose (o nome interno do Postgres; no projeto `avx`, `postgres`); **Database** `avx`; **User** `avx_n8n`;
   **Password** a senha do passo 1; **Port** `5432`; **SSL** `disable`. **Save**: o n8n mostra "Connection tested
   successfully".
 - **`Token do deploy (GitHub)`**, do tipo **Header Auth**: **Name** `X-Deploy-Token`; **Value** um token novo, gerado no

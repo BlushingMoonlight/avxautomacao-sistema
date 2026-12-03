@@ -35,7 +35,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "PREENCHER",
+          "id": "fnMOky7t5phjd3yz",
           "name": "Token do deploy (GitHub)"
         }
       },
@@ -201,7 +201,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "PREENCHER",
+          "id": "1zQ41bv6iNleGkWh",
           "name": "Postgres (cadastro AVX)"
         }
       }
@@ -258,7 +258,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "PREENCHER",
+          "id": "1zQ41bv6iNleGkWh",
           "name": "Postgres (cadastro AVX)"
         }
       },
@@ -314,7 +314,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "PREENCHER",
+          "id": "1zQ41bv6iNleGkWh",
           "name": "Postgres (cadastro AVX)"
         }
       },

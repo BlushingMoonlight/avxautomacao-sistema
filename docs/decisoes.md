@@ -25,8 +25,8 @@ na DEC-106. **Substitui a DEC-077** (sem banco no servidor, sem `sql/`, sem toke
 - **A Action "Publicar no banco e no n8n"** (ADR 0003): no Merge que muda `n8n/` ou `sql/`, publica o 00 e o 01,
   manda os `sql/` novos ao 00 e publica o resto. O `scripts/conferir_n8n.mjs` passa a conferir também os SQL.
 - **O que o Jean faz à mão** (o usuário, o banco, o esquema, a variável do n8n, as duas credenciais e o segredo) está
-  em [`sql/LEIA-ME.md`](../sql/LEIA-ME.md). Os ids das credenciais entram no 00 quando elas existirem; sem eles, a
-  publicação para sem publicar nada.
+  em [`sql/LEIA-ME.md`](../sql/LEIA-ME.md). O Jean fez tudo em 02/12/2026, e os ids das duas credenciais estão no 00
+  (lidos pelo conector `n8n AVX`).
 - O workflow 10 continua sem gravar nada até o PR seguinte do plano, que liga a gravação junto com a Política nova.
 
 ## DEC-117 — Mais duas exceções de toques: criar um ambiente e montar uma cena de entrega
