@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-165**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-168**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -18,7 +18,7 @@ Entre parênteses, o documento de onde a questão veio.
 ## Em aberto
 
 As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As próximas nascem no fluxograma
-(`docs/fluxo/`) e nos planos (`docs/planos/`), no fim de cada documento.
+(`docs/fluxo/`), nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
 
 - **Q-153** (fluxo/frota) Como a equipe entra no painel, quem faz cada papel enquanto não há equipe, e as contas de 4 toques do painel
   ficam como exceção?
@@ -101,6 +101,20 @@ As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As 
   Central com Central, nunca. Isso muda as regras (ACL) do ADR 0010, que hoje deixam só os aparelhos da AVX falarem
   com as Centrais, e, se as Q-159 e Q-160 forem pelo túnel, também o item 4 (o que para sem túnel). Se for aceito,
   vira uma proposta de ADR só, junto com a dos papéis da equipe (Q-153), para o orquestrador.
+- **Q-165** (design/pesquisa) O App AVX segue o visual do sistema do celular (o vidro da Apple, as cores dinâmicas do Google) ou tem
+  visual próprio?
+  *Sugestão:* visual próprio, pelo padrão de marca da AVX. Do celular, só o que não muda com a moda: as bordas seguras,
+  o claro ou o escuro do aparelho e o pedido de menos movimento. Assim o app não fica com cara de cópia nem atrasado a
+  cada mudança da Apple ou do Google.
+- **Q-166** (design/pesquisa) Claro e escuro: o que cada superfície tem?
+  *Sugestão:*
+  - o site novo, só o escuro da marca, como hoje;
+  - o App AVX, os dois, seguindo o celular, com o claro feito do `--paper` e do `--bone` da paleta, sem cor nova;
+  - o painel técnico, os dois, começando no claro, que lê melhor o texto pequeno.
+- **Q-167** (design/pesquisa) O gêmeo 3D num celular fraco.
+  *Sugestão:* uma casa simples, sem sombra, com o estado dos aparelhos marcado. Quando o celular for fraco ou pedir
+  menos movimento, o gêmeo abre como a planta vista de cima, com os mesmos toques. O teste fica num celular Android de
+  entrada, antes da prancheta do gêmeo ser aprovada.
 
 ## Respondidas
 
