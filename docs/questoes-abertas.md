@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-159**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-165**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -56,6 +56,32 @@ As Q-001 a Q-152 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-129). As 
   *Sugestão:* pela casa vendida: a assinatura do Asaas guarda o número da casa vendida (o `id` dela no banco `avx`), e
   a casa vendida guarda o nó da Central no túnel (`central_no`). Quando o Asaas avisa, o n8n acha a Central por esse
   caminho e manda liberar ou parar o mordomo na nuvem e o acesso de fora.
+- **Q-159** (fluxo/arquitetura) O pedido ao mordomo vai da Central direto à OpenAI, ou passa pelo servidor da AVX?
+  *Sugestão:* passa pelo n8n da AVX, pelo túnel: a chave da OpenAI fica só no servidor (nunca em cada Central), o
+  servidor confere a mensalidade e o consentimento antes de mandar, e nada do pedido fica guardado no servidor (a
+  execução não é salva). Sem internet, o mordomo para, como hoje (DEC-015).
+- **Q-160** (fluxo/arquitetura) Por onde o App AVX chega à Central fora de casa?
+  *Sugestão:* por um "portão" no servidor da AVX: o celular entra com a conta da pessoa, o portão confere a mensalidade
+  (DEC-032) e o papel (o morador com limites não tem acesso de fora, DEC-026) e repassa, pelo túnel, à Central daquela
+  casa, sem guardar nada (DEC-042). O celular não entra no túnel da frota, que é só das Centrais e da equipe
+  (ADR 0010).
+- **Q-161** (fluxo/arquitetura) Como os avisos chegam ao celular?
+  *Sugestão:* pelas notificações do próprio navegador (o push do app web instalável, DEC-120): a Central manda o aviso
+  ao servidor da AVX pelo túnel, e o servidor o entrega ao serviço da Apple ou do Google, só com o texto do aviso e sem
+  guardar. Pelo WhatsApp, pela Evolution (DEC-040).
+- **Q-162** (fluxo/arquitetura) Como o servidor sabe que a casa caiu (DEC-088)?
+  *Sugestão:* cada Central manda um sinal pelo túnel a cada 5 minutos (junto com os sinais técnicos); sem sinal há
+  mais de 10 minutos, o n8n trata a casa como sem conexão e responde pelo WhatsApp com a frase pronta. Quando a OpenAI
+  não responde, o n8n usa a outra frase.
+- **Q-163** (fluxo/arquitetura) Onde o servidor guarda o projeto da casa e o resumo dos números?
+  *Sugestão:* no banco `avx`, em tabelas novas (`projetos_casa`, ligada à casa vendida, e `numeros_resumo`, só o
+  resumo de cada número de titular e morador, DEC-091), por um `sql/` novo, como o cadastro (ADR 0012). O projeto da
+  casa entra em JSON, sem nenhum dado de pessoa.
+- **Q-164** (fluxo/arquitetura) Como o n8n fala com a Central de uma casa (para o WhatsApp, os avisos, as atualizações e o acesso de fora)?
+  *Sugestão:* o servidor da AVX entra no túnel do Headscale como mais um nó, com a etiqueta `servidor`, e as regras do
+  Headscale deixam o `servidor` falar só com a integração da AVX nas Centrais (uma porta só), nunca o contrário fora
+  das respostas. Isso muda as regras (ACL) do ADR 0010, que hoje deixam só os aparelhos da AVX falarem com as Centrais:
+  se for aceito, vira uma proposta de ADR para o orquestrador.
 
 ## Respondidas
 
