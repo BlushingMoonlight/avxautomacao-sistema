@@ -32,7 +32,7 @@ nomes (DEC-007):
 - **o toque físico:** interruptor e keypad (AVX-Touchpad), que sempre funcionam;
 - **o App AVX:** o gêmeo digital, as cenas, o mordomo (por texto e por voz) e os ajustes;
 - **as assistentes de mercado:** comandam as cenas;
-- **o WhatsApp:** o mordomo atende também por lá, pela Evolution, sem abrir porta, fechadura nem alarme (DEC-018);
+- **o WhatsApp:** o mordomo atende também por lá, pela Evolution, sem trancar nem destrancar a porta e sem mexer no alarme (DEC-018);
 - **a casa sozinha:** as automações e o que o mordomo faz por conta, dentro das regras do titular (DEC-008).
 
 

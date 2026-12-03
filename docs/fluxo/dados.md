@@ -202,5 +202,5 @@ o `frota.md`.
 ## Questões abertas para o Jean
 
 As Q-060 a Q-072 viraram as DEC-034 a DEC-044, as Q-086 e Q-087, as DEC-059 e DEC-060, e a Q-091, a DEC-064. O dado
-novo `lembranca` veio da DEC-087, e o `convite`, da DEC-096; as linhas novas da seção 9 vieram das DEC-089 e DEC-091.
+novo `lembranca` veio da DEC-087, e o `convite`, da DEC-096; o `fechadura_estado`, da DEC-153; as linhas novas da seção 9 vieram das DEC-089 e DEC-091.
 Nenhuma em aberto.
