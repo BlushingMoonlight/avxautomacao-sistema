@@ -34,8 +34,10 @@ flowchart LR
 - **Vê:** os **sinais técnicos** de cada Central (ligada, espaço, temperatura, versão, internet; nada do que acontece na
   casa, DEC-010, `sinais_tecnicos`), a **onda de atualização** dela (`onda_atualizacao`) e o **projeto da casa**
   (`projeto_casa`, DEC-017, DEC-113).
-- **Não vê:** quem está em casa, o histórico, as cenas da família, as conversas com o mordomo, as câmeras. Nada disso
-  sai da casa para a AVX (a lista fechada do [dados.md](dados.md), seção 9; DEC-015).
+- **Não vê, no painel:** quem está em casa, o histórico, as cenas da família, as conversas com o mordomo, as câmeras.
+  O que sai da casa é só o da lista fechada do [dados.md](dados.md), seção 9 (DEC-015). A exceção que fica nos sistemas
+  da AVX são as conversas do mordomo pelo WhatsApp, guardadas na Evolution da AVX (DEC-043, DEC-053), que o painel não
+  mostra e que o "entregar a casa" apaga.
 - **O acesso não se corta:** o cliente não corta o acesso da AVX (DEC-010); o risco jurídico é tarefa do Jean
   (DEC-016).
 - **Entrar não deixa registro** (DEC-041). Risco registrado: o titular não fica sabendo quando a AVX entra, e a AVX não
@@ -46,11 +48,12 @@ flowchart LR
 | Quem | O que faz no painel | Base |
 | --- | --- | --- |
 | **Suporte** | Vê os sinais técnicos e entra na Central para consertar, sem comandar a casa nem falar com o mordomo | DEC-029, DEC-041 |
-| **Administrador** (o Jean) | Tudo do suporte; credencia instaladores; passa a casa vendida ao instalador; reabre o acesso para visitas; libera as atualizações; faz o "entregar a casa", a pedido do titular; dá e tira acesso à equipe | DEC-029, DEC-030, DEC-049, DEC-104 |
+| **Administrador** (o Jean, DEC-029) | Tudo do suporte; credencia instaladores; passa a casa vendida ao instalador; reabre o acesso para visitas; libera as atualizações (Q-156); faz o "entregar a casa", a pedido do titular; dá e tira acesso à frota | DEC-029, DEC-030, DEC-049, DEC-104 |
 | **Venda** | Só a seção "Clientes": o cadastro, as propostas e as vendas; nada das casas | DEC-029 |
 | **Instalador** | Não usa o painel: trabalha no App AVX da casa que instala (J11, DEC-116) | DEC-030 |
 
-Até haver uma equipe, o Jean faz os três papéis (DEC-110). Como a equipe entra no painel é a Q-153.
+O administrador é o Jean (DEC-029). Quem faz a venda e o suporte enquanto não há equipe, e como a equipe entra no
+painel, é a Q-153.
 
 ## A árvore do painel
 
@@ -69,6 +72,7 @@ flowchart TD
   P --> P4["Casas vendidas"]
   P4 --> P4a["Uma casa vendida"]
   P --> P5["Instaladores"]
+  P --> P7["Equipe"]
   P --> P6["Pedidos de entregar a casa<br/>(no fim, separado)"]
 ```
 
@@ -84,17 +88,17 @@ flowchart TD
 | **P4** | Casas vendidas | Cada casa vendida: o estado (vendida, em instalação, instalada sem titular, entregue), o instalador | Abrir uma casa | A | DEC-104, DEC-114 |
 | **P4a** | Uma casa vendida | O morador final, o endereço da obra, o instalador, o termo de entrega, o projeto da casa; reabrir o acesso para uma visita; gerar o código de entrega | Passar ao instalador (a casa vendida) ou reabrir para visita (a entregue) | A | DEC-049, DEC-104, DEC-105, DEC-111, DEC-112 |
 | **P5** | Instaladores | Os instaladores credenciados e as casas de cada um | Credenciar um instalador | A | DEC-030 |
+| **P7** | Equipe (depende da Q-153) | Quem da equipe tem qual papel | Dar ou tirar um papel | A | DEC-029 |
 | **P6** | Pedidos de entregar a casa | Os pedidos dos titulares (J8 do App AVX), com o que o reset apaga e o que fica | Fazer o reset, com confirmação | A | DEC-029, DEC-038 |
 
-**A equipe e os acessos** (dar e tirar o papel de venda, suporte ou administrador, DEC-029) ficam numa tela de P5 ou
-fora do painel: é a Q-153.
+**A equipe e os acessos** (dar e tirar o papel de venda, suporte ou administrador, DEC-029): P7, pela Q-153.
 
 ## Os sinais técnicos e a Central sem sinal
 
 - Cada Central manda os **sinais técnicos** ao painel **pelo túnel** (DEC-010, DEC-023): ligada, espaço, temperatura,
   versão, internet. Nada do que acontece na casa.
 - **O titular** vê um **resumo simples** da saúde da Central, em Ajustes › A Central (J7, DEC-034); o instalador vê os
-  sinais daquela Central até a entrega.
+  sinais daquela Central até a entrega (na unidade sem morador final, até o fim da instalação, DEC-114).
 - **A Central sem sinal** (sem internet, desligada ou com defeito): a casa segue funcionando, porque é local-first
   (DEC-004). O que a AVX faz quando uma Central fica sem sinal, e se o titular é avisado, é a Q-154.
 
@@ -119,7 +123,9 @@ sequenceDiagram
 - O suporte **não comanda a casa** e **não fala com o mordomo** (DEC-029). Se o conserto pede mudar a planta ou o lugar
   dos aparelhos, é a equipe, a pedido do titular, e o projeto da casa é atualizado (DEC-048, DEC-113).
 - Se precisa de alguém na casa, é uma **visita**: o administrador reabre o acesso de um instalador credenciado **só
-  para aquela visita** (DEC-049, DEC-050), em P4a.
+  para aquela visita** (DEC-049, DEC-050), em P4a. O check-up anual da garantia (DEC-011) também é uma visita.
+- **Se o SSD morre**, a AVX reinstala a casa como foi entregue, a partir do projeto da casa; o que a família criou
+  depois se perde (DEC-017). Quem faz e por onde no painel está na Q-155.
 
 ## As atualizações em ondas
 
@@ -160,13 +166,14 @@ sequenceDiagram
 - O **projeto da casa** continua na AVX (DEC-017, DEC-038).
 - **O novo dono:** a Central volta ao túnel com uma **chave nova**, a AVX recarrega o projeto da casa e o novo titular
   entra como numa entrega (DEC-050); se a casa mudou, vai um instalador.
-- Quanto tempo o administrador tem para fazer o pedido, e o que o titular vê enquanto espera, é a Q-157.
+- Quanto tempo o administrador tem para fazer o pedido, o que o titular vê enquanto espera, e o que acontece com a
+  mensalidade e os sinais técnicos daquela casa (que o [dados.md](dados.md), seção 10, deixou para cá) é a Q-157.
 
 ## A mensalidade e a frota
 
 - A mensalidade (DEC-011, DEC-032) libera o mordomo na nuvem e o acesso de fora; a cobrança é pelo Asaas (DEC-125).
   Quando o Asaas avisa que a mensalidade parou, o servidor da AVX para o mordomo na nuvem e o acesso de fora daquela casa
-  (DEC-060); a casa segue funcionando. Como o servidor sabe qual Central é de qual assinatura é a Q-158.
+  (DEC-032, DEC-125), e a regra de chegar e sair fica parada (DEC-060); a casa segue funcionando. Como o servidor sabe qual Central é de qual assinatura é a Q-158.
 
 ## Os toques, juntos
 
@@ -181,33 +188,47 @@ Para a equipe, no painel, a partir do início (P).
 | Passar a casa vendida ao instalador | A | P › Casas vendidas › a casa › passar › o instalador | 4 |
 | Reabrir o acesso para uma visita | A | P › Casas vendidas › a casa › reabrir › confirmar | 4 |
 | Fazer o "entregar a casa" | A | P › o pedido (no início) › fazer › confirmar | 3 |
+| Gerar o código de entrega | A | P › Casas vendidas › a casa › gerar o código | 3 |
 
-A meta da DEC-013 é a do uso da casa. No painel, as contas de 4 são trabalho do administrador, de vez em quando, e com
-confirmação nas que não voltam atrás.
+As contas de 4 passam da meta da DEC-013, que vale para todo o produto; se elas ficam como exceção no painel, como as
+do App AVX (DEC-071, DEC-096, DEC-117), é a Q-153.
 
 ## Questões abertas para o Jean
 
 Também em [questoes-abertas.md](../questoes-abertas.md).
 
-- **Q-153** Como a equipe entra no painel, e onde se dá e tira o acesso dela?
+- **Q-153** Como a equipe entra no painel, quem faz cada papel enquanto não há equipe, e as contas de 4 toques do painel
+  ficam como exceção?
   *Sugestão:* o painel fica no servidor da AVX e só abre pela rede do Headscale (ADR 0010), sem endereço público: só os
-  aparelhos da equipe, cadastrados no Headscale, chegam a ele. Dentro, cada pessoa entra com o e-mail da AVX e a
-  verificação em duas etapas. O administrador dá e tira o papel (venda, suporte, administrador) numa tela "Equipe", ao
-  lado de Instaladores (`acesso_equipe`).
+  aparelhos da equipe, cadastrados no Headscale, chegam a ele, e as regras (ACL) do Headscale separam os papéis: a venda
+  chega ao painel, mas não às Centrais (DEC-029: "nada das casas"); só o suporte e o administrador chegam às Centrais
+  (isso muda o ADR 0010 e vira proposta para o orquestrador). Dentro, cada pessoa entra com o e-mail da AVX e a
+  verificação em duas etapas. O administrador dá e tira o papel numa tela "Equipe" (P7), ao lado de Instaladores
+  (`acesso_equipe`). Enquanto não há equipe, o Jean faz os três papéis. As ações de 4 toques do painel (liberar a onda,
+  credenciar, passar a casa, reabrir para visita) ficam como exceção, por serem trabalho de vez em quando, com
+  confirmação nas que não voltam atrás.
 - **Q-154** O que a AVX faz quando uma Central fica sem sinal, e o titular é avisado?
   *Sugestão:* depois de 24 horas sem sinal, a Central aparece no início do painel, e o suporte recebe um e-mail no
   `sac@` (pelo workflow de falhas, sem dado da casa). O titular não é avisado pela AVX: a casa segue funcionando, e o
   App AVX dentro de casa já mostra a saúde da Central (J7).
-- **Q-155** Como o suporte acha a Central de um titular que escreve ao `sac@`?
-  *Sugestão:* pela casa vendida (P4a), que liga o cliente do cadastro à Central dela. Se o e-mail de quem escreve não é
-  o do cadastro, o suporte pede o código da Central, que o titular vê em Ajustes › A Central (J7).
-- **Q-156** Como são as ondas de atualização?
-  *Sugestão:* depois dos 7 dias na casa de teste, uma onda com 10% das Centrais (no mínimo 1), esperando 3 dias, e depois
-  o resto. Cada Central guarda a versão anterior e volta para ela sozinha se não subir certo depois da atualização; o
-  administrador também pode mandar voltar, pelo painel. A atualização roda de madrugada, no horário da casa.
-- **Q-157** Quanto tempo o administrador tem para fazer o "entregar a casa", e o que o titular vê enquanto espera?
-  *Sugestão:* até 15 dias, o mesmo prazo da LGPD para os pedidos do titular. Enquanto espera, o titular vê em J8 que o
-  pedido foi feito e pode desistir; o pedido aparece no início do painel até ser feito.
+- **Q-155** Como o suporte acha a Central de um titular que escreve ao `sac@`, e quem reinstala a casa quando o SSD
+  morre?
+  *Sugestão:* pelo **código da Central**, que o titular vê em Ajustes › A Central (J7) e manda no e-mail; o suporte não
+  lê o cadastro (DEC-029, DEC-034). Se o titular não souber o código, o administrador acha a casa em P4a e passa ao
+  suporte só o código. Quando o SSD morre, o administrador prepara uma Central nova na base com o projeto da casa
+  (como na DEC-110) e manda um instalador numa visita (DEC-049); em P4a, "reinstalar pelo projeto da casa".
+- **Q-156** Como são as ondas de atualização, e quem as libera?
+  *Sugestão:* o administrador libera. Depois dos 7 dias na casa de teste, uma onda com 10% das Centrais (no mínimo 1),
+  esperando 3 dias, e depois o resto. Cada Central guarda a versão anterior e volta para ela sozinha se não subir certo
+  depois da atualização; o administrador também pode mandar voltar, pelo painel. A atualização roda de madrugada, no
+  horário da casa.
+- **Q-157** O "entregar a casa": quanto tempo o administrador tem, o que o titular vê enquanto espera, e o que acontece
+  com a mensalidade e os sinais técnicos daquela casa?
+  *Sugestão:* até 15 dias, como o prazo de acesso da LGPD (art. 19). Enquanto espera, o titular vê em J8 que o pedido
+  foi feito e pode desistir ali (o que acrescenta o "desistir" à tela J8 da árvore); o pedido aparece no início do
+  painel até ser feito. No reset, a assinatura do Asaas daquela casa é cancelada (o titular não paga mais) e os sinais
+  técnicos guardados daquela Central saem do servidor; a casa vendida fica no cadastro pelo prazo de quem comprou
+  (DEC-031).
 - **Q-158** Como o servidor da AVX liga a assinatura do Asaas à Central certa?
   *Sugestão:* pela casa vendida: a assinatura do Asaas guarda o número da casa vendida (o `id` dela no banco `avx`), e
   a casa vendida guarda o nó da Central no túnel (`central_no`). Quando o Asaas avisa, o n8n acha a Central por esse
