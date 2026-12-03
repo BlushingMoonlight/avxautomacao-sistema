@@ -197,4 +197,8 @@ para o titular (DEC-082), só no App AVX (DEC-081; [mordomo.md](mordomo.md)); a 
 As Q-094 a Q-102 viraram as DEC-066 a DEC-073; as Q-109 e Q-113, que mudaram a árvore, as DEC-083 e DEC-087;
 as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097; a Q-141 (a tela J11), a DEC-116; a Q-147, a DEC-124. As Q-171 e Q-172,
 que a prancheta de Cenas achou (onde escolher as favoritas, onde mudar e apagar uma cena), viraram as DEC-150 e
-DEC-151. Não há questão em aberto nesta árvore.
+DEC-151.
+
+A prancheta de Segurança (o design) achou duas lacunas desta árvore, em
+[questoes-abertas.md](../questoes-abertas.md) e no [índice das pranchetas](../design/pranchetas.md): a **Q-173** (as
+palavras da porta e do alarme em S, S1 e S2) e a **Q-174** (o que é desligar a sirene em S4, e a quantos toques).
