@@ -10,7 +10,7 @@ Próximo número livre: **DEC-130**.
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-152 (como sugerido). O arquiteto que indicou um cliente (DEC-025) e não comprou
 **fica no cadastro enquanto o cliente indicado estiver lá** (pelo prazo dele), porque o `indicado_por` é parte da venda;
-depois, pelo prazo de quem não comprou (DEC-031). É o que a `avx.limpeza_cadastro` e a `avx.apagar_cliente` já fazem
+depois, pelo prazo de quem não comprou (DEC-031). É o que a `avx.limpeza_cadastro` já faz; a `avx.apagar_cliente`, que atende o pedido do titular, segura o arquiteto só quando o indicado comprou
 (DEC-118).
 
 ## DEC-128 — Na unidade sem morador final, a incorporadora assina o termo
@@ -34,8 +34,9 @@ volume do projeto `avx` (DEC-109); o painel anota só a data e o nome do arquivo
 ## DEC-125 — A cobrança pelo Asaas, numa conta só da AVX
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-148, **não como sugerido**: a cobrança é pelo **Asaas**, numa **conta só da
-AVX**, como no RXSync (sem dividir a conta, ADR 0011, item 3). O sinal e o restante (DEC-101) e a mensalidade
-(DEC-011, DEC-032) saem por ele, por Pix, boleto e, na mensalidade, também cartão. O n8n da AVX fala com o Asaas pela
+AVX**, como no RXSync (sem dividir a conta, ADR 0011, item 3). Substitui o meio de pagamento da DEC-101 ("sem
+plataforma de cobrança"). O sinal e o restante (DEC-101) e a mensalidade (DEC-011, DEC-032) saem por ele; os meios
+de pagamento de cada cobrança (Pix, boleto ou cartão) são definidos no PR da cobrança. O n8n da AVX fala com o Asaas pela
 API e recebe os avisos de pagamento, que liberam ou param o mordomo na nuvem e o acesso de fora (DEC-032, DEC-060). O
 Asaas entra na Política. O que o Jean abre e quando está no [plano do projeto inteiro](planos/projeto-inteiro.md)
 (seção 4).
@@ -233,8 +234,9 @@ usa "Outro" quando não o conhece, então não muda.
 ## DEC-101 — O pagamento: sinal na assinatura, o resto na entrega
 
 Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-127 (como sugerido). O projeto e a instalação são pagos com um **sinal na
-assinatura** do contrato e o **restante na entrega**, por **Pix ou boleto** na conta da AVX, **sem plataforma de
-cobrança** no começo. A mensalidade (DEC-032) é outro assunto, depois da entrega.
+assinatura** do contrato e o **restante na entrega**, ~~por **Pix ou boleto** na conta da AVX, **sem plataforma de
+cobrança** no começo~~ (**o meio de pagamento foi substituído pela DEC-125**: pelo Asaas, numa conta só da AVX; o
+sinal na assinatura e o restante na entrega continuam). A mensalidade (DEC-032) é outro assunto, depois da entrega.
 
 ## DEC-100 — A proposta em PDF, por 15 dias, e o contrato pelo gov.br
 

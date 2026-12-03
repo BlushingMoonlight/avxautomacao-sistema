@@ -51,7 +51,7 @@ flowchart TD
   CE --> G3[12. O gêmeo 3D]
   D --> G3
   G3 --> APP
-  S --> COB[13. A cobrança<br/>a conta de pagamento do Jean]
+  S --> COB[13. A cobrança<br/>a conta da AVX no Asaas]
   CE --> ON[15. As atualizações em ondas]
   F --> J[16. A Política e os Termos<br/>a revisão do Jean]
   APP --> T[11. A instalação de teste<br/>na casa do Jean]
@@ -91,7 +91,7 @@ dizem a ordem do Merge.
 | 17 | O mordomo: a Central e os workflows 20 | sistema | 8 | PRs 6 e 13, a OpenAI e a Evolution |
 | 18 | O site novo | site | 3 | PR 12 |
 | 19 | O gêmeo 3D: a tela no App AVX e a ferramenta da equipe | sistema | 12 | PRs 10, 11 e 13 |
-| 20 | A cobrança: o sinal, o restante e a mensalidade | sistema | 13 | PR 14 e a conta de pagamento |
+| 20 | A cobrança: o sinal, o restante e a mensalidade | sistema | 13 | PR 14 e a conta de teste do Asaas |
 | 21 | As atualizações em ondas: a versão, a casa de teste e a liberação | sistema | 15 | PRs 13 e 14 |
 | 22 | A Política e os Termos do produto | site | 16 | PRs 6 e 7, e a revisão jurídica |
 | 23 | A instalação de teste: o roteiro, o que deu certo e o que mudar | sistema | 11 | Todos acima |
@@ -113,11 +113,12 @@ dizem a ordem do Merge.
 4. A **Evolution** no projeto `avx` e o número do WhatsApp do mordomo (DEC-053).
 5. A **conta da OpenAI** da AVX e a chave (ADR 0011, item 3).
 6. A **conta da AVX no Asaas** (DEC-125), só da AVX, como a do RXSync:
-   - **o quê:** a conta de pessoa jurídica no Asaas, com o CNPJ e os documentos da AVX, e a conta bancária para receber;
+   - **o quê:** a conta de pessoa jurídica no Asaas, com o CNPJ e os documentos da AVX, e a conta bancária para os
+     saques;
      depois da aprovação, a **chave da API** (só no n8n da AVX, como credencial, nunca no GitHub) e o **token dos avisos
      de pagamento** (o webhook);
    - **quando:** a conta de teste do Asaas (o ambiente de testes dele) antes do PR 20, para a sessão construir a
-     cobrança sem dinheiro de verdade; a conta de produção antes do primeiro cliente (a casa de teste não paga). Enquanto
+     cobrança sem dinheiro de verdade; a conta de produção antes do primeiro cliente. Enquanto
      ela não existir, a dependência fica como pendência no `BACKLOG.md` do `saas-standards`, pelo orquestrador.
 7. Assinar pelo **gov.br**, no portal, o contrato e o termo de entrega da casa de teste (DEC-126).
 8. A **revisão jurídica** da Política e dos Termos do produto, antes do primeiro cliente (`docs/juridico/`).

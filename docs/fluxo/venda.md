@@ -137,7 +137,7 @@ stateDiagram-v2
 ## 5. A venda
 
 - O contrato assinado vira a **venda** (`venda`): a data e quem comprou. O pagamento é um **sinal na assinatura** e o
-  **restante na entrega**, por **Pix ou boleto** na conta da AVX, sem plataforma de cobrança (DEC-101).
+  **restante na entrega**, pelo **Asaas**, numa conta só da AVX (DEC-101, DEC-125).
 - **O morador comprador** compra e, na entrega, vira o titular (DEC-025).
 - **O arquiteto:** quem compra é o cliente dele; o arquiteto fica como `indicado_por` (DEC-025).
 - **A incorporadora:** compra várias unidades e informa o `morador_final` de cada uma **antes da entrega** (DEC-025);
