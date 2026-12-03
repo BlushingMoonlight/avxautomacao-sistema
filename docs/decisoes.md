@@ -4,7 +4,54 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-156**.
+Próximo número livre: **DEC-160**.
+
+## DEC-159 — A seção Ajustes do App AVX está aprovada, na variante A
+
+Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. O Jean escolheu a **variante A (uma lista só)** da prancheta
+da seção Ajustes (J, JC e J1 a J11), **sem ajustes**. Com isso, como na Casa, em Cenas e na Segurança (DEC-149,
+DEC-152, DEC-155):
+
+- a variante B (os assuntos em grupos com rótulo) sai, e os assuntos de Ajustes seguem o padrão de lista do App AVX
+  (o nome abre o assunto, como está em palavra embaixo), numa lista só, na ordem da [árvore](fluxo/arvore.md);
+- o "A confirmar" sai, porque as Q-175 a Q-177 viraram as DEC-156 a DEC-158 como sugerido, e o desenho fica o da
+  sugestão;
+- a prancheta sai do site: o desenho aprovado fica nas [capturas da variante A](design/capturas/app/ajustes/) e no
+  histórico do `avxautomacao` (o commit da prancheta sem o "A confirmar"), e o código da seção (PR 15 do plano) nasce
+  dos componentes e das capturas;
+- a próxima prancheta é a do **mordomo (M)**, a última seção do App AVX; o gêmeo 3D (G) segue com prancheta própria,
+  depois do teste num Android de entrada (DEC-144).
+
+## DEC-158 — Ligar a sirene de novo: no mesmo lugar, sem confirmação
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-177 (como sugerido). Completa a DEC-154.
+
+- Com a sirene desligada, S4 mostra "desligada" e, no lugar do "desligar a sirene", **"ligar a sirene"**, só para o
+  titular.
+- **Sem confirmação**, porque ligar não tira proteção. Segurança › Sensores de segurança › ligar, **3 toques**, dentro
+  da meta da DEC-013.
+
+## DEC-157 — Cancelar a mensalidade: no fim da tela da mensalidade
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-176 (como sugerido).
+
+- Em J6, com a mensalidade ativa, **"cancelar a mensalidade"** fica no fim e separado, só para o titular, **com
+  confirmação e o que para escrito antes do sim**: o mordomo na nuvem, o acesso de fora e a regra de chegar e sair
+  (DEC-011, DEC-032, DEC-060).
+- Ajustes › Mensalidade › cancelar › confirmar, **4 toques**, exceção à meta da DEC-013, pelo mesmo motivo das outras
+  ações do fim e separadas (regra 7 da árvore).
+
+## DEC-156 — A tela "Convidar alguém" (JC): o celular e o papel
+
+Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-175 (como sugerido). Detalha a DEC-024 e a
+DEC-081.
+
+- **JC** tem o celular e o papel: **morador**, já escolhido, ou **morador com limites**, que só o titular vê (regra 8 da
+  árvore). O morador adulto convida só como morador.
+- A ação principal é **enviar**, que abre o compartilhar do celular (DEC-092).
+- Escolher "com limites" soma **1 toque** (5, exceção como os outros convites); os ambientes liberados se escolhem
+  depois, na pessoa (J1a).
+- A linha JC entra na tabela das telas da [árvore](fluxo/arvore.md).
 
 ## DEC-155 — A seção Segurança do App AVX está aprovada, na variante A
 
@@ -20,7 +67,7 @@ seção Segurança (S, S1, S2, S3 e S4), **sem ajustes**. Com isso, como na Casa
   dos componentes e das capturas;
 - a próxima prancheta é a de **Ajustes**, a pedido do Jean, e a do mordomo (M) vem depois dela.
 
-## DEC-154 — Desligar a sirene: no fim dos sensores, e ela fica desligada
+## DEC-154 — Desligar a sirene: no fim dos sensores, e ela fica desligada (completada pela DEC-158)
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-174 (como sugerido). Detalha a DEC-062.
 
