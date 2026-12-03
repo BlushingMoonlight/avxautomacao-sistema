@@ -21,7 +21,7 @@ DEC-106).
 | 5 | **A Central** | O Raspberry com o Home Assistant, o Postgres local, o cliente do túnel e o que liga a casa ao App AVX e ao mordomo | Na casa | Comprar o equipamento (peça 9) |
 | 6 | **O App AVX** | As telas da [árvore](../fluxo/arvore.md), do protótipo aprovado ao código | App web instalável: as telas em `app.avxautomacao.com.br`, guardadas no celular; os dados e os comandos, da Central (DEC-120, DEC-137) | Aprovar o protótipo |
 | 7 | **O painel técnico** | A frota, os clientes (a venda), as casas vendidas e as visitas | Servidor da AVX | Aprovar o protótipo |
-| 8 | **O mordomo** | A OpenAI, as conversas no App AVX e no WhatsApp, as frases prontas (DEC-088) | A Central (direto à OpenAI, DEC-136) e o n8n da AVX | A conta da OpenAI, o projeto do mordomo e a chave de administrador (Q-169) |
+| 8 | **O mordomo** | A OpenAI, as conversas no App AVX e no WhatsApp, as frases prontas (DEC-088) | A Central (direto à OpenAI, DEC-136) e o n8n da AVX | A conta da OpenAI, o projeto do mordomo e a chave de administrador (DEC-146) |
 | 9 | **O Headscale e a Evolution** | O túnel da frota (ADR 0010) e o WhatsApp do mordomo (DEC-053) | O projeto `avx` do Dokploy | Montar pelo painel, com o passo a passo do orquestrador; o número do WhatsApp |
 | 10 | **As compras e o trabalho à mão** | O equipamento da Central e os aparelhos da casa de teste | — | Comprar e montar (seção 4) |
 | 11 | **A instalação de teste** | A casa do Jean, pelo [instalacao.md](../fluxo/instalacao.md), até a entrega e as [jornadas](../fluxo/jornadas.md) | A casa do Jean | Estar na casa |
@@ -84,12 +84,12 @@ dizem a ordem do Merge.
 | 10 | As pranchetas do App AVX, uma seção por PR | site | 3 | PR 9 |
 | 11 | As pranchetas do painel técnico | site | 3 | PR 9 |
 | 12 | As pranchetas do site novo | site | 3 | PR 9 |
-| 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, na pasta `central/` (DEC-121) | sistema | 5 | PR 6, o ADR do servidor no túnel (DEC-141), o Headscale e as compras |
-| 14 | Os workflows do servidor: a frota, os avisos, a assinatura, o portão do App AVX | sistema | 4 | PRs 5 e 6, o ADR do servidor no túnel (DEC-141), o DNS (seção 4) e o PR 14a |
+| 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, na pasta `central/` (DEC-121) | sistema | 5 | PR 6, o ADR 0013 (DEC-141), o Headscale e as compras |
+| 14 | Os workflows do servidor: a frota, os avisos, a assinatura, o portão do App AVX | sistema | 4 | PRs 5 e 6, o ADR 0013 (DEC-141), o DNS (seção 4) e o PR 14a |
 | 14a | O plano das tabelas `projetos_casa` e `numeros_resumo`, com a linha nova na Política (DEC-140) | sistema | 4 | O ok do Jean ao plano |
 | 15 | O App AVX, uma seção por PR, a partir das pranchetas aprovadas | sistema, numa pasta própria (DEC-120) | 6 | PRs 10 e 13 |
 | 16 | O painel técnico, a partir das pranchetas aprovadas | sistema e site | 7 | PRs 11 e 14 |
-| 17 | O mordomo: a Central, a chave de cada casa e os workflows 20 | sistema | 8 | PRs 6 e 13, a Q-169, a OpenAI e a Evolution |
+| 17 | O mordomo: a Central, a chave de cada casa e os workflows 20 | sistema | 8 | PRs 6 e 13, a DEC-146, a OpenAI e a Evolution |
 | 18 | O site novo | site | 3 | PR 12 |
 | 19 | O gêmeo 3D: a tela no App AVX e a ferramenta da equipe | sistema | 12 | PRs 10, 11 e 13 |
 | 20 | A cobrança: o sinal, o restante e a mensalidade | sistema | 13 | PR 14 e a conta de teste do Asaas |
@@ -114,11 +114,11 @@ dizem a ordem do Merge.
    `postgres`), a credencial `Token do deploy (GitHub)` no n8n e o segredo `DEPLOY_TOKEN` no GitHub (o passo a passo
    está em [`sql/LEIA-ME.md`](../../sql/LEIA-ME.md)). **Feito** em 02/12/2026; a variável foi para o serviço certo em 03/12/2026, e a
    publicação aplicou o `sql/001` e o `sql/002`.
-3. O **Headscale** no projeto `avx` do Dokploy (ADR 0010), depois do ADR do servidor no túnel (DEC-141), e a **chave da
+3. O **Headscale** no projeto `avx` do Dokploy (ADR 0010), com as regras do ADR 0013 (DEC-141), e a **chave da
    API** dele só como credencial do n8n, para o n8n saber se cada Central está ligada (DEC-139).
 4. A **Evolution** no projeto `avx` e o número do WhatsApp do mordomo (DEC-053).
 5. A **conta da OpenAI** da AVX (ADR 0011, item 3), com **um projeto só do mordomo** e a **chave de administrador**,
-   só como credencial do n8n, para criar e apagar a chave de cada Central (DEC-136; a proposta, Q-169).
+   só como credencial do n8n, para criar e apagar a chave de cada Central (DEC-136, DEC-146).
 6. A **conta da AVX no Asaas** (DEC-125), só da AVX, como a do RXSync:
    - **o quê:** a conta de pessoa jurídica no Asaas, com o CNPJ e os documentos da AVX, e a conta bancária para os
      saques;
@@ -140,8 +140,9 @@ dizem a ordem do Merge.
       certificado a lê do ambiente dele no Dokploy). Assim, a chave não alcança o site nem o e-mail (`sac@`,
       `privacidade@`). Com ela, o servidor pede e renova sozinho o certificado de todos os nomes debaixo de
       `casa.avxautomacao.com.br`;
-    - para onde aponta o nome de cada Central (`<código>.casa.avxautomacao.com.br`) depende da Q-168; se houver registro
-      público, quem o escreve é o servidor, pela mesma chave, nunca à mão.
+    - para onde aponta o nome de cada Central (`<código>.casa.avxautomacao.com.br`) é o **registro
+      público** com o endereço da Central na rede da casa (DEC-145), que o servidor escreve pela mesma chave, nunca à
+      mão.
 
     Nunca o nome de um cliente num nome do DNS nem no certificado (os certificados ficam num registro público). O
     site (`avxautomacao.com.br`) não muda.

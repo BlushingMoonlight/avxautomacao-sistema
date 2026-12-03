@@ -17,35 +17,8 @@ Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-167 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-144). As próximas nascem no fluxograma
+As Q-001 a Q-170 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-147). As próximas nascem no fluxograma
 (`docs/fluxo/`), nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
-
-- **Q-168** (fluxo/arquitetura) Como o App AVX acha a Central dentro de casa, com e sem internet?
-  O nome da Central (`<código>.casa.avxautomacao.com.br`) precisa levar ao endereço dela na rede da casa. Há dois
-  jeitos, e os dois têm um porém:
-  - **(a) um registro público** com o endereço da Central na rede da casa, escrito pelo servidor quando a Central avisa
-    que o endereço mudou. Porém: muitos roteadores (alguns de operadora, entre outros) bloqueiam resposta pública com
-    endereço de rede de casa (a proteção contra "DNS rebinding"), e o endereço de rede da casa fica público (diz pouco,
-    mas fica). Sem internet, o nome não se resolve, e é preciso também o (b);
-  - **(b) só a Central responde os nomes da casa:** o roteador manda todas as perguntas de nomes à Central, que responde
-    o nome dela e repassa as outras para fora. Porém: se a Central parar, a casa fica sem internet no celular até o
-    roteador voltar a perguntar a outro (um segundo servidor de nomes não serve de reserva: o celular escolhe entre os
-    dois como quiser); e muitos roteadores de operadora não deixam trocar o servidor de nomes.
-  *Sugestão:* (a) e (b) juntos, onde o roteador deixar: o registro público para o dia a dia e a Central respondendo o
-  próprio nome; onde o roteador não deixar trocar, só o (a), e sem internet a casa segue pelos keypads, pela voz local e
-  pelas regras. O instalador confere o roteador na montagem (DEC-116). Antes da prancheta, um teste num iPhone e num
-  Android de verdade, porque o navegador pode pedir à pessoa a permissão de acessar a rede local.
-- **Q-169** (fluxo/arquitetura) Aprova a proposta da chave do mordomo em cada Central (no
-  [arquitetura.md](fluxo/arquitetura.md), "A chave do mordomo em cada Central")?
-  *Sugestão:* sim: um projeto só do mordomo na OpenAI, uma chave por Central criada e apagada pelo n8n, a mensalidade
-  apagando a chave na OpenAI quando para e criando outra quando volta.
-
-- **Q-170** (fluxo/arquitetura) Como a Central calcula o resumo dos números com a mesma chave do n8n (DEC-091, DEC-140)?
-  *Sugestão:* o servidor manda a chave do resumo a cada Central pelo túnel, e ela fica só na integração da AVX, como a
-  do mordomo; a chave é a mesma para a frota, porque o n8n compara o resumo do número que escreve no WhatsApp sem saber
-  de que casa ele é. Risco: quem abrir uma Central lê a chave e, com ela, pode desfazer os resumos testando todos os
-  números de celular; por isso, se uma Central for aberta, a chave é trocada em todas. A outra saída, a Central mandar o
-  número e o servidor calcular, contraria a DEC-091.
 
 ## Respondidas
 
@@ -219,3 +192,6 @@ reusado.
 - Q-165 → DEC-142
 - Q-166 → DEC-143
 - Q-167 → DEC-144
+- Q-168 → DEC-145
+- Q-169 → DEC-146
+- Q-170 → DEC-147

@@ -8,8 +8,8 @@ WhatsApp, os avisos, o projeto da casa, os sinais técnicos e como o servidor sa
 Não diz **como** nada aparece (regra de [LEIA-ME.md](LEIA-ME.md)). Os nomes são os de [dados.md](dados.md), e a lista
 fechada do que sai da casa é a seção 9 de lá (DEC-015). Para o Jean aprovar e para as sessões do Claude construírem.
 
-As Q-159 a Q-164 foram respondidas pelo Jean em 03/12/2026 (DEC-136 a DEC-141). O que ainda não está decidido vai para
-as questões, no fim (Q-168 a Q-170), cada uma com a sugestão.
+As Q-159 a Q-164 foram respondidas pelo Jean em 03/12/2026 (DEC-136 a DEC-141), e as Q-168 a Q-170, também em
+03/12/2026 (DEC-145 a DEC-147).
 
 ## O mapa
 
@@ -56,9 +56,9 @@ flowchart LR
 ```
 
 O mordomo vai da Central direto à OpenAI (DEC-136). O resto que liga a casa ao servidor passa pelo túnel, onde o
-servidor é mais um nó (DEC-141); o celular fora de casa chega pelo portão (DEC-137). O que muda no ADR 0010 está na
-[proposta de ADR](../propostas/adr-servidor-no-tunel.md), que o orquestrador transforma em ADR; até lá, nada disso é
-montado.
+servidor é mais um nó (DEC-141); o celular fora de casa chega pelo portão (DEC-137). O que muda no ADR 0010 está no
+**ADR 0013** do `saas-standards` (a [proposta](../propostas/adr-servidor-no-tunel.md) virou ele); até o Jean montar o DNS,
+o Headscale e o servidor no túnel, nada disso está no ar.
 
 ## Na casa
 
@@ -72,8 +72,8 @@ montado.
   `central/` deste repositório.
 - **O cliente do túnel**, apontado para o Headscale da AVX, com a chave própria e a etiqueta `central` (DEC-023,
   ADR 0010). A Central só disca para fora; nada entra pelo roteador.
-- **A chave do mordomo**, só daquela casa, para falar direto com a OpenAI (DEC-136; a proposta, Q-169), e a do resumo
-  dos números (Q-170).
+- **A chave do mordomo**, só daquela casa, para falar direto com a OpenAI (DEC-136, DEC-146), e a do resumo
+  dos números, a mesma para a frota (DEC-147). As duas chegam pelo túnel e ficam só na integração da AVX.
 - **O nome da Central**, `<código>.casa.avxautomacao.com.br`, com o certificado de todos os nomes debaixo de
   `casa.avxautomacao.com.br` (DEC-137).
 - **Sem internet**, a casa funciona inteira; param só o mordomo, o acesso de fora, os avisos no celular e pelo
@@ -108,7 +108,7 @@ Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, A
 
 | Caminho | Por onde passa | Guarda fora da casa? | Base |
 | --- | --- | --- | --- |
-| **O App AVX dentro de casa** | Celular → `<código>.casa.avxautomacao.com.br`, a Central, pela rede da casa (como o nome chega à Central, Q-168) | Não | DEC-015, DEC-120, DEC-137 |
+| **O App AVX dentro de casa** | Celular → `<código>.casa.avxautomacao.com.br`, a Central, pela rede da casa: o registro público e, onde o roteador deixar, a própria Central (DEC-145) | Não | DEC-015, DEC-120, DEC-137 |
 | **O App AVX fora de casa** | Celular → portão (`app.avxautomacao.com.br`) → túnel → Central | Não, só na hora do uso | DEC-032, DEC-042, DEC-137 |
 | **Um pedido ao mordomo** | Central → OpenAI, direto, com a chave da casa (DEC-136) | Não (a OpenAI guarda pelo prazo dela, na Política) | DEC-009, DEC-035 |
 | **O mordomo pelo WhatsApp** | WhatsApp → Evolution → n8n → túnel → Central → OpenAI, e a volta (DEC-141) | A conversa e as fotos, na Evolution | DEC-018, DEC-043, DEC-052 |
@@ -133,13 +133,13 @@ Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, A
   Evolution da AVX (DEC-043, DEC-052, DEC-061).
 - **Nada do que o mordomo manda à OpenAI:** o pedido vai da Central direto (DEC-136).
 - **Nenhuma senha nem chave da casa.** As chaves de fora do servidor (Resend, Asaas, Headscale, a do push e a de
-  administrador da OpenAI) ficam só como credenciais no n8n da AVX, nunca no GitHub. A única chave de fora numa Central
-  é a do mordomo, só daquela casa (DEC-136).
+  administrador da OpenAI) ficam só como credenciais no n8n da AVX, nunca no GitHub. As únicas chaves de fora numa
+  Central são a do mordomo, só daquela casa (DEC-146), e a do resumo dos números, a mesma para a frota (DEC-147).
 
-## A chave do mordomo em cada Central (proposta, Q-169)
+## A chave do mordomo em cada Central (DEC-146)
 
-O pedido vai da Central direto à OpenAI (DEC-136), então cada Central precisa de uma chave. A proposta, para o menor
-risco:
+O pedido vai da Central direto à OpenAI (DEC-136), então cada Central precisa de uma chave. O Jean aprovou assim
+(DEC-146), para o menor risco:
 
 - **Um projeto só do mordomo** na conta da OpenAI da AVX, sem nada mais dentro, com os limites de uso do projeto.
 - **Uma chave por Central**: uma conta de serviço do projeto, com o nome feito do código da Central (nunca o nome do
@@ -182,7 +182,9 @@ sequenceDiagram
 - **Cada Central** tem o nome `<código>.casa.avxautomacao.com.br`, feito do código que não diz nada, e o certificado de
   todos os nomes debaixo de `casa.avxautomacao.com.br`. Nunca o nome do cliente: os certificados ficam num registro
   público.
-- **Dentro de casa**, o nome da Central leva à própria Central, pela rede da casa (como, a Q-168); **fora**, o app vai
+- **Dentro de casa**, o nome da Central leva à própria Central, pela rede da casa (DEC-145: o registro público
+  escrito pelo servidor e, onde o roteador deixar, a Central respondendo o próprio nome; o instalador confere o roteador
+  na montagem); **fora**, o app vai
   pelo portão, que repassa pelo túnel. Nenhuma porta aberta em roteador.
 - **O que entra no DNS**, uma vez, pelo Jean, está no [plano do projeto inteiro](../planos/projeto-inteiro.md), seção 4.
 - **Os riscos:** o mesmo certificado está em todas as Centrais, e quem abrir uma Central pode usá-lo para se passar
@@ -190,33 +192,9 @@ sequenceDiagram
   sozinho, de pouco em pouco tempo, pelo servidor, e, **se uma Central for aberta ou roubada, é revogado e um novo vai a
   todas**. A outra saída, para o orquestrador saber, é um certificado por Central, pedido pelo servidor do mesmo jeito,
   que também só mostraria códigos no registro público. Alguns navegadores pedem à pessoa, uma vez, a permissão de
-  acessar a rede local: o teste da Q-168 confere isso antes da prancheta.
+  acessar a rede local: o teste num iPhone e num Android de verdade confere isso
+  antes da prancheta (DEC-145).
 
 ## Questões abertas para o Jean
 
-Também em [questoes-abertas.md](../questoes-abertas.md). As Q-159 a Q-164 viraram as DEC-136 a DEC-141.
-
-- **Q-168** Como o App AVX acha a Central dentro de casa, com e sem internet?
-  O nome da Central (`<código>.casa.avxautomacao.com.br`) precisa levar ao endereço dela na rede da casa. Há dois
-  jeitos, e os dois têm um porém:
-  - **(a) um registro público** com o endereço da Central na rede da casa, escrito pelo servidor quando a Central avisa
-    que o endereço mudou. Porém: muitos roteadores (alguns de operadora, entre outros) bloqueiam resposta pública com
-    endereço de rede de casa (a proteção contra "DNS rebinding"), e o endereço de rede da casa fica público (diz pouco,
-    mas fica). Sem internet, o nome não se resolve, e é preciso também o (b);
-  - **(b) só a Central responde os nomes da casa:** o roteador manda todas as perguntas de nomes à Central, que responde
-    o nome dela e repassa as outras para fora. Porém: se a Central parar, a casa fica sem internet no celular até o
-    roteador voltar a perguntar a outro (um segundo servidor de nomes não serve de reserva: o celular escolhe entre os
-    dois como quiser); e muitos roteadores de operadora não deixam trocar o servidor de nomes.
-  *Sugestão:* (a) e (b) juntos, onde o roteador deixar: o registro público para o dia a dia e a Central respondendo o
-  próprio nome; onde o roteador não deixar trocar, só o (a), e sem internet a casa segue pelos keypads, pela voz local e
-  pelas regras. O instalador confere o roteador na montagem (DEC-116). Antes da prancheta, um teste num iPhone e num
-  Android de verdade, porque o navegador pode pedir à pessoa a permissão de acessar a rede local.
-- **Q-169** Aprova a proposta da chave do mordomo em cada Central (a seção "A chave do mordomo em cada Central")?
-  *Sugestão:* sim: um projeto só do mordomo na OpenAI, uma chave por Central criada e apagada pelo n8n, a mensalidade
-  apagando a chave na OpenAI quando para e criando outra quando volta.
-- **Q-170** Como a Central calcula o resumo dos números com a mesma chave do n8n (DEC-091, DEC-140)?
-  *Sugestão:* o servidor manda a chave do resumo a cada Central pelo túnel, e ela fica só na integração da AVX, como a
-  do mordomo; a chave é a mesma para a frota, porque o n8n compara o resumo do número que escreve no WhatsApp sem saber
-  de que casa ele é. Risco: quem abrir uma Central lê a chave e, com ela, pode desfazer os resumos testando todos os
-  números de celular; por isso, se uma Central for aberta, a chave é trocada em todas. A outra saída, a Central mandar o
-  número e o servidor calcular, contraria a DEC-091.
+Nenhuma. As Q-159 a Q-164 viraram as DEC-136 a DEC-141, e as Q-168 a Q-170, as DEC-145 a DEC-147.

@@ -109,7 +109,7 @@ de quem mora ali (LGPD). Voz, imagem e biometria são sensíveis (DEC-012, DEC-0
 ## Nomes e pastas
 
 - `docs/`: `produto/` (o que é a AVX), `fluxo/` (o esqueleto: dados, árvore, jornadas, mordomo, arquitetura),
-  `propostas/` (propostas de ADR para o orquestrador; a do acesso à frota virou o ADR 0010), `planos/` (planos de
+  `propostas/` (propostas de ADR para o orquestrador; a do acesso à frota virou o ADR 0010, e a do servidor no túnel, o ADR 0013), `planos/` (planos de
   trabalho em vários PRs, como o do projeto próprio) e `juridico/` (o que a Política e os Termos precisam dizer).
 - `scripts/`: cada script explica no topo o que faz e como rodar. O `verificar.mjs` roda em todo PR (Action "Conferir").
 - `n8n/` (DEC-056, DEC-074): um arquivo por workflow, `NN - Área - Nome` nas faixas da DEC-057, com o mesmo nome no

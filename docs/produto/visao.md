@@ -189,5 +189,5 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-167 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-144). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-168 a Q-170, da [arquitetura](../fluxo/arquitetura.md).
+As Q-001 a Q-170 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-147). As próximas entram em
+[questoes-abertas.md](../questoes-abertas.md).

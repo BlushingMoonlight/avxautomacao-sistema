@@ -1,11 +1,15 @@
 # Proposta de ADR: o servidor da AVX no túnel, o portão do App AVX e o painel com HTTPS
 
+> **Virou o ADR 0013 do `saas-standards`** (03/12/2026): "AVX: o servidor no túnel, o portão do App AVX e o painel com
+> HTTPS", que troca os itens 3, 4 e 5 do ADR 0010. Os documentos citam o ADR 0013; este arquivo fica como o registro
+> da proposta.
+
 Proposta da sessão da AVX para o orquestrador transformar em ADR no `saas-standards`, depois do Merge. Junta as
 respostas do Jean de 03/12/2026 que mudam o **ADR 0010** (o acesso da AVX às Centrais pelo Headscale): a DEC-130 (o
 painel), a DEC-133 (as atualizações), a DEC-136 (o mordomo), a DEC-137 (o portão), a DEC-139 (a casa caiu) e a DEC-141
 (o servidor no túnel). Até o ADR sair, nada disto é montado.
 
-- **Status:** proposto
+- **Status:** aceito, como o ADR 0013
 - **Data:** 2026-12-03
 
 ## Contexto
@@ -66,7 +70,7 @@ técnicos, as atualizações, o suporte e o App AVX fora de casa
 - − O painel com endereço público fica exposto na internet: a verificação em duas etapas e os papéis passam a ser a
   defesa principal, e a chave da API do Headscale e a do DNS ficam só no servidor.
 - − Cada Central guarda chaves que quem a tem na mão consegue ler (a do mordomo, só daquela casa; a do resumo dos
-  números, Q-170; o certificado): por isso cada uma é revogável pelo servidor, sem depender da Central.
+  números, DEC-147; o certificado): por isso cada uma é revogável pelo servidor, sem depender da Central.
 - − O mesmo certificado em todas as Centrais: quem abrir uma Central pode usá-lo para se passar por outra dentro da rede
   de outra casa; por isso ele só vale debaixo de `casa.avxautomacao.com.br`, é renovado de pouco em pouco tempo e, se
   uma Central for aberta, é revogado e um novo vai a todas. A outra saída é um certificado por Central.

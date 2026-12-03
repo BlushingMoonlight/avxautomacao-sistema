@@ -28,7 +28,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-009 | O horário de silêncio dos avisos | T, M, L | J3 | DEC-083 | 6 | desenhada |
 | F-010 | Escolher os avisos e por onde (App AVX, WhatsApp) | T, M, L (só App AVX) | J3 | DEC-040, DEC-138 | 6 | desenhada |
 | F-011 | O acesso de fora (a mesma árvore, de fora de casa) | T, M (com a mensalidade) | todas; o portão | DEC-032, DEC-042, DEC-137, DEC-141 | 4, 5, 6 | desenhada |
-| F-012 | Funcionar sem internet (tudo menos o mordomo e o acesso de fora) | todos | a casa | DEC-015; Q-168 | 5 | desenhada; o App AVX sem internet depende de questão (Q-168) |
+| F-012 | Funcionar sem internet (tudo menos o mordomo e o acesso de fora) | todos | a casa | DEC-015, DEC-145 | 5 | desenhada |
 | F-013 | O histórico da casa (os estados, a presença, o que o mordomo fez, o consumo), na Central até o disco encher; o titular apaga antes | T apaga; o mordomo e as regras leem | a Central | DEC-037, DEC-047 | 5 | desenhada |
 
 ## 2. A segurança
@@ -55,13 +55,13 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-040 | Conversar por texto e voz, a 1 toque de qualquer tela | T, M, L | M | DEC-007, DEC-066, DEC-136; Q-169 | 8 | depende de questão (Q-169) |
+| F-040 | Conversar por texto e voz, a 1 toque de qualquer tela | T, M, L | M | DEC-007, DEC-066, DEC-136, DEC-146 | 8 | desenhada |
 | F-041 | O mordomo pelo WhatsApp (sem porta, fechadura nem alarme) | T, M | WhatsApp | DEC-018, DEC-053, DEC-141 | 8, 9 | desenhada |
 | F-042 | Criar cenas da rotina (no máximo uma por semana; roda só com o sim do titular) | mordomo; T aprova | C3; AV | DEC-008, DEC-019, DEC-085 | 8 | desenhada |
 | F-043 | Lembrar o que a pessoa conta de si; ver, corrigir e apagar | T, M, L (só vê) | J10; J1a | DEC-087, DEC-090 | 8 | desenhada |
 | F-044 | Convidar e renomear pela voz, só no App AVX | T, M; T renomeia | M | DEC-071, DEC-081 | 8 | desenhada |
 | F-045 | O tempo lá fora, com só a cidade | todos | M | DEC-084, DEC-089 | 8 | desenhada |
-| F-046 | As frases prontas pelo WhatsApp quando a casa cai ou a OpenAI está fora | T, M | WhatsApp | DEC-088, DEC-091, DEC-139; Q-170 | 4, 8 | depende de questão (Q-170) |
+| F-046 | As frases prontas pelo WhatsApp quando a casa cai ou a OpenAI está fora | T, M | WhatsApp | DEC-088, DEC-091, DEC-139, DEC-147 | 4, 8 | desenhada |
 | F-047 | A resposta neutra a número desconhecido, e o aviso ao titular | desconhecido; T | WhatsApp; J3 | DEC-028 | 8 | desenhada |
 | F-048 | Dar nome ao mordomo | T, M, L | J5 | DEC-008 | 6 | desenhada |
 
