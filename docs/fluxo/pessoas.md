@@ -81,7 +81,8 @@ Os moradores podem dar um nome ao mordomo e trocar quando quiserem (DEC-008).
 
 - **Instalador** (DEC-011, DEC-030): parceiro **credenciado pelo administrador** da AVX. **Vê e comanda só a casa que
   está instalando**, monta as **cenas de entrega** e **testa porta, fechadura e alarme**. O acesso abre quando a casa
-  vendida é passada a ele e fecha na entrega ao titular: depois dela, não vê nada, a não ser numa visita (um aparelho
+  vendida é passada a ele e fecha na entrega ao titular (ou ao fim da instalação, na unidade sem morador final,
+  DEC-114); monta a casa numa tela só dele, que some na entrega (DEC-116). Depois da entrega, não vê nada, a não ser numa visita (um aparelho
   comprado depois, ou a casa mudada), com o acesso reaberto pelo administrador só para ela (DEC-049, DEC-050). Não fala com o mordomo nem dá nome
   a ele; vê os sinais técnicos só da Central que instala, até a entrega; do cadastro, lê só o nome e o celular do
   morador final e, até a entrega, o endereço da obra (DEC-034, DEC-105).

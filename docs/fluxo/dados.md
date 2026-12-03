@@ -71,6 +71,7 @@ A coluna **Fica** desta seção diz **AVX**: esse banco, quando o plano for apli
 | `indicado_por` | O arquiteto que indicou, quando quem compra é o cliente dele (DEC-025) | AVX | Pessoa | V, A | V | P |
 | `morador_final` | Quem será o titular: nome e celular, informados pela incorporadora ou pelo arquiteto antes da entrega (DEC-025); na incorporadora, um por unidade (DEC-103) | AVX | Pessoa | V, A, I (só o nome e o celular, DEC-034) | V | P |
 | `endereco_obra` | O endereço da casa vendida, gravado só depois do aceite da proposta, ou para a visita técnica (DEC-099, DEC-105); nunca em PR, Issue nem log | AVX | Pessoa | V, A, I (só da casa que instala, até a entrega, DEC-105) | V | P |
+| `termo_entrega` | A data do termo de entrega, assinado pelo gov.br, com a lista dos aparelhos, das cenas de entrega e das automações; começa a garantia e o prazo de quem comprou (DEC-112) | AVX | Pessoa | V, A | V | — |
 | `ultimo_contato` | A data do último contato, para o prazo de guarda | AVX | Sistema | V, A | Sis | — |
 
 **Prazo de guarda (DEC-031):** quem não comprou, até 2 anos depois do `ultimo_contato`; quem comprou, enquanto houver
@@ -138,7 +139,7 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 | `onda_atualizacao` | Em que onda de atualização a Central está, e se passou na casa de teste (DEC-010) | AVX | Sistema | S, A | A | — |
 | `instalador_credenciado` | O parceiro, o credenciamento e as casas que ele está instalando (DEC-030) | AVX | Pessoa | A | A | P |
 | `acesso_equipe` | Quem da equipe da AVX tem qual papel (venda, suporte, administrador) (DEC-029) | AVX | Pessoa | A | A | P |
-| `projeto_casa` | O projeto da casa: aparelhos, ambientes, cenas de entrega e o gêmeo, para reinstalar se precisar (DEC-017); continua na AVX depois do "entregar a casa" (DEC-038) | AVX | Instalação | S, A | I, A | P |
+| `projeto_casa` | O projeto da casa: aparelhos, ambientes, cenas de entrega e o gêmeo, para reinstalar se precisar (DEC-017); chega à AVX pelo túnel da frota na entrega e a cada mudança, e o renomear do titular também o atualiza (DEC-113); continua na AVX depois do "entregar a casa" (DEC-038) | AVX | Instalação | S, A | I, A | P |
 
 **Não existe registro** de quem da AVX entrou numa Central (DEC-041).
 

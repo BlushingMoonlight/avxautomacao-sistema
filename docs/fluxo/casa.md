@@ -119,7 +119,8 @@ Quem liga é **só o titular** (DEC-008, DEC-027); as da instalação já vêm l
 
 ## 5. O gêmeo
 
-- Cada caso é um caso, **com prioridade para a planta** (DEC-006); quem monta é o instalador (DEC-030).
+- Cada caso é um caso, **com prioridade para a planta** (DEC-006); a **equipe da AVX** monta o gêmeo pela planta antes
+  da instalação, e o instalador põe cada aparelho no lugar, em Ajustes › Montar a casa (DEC-115, DEC-116).
 - É **uma tela à parte**, a 1 toque do início (que é a lista dos ambientes, DEC-068); mostra os ambientes, os
   aparelhos no lugar e o estado de agora, e tocar num ambiente abre o ambiente.
 - Quem vê: o titular e o morador, a casa toda; o morador com limites, só os ambientes liberados (DEC-034); o instalador,
@@ -143,7 +144,9 @@ Quem liga é **só o titular** (DEC-008, DEC-027); as da instalação já vêm l
 stateDiagram-v2
   [*] --> Vendida: venda (venda.md)
   Vendida --> EmInstalacao: a casa passa ao instalador (DEC-030)
-  EmInstalacao --> Entregue: o titular entra pelo celular (DEC-024)
+  EmInstalacao --> Entregue: o titular entra pelo celular (DEC-024, DEC-111)
+  EmInstalacao --> InstaladaSemTitular: pronta, sem o morador final (DEC-114)
+  InstaladaSemTitular --> Entregue: o morador final informado, o código do administrador (DEC-114)
   Entregue --> Entregue: uso, cenas, regras, atualizações em ondas
   Entregue --> Reinstalada: o SSD morre (DEC-017)
   Reinstalada --> Entregue: volta como foi entregue
@@ -153,8 +156,9 @@ stateDiagram-v2
 
 | Momento | O que acontece |
 | --- | --- |
-| **Em instalação** | O instalador monta ambientes, aparelhos, cenas de entrega e o gêmeo, testa porta, fechadura e alarme e vê os sinais técnicos daquela Central (DEC-030, DEC-034). A AVX guarda o projeto da casa (DEC-017) |
-| **Entregue** | Só o titular e os moradores usam (DEC-005). O acesso do instalador fecha (DEC-030) |
+| **Em instalação** | A Central chega preparada pela AVX (DEC-110). O instalador monta ambientes, aparelhos e cenas de entrega, põe os aparelhos no gêmeo (montado pela equipe da AVX, DEC-115), testa porta, fechadura e alarme e vê os sinais técnicos daquela Central (DEC-030, DEC-034). A AVX guarda o projeto da casa (DEC-017) |
+| **Instalada, sem titular** | Só na incorporadora, quando a unidade fica pronta sem o morador final informado: a Central instalada e testada, só com os sinais técnicos; o acesso do instalador fecha ao fim da instalação (DEC-114) |
+| **Entregue** | Só o titular e os moradores usam (DEC-005). O acesso do instalador fecha (DEC-030), e a tela "Montar a casa" some (DEC-116). O termo de entrega, assinado pelo gov.br, começa a garantia (DEC-112), e o projeto da casa vai à AVX pelo túnel (DEC-113) |
 | **Sem internet** | A casa funciona inteira; param só o mordomo e o acesso de fora (o do morador e o da AVX) (DEC-004, DEC-015). Assim, seguem os interruptores, os keypads, as cenas, as regras e o App AVX dentro de casa |
 | **O disco enche** | A Central apaga sozinha o histórico mais antigo (DEC-047); o titular perde o antigo sem escolher, e os Termos dizem isso |
 | **O SSD morre** | A AVX reinstala a casa como foi entregue, a partir do projeto da casa; o que a família criou depois e o histórico se perdem, e os Termos dizem isso (DEC-017) |

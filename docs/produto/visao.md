@@ -180,15 +180,14 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
 - **nunca** identifica quem está no ambiente, só percebe presença (DEC-012);
 - **nunca** usa o WhatsApp no site (padrão do `avxautomacao`).
 
-## Como a Fase 1 anda
+## Como o projeto anda
 
-O plano está na Issue "Fase 1 — índice" (#1). A estrutura (etapa 0), as respostas e esta visão (etapas 1 e 2) estão
-feitas. O fluxograma completo em [`docs/fluxo/`](../fluxo/LEIA-ME.md) anda um documento por vez, a partir de
-[pessoas.md](../fluxo/pessoas.md); depois vem a aprovação do Jean. Só então começam a pesquisa de design, o protótipo em
-HTML e o código (DEC-079).
+O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DEC-107), pelo
+[plano do projeto inteiro](../planos/projeto-inteiro.md); o índice é a Issue #1. O fluxograma completo em
+[`docs/fluxo/`](../fluxo/LEIA-ME.md) vem antes de cada peça: nada é construído sem o trecho que o desenha.
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-131 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-105). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-132 a Q-134, do [plano do cadastro](../planos/cadastro-clientes.md), e as Q-135 a Q-142, da
-[instalação](../fluxo/instalacao.md).
+As Q-001 a Q-142 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-117). Em aberto, em
+[questoes-abertas.md](../questoes-abertas.md): as Q-143 a Q-146 e Q-148 a Q-151, do [plano do projeto inteiro](../planos/projeto-inteiro.md),
+e a Q-147, da [instalação](../fluxo/instalacao.md).

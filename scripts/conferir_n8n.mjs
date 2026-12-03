@@ -61,7 +61,7 @@ if (!temSql) {
     ...arquivos.map(f => path.join('n8n', f)),
     ...andar('scripts').filter(f => f.endsWith('.mjs') && path.basename(f) !== 'conferir_n8n.mjs'),
     ...andar('.github').filter(f => /\.(ya?ml|md)$/.test(f)),
-    ...andar('docs').filter(f => f.endsWith('.md') && f !== path.join('docs', 'decisoes.md')),
+    ...andar('docs').filter(f => f.endsWith('.md') && f !== path.join('docs', 'decisoes.md') && !f.startsWith(path.join('docs', 'planos') + path.sep)), // os planos descrevem o que vem depois
     ...['README.md', 'CLAUDE.md', path.join('n8n', 'LEIA-ME.md')].filter(f => fs.existsSync(f)),
   ];
   for (const f of onde) if (TOKEN.test(fs.readFileSync(f, 'utf8'))) erro(f, 'cita o token do deploy, que saiu da AVX (DEC-077); ele só volta com banco no servidor (sql/) e decisão nova');

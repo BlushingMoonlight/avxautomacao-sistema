@@ -43,12 +43,14 @@ O método está em [`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.md) (DEC-003):
 2. **O encaixe:** em que ponto da árvore a tela ou a ação entra, com os nomes do dicionário.
 3. **Só então o visual:** pesquisa de design profunda (com fontes e datas) → protótipo em HTML (o padrão de marca do
    `avxautomacao` mandando nos valores, com capturas para o Jean aprovar no iPad) → código (ADR 0004 do
-   `saas-standards`, sem exceção: o site novo, o App AVX e o painel técnico; DEC-079). É a Fase 2, depois que o Jean
-   aprovar o fluxo ([plano](docs/planos/fase-2.md)).
+   `saas-standards`, sem exceção: o site novo, o App AVX e o painel técnico; DEC-079; o passo a passo em
+   [`docs/planos/fase-2.md`](docs/planos/fase-2.md)).
 
-**Fase 1 (a atual; é a Fase 1 do produto, dentro da "Fase 3 — Produtos" do `BACKLOG.md` do `saas-standards`): só
-documentos.** Nenhum código do produto, nenhum servidor, nenhum banco. O plano da fase está na
-Issue "Fase 1 — índice" (#1).
+**O projeto inteiro, agora (DEC-107):** todas as peças (o fluxograma que falta, o design em HTML, o servidor e o banco,
+a Central, o App AVX, o painel técnico, o mordomo, o Headscale e a Evolution) andam juntas, até uma instalação de teste
+na casa do Jean, pelo plano [`docs/planos/projeto-inteiro.md`](docs/planos/projeto-inteiro.md). Substitui a regra de a
+Fase 1 ser só documentos. O fluxograma continua vindo antes de cada peça: nada é construído sem o trecho de
+`docs/fluxo/` que o desenha. O índice é a Issue #1.
 
 ## Decisões, questões e Issues
 

@@ -49,7 +49,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | **Risco:** o histórico da casa fica na Central **até o disco encher**, e aí a Central apaga sozinha o mais antigo; o titular pode apagar antes | DEC-037, DEC-047 |
 | **Risco:** as conversas na Evolution ficam **para sempre** (menos as de quem sai da casa ou retira o consentimento, DEC-061) | DEC-043 |
 | A lista do que a pessoa contou ao mordomo (`lembranca`) fica na Central até ela apagar, até ela sair da casa ou até o "entregar a casa" | DEC-038, DEC-087, DEC-090 |
-| O cadastro de clientes: quem não comprou, até 2 anos depois do último contato; quem comprou, enquanto houver contrato e garantia, mais o prazo fiscal (quantos anos é a Q-133). Ele fica num banco do projeto `avx` (Hostinger, Brasil), e a Política do site muda no mesmo par de PRs que liga a gravação ([plano](../planos/cadastro-clientes.md), seção 5) | DEC-031, DEC-098 |
+| O cadastro de clientes: quem não comprou, até 2 anos depois do último contato; quem comprou, enquanto houver contrato e garantia, mais o prazo fiscal, de 5 anos depois do fim da garantia (DEC-108; **tarefa jurídica do Jean** confirmar). O PDF da proposta e o contrato ficam num volume do projeto `avx`, pelos mesmos prazos (DEC-109). Ele fica num banco do projeto `avx` (Hostinger, Brasil), e a Política do site muda no mesmo par de PRs que liga a gravação ([plano](../planos/cadastro-clientes.md), seção 5) | DEC-031, DEC-098, DEC-108, DEC-109 |
 | O endereço da obra entra no cadastro depois do aceite da proposta, ou antes, só para a visita técnica (sem venda, sai pelo prazo de quem não comprou); o instalador o lê só até a entrega | DEC-099, DEC-105 |
 | O "entregar a casa" apaga tudo da Central, inclusive as cenas de entrega, e as conversas daquela casa na Evolution | DEC-038, DEC-043 |
 | Os e-mails enviados e recebidos no Resend ficam 30 dias (o prazo do plano, conferido em 01/12/2026) e quem os lê é o Jean (feito na Política 2026-12-v2) | DEC-065 |
@@ -60,7 +60,7 @@ texto precisa contar isso com clareza, e o Jean revê como tarefa jurídica.
 | --- | --- |
 | **Risco:** a AVX mantém um acesso à Central que **o cliente não pode cortar**; o suporte entra para consertar, sem comandar a casa nem falar com o mordomo | DEC-010, DEC-016, DEC-029 |
 | **Risco:** entrar numa Central **não deixa registro**: o titular não fica sabendo quando a AVX entra | DEC-041 |
-| A garantia ("5 anos de garantia com check-ups anuais inclusos") cobre os aparelhos do catálogo, a mão de obra da instalação, as atualizações testadas e um check-up por ano; o que fica fora | DEC-011 |
+| A garantia ("5 anos de garantia com check-ups anuais inclusos") cobre os aparelhos do catálogo, a mão de obra da instalação, as atualizações testadas e um check-up por ano; o que fica fora. Ela começa na data do termo de entrega, assinado pelo gov.br | DEC-011, DEC-112 |
 | Os aparelhos do cliente que não são do catálogo entram **sem garantia** da AVX | DEC-049 |
 | Se o SSD morrer, a casa volta como foi entregue; o que a família criou depois e o histórico se perdem | DEC-017 |
 | **Risco:** quando o disco enche, a Central apaga sozinha o histórico mais antigo | DEC-047 |
