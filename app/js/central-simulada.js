@@ -196,8 +196,6 @@ export class CentralSimulada extends Central {
     this.casa = casaInventada();
     this.avisos = avisosDoCenario(this.cenario);
     this.seg = segurancaInventada(this.cenario);
-    // Quem ainda não autorizou o mordomo na nuvem não pede a foto, que é vista por ele (DEC-166)
-    this.consentiuMordomo = parametros.get('mordomo') !== 'sem-consentimento';
     this.semMensalidade = parametros.get('mensalidade') === 'nao';
     for (const x of [...this.seg.portas, ...this.seg.cameras]) if (x.id === this.falha) x.responde = false;
     if (this.cenario === 'vazio') { this.casa.favoritas[this.papel] = []; this.casa.agiu = []; }
@@ -206,6 +204,10 @@ export class CentralSimulada extends Central {
     for (const a of this.casa.ambientes) for (const ap of a.aparelhos) if (ap.id === this.falha) { ap.responde = false; ap.desde = hoje(16, 20); }
     this.ouvintes = [];
     this.aj = ajustesInventados();
+    if (parametros.get('mordomo') === 'sem-consentimento') {
+      const eu = { titular: 'marina', morador: 'rafael', limites: 'theo' }[this.papel];
+      if (eu) this.aj.consentimentos[eu].mordomo = false;
+    }
     if (parametros.get('mensalidade') === 'parada') this.mensalidadeParada = true;
     // O pai que a titular marcou como responsável pela criança (DEC-167, DEC-173)
     if (parametros.get('responsavel') === 'rafael') this.aj.pessoas.find(x => x.id === 'theo').responsavel = 'rafael';
@@ -213,6 +215,13 @@ export class CentralSimulada extends Central {
   }
 
   pessoa() { return PESSOAS[this.papel]; }
+
+  // Quem ainda não autorizou o mordomo na nuvem não pede a foto, que é vista por ele (DEC-166); a criança, pelo que o
+  // responsável deu (DEC-167, DEC-173)
+  get consentiuMordomo() {
+    const eu = { titular: 'marina', morador: 'rafael', limites: 'theo' }[this.papel];
+    return !eu || !!this.aj.consentimentos[eu]?.mordomo;
+  }
 
   ambientesVisiveis() {
     const p = this.pessoa();
@@ -393,7 +402,18 @@ export class CentralSimulada extends Central {
           const x = aj.pessoas.find(y => y.id === quem);
           if (!x || x.papel !== 'limites' || x.responsavel !== eu) return nao('Só o responsável pela criança dá ou retira esse consentimento.');
         } else if (this.papel === 'limites') return nao('Quem dá e retira o seu consentimento é o seu responsável.');
-        aj.consentimentos[quem][d.qual] = !!d.dar; return feito();
+        aj.consentimentos[quem][d.qual] = !!d.dar;
+        // O da criança guarda quem declarou ser o responsável legal ao dar, e quando (DEC-167)
+        if (quem !== eu && d.dar) (aj.declaracoes ||= []).push({ crianca: quem, qual: d.qual, quem: eu, quando: new Date().toISOString() });
+        return feito();
+      }
+      case 'responsavel': {
+        // A titular marca o pai ou a mãe que mora na casa como responsável pela criança (DEC-167, DEC-173)
+        if (!titular) return nao('Só a titular marca quem é o responsável pela criança.');
+        const x = aj.pessoas.find(y => y.id === d.id);
+        const quem = aj.pessoas.find(y => y.id === d.quem);
+        if (!x || x.papel !== 'limites' || !quem || quem.papel === 'limites') return nao('O responsável é um adulto da casa.');
+        x.responsavel = quem.id; return feito();
       }
       case 'tirar':
         if (!titular) return nao('Só a titular tira alguém da casa.');

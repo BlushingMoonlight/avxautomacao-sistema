@@ -8,7 +8,8 @@ da prancheta estão em [capturas/app/ajustes/](../../app/ajustes/).
 
 Montar uma regra (o instalador) e assinar a mensalidade dizem que ainda não estão no código: chegam com a integração da
 AVX no Home Assistant e com a cobrança. Os toques de mudar o horário de silêncio (4) e de pôr um aparelho no lugar (5)
-seguem a prancheta, e não a árvore (3 e 6): é a Q-186.
+seguem a prancheta, e não a árvore (3 e 6): é a Q-186. Na J1a, a titular marca quem é responsável pela criança;
+sem a mensalidade, só a regra de chegar e sair para, e as outras seguem se ligando e desligando.
 
 | Tela | Claro | Escuro |
 | --- | --- | --- |

@@ -190,5 +190,5 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-185 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-172). Em aberto, a Q-186, da seção Ajustes em código, sobre os toques da árvore
+As Q-001 a Q-185 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-172). Em aberto, as Q-186 e Q-187, da seção Ajustes em código, sobre os toques da árvore e o dia do lembrete do mês
 ([questoes-abertas.md](../questoes-abertas.md)).

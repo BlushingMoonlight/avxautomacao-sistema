@@ -39,7 +39,7 @@ const formulario = (acao, id, rotulo, valor, ajuda, r, extra = '') => `<form cla
 const confirmacao = (estado, nome, voltar, titulo, texto, botao, attrs, perigo = true) => tela(estado, nome, `
   <p class="titulo">${titulo}</p>${texto ? `<p class="texto-2">${texto}</p>` : ''}
   <button class="botao ${perigo ? 'botao--perigo' : 'botao--principal'} botao--largo" type="button" ${attrs}>${botao}</button>
-  <a class="botao botao--largo" href="${voltar[0]}">Agora não</a>`, voltar);
+  <a class="botao botao--largo" href="${esc(voltar[0])}">Agora não</a>`, voltar);
 
 // ---------- J · Os assuntos ----------
 
@@ -132,7 +132,7 @@ function pessoas(ctx, [id, passo]) {
   } else {
     // O pai ou a mãe marcado pela titular cuida dos consentimentos da criança (DEC-167, DEC-173)
     const filhos = aj.pessoas.filter(x => x.papel === 'limites' && x.responsavel === aj.eu);
-    if (filhos.length) partes.push(grupo('criancas', 'De quem você é o responsável', `<ul class="lista">${filhos.map(x => linhaAbrir(`#/ajustes/pessoas/${esc(x.id)}`, esc(x.nome), 'Os consentimentos dele')).join('')}</ul>`));
+    if (filhos.length) partes.push(grupo('criancas', 'De quem você é o responsável', `<ul class="lista">${filhos.map(x => linhaAbrir(`#/ajustes/pessoas/${esc(x.id)}`, esc(x.nome), `Os consentimentos ${x.genero === 'f' ? 'dela' : 'dele'}`)).join('')}</ul>`));
     if (aj.convites.length) partes.push(grupo('convites', 'Seus convites', `<ul class="lista">${aj.convites.map(convite).join('')}</ul>`));
   }
   partes.push('<a class="botao botao--principal botao--largo" href="#/ajustes/convidar">Convidar</a>');
@@ -154,12 +154,20 @@ function umaPessoa(ctx, id, passo) {
   const titular = estado.pessoa.papel === 'titular';
   const voltar = ['#/ajustes/pessoas', 'Pessoas'];
   const responsavel = x.papel === 'limites' && x.responsavel === aj.eu;
-  // Os consentimentos da criança: com quem é o responsável (DEC-167, DEC-173)
-  const consent = () => grupo('consent', 'Consentimentos dele', `<ul class="lista">${Object.entries(x.consentimentos || {}).map(([k, dado]) => linhaLer(CONSENTIMENTOS[k][0],
+  const dele = x.genero === 'f' ? 'dela' : 'dele';
+  const eu = aj.pessoas.find(y => y.id === aj.eu);
+  // Os consentimentos da criança: com quem é o responsável, que declara ser o responsável legal ao dar (DEC-167, DEC-173)
+  const consent = () => grupo('consent', `Consentimentos ${dele}`, `<ul class="lista">${Object.entries(x.consentimentos || {}).map(([k, dado]) => linhaLer(CONSENTIMENTOS[k][0],
     dado ? '<span class="selo selo--ok">Dado</span>' : '<span class="selo">Não dado</span>',
     responsavel ? `<button class="botao" type="button" data-acao="ajuste" data-oque="consentimento" data-pessoa="${esc(x.id)}" data-qual="${k}" data-dar="${!dado}">${dado ? 'Retirar' : 'Dar'}</button>` : '')).join('')}</ul>
-    ${!responsavel ? `<p class="texto-3">Quem dá e retira é ${/a$/.test(aj.pessoas.find(y => y.id === x.responsavel)?.nome || '') ? 'a' : 'o'} ${esc(aj.pessoas.find(y => y.id === x.responsavel)?.nome || 'responsável')}, o responsável por ele.</p>` : ''}`);
+    ${responsavel ? `<p class="texto-3">Ao dar, você declara que é ${eu?.genero === 'f' ? 'a' : 'o'} responsável legal ${x.genero === 'f' ? 'pela' : 'pelo'} ${esc(x.nome)}.</p>`
+    : `<p class="texto-3">Quem dá e retira é ${/a$/.test(aj.pessoas.find(y => y.id === x.responsavel)?.nome || '') ? 'a' : 'o'} ${esc(aj.pessoas.find(y => y.id === x.responsavel)?.nome || 'responsável')}, ${x.genero === 'f' ? 'a responsável por ela' : 'o responsável por ele'}.</p>`}`);
 
+  // Quem é o responsável legal pela criança: a titular declara, e marca o pai ou a mãe que mora na casa (DEC-167,
+  // DEC-173); quem estiver marcado dá e retira os consentimentos dela
+  const responsavelPor = () => grupo('responsavel', `${x.genero === 'f' ? 'Quem é responsável por ela' : 'Quem é responsável por ele'}`, `<div class="grupo" role="group" aria-labelledby="g-responsavel">${aj.pessoas.filter(y => y.papel !== 'limites').map(y =>
+    `<button class="botao botao--largo" type="button" aria-pressed="${x.responsavel === y.id}" data-acao="ajuste" data-oque="responsavel" data-id="${esc(x.id)}" data-quem="${esc(y.id)}">${y.id === aj.eu ? 'Você' : esc(y.nome)}</button>`).join('')}</div>
+    <p class="texto-3">Você, se for responsável legal; se não, o pai ou a mãe que mora na casa. Quem estiver marcado dá e retira os consentimentos ${dele}.</p>`);
   if (!titular) {
     if (!responsavel) return naoEsta(estado, 'Pessoas');
     return tela(estado, x.nome, `${falhou(resultado)}${consent()}`, voltar);
@@ -172,7 +180,7 @@ function umaPessoa(ctx, id, passo) {
   }
   if (passo === 'titularidade' && x.papel === 'morador') {
     return confirmacao(estado, x.nome, voltarPessoa, `Passar a titularidade ${x.genero === 'f' ? 'à' : 'ao'} ${esc(x.nome)}?`,
-      `Você continua como moradora, até ${oA(x)} ${esc(x.nome)} tirar você.`, 'Passar a titularidade',
+      `Você continua como ${eu?.genero === 'f' ? 'moradora' : 'morador'}, até ${oA(x)} ${esc(x.nome)} tirar você.`, 'Passar a titularidade',
       `data-acao="ajuste" data-oque="titularidade" data-id="${esc(x.id)}" data-depois="#/ajustes"`, false);
   }
   if (passo === 'lembra' && x.papel === 'limites') return lembraLista(ctx, x);
@@ -183,11 +191,12 @@ function umaPessoa(ctx, id, passo) {
     <form class="grupo" data-acao="pessoa" data-id="${esc(x.id)}" novalidate>
       ${grupo('papel', 'Papel', interruptor('Com limites', limites, 'data-acao="marcar" data-limites data-sim="Sim" data-nao="Não"'))}
       ${ambientes}
-      ${limites ? consent() : ''}
-      ${limites ? `<a class="link link--alvo" href="#/ajustes/pessoas/${esc(x.id)}/lembra">O que o mordomo lembra dele</a>` : ''}
       ${x.papel === 'morador' ? `<a class="botao botao--largo" href="#/ajustes/pessoas/${esc(x.id)}/titularidade">Passar a titularidade ${x.genero === 'f' ? 'à' : 'ao'} ${esc(x.nome)}</a>` : ''}
       <button class="botao botao--principal botao--largo" type="submit">Salvar</button>
     </form>
+    ${limites ? responsavelPor() : ''}
+    ${limites ? consent() : ''}
+    ${limites ? `<a class="link link--alvo" href="#/ajustes/pessoas/${esc(x.id)}/lembra">O que o mordomo lembra ${dele}</a>` : ''}
     <a class="botao botao--perigo botao--largo" href="#/ajustes/pessoas/${esc(x.id)}/tirar">Tirar ${oA(x)} ${esc(x.nome)} da casa</a>`, voltar);
 }
 
@@ -226,7 +235,7 @@ function regras(ctx, [id]) {
   const linhas = aj.regras.map(r => {
     const detalhe = parada(r) ? 'Parada: precisa da mensalidade' : origem(r);
     const fim = parada(r) ? (titular ? '<a class="botao" href="#/ajustes/mensalidade">Assinar</a>' : '<span class="selo">Parada</span>')
-      : titular && aj.mensalidade === 'ativa' ? interruptor('Ligada', r.ligada, `data-acao="ajuste" data-oque="regra" data-id="${esc(r.id)}" data-ligada="${!r.ligada}" aria-label="${esc(r.nome)}: ligada"`)
+      : titular ? interruptor('Ligada', r.ligada, `data-acao="ajuste" data-oque="regra" data-id="${esc(r.id)}" data-ligada="${!r.ligada}" aria-label="${esc(r.nome)}: ligada"`)
         : r.ligada ? '<span class="selo selo--ok">Ligada</span>' : '<span class="selo">Desligada</span>';
     return titular ? linhaAbrir(`#/ajustes/regras/${esc(r.id)}`, esc(r.nome), detalhe, fim) : linhaLer(esc(r.nome), detalhe, fim);
   }).join('');
@@ -327,9 +336,9 @@ function lembraLista(ctx, crianca = null) {
   }
   return tela(estado, 'O que o mordomo lembra', `${falhou(resultado)}
     <p class="texto-2">O que ${crianca ? `${esc(crianca.nome)} contou` : 'você contou'} de si, do mais novo para o mais antigo.</p>
-    <ul class="lista">${itens.map(x => linhaAbrir(`${base}/${esc(x.id)}`, esc(x.texto), num(data(x.quando)),
+    <ul class="lista">${itens.map(x => linhaAbrir(`${esc(base)}/${esc(x.id)}`, esc(x.texto), num(data(x.quando)),
       `<button class="botao" type="button" data-acao="ajuste" data-oque="lembra-apagar" data-id="${esc(x.id)}"${pessoa} aria-label="Apagar: ${esc(x.texto)}">Apagar</button>`)).join('')}</ul>
-    <a class="botao botao--perigo botao--largo" href="${base}/tudo">Apagar tudo</a>`, voltar);
+    <a class="botao botao--perigo botao--largo" href="${esc(base)}/tudo">Apagar tudo</a>`, voltar);
 }
 
 function lembra(ctx, [id], crianca = null) {
@@ -341,7 +350,7 @@ function lembra(ctx, [id], crianca = null) {
   if (id === 'tudo') {
     return confirmacao(estado, 'O que o mordomo lembra', [base, 'O que o mordomo lembra'], 'Apagar tudo o que o mordomo lembra?',
       `O mordomo esquece tudo o que ${crianca ? `${esc(crianca.nome)} contou` : 'você contou'} de si. Não volta atrás.`, 'Apagar tudo',
-      `data-acao="ajuste" data-oque="lembra-apagar"${pessoa} data-depois="${base}"`);
+      `data-acao="ajuste" data-oque="lembra-apagar"${pessoa} data-depois="${esc(base)}"`);
   }
   const it = (crianca ? crianca.lembra : estado.ajustes.lembra).find(x => x.id === id);
   if (!it) return lembraLista(ctx, crianca);

@@ -131,7 +131,7 @@ raiz.addEventListener('click', e => {
     const { oque, ...d } = b.dataset;
     for (const k of ['dar', 'sim', 'ligada', 'desistir']) if (k in d) d[k] = d[k] === 'true';
     const textos = { 'cancelar-convite': 'Convite cancelado.', 'reenviar-convite': 'Convite reenviado.', consentimento: d.dar ? 'Consentimento dado.' : 'Consentimento retirado.',
-      tirar: 'A pessoa saiu da casa.', titularidade: 'A titularidade passou.', regra: d.ligada ? 'Regra ligada.' : 'Regra desligada.', aviso: 'Aviso salvo.',
+      tirar: 'A pessoa saiu da casa.', responsavel: 'Responsável marcado.', titularidade: 'A titularidade passou.', regra: d.ligada ? 'Regra ligada.' : 'Regra desligada.', aviso: 'Aviso salvo.',
       lembrete: d.sim ? 'Lembrete ligado.' : 'Lembrete desligado.', silencio: 'Horário de silêncio salvo.', 'lembra-apagar': 'Apagado.',
       'cancelar-mensalidade': 'Mensalidade cancelada.', 'adicionar-aparelho': 'Aparelho adicionado.', 'por-no-lugar': 'Aparelho no lugar.',
       entregar: d.desistir ? 'Você desistiu de entregar a casa.' : 'Pedido feito.' };

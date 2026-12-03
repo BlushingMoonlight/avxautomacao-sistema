@@ -46,7 +46,7 @@ export class Central {
   async pedirFoto(_id) { throw new Error('contrato'); }            // { ok, foto: { quando, viu } }; não fica guardada; só com o consentimento
   async sirene(_ligar) { throw new Error('contrato'); }            // só a titular (DEC-154, DEC-158)
   async testar(_id) { throw new Error('contrato'); }               // o instalador, na casa em instalação (DEC-030)
-  // Os ajustes (J): convidar, cancelar-convite, reenviar-convite, pessoa, consentimento, tirar, titularidade, regra,
+  // Os ajustes (J): convidar, cancelar-convite, reenviar-convite, pessoa, responsavel, consentimento, tirar, titularidade, regra,
   // aviso, lembrete, silencio, nome-mordomo, lembra-corrigir, lembra-apagar, cancelar-mensalidade, renomear-ambiente,
   // criar-ambiente, adicionar-aparelho, por-no-lugar e entregar, cada um com os dados dele
   async ajustar(_oque, _dados) { throw new Error('contrato'); }

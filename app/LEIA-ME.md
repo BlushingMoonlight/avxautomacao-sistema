@@ -90,6 +90,8 @@ toques da árvore e testa os comandos. Com `--capturas`, tira as fotos para o PR
 
 ## Questões abertas para o Jean
 
-Nenhuma. Os três pontos que a prancheta da Casa não desenhou (os avisos do silêncio, o "Ajustar" do ambiente e as
+As Q-186 e Q-187, da seção Ajustes: os toques de mudar o horário de silêncio (4) e de pôr um aparelho no lugar (5),
+que seguem a prancheta, e não a árvore; e o dia do lembrete do mês nos meses sem o dia da entrega
+([questoes-abertas.md](../docs/questoes-abertas.md)). Os três pontos que a prancheta da Casa não desenhou (os avisos do silêncio, o "Ajustar" do ambiente e as
 palavras do lembrete do mês) foram aprovados como estão no código (DEC-172). O botão do gêmeo (G) fica fora do início
 até a peça 12.

@@ -593,6 +593,8 @@ await toques('papel=instalador', '#/', [AJ, '#app a[href="#/ajustes/montar"]', '
   else ok('o número errado no convite diz o que falta, sem perder o que foi escrito');
   await p.close();
 }
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/pessoas"]', '#app a[href="#/ajustes/pessoas/theo"]', '#app [data-oque="responsavel"][data-quem="rafael"]'],
+  async p => !(await p.$('#app [data-oque="consentimento"]')) && /Quem dá e retira é o Rafael/.test(await textos(p)), 'Marcar o pai como responsável pela criança (titular)', 4);
 {
   const p = await abrir('', '#/ajustes/pessoas/theo');
   await p.click('#app [data-ambiente="cozinha"]'); await p.click('#app .botao--principal'); await p.waitForTimeout(100);
