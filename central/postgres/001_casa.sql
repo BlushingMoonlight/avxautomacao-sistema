@@ -1,7 +1,8 @@
 -- O banco local da casa, na Central (DEC-009, DEC-121).
 -- Quem usa: quem prepara a Central na base (DEC-110), uma vez, pelo psql do complemento do Postgres, como o usuário
 -- administrador do complemento. Pode rodar de novo? Não por inteiro: o CREATE DATABASE falha se o banco já existe.
--- Roda em partes, como diz o central/postgres/LEIA-ME.md.
+-- Roda uma vez, com psql -f e sem -1 (o CREATE DATABASE não roda dentro de uma transação), como diz o
+-- central/postgres/LEIA-ME.md.
 -- Nenhuma senha aqui: cada uma é posta depois, com \password, a partir do gerenciador de senhas.
 -- O dado da casa fica só aqui, na Central; não há cópia fora da casa (DEC-017; ADR 0012, item 6).
 
@@ -15,6 +16,9 @@ COMMENT ON ROLE avx_integracao IS 'A integração da AVX na Central, dona do esq
 CREATE DATABASE casa OWNER ha_historico ENCODING 'UTF8' TEMPLATE template0;
 
 -- 3. Dentro do banco casa (\connect casa): o esquema da integração da AVX, separado do histórico.
+-- Só os dois usuários entram no banco casa; nenhum outro usuário do complemento.
+REVOKE ALL ON DATABASE casa FROM PUBLIC;
+GRANT CONNECT ON DATABASE casa TO ha_historico, avx_integracao;
 \connect casa
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 GRANT USAGE, CREATE ON SCHEMA public TO ha_historico;

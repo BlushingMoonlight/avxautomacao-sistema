@@ -39,13 +39,19 @@ Quem faz é o administrador (DEC-110), com o passo a passo do orquestrador. Este
 
 1. Gravar o Home Assistant OS no SSD e ligar o Raspberry na rede da base.
 2. Na primeira tela do Home Assistant: o idioma português, a casa com o código da Central (nunca o nome do cliente) e a
-   análise de uso desligada.
+   análise de uso desligada. Apagar as integrações que a primeira tela cria sozinha (por exemplo, a de rádios na
+   internet e a de fala por um serviço de fora), e deixar só o serviço do tempo da DEC-089.
 3. Montar o Postgres local pelo [`postgres/LEIA-ME.md`](postgres/LEIA-ME.md).
-4. Copiar o [`configuration.yaml`](homeassistant/configuration.yaml) para `/config`, fazer o `secrets.yaml` pelo
-   modelo e reiniciar.
+4. Copiar o [`configuration.yaml`](homeassistant/configuration.yaml) para `/config`, criar vazios o
+   `automations.yaml`, o `scripts.yaml` e o `scenes.yaml` (se ainda não existirem), fazer o `secrets.yaml` pelo modelo
+   e reiniciar.
 5. Instalar o complemento do Tailscale, colar as opções do [`tailscale.yaml`](tunel/tailscale.yaml) e registrar a
-   Central no Headscale com uma chave só dela. Ela aparece com a etiqueta `central`.
-6. Conferir que a Central aparece no painel da AVX (DEC-110), quando o painel existir (PR 16).
+   Central no Headscale, só dela. Ainda não se sabe se o complemento aceita uma chave de registro nas opções; se não
+   aceitar, o registro é pelo link da tela do complemento e o `headscale nodes register` no servidor. Ela aparece com
+   a etiqueta `central`, e o nó não pode expirar no Headscale.
+6. Quando o certificado chegar em `/ssl` pelo servidor (DEC-137), ligar o HTTPS: tirar o `#` do bloco `http:` do
+   `configuration.yaml` e reiniciar.
+7. Conferir que a Central aparece no painel da AVX (DEC-110), quando o painel existir (PR 16).
 
 ## O que nunca fazer
 
@@ -64,13 +70,21 @@ Nada disto foi testado: depende do Raspberry, do SSD e do rádio Zigbee comprado
    que entra no `recorder_db_url`).
 3. **O `001_casa.sql` no `psql` do complemento:** os usuários, o banco e as permissões, e o `recorder` criando as
    tabelas dele no esquema `public`.
-4. **O Home Assistant sem o `default_config`:** se a lista de integrações basta para a casa e se nada busca a internet
-   sem precisar.
-5. **O certificado em `/ssl`** e o nome da Central dentro de casa (DEC-137, DEC-145). Dependem do DNS e do servidor.
+4. **O Home Assistant sem o `default_config`:** se a lista de integrações basta para a casa, se as automações, os
+   scripts e as cenas feitos pela tela continuam depois de reiniciar, se nada busca a internet sem precisar (também as
+   integrações que a primeira tela cria sozinha) e o que falta sem `conversation`, `assist_pipeline`, `bluetooth`,
+   `mobile_app` e os outros que saíram.
+5. **O certificado em `/ssl`**, o HTTPS ligado depois dele e o nome da Central dentro de casa (DEC-137, DEC-145).
+   Dependem do DNS e do servidor. Também a porta: o Home Assistant atende na 8123, e o endereço de exemplo não tem
+   porta.
 6. **As opções do complemento do Tailscale** (os nomes podem mudar com a versão), o `login_server` apontado para o
-   Headscale, a etiqueta `central` e o registro com uma chave só daquela Central.
+   Headscale, a etiqueta `central`, o registro (com chave nas opções ou pelo link), o nó que não expira, o
+   `userspace_networking` desligado (a Central alcança o servidor pelo túnel) e nenhuma rota da casa anunciada.
 7. **As regras do túnel (ADR 0013):** o servidor alcança a Central só na porta da integração, e uma Central não alcança
    outra. Isso se testa com duas Centrais, ou uma Central e um aparelho de teste com outra etiqueta.
 8. **A casa sem internet** (DEC-015): o Home Assistant, o histórico e os aparelhos seguem funcionando com o cabo da
    internet tirado.
 9. **O rádio Zigbee:** qual integração usar com ele fica para quando ele estiver na mão.
+10. **O histórico até o disco encher** (DEC-047): o `recorder` só apaga por dias, então a limpeza pelo disco cheio se
+    testa com a integração da AVX (PR 15 e PR 17).
+11. **O backup só no SSD** (DEC-017): nenhum lugar de guarda fora da Central configurado.

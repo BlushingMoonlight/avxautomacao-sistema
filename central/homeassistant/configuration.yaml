@@ -18,14 +18,23 @@ homeassistant:
   internal_url: !secret endereco_central
 
 # Só as integrações que a casa usa. Fica fora o "default_config", porque ele liga o "cloud" (o Nabu Casa, que a AVX não
-# usa, ADR 0010) e o "homeassistant_alerts" (que busca avisos na internet). A análise de uso (analytics) fica desligada
-# na primeira tela do Home Assistant.
+# usa, ADR 0010) e o "homeassistant_alerts" (que busca avisos na internet). Junto com ele saem também "conversation" e
+# "assist_pipeline" (a voz local), "mobile_app", "bluetooth", "stream" e "go2rtc", "webhook", "media_source" e "my":
+# cada um volta aqui quando uma peça precisar dele (a voz e a integração da AVX, PR 15 e PR 17; algum aparelho por
+# bluetooth). A análise de uso (analytics) continua ligada por padrão e é desligada na primeira tela.
+# As automações, os scripts e as cenas sobem mesmo sem o default_config; os três "!include" abaixo leem o que é feito
+# pela tela.
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
 config:
 history:
 logbook:
 energy:
 sun:
 system_health:
+# O backup fica só no SSD da Central, sem outro lugar de guarda nem o Nabu Casa (DEC-017).
 backup:
 dhcp:
 ssdp:
@@ -35,18 +44,23 @@ zeroconf:
 # O histórico vai para o Postgres local (DEC-009), nunca para fora da casa (DEC-017).
 recorder:
   db_url: !secret recorder_db_url
-  # Os dias de histórico guardados. 10 é o padrão do Home Assistant; o prazo da casa é decisão do Jean (a confirmar).
-  purge_keep_days: 10
-  # A câmera não vai ao histórico: a imagem só passa na hora, quando o morador pede (DEC-035).
+  # O histórico fica até o disco encher; aí a Central apaga sozinha o mais antigo (DEC-037, DEC-047). O recorder só
+  # apaga por dias, não pelo disco cheio: por isso o prazo aqui é alto (cerca de 10 anos), e a limpeza pelo disco
+  # cheio entra com a integração da AVX (PR 15 e PR 17).
+  purge_keep_days: 3650
+  # O histórico guarda só o estado da câmera, nunca a imagem. A exclusão tira até esse estado, que a casa não usa;
+  # a imagem só passa na hora, quando o morador pede (DEC-035).
   exclude:
     domains:
       - camera
 
 # O certificado comum debaixo de casa.avxautomacao.com.br (DEC-137), que o servidor renova e manda pelo túnel.
-http:
-  ssl_certificate: /ssl/fullchain.pem
-  ssl_key: /ssl/privkey.pem
-  # O resto do http (o que o portão e o servidor alcançam pelo túnel) vem com a integração da AVX (PR 15 e PR 17).
+# Fica desligado até o certificado estar em /ssl: sem os dois arquivos, o Home Assistant sobe sem a tela (modo de
+# recuperação). Quando o certificado chegar, tirar o "#" das três linhas e reiniciar (central/LEIA-ME.md, passo 6).
+# O resto do http (o que o portão e o servidor alcançam pelo túnel) vem com a integração da AVX (PR 15 e PR 17).
+# http:
+#   ssl_certificate: /ssl/fullchain.pem
+#   ssl_key: /ssl/privkey.pem
 
 logger:
   default: warning

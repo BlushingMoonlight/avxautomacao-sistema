@@ -13,7 +13,12 @@ login_server: https://HEADSCALE-DA-AVX
 tags:
   - tag:central
 
-# A Central só disca para fora e não oferece nada à rede do túnel.
+# A interface do túnel no sistema da Central: sem ela (o modo "userspace", ligado por padrão no complemento), o
+# Home Assistant não alcança o servidor da AVX pelo túnel (ADR 0013, item 2; DEC-141).
+userspace_networking: false
+
+# A Central só disca para fora e não oferece nada à rede do túnel. A lista vazia de rotas precisa desligar o anúncio
+# das redes da casa (conferir no primeiro Raspberry), e o Headscale nunca aprova rota vinda de uma Central.
 accept_dns: false
 accept_routes: false
 advertise_exit_node: false
@@ -21,5 +26,6 @@ advertise_connector: false
 advertise_routes: []
 taildrop: false
 
-# O Home Assistant não é publicado por fora do túnel (nada de "funnel" nem de "serve").
+# O Home Assistant não é publicado por fora do túnel (nada de "funnel" nem de "serve"). Nas versões antigas do
+# complemento, as opções eram "proxy" e "funnel", as duas desligadas.
 share_homeassistant: disabled
