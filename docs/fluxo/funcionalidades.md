@@ -61,7 +61,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-043 | Lembrar o que a pessoa conta de si; ver, corrigir e apagar | T, M, L (só vê) | J10; J1a | DEC-087, DEC-090 | 8 | desenhada |
 | F-044 | Convidar e renomear pela voz, só no App AVX | T, M; T renomeia | M | DEC-071, DEC-081 | 8 | desenhada |
 | F-045 | O tempo lá fora, com só a cidade | todos | M | DEC-084, DEC-089 | 8 | desenhada |
-| F-046 | As frases prontas pelo WhatsApp quando a casa cai ou a OpenAI está fora | T, M | WhatsApp | DEC-088, DEC-091, DEC-139 | 4, 8 | desenhada |
+| F-046 | As frases prontas pelo WhatsApp quando a casa cai ou a OpenAI está fora | T, M | WhatsApp | DEC-088, DEC-091, DEC-139; Q-170 | 4, 8 | depende de questão (Q-170) |
 | F-047 | A resposta neutra a número desconhecido, e o aviso ao titular | desconhecido; T | WhatsApp; J3 | DEC-028 | 8 | desenhada |
 | F-048 | Dar nome ao mordomo | T, M, L | J5 | DEC-008 | 6 | desenhada |
 

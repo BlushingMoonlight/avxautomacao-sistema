@@ -20,8 +20,8 @@ HTTPS, e o orquestrador a transforma em ADR depois do Merge. Até o ADR sair, na
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-163 (como sugerido). O servidor guarda o **projeto da casa** (`projetos_casa`, ligada à casa vendida,
 em JSON, sem dado de pessoa; o gêmeo e a planta como arquivo no servidor da AVX, ligado à mesma linha) e o **resumo
-dos números** (`numeros_resumo`, um HMAC de cada número de titular e morador, com a chave secreta como credencial do
-n8n, DEC-091) no banco `avx` (ADR 0012). Tabela nova é mudança de banco: entra por um **plano próprio**, aprovado pelo
+dos números** (`numeros_resumo`, um HMAC de cada número de titular e morador, DEC-091; a chave secreta fica no n8n, e
+como a Central, que calcula o resumo, usa a mesma chave é a Q-170) no banco `avx` (ADR 0012). Tabela nova é mudança de banco: entra por um **plano próprio**, aprovado pelo
 Jean como o do cadastro (DEC-098, DEC-106), com um `sql/` novo e uma **linha nova na Política**. O projeto fica
 enquanto existir a casa vendida (DEC-017, DEC-038).
 
@@ -51,7 +51,9 @@ aberta em roteador.** Fora de casa, o app passa pelo **servidor da AVX** (o port
 (DEC-032) e o papel (DEC-026) e repassa pelo túnel (DEC-141), sem guardar nada (DEC-042). O **Jean faz o DNS uma vez**,
 com o passo a passo do orquestrador; o que entra no DNS está no [plano do projeto inteiro](planos/projeto-inteiro.md),
 seção 4. O n8n continua no endereço automático do Dokploy (DEC-054); o app e o painel (DEC-130) ganham nomes debaixo de
-`avxautomacao.com.br`. Como o app acha a Central dentro de casa **sem internet** é a Q-168.
+`avxautomacao.com.br`. **Quem serve o quê** (muda em parte a DEC-120): o app (as telas) vem de
+`app.avxautomacao.com.br` e fica guardado no celular; os dados e os comandos da casa vêm sempre da Central, direto pela
+rede da casa ou, fora dela, pelo portão. Como o app acha a Central dentro de casa **sem internet** é a Q-168.
 
 ## DEC-136 — O pedido ao mordomo vai da Central direto à OpenAI
 
@@ -171,7 +173,7 @@ local** como complemento dele (o histórico e as tabelas da casa, DEC-009), o **
 Headscale (ADR 0010) e uma **integração própria da AVX**, que serve o App AVX e fala com o mordomo. A configuração fica
 numa pasta `central/` deste repositório, com o mesmo cuidado do `n8n/` (nada de segredo no arquivo).
 
-## DEC-120 — O App AVX é um app web instalável, servido pela Central
+## DEC-120 — O App AVX é um app web instalável, servido pela Central (o endereço, mudado em parte pela DEC-137)
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-143 (como sugerido). O App AVX é um **app web instalável (PWA)**, **servido pela
 própria Central**: dentro de casa, o celular fala direto com a Central, sem internet (DEC-015); de fora, pelo acesso de
