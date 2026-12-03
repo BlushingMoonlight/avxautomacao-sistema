@@ -16,11 +16,10 @@ O site público fica no `BlushingMoonlight/avxautomacao` (GitHub Pages, avxautom
 | `docs/juridico/` | O que a Política e os Termos precisam dizer antes do primeiro cliente ([lista](docs/juridico/politica-e-termos.md)) |
 | `docs/decisoes.md` | As decisões (`DEC-NNN`) |
 | `docs/questoes-abertas.md` | O que falta o Jean decidir (`Q-NNN`) |
-| `n8n/` | Os workflows do n8n da AVX ([LEIA-ME.md](n8n/LEIA-ME.md)): o 01 (falhas) e o 10 (formulário do site) |
-| `scripts/` | O `verificar.mjs` (os documentos, em todo PR) e os do n8n (conferir, publicar, cópia diária) |
-| `.github/` | O modelo de PR e as Actions "Conferir", "Conferir n8n", "Publicar no n8n" e "Cópia diária do n8n" |
-
-A pasta `sql/` entra quando houver banco no servidor.
+| `n8n/` | Os workflows do n8n da AVX ([LEIA-ME.md](n8n/LEIA-ME.md)): o 00 (aplica o SQL), o 01 (falhas) e o 10 (formulário do site) |
+| `sql/` | O banco `avx` do servidor, com o cadastro de clientes ([LEIA-ME.md](sql/LEIA-ME.md), DEC-118) |
+| `scripts/` | O `verificar.mjs` (os documentos, em todo PR) e os do n8n e do SQL (conferir, publicar, aplicar o SQL, cópia diária) |
+| `.github/` | O modelo de PR e as Actions "Conferir", "Conferir n8n", "Publicar no banco e no n8n" e "Cópia diária do n8n" |
 
 ## Como se trabalha aqui
 

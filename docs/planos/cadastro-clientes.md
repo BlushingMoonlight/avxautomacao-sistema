@@ -62,6 +62,7 @@ backup da VPS e os mesmos prazos, e o banco guarda só o nome do arquivo (DEC-10
 | Instalador | só o nome e o celular do morador final e o endereço da obra da casa que instala, até a entrega | — | DEC-034, DEC-105 |
 | Incorporadora e arquiteto | nada depois da venda | — | DEC-025 |
 | Workflow de limpeza | as datas | apaga o vencido | DEC-031 |
+| Workflow 03, o pedido do titular (só o Jean, logado no n8n) | o cadastro de uma pessoa, pelo e-mail | corrige o nome, o celular, a UF ou a cidade; apaga quem não comprou nem indicou quem comprou | LGPD, art. 18 |
 
 O painel da AVX (a seção "Clientes") é desenhado no `frota.md` e construído pelo [plano do projeto
 inteiro](projeto-inteiro.md) (DEC-107). Até ele existir, a venda segue pelo e-mail do `sac@`, e o banco só recebe o que o
@@ -77,6 +78,12 @@ workflow 10 grava.
 - **O endereço da obra** sai junto com a casa vendida, pelo mesmo prazo; o da visita, se não houver venda, sai com o
   cliente, pelo prazo de quem não comprou.
 - A cópia da VPS guarda o apagado até a cópia girar; a Política diz isso.
+
+**O pedido do titular** (LGPD, art. 18): a pessoa pede pelo `privacidade@`, e o Jean responde pelo workflow 03 (ver,
+corrigir ou apagar, pelas funções `avx.ver_cliente`, `avx.corrigir_cliente` e `avx.apagar_cliente`). A resposta vai
+**sempre ao e-mail que está no cadastro**, nunca a outro: quem só digitou o e-mail de alguém não recebe os dados dele.
+Quem comprou não é apagado pelo pedido (os prazos do contrato e fiscais, DEC-031, DEC-108). O workflow 03 entra no PR 2
+desta seção 6.
 
 ## 5. A Política
 
@@ -102,8 +109,9 @@ flowchart TD
   P3 --> T[Teste: um contato de mentira<br/>chega ao sac@ e ao banco, e é apagado]
 ```
 
-1. **PR 1** traz de volta o que a DEC-077 tirou, por decisão nova: o `sql/` (`001_cadastro.sql`), o workflow
-   `00 - Sistema - Aplicar SQL` e o token de publicação, como no `toada-sistema`.
+1. **PR 1** (DEC-118) traz de volta o que a DEC-077 tirou: o `sql/` (`001_sistema.sql`, o aplicador, e
+   `002_cadastro.sql`, as tabelas e as funções), o workflow `00 - Sistema - Aplicar SQL (GitHub)` e o token de
+   publicação, como no `toada-sistema`. O passo a passo do Jean está em [`sql/LEIA-ME.md`](../../sql/LEIA-ME.md).
 2. **PR 2** muda o workflow 10 (a partir de uma cópia nova do n8n) para gravar o contato, além do e-mail, e cria o
    workflow de limpeza, na faixa 00 (DEC-057).
 3. **PR 3**, no site: a Política nova. **Ordem do Merge:** o PR 1, o PR 2 publicado, e então o PR 3, no mesmo dia em
@@ -124,4 +132,8 @@ flowchart TD
 
 ## Questões abertas para o Jean
 
-Nenhuma. As Q-132 a Q-134 viraram as DEC-107 a DEC-109.
+As Q-132 a Q-134 viraram as DEC-107 a DEC-109. Também em [questoes-abertas.md](../questoes-abertas.md):
+
+- **Q-152** Por quanto tempo fica no cadastro o arquiteto que indicou um cliente (DEC-025), se ele mesmo não comprou?
+  *Sugestão:* enquanto o cliente indicado estiver no cadastro (pelo prazo dele), porque o `indicado_por` é parte da
+  venda; depois, pelo prazo de quem não comprou. É o que a `avx.limpeza_cadastro` faz até a resposta (DEC-118).

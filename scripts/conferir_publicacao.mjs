@@ -1,6 +1,6 @@
 // Roda ANTES da cópia do n8n (Action "Cópia diária do n8n", DEC-056). Cópia do script do toada-sistema: a AVX também
 // não manda aviso por fora (a Action vermelha no GitHub é o aviso).
-// Confere as execuções de "Publicar no n8n" na main desde a última cópia que terminou bem. Se alguma falhou,
+// Confere as execuções de "Publicar no banco e no n8n" na main desde a última cópia que terminou bem. Se alguma falhou,
 // foi cancelada ou ainda não terminou, a cópia NÃO roda: ela gravaria na main as versões antigas do n8n por cima do PR
 // que não chegou lá. "Copiar mesmo assim" (Run workflow, à mão) pula esta conferência.
 import { pathToFileURL } from 'node:url';

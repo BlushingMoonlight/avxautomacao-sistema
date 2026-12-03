@@ -74,8 +74,9 @@ flowchart TD
 | **Resend** | O domínio `avxautomacao.com.br` verificado, envio pela região São Paulo (DEC-063, DEC-065), e a chave da API da AVX, só de envio e restrita ao domínio |
 | **Credencial `Resend (envio AVX)`** | No n8n da AVX: Header Auth, cabeçalho `Authorization`, valor `Bearer ` + a chave; o id dela está nos workflows 01 e 10 |
 
-Sem banco no servidor, a AVX não tem SQL para publicar nem chave de publicação de SQL: o segredo e a credencial que existiam
-foram apagados pelo Jean em 01/12/2026 (DEC-077), e o `scripts/conferir_n8n.mjs` recusa se o token voltar sem `sql/`.
+Até a DEC-118, sem banco no servidor, a AVX não tinha SQL para publicar nem chave de publicação de SQL: o segredo e a
+credencial que existiam foram apagados pelo Jean em 01/12/2026 (DEC-077). Com o cadastro de clientes, o banco `avx` e o
+pipeline de SQL voltaram (DEC-118).
 
 **Falta:**
 
@@ -97,7 +98,7 @@ flowchart TD
 ```
 
 1. **PR 1, `avxautomacao-sistema`** (DEC-074): o pipeline do ADR 0003 (DEC-056), adaptado do
-   `toada-sistema` sem a parte do SQL: as Actions **"Publicar no n8n"** (no Merge que muda `n8n/`), **"Cópia diária do
+   `toada-sistema` sem a parte do SQL: as Actions **"Publicar no n8n"** (no Merge que muda `n8n/`; hoje "Publicar no banco e no n8n", DEC-118), **"Cópia diária do
    n8n"** (todo dia e quando o `.github/backup-agora` muda) e **"Conferir n8n"** (em todo PR que mexe em `n8n/`), e os
    scripts `conferir_n8n.mjs`, `publicar_n8n.mjs`, `backup_n8n.mjs`, `conferir_publicacao.mjs` e `n8n_api.mjs`; e os
    workflows **`01 - Sistema - Falhas`** e **`10 - Site - Formulário de contato`**. Entra quando o id da credencial

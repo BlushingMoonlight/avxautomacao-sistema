@@ -1,12 +1,12 @@
-name: Publicar no n8n
+name: Publicar no banco e no n8n
 
-# No Merge que muda n8n/ (DEC-056, ADR 0003): confere os arquivos, publica o 01 (se mudou) e depois os outros workflows
-# alterados, pela API do n8n da AVX. Adaptado do publicar.yml do toada-sistema, sem a parte do SQL (a AVX não tem banco
-# no servidor, DEC-053).
+# No Merge que muda n8n/ ou sql/ (DEC-056, DEC-118, ADR 0003): confere os arquivos, publica o 00 e o 01 (se mudaram),
+# manda os sql/ novos ao 00, que os aplica no banco avx, e publica os outros workflows alterados, pela API do n8n da
+# AVX. Adaptado do publicar.yml do toada-sistema.
 on:
   push:
     branches: [main]
-    paths: ['n8n/**']
+    paths: ['n8n/**', 'sql/**']
   workflow_dispatch:
     inputs:
       todos:
@@ -14,9 +14,12 @@ on:
         type: boolean
         default: false
 
-# Só lê o repositório: a publicação fala com o n8n pelos segredos, nunca escreve no GitHub.
+# Só lê o repositório: a publicação fala com o n8n e com o banco pelos segredos, nunca escreve no GitHub.
+# id-token: write só deixa a Action pedir ao GitHub a prova (token OIDC) de que ela roda na main; o workflow 00 só
+# aplica SQL com essa prova. Não dá nenhum acesso ao repositório.
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: publicar
@@ -31,6 +34,7 @@ jobs:
     env:
       N8N_URL: ${{ secrets.N8N_URL }}
       N8N_API_KEY: ${{ secrets.N8N_API_KEY }}
+      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -51,7 +55,9 @@ jobs:
             git diff --no-renames --name-only --diff-filter=AM "$ANTES" "${{ github.sha }}" -- n8n/ > /tmp/alterados.txt
           fi
           echo "Alterados:"; cat /tmp/alterados.txt
-      - name: 1. Publicar o 01 (se mudou)
+      - name: 1. Publicar o 00 e o 01 (se mudaram)
         run: node scripts/publicar_n8n.mjs --lista /tmp/alterados.txt --infra
-      - name: 2. Publicar os outros workflows alterados
+      - name: 2. Aplicar os SQL novos no banco
+        run: node scripts/aplicar_sql.mjs
+      - name: 3. Publicar os outros workflows alterados
         run: node scripts/publicar_n8n.mjs --lista /tmp/alterados.txt --resto

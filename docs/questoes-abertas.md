@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-152**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-153**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -56,6 +56,9 @@ As Q-001 a Q-142 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-117). As 
 - **Q-151** (planos/projeto-inteiro) Na unidade sem morador final (DEC-114), quem assina o termo de entrega, e quando começa a garantia?
   *Sugestão:* a incorporadora assina o termo da unidade instalada, e a garantia começa nessa data, como no contrato
   com ela; o morador final, quando informado, só recebe o código de entrada (DEC-111).
+- **Q-152** (planos/cadastro-clientes) Por quanto tempo fica no cadastro o arquiteto que indicou um cliente (DEC-025), se ele mesmo não comprou?
+  *Sugestão:* enquanto o cliente indicado estiver no cadastro (pelo prazo dele), porque o `indicado_por` é parte da
+  venda; depois, pelo prazo de quem não comprou. É o que a `avx.limpeza_cadastro` faz até a resposta (DEC-118).
 
 ## Respondidas
 
