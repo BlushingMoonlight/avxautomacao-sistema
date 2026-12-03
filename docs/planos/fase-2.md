@@ -30,7 +30,7 @@ flowchart LR
    nova.
 2. **A pesquisa de design profunda**: referências, concorrentes, tendências, acessibilidade, o que é o melhor desenho
    para a AVX. Escrita neste repositório (em `docs/design/`), com a **fonte e a data de cada uma**, separando fato de
-   opinião.
+   opinião. A pesquisa das três superfícies está em [`docs/design/pesquisa.md`](../design/pesquisa.md) (03/12/2026).
 3. **O protótipo em HTML** (ADR 0004):
    - **primeiro o sistema**: os tokens (o padrão de marca do `avxautomacao`, no `CLAUDE.md` de lá: paleta,
      tipografia, escala, layout) e um arquivo de componentes; as telas só montam componentes, e o protótipo nunca
