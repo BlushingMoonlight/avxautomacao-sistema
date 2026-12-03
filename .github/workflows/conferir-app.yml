@@ -1,0 +1,29 @@
+name: Conferir o App AVX
+
+# Em todo PR que mexe no App AVX (app/): as cópias do design iguais às do avxautomacao, nenhum valor fora dos tokens e
+# o service worker com todas as telas (app/testes/conferir.mjs); e as telas no Chromium, com a Central simulada, em
+# todos os estados, papéis, tamanhos e modos, com os toques da árvore (app/testes/telas.mjs). Sem segredo nenhum.
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - '.github/workflows/conferir-app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - run: node app/testes/conferir.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.49.1
+      - run: npx playwright install --with-deps chromium
+      - run: node app/testes/telas.mjs
