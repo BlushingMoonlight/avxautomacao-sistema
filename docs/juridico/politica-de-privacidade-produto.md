@@ -24,8 +24,9 @@ formulário. Os Termos de Uso estão em [termos-de-uso-produto.md](termos-de-uso
 
 - Os pontos de negócio que este rascunho deixou para o Jean decidir foram decididos em 03/12/2026, como sugerido, e já
   estão no texto: os do plano do projeto da casa na DEC-162 e os deste rascunho na DEC-164. Dois deles se conferem na
-  publicação (o prazo da OpenAI e o serviço do tempo). Três pontos viraram questões: as Q-179 e Q-180, aqui, e a Q-181,
-  nos Termos.
+  publicação (o prazo da OpenAI e o serviço do tempo). Os três pontos que viraram questões foram respondidos em
+  03/12/2026: o contexto sem quem não consentiu (DEC-166) e o consentimento da criança (DEC-167), aqui, e o lembrete
+  de testar a sirene e os sensores (DEC-168), nos Termos.
 
 ---
 
@@ -98,7 +99,7 @@ depois da entrega se perdem (os [Termos](termos-de-uso-produto.md), seção 12).
 | O que sai | Para onde | Para quê | Base |
 | --- | --- | --- | --- |
 | O áudio do pedido falado ao mordomo, sem nome | OpenAI, direto da Central | Virar texto | DEC-020, DEC-136 |
-| O pedido escrito ao mordomo, com o **contexto completo da casa, inclusive os nomes, o histórico** e as lembranças de quem pediu | OpenAI, direto da Central | O mordomo entender e responder | DEC-009, DEC-035, DEC-087, DEC-136 |
+| O pedido escrito ao mordomo, com o **contexto completo da casa, inclusive os nomes, o histórico** e as lembranças de quem pediu, **só de quem deu o consentimento do mordomo**: quem não deu, a criança e os hóspedes não vão, no máximo como "um morador" | OpenAI, direto da Central | O mordomo entender e responder | DEC-009, DEC-035, DEC-087, DEC-136, DEC-166 |
 | A foto de uma câmera, tirada na hora em que alguém pergunta sobre ela | OpenAI; pelo WhatsApp, também a conversa guardada na Evolution | Responder à pergunta | DEC-035, DEC-052 |
 | As conversas com o mordomo pelo WhatsApp (o texto e as fotos pedidas por lá) | O WhatsApp e a Evolution da AVX | Atender pelo WhatsApp | DEC-018, DEC-043, DEC-053 |
 | A localização do celular, só "chegou" ou "saiu" | Do celular para a Central, pelo portão da AVX; pelo contexto completo, também à OpenAI | As regras de chegar e sair | DEC-045, DEC-059, DEC-137 |
@@ -119,11 +120,10 @@ da AVX. `[Base: DEC-015; ADR 0013, item 6]`
 > histórico**. Mais dado pessoal sai da casa do que o pedido precisaria. Só vai com o consentimento do mordomo na nuvem
 > (seção 7).
 
-> [!NOTE]
-> **Revisão jurídica:** o consentimento do mordomo é de **quem pede**, mas o contexto completo leva também os nomes e o
-> histórico **dos outros**: de um morador que não consentiu, da criança e a presença de hóspedes (art. 7º, I; art. 11,
-> I; art. 14). **Em aberto, na Q-179:** tirar do contexto os dados de quem não deu o consentimento do mordomo (a
-> pessoa aparece só como "um morador"), ou escolher outra base legal para os dados dos outros.
+O contexto leva os nomes, o histórico e as lembranças **só de quem deu o consentimento do mordomo**. Quem não deu
+aparece, no máximo, como "um morador", sem nome nem histórico. A **criança** nunca vai pelo nome, nem com o
+consentimento dado pelo responsável; os **hóspedes** aparecem só como presença ("tem alguém na sala").
+`[Base: DEC-012, DEC-166; LGPD, art. 7º, I; art. 11, I; art. 14]`
 
 > [!WARNING]
 > **Risco registrado (DEC-035, DEC-045, DEC-064):** a localização do celular ("chegou" ou "saiu") é usada nas regras e,
@@ -199,7 +199,8 @@ A AVX trata como sensíveis a **voz**, a **imagem** e a **biometria**. `[Base: D
 Cada pessoa dá um consentimento **por finalidade**, pedido **no primeiro uso**, e pode retirar quando quiser, no App AVX.
 `[Base: DEC-039, DEC-059, DEC-064]`
 
-1. **O mordomo na nuvem:** a OpenAI, com a voz, o contexto completo e as fotos das câmeras.
+1. **O mordomo na nuvem:** a OpenAI, com a voz, o contexto completo (só de quem consentiu, seção 4.2) e as fotos das
+   câmeras.
 2. **O WhatsApp:** falar com o mordomo por lá.
 3. **A localização do celular:** as regras de chegar e sair. Cada pessoa cujo celular a regra usa dá o seu.
 
@@ -217,18 +218,19 @@ dela ficam paradas na Central, sem ir à OpenAI, e ela pode apagá-las. `[Base: 
 
 ## 8. Crianças, hóspedes e funcionários
 
-- **Crianças:** a criança é **moradora com limites**. O **titular**, como responsável, dá e retira os consentimentos
-  dela, em Ajustes › Pessoas; ela vê o que está autorizado, mas não muda. A voz de ninguém é guardada. A criança pede
+- **Crianças:** a criança é **moradora com limites**. O **titular** dá e retira os consentimentos dela, em Ajustes ›
+  Pessoas, **se declarar, ao dar, que é o responsável legal**; se não for, quem dá e retira é o **pai ou a mãe que mora
+  na casa**, só para aquela criança. A declaração fica guardada com o consentimento. Ela vê o que está autorizado, mas
+  não muda. O nome dela nunca vai à OpenAI (seção 4.2). A voz de ninguém é guardada. A criança pede
   foto só das câmeras dos ambientes liberados para ela e não usa o acesso de fora. `[Base: DEC-026, DEC-032, DEC-052,
-  DEC-072; LGPD, art. 14]`
+  DEC-072, DEC-166, DEC-167; LGPD, art. 14, § 1º]`
 - **Hóspedes e funcionários:** o produto percebe presença, sem identificar ninguém. O titular e os moradores adultos
   têm um **texto pronto de aviso** para eles, em Ajustes › Pessoas, que diz também que a foto de uma câmera pedida pelo
   WhatsApp pode mostrá-los e fica guardada. `[Base: DEC-012, DEC-052, DEC-093]`
 
 > [!NOTE]
-> **Revisão jurídica:** o art. 14, § 1º, pede o consentimento de **um dos pais ou do responsável legal**, e o titular
-> nem sempre é (a criança pode ser filha de outro morador). **Sugestão:** o titular declara, ao dar o consentimento, que
-> é o responsável legal, ou o consentimento passa a ser do pai ou da mãe que mora na casa. **Em aberto, na Q-180.**
+> **Revisão jurídica:** a declaração do titular (DEC-167) atende ao art. 14, § 1º, pela forma de "esforço razoável"
+> do § 5º? O Jean confere a redação da declaração.
 
 > [!WARNING]
 > **Risco registrado (DEC-052):** a foto de uma câmera pedida pelo WhatsApp pode mostrar um hóspede ou um funcionário,
@@ -400,6 +402,6 @@ hora, quando a mudança for exigida por lei. Cada versão tem um número e uma d
 ## O que falta para publicar
 
 1. A revisão jurídica do Jean, ponto por ponto (as marcas acima).
-2. O que se confere na publicação (o prazo da OpenAI e o serviço do tempo) e as Q-179 e Q-180.
+2. O que se confere na publicação (o prazo da OpenAI e o serviço do tempo).
 3. A página no site (`avxautomacao`), com a versão e a data, e o link a partir do App AVX e dos Termos.
 4. A ordem do plano do projeto da casa: a gravação do projeto e dos resumos só começa depois desta Política publicada.

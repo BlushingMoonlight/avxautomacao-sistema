@@ -4,7 +4,78 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-165**.
+Próximo número livre: **DEC-171**.
+
+## DEC-170 — O mordomo aprovado na variante B (os balões)
+
+Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. A prancheta do mordomo (a tela M) foi **aprovada na
+variante B**, sem ajustes: as falas em **balões**, a pessoa de um lado e o mordomo do outro, com quem fala e a hora em
+cima de cada fala. A variante A (a lista) saiu, com as capturas dela. O HTML aprovado é o commit `ed8bb75` do
+`avxautomacao`, sem o "A confirmar" (o apagar da conversa virou a DEC-169); a conversa em balões entrou na página de
+componentes (`.conversa`, `.fala`, `.conversa__entrada`), e a prancheta saiu do site, como as de Casa, Cenas,
+Segurança e Ajustes ([pranchetas.md](design/pranchetas.md)). Com ela, **todas as pranchetas do App AVX estão
+aprovadas**, menos a do gêmeo 3D, que espera o teste num Android de entrada (DEC-144); o código do App AVX (PR 15 do
+[plano](planos/projeto-inteiro.md)) pode começar.
+
+## DEC-169 — Cada pessoa apaga a própria conversa com o mordomo
+
+Resposta do Jean à Q-182, de 03/12/2026, como sugerido. Na tela M, **no fim e separado**, "apagar a conversa", com
+confirmação e o que sai escrito antes do sim: os pedidos e as respostas **desta pessoa** na Central (`pedido_texto`,
+`resposta`); a lista do que ela contou de si (`lembranca`) fica em J10 (DEC-087). Caminho: o mordomo › apagar ›
+confirmar, **3 toques** ([arvore.md](fluxo/arvore.md)). **Só a própria pessoa apaga a dela**, inclusive o morador com
+limites; ninguém apaga a conversa de outro. A conversa por mensagem segue a DEC-061 (sai da Evolution ao retirar
+aquele consentimento ou sair da casa); o que está no celular fica com a pessoa. O mordomo não apaga a conversa por
+pedido de voz (regra 7 da árvore: o que não volta atrás tem caminho no App AVX).
+
+## DEC-168 — O lembrete de testar a sirene e os sensores, todo mês
+
+Resposta do Jean à Q-181, de 03/12/2026: **sim**, o App AVX lembra o titular, todo mês, de testar a sirene e os
+sensores de segurança. É uma funcionalidade nova, desenhada no fluxograma antes da tela ([arvore.md](fluxo/arvore.md)):
+
+- **onde:** um aviso que pede ação no início (AV), **só ao titular**, depois de todos os outros (segurança, casa vazia,
+  cena nova, regra parada), com o caminho para S4, onde ele vê os sensores e a sirene; também pela notificação do App
+  AVX, se o titular a escolheu em J3;
+- **quando:** **uma vez por mês**, no dia da entrega (o dia do termo, DEC-112; nos meses sem esse dia, no último), às
+  10h, fora do horário de silêncio; o aviso fica no início até o titular abrir S4 ou dispensar, e volta no mês
+  seguinte; sem sensores de segurança na casa, não há lembrete;
+- **como desligar:** em **Ajustes › Avisos**, o lembrete se desliga e se liga de novo, a **3 toques**; ele não é um
+  aviso de segurança (DEC-051), por isso pode ser desligado; desligado, o App AVX não insiste;
+- **o que ele não faz:** o App AVX **não aciona a sirene sozinho** e não testa nada: o teste é do titular, na própria
+  casa. O "ninguém testa" das DEC-073 e DEC-075 continua (nem o instalador na entrega nem a casa sozinha); o lembrete
+  só avisa.
+
+Toques: do aviso a S4, I › o aviso › ver os sensores, **2**; dispensar, **2**. Funciona sem internet e sem a
+mensalidade (é da Central); a notificação no celular precisa de internet. A tela entra no código do App AVX com o
+desenho de AV e de S4 já aprovados. Completa as DEC-073 e DEC-075 e muda a seção 9 do rascunho dos
+[Termos](juridico/termos-de-uso-produto.md).
+
+## DEC-167 — Quem dá o consentimento da criança
+
+Resposta do Jean à Q-180, de 03/12/2026, como sugerido. O consentimento do mordomo (e os outros de J4) do morador com
+limites menor de idade é dado pelo titular **só se ele declarar, ao dar, que é o responsável legal da criança**
+(LGPD, art. 14, § 1º). Se não for, o consentimento passa ao **pai ou à mãe que mora na casa** (um morador adulto), que
+ganha, em Ajustes › Pessoas › a criança (J1a), **só os consentimentos daquela criança**: dar e retirar. O titular
+continua cuidando do resto de J1a (papel, ambientes, tirar). A declaração fica guardada com o consentimento (data,
+versão do texto e quem declarou, `consentimentos` no [dados.md](fluxo/dados.md)). Completa a DEC-072.
+
+## DEC-166 — O contexto da OpenAI sem quem não consentiu, sem a criança e sem os hóspedes
+
+Resposta do Jean à Q-179, de 03/12/2026, como sugerido. O contexto completo que vai à OpenAI com o pedido (DEC-035)
+**tira os dados de quem não deu o consentimento do mordomo, da criança e dos hóspedes**: sem nome nem histórico; no
+máximo, **"um morador"**. A Central monta o contexto só com os nomes, o histórico e a `lembranca` de quem consentiu;
+a criança (o morador com limites menor de idade) nunca vai pelo nome, nem com o consentimento dado pelo responsável, e
+os hóspedes, que o produto não identifica (DEC-012), nunca aparecem além da presença ("tem alguém na sala"). Muda o
+[mordomo.md](fluxo/mordomo.md) (seção 3), o [dados.md](fluxo/dados.md) (seção 9) e o rascunho da
+[Política](juridico/politica-de-privacidade-produto.md) (seção 4.2). Completa a DEC-035.
+
+## DEC-165 — O que o credenciamento do instalador pede
+
+Resposta do Jean à Q-178, de 03/12/2026. Credenciar um instalador (P5, no painel técnico) pede: o **documento com
+foto**, o **CNPJ**, quando for empresa, o **certificado da NR-10 válido**, com a validade, e o **contrato assinado com a
+AVX** (pelo gov.br, como os outros contratos, DEC-126). O painel guarda o nome, o e-mail, o tipo e o número do
+documento, o CNPJ, a validade da NR-10 e a data do contrato; a imagem do documento é só conferida, sem ficar guardada,
+e o contrato fica com os outros contratos da AVX. Com a NR-10 vencida, o instalador não recebe casa nova nem visita até
+mandar a nova. Credenciar continua a 4 toques, mais os campos ([frota.md](fluxo/frota.md)). Completa a DEC-030.
 
 ## DEC-164 — O rascunho da Política e dos Termos do produto, e as decisões de negócio dele
 
@@ -41,7 +112,7 @@ apaga (seções 9 e 10).
 
 **Ficam em aberto**, como questões: o contexto que vai à OpenAI com dados de quem não consentiu, da criança e de
 hóspedes (Q-179); quem dá o consentimento da criança (Q-180); o App AVX lembrar todo mês de testar a sirene e os
-sensores (Q-181). **O que a revisão jurídica pode reabrir** (o acesso sem registro da DEC-041, o acesso que o cliente
+sensores (Q-181); as três foram respondidas nas DEC-166 a DEC-168. **O que a revisão jurídica pode reabrir** (o acesso sem registro da DEC-041, o acesso que o cliente
 não corta da DEC-016, os sensores que ninguém testa das DEC-073 e DEC-075 e o "é da casa" da DEC-012) fica para a
 leitura do Jean; se alguma virar questão, ele diz.
 
@@ -145,7 +216,7 @@ esquerda, com "Entregar a casa" separado no fim; no celular, as seções ficam a
 - **cada papel só vê o que é dele:** a venda vê só Clientes; o suporte, só Início e Centrais; o administrador, tudo;
 - **sem "tempo ligada"** nos sinais técnicos: o `sinais_tecnicos` fica como está.
 
-**Em aberto:** os dados do credenciamento do instalador (documento, CNPJ, a NR-10), na Q-178.
+**Em aberto:** os dados do credenciamento do instalador (documento, CNPJ, a NR-10), na Q-178 (respondida pela DEC-165).
 
 **A prancheta** entra no [índice das pranchetas](design/pranchetas.md), com as capturas de
 [`capturas/painel/`](design/capturas/painel/LEIA-ME.md), e sai do site no PR 16 (o painel em código), pela mesma regra
@@ -906,7 +977,7 @@ ao `sac@avxautomacao.com.br`**, saindo de **`sistema@avxautomacao.com.br`** (o w
 **`site@avxautomacao.com.br`** (o workflow 10). Os dois pelo domínio da AVX no Resend (DEC-063, DEC-065). Nada de
 Telegram (DEC-055).
 
-## DEC-075 — A casa não testa sozinha os sensores de segurança
+## DEC-075 — A casa não testa sozinha os sensores de segurança (completada pela DEC-168)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-103. A casa **não** testa sozinha os sensores de
 segurança, a sirene nem o aviso; o instalador também não (DEC-073). Ninguém confere, na entrega nem depois, que eles
@@ -940,7 +1011,7 @@ Registrada em 01/12/2026, com o pedido do Jean de trocar o formulário (plano em
 - A credencial do Resend no n8n se chama **`Resend (envio AVX)`** (Header Auth, `Authorization: Bearer` + a chave só
   de envio). Sem banco no servidor, não há token do deploy (DEC-077).
 
-## DEC-073 — O instalador não testa os sensores de segurança
+## DEC-073 — O instalador não testa os sensores de segurança (completada pela DEC-168)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-102. O instalador **não testa** os sensores de
 segurança (fumaça, gás, inundação, sirene); testa só porta, fechadura e alarme (DEC-030).
@@ -948,7 +1019,7 @@ segurança (fumaça, gás, inundação, sirene); testa só porta, fechadura e al
 **Risco registrado:** a sirene e o aviso dos sensores podem não funcionar no primeiro dia, sem ninguém saber. A casa
 também não confere sozinha (DEC-075).
 
-## DEC-072 — Os consentimentos do morador com limites são do titular
+## DEC-072 — Os consentimentos do morador com limites são do titular (completada pela DEC-167)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-101. O **titular**, como responsável, **dá e
 retira** os consentimentos do morador com limites (a criança; LGPD, art. 14), em **Ajustes › Pessoas**. A criança
@@ -1282,7 +1353,7 @@ Q-070, e se os áudios entram nessas conversas (a DEC-012 diz que a voz não é 
 Evolution é recurso compartilhado: pare e pergunte.~~ (Decidido na DEC-043: para sempre, só o texto, apagadas no
 "entregar a casa". Pela DEC-053, a Evolution é da AVX; o Dokploy em que ela roda continua sendo de todos.)
 
-## DEC-035 — À OpenAI vai o contexto completo; as câmeras, por foto na hora
+## DEC-035 — À OpenAI vai o contexto completo; as câmeras, por foto na hora (completada pela DEC-166)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-060 e Q-063.
 
@@ -1333,7 +1404,7 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-056.
 
 Entra na Política de Privacidade antes do primeiro cliente (DEC-015).
 
-## DEC-030 — O instalador
+## DEC-030 — O instalador (completada pela DEC-165)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-053. O instalador **vê e comanda só a casa que
 está instalando**, monta as **cenas de entrega** e **testa porta, fechadura e alarme**. Não vê nada depois da entrega

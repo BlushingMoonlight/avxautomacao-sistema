@@ -17,40 +17,8 @@ Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-177 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-158). Em aberto, as Q-178 a Q-182. As próximas nascem no fluxograma
+As Q-001 a Q-182 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-169). Nenhuma em aberto. As próximas nascem no fluxograma
 (`docs/fluxo/`), nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
-
-- **Q-178** (fluxo/frota, prancheta do painel) O que o credenciamento do instalador pede, em P5?
-  A prancheta do painel mostra só o nome e o e-mail; o `instalador_credenciado` do [dicionário](fluxo/dados.md) diz
-  só "o parceiro e o credenciamento".
-  *Sugestão:* o nome, o e-mail, o celular, o CPF ou o CNPJ de quem presta o serviço e o certificado da NR-10 com a
-  validade, sem guardar a foto do documento. Credenciar continua a 4 toques, mais os campos.
-- **Q-179** (juridico/politica, DEC-164) O que vai à OpenAI, no contexto completo, sobre quem não consentiu?
-  O consentimento do mordomo na nuvem é de quem pede (DEC-039), mas o contexto completo (DEC-035) leva também os nomes
-  e o histórico de um morador que não consentiu, da criança e a presença de hóspedes (LGPD, art. 7º, I; art. 11, I;
-  art. 14; a seção 4.2 da [Política do produto](juridico/politica-de-privacidade-produto.md)).
-  *Sugestão:* tirar do contexto os dados de quem não deu o consentimento do mordomo: a pessoa aparece só como "um
-  morador", e a criança e os hóspedes nunca pelo nome. A outra saída é mudar a base legal desses dados, na revisão
-  jurídica.
-- **Q-180** (juridico/politica, DEC-164) Quem dá o consentimento da criança?
-  Pela DEC-072, o titular dá e retira os consentimentos do morador com limites, como responsável; mas o art. 14, § 1º,
-  da LGPD pede o consentimento de um dos pais ou do responsável legal, e o titular nem sempre é (a criança pode ser
-  filha de outro morador).
-  *Sugestão:* o titular declara, ao dar o consentimento, que é o responsável legal da criança; se não for, o
-  consentimento passa ao pai ou à mãe que mora na casa, que ganha esse ajuste em J1a só para aquela criança.
-- **Q-181** (juridico/termos, DEC-164) O App AVX lembra o titular, todo mês, de testar a sirene e os sensores?
-  Ninguém testa os sensores, a sirene nem o aviso (DEC-073, DEC-075); os Termos (seção 9) só recomendam o teste. Hoje
-  não é função do produto, e uma função nova passa pelo fluxograma antes.
-  *Sugestão:* sim: um aviso por mês ao titular, no início (AV), depois dos de segurança, com o caminho para S4, onde
-  ele vê os sensores e a sirene; o teste é do titular, na própria casa, e o App AVX não aciona a sirene sozinho.
-- **Q-182** (design/pranchetas, prancheta do mordomo) A pessoa apaga a própria conversa com o mordomo?
-  A conversa de cada pessoa fica na Central como o histórico (DEC-037, DEC-047), e a pessoa vê, corrige e apaga o que é
-  dela; mas a [árvore](fluxo/arvore.md) não tem onde apagar a conversa (a tela M só tem falar ou escrever), e o que ela
-  contou de si já se apaga em J10 (DEC-087).
-  *Sugestão:* sim: em M, no fim e separado, "apagar a conversa", com confirmação e o que sai escrito antes do sim (os
-  pedidos e as respostas desta pessoa na Central; a lista de J10 fica). M › apagar › confirmar, **3 toques**. Só a
-  própria pessoa apaga a dela; a conversa por mensagem segue a DEC-061 (sai ao retirar o consentimento ou sair da
-  casa).
 
 ## Respondidas
 
@@ -234,3 +202,8 @@ reusado.
 - Q-175 → DEC-156
 - Q-176 → DEC-157
 - Q-177 → DEC-158
+- Q-178 → DEC-165
+- Q-179 → DEC-166
+- Q-180 → DEC-167
+- Q-181 → DEC-168
+- Q-182 → DEC-169

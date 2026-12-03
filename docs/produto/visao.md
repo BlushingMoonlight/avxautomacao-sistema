@@ -98,7 +98,8 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
 - **As câmeras:** sem vídeo ao vivo; quando o morador pergunta sobre uma câmera, o mordomo tira uma foto na hora, a
   OpenAI analisa; pelo App AVX, a foto não é guardada (DEC-035); pelo WhatsApp, fica na conversa (DEC-052).
 - **Consentimento:** cada pessoa autoriza, no primeiro uso, o mordomo na nuvem e o WhatsApp; sem isso, a casa funciona
-  e o mordomo fica desligado para ela (DEC-039).
+  e o mordomo fica desligado para ela (DEC-039), e os dados dela não vão à OpenAI no contexto de quem pediu, como os da
+  criança e os dos hóspedes (DEC-166). O consentimento da criança é do responsável legal (DEC-167).
 - **Os avisos** chegam pela notificação do App AVX e pelo WhatsApp; cada um escolhe quais, por onde e o horário de
   silêncio (DEC-040, DEC-083), menos o dos sensores de segurança (DEC-051). O morador também vê "A casa agiu", sem mostrar quem pediu (DEC-044).
 - **As regras:** a casa age sozinha nas regras que o titular liga e nas **automações da instalação, que rodam desde a
@@ -189,6 +190,5 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-177 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-158). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-178 a Q-182, das pranchetas do painel e do mordomo e do rascunho da Política e dos
-Termos do produto.
+As Q-001 a Q-182 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-169). Nenhuma em aberto
+([questoes-abertas.md](../questoes-abertas.md)).

@@ -29,7 +29,7 @@ O código da seção (PR 15 do plano) nasce dos componentes e das capturas. O "a
 | **Cenas** | C (a lista), C1 (a cena), C2 (criar ou mudar uma cena), C3 (as cenas que o mordomo criou) | Saiu do site; o HTML aprovado é o commit `6f75b7e` do `avxautomacao` | [390, escuro](capturas/app/cenas/cenas-a-390-escuro.jpg) · [390, claro](capturas/app/cenas/cenas-a-390-claro.jpg) · [820, escuro](capturas/app/cenas/cenas-a-820-escuro.jpg) · [820, claro](capturas/app/cenas/cenas-a-820-claro.jpg) | **Aprovada** em 03/12/2026, a variante A, sem ajustes (DEC-152) |
 | **Segurança** | S (a Segurança), S1 (a porta), S2 (o alarme), S3 (as câmeras), S4 (os sensores de segurança) | Saiu do site; o HTML aprovado é o commit `dcaa262` do `avxautomacao` | [390, escuro](capturas/app/seguranca/seguranca-a-390-escuro.jpg) · [390, claro](capturas/app/seguranca/seguranca-a-390-claro.jpg) · [820, escuro](capturas/app/seguranca/seguranca-a-820-escuro.jpg) · [820, claro](capturas/app/seguranca/seguranca-a-820-claro.jpg) | **Aprovada** em 03/12/2026, a variante A, sem ajustes (DEC-155) |
 | **Ajustes** | J (os assuntos), JC (convidar alguém), J1 a J11 | Saiu do site; o HTML aprovado é o commit `d1fb9ca` do `avxautomacao` | [390, escuro, 1](capturas/app/ajustes/ajustes-a-390-escuro-1.jpg) · [390, escuro, 2](capturas/app/ajustes/ajustes-a-390-escuro-2.jpg) · [390, claro, 1](capturas/app/ajustes/ajustes-a-390-claro-1.jpg) · [390, claro, 2](capturas/app/ajustes/ajustes-a-390-claro-2.jpg) · [820, escuro, 1](capturas/app/ajustes/ajustes-a-820-escuro-1.jpg) · [820, escuro, 2](capturas/app/ajustes/ajustes-a-820-escuro-2.jpg) · [820, claro, 1](capturas/app/ajustes/ajustes-a-820-claro-1.jpg) · [820, claro, 2](capturas/app/ajustes/ajustes-a-820-claro-2.jpg) | Aprovada em 03/12/2026, na variante A (DEC-159) |
-| **O mordomo** | M (a conversa) | `https://avxautomacao.com.br/prototipo/app/mordomo/` | [A, 390, escuro, 1](capturas/app/mordomo/mordomo-a-390-escuro-1.jpg) · [A, 390, escuro, 2](capturas/app/mordomo/mordomo-a-390-escuro-2.jpg) · [A, 390, claro, 1](capturas/app/mordomo/mordomo-a-390-claro-1.jpg) · [A, 390, claro, 2](capturas/app/mordomo/mordomo-a-390-claro-2.jpg) · [A, 820, escuro, 1](capturas/app/mordomo/mordomo-a-820-escuro-1.jpg) · [A, 820, escuro, 2](capturas/app/mordomo/mordomo-a-820-escuro-2.jpg) · [A, 820, claro, 1](capturas/app/mordomo/mordomo-a-820-claro-1.jpg) · [A, 820, claro, 2](capturas/app/mordomo/mordomo-a-820-claro-2.jpg) · [B, 390, escuro](capturas/app/mordomo/mordomo-b-390-escuro-1.jpg) · [B, 390, claro](capturas/app/mordomo/mordomo-b-390-claro-1.jpg) | Primeira rodada, esperando o Jean (e a Q-182) |
+| **O mordomo** | M (a conversa) | Saiu do site; o HTML aprovado é o commit `ed8bb75` do `avxautomacao` | [390, escuro, 1](capturas/app/mordomo/mordomo-b-390-escuro-1.jpg) · [390, escuro, 2](capturas/app/mordomo/mordomo-b-390-escuro-2.jpg) · [390, claro, 1](capturas/app/mordomo/mordomo-b-390-claro-1.jpg) · [390, claro, 2](capturas/app/mordomo/mordomo-b-390-claro-2.jpg) · [820, escuro, 1](capturas/app/mordomo/mordomo-b-820-escuro-1.jpg) · [820, escuro, 2](capturas/app/mordomo/mordomo-b-820-escuro-2.jpg) · [820, claro, 1](capturas/app/mordomo/mordomo-b-820-claro-1.jpg) · [820, claro, 2](capturas/app/mordomo/mordomo-b-820-claro-2.jpg) | Aprovada em 03/12/2026, na variante B (DEC-170) |
 
 ## A prancheta da Casa
 
@@ -190,7 +190,7 @@ não é uma seção). Os moradores da casa inventada deram ao mordomo o nome Ír
   J6) e para o morador; o consentimento no primeiro uso (DEC-039); e o morador com limites ainda sem o consentimento,
   que só a titular dá (DEC-072).
 - **O morador com limites:** só os ambientes liberados, só no App AVX (DEC-026, DEC-034).
-- **Apagar a conversa:** a sugestão da Q-182, marcada "A confirmar".
+- **Apagar a conversa:** no fim, separado, com confirmação, a 3 toques; só a própria pessoa apaga a dela (DEC-169).
 
 Os toques são os da árvore: falar com o mordomo a 1, de qualquer tela, mais o pedido; as frases são as do
 mordomo.md (1 para o de todo dia, 2 com o sim, 3 no convite sem o papel). Falar é a ação principal da tela; nos
@@ -198,13 +198,14 @@ pedidos que esperam o sim, a ação principal passa a ser o sim. O instalador n�
 
 **O nome do canal de mensagens.** Como em Ajustes, a prancheta é pública, e o canal aparece como "por mensagem".
 
-**As duas variantes da conversa:**
+**A variante aprovada.** A prancheta mostrou duas variantes da conversa; o Jean aprovou a **B (os balões)**, sem
+ajustes: as falas em balões, a pessoa de um lado e o mordomo do outro, com quem fala e a hora em cima. A A (a lista)
+saiu, com as capturas dela, e a conversa em balões entrou na página de componentes (DEC-170). A Q-182 virou a DEC-169:
+o "A confirmar" saiu do apagar da conversa, e o desenho ficou o da sugestão. Os textos do consentimento seguem as
+DEC-166 (o contexto só de quem consentiu) e DEC-167 (o responsável pela criança).
 
-- **A (a lista):** cada fala numa linha, com quem fala e a hora em cima, como as outras listas do App AVX;
-- **B (os balões):** as falas em balões, a pessoa à direita e o mordomo à esquerda.
-
-**O que depende de resposta:** apagar a própria conversa (Q-182). As telas mostram a sugestão, marcada "A confirmar";
-se a resposta for outra, só essa parte muda.
+**Com o mordomo, todas as pranchetas do App AVX estão aprovadas**, menos a do gêmeo 3D (DEC-144). O código do App AVX
+(PR 15 do plano) começa pela Casa.
 
 ## As pranchetas do painel técnico e do site novo
 
@@ -219,8 +220,8 @@ variante A. Como no App AVX, a prancheta aprovada sai do site, e o que fica é a
 
 **O painel (DEC-160):** as seções numa coluna à esquerda, no largo, e "Entregar a casa" separado no fim; no celular,
 atrás de "Seções". Os nomes das seções, o código da Central ("AVX-" e 4 algarismos) com a busca no alto das Centrais,
-o reset confirmado escrevendo o código e com a cara do perigo, e cada papel vendo só o que é dele. Em aberto, o que o
-credenciamento do instalador pede (Q-178).
+o reset confirmado escrevendo o código e com a cara do perigo, e cada papel vendo só o que é dele. O que o
+credenciamento do instalador pede (a Q-178) virou a DEC-165: o painel em código (PR 16) traz os campos.
 
 **O site (DEC-161):** o simulador como ação principal do Início; "Telefone (opcional)"; "Recomeçar o projeto" com
 "Recomeçar" e "Agora não"; o aviso antes de pedir com o resumo de mais de 3.000 letras; o aviso de cookies como hoje; e
@@ -233,5 +234,5 @@ publicado com o primeiro projeto real aprovado.
 A escolha da variante e a lista do que muda são a aprovação de cada prancheta, e não uma questão. As lacunas do
 fluxograma que as pranchetas acharam viraram decisões: as Q-171 e Q-172, da prancheta de Cenas, as DEC-150 e DEC-151; as
 Q-173 e Q-174, da prancheta de Segurança, as DEC-153 e DEC-154; as Q-175 a Q-177, da prancheta de Ajustes e da revisão
-de Segurança, as DEC-156 a DEC-158. Do painel, a Q-178 (o que o credenciamento do instalador pede), e da prancheta do mordomo, a Q-182 (apagar a própria
-conversa), em [questoes-abertas.md](../questoes-abertas.md).
+de Segurança, as DEC-156 a DEC-158; a Q-178, do painel (o que o credenciamento do instalador pede), a DEC-165; e a
+Q-182, da prancheta do mordomo (apagar a própria conversa), a DEC-169. Nenhuma em aberto.

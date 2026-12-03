@@ -21,7 +21,7 @@ As mesmas marcas da Política, que saem na versão publicada:
 - **Revisão jurídica**: um ponto decidido em que a forma ou a validade precisam da leitura do Jean como advogado.
 
 Os pontos de negócio que este rascunho deixou para o Jean decidir foram decididos em 03/12/2026, como sugerido (DEC-162
-e DEC-164), e já estão no texto. Um ponto virou questão: a Q-181 (o lembrete de testar a sirene e os sensores).
+e DEC-164), e já estão no texto. O ponto que virou questão, o lembrete de testar a sirene e os sensores, foi respondido em 03/12/2026 (DEC-168).
 
 **Estes Termos são uma página pública**, com versão e data. O contrato de cada venda traz o preço, os prazos e a casa, e
 cita estes Termos pela versão para o resto; uma mudança nos Termos vale para os contratos novos sem reescrever os
@@ -176,13 +176,16 @@ isso no App AVX). `[Base: DEC-012, DEC-093]`
 
 ## 9. Os sensores de segurança
 
-`[Base: DEC-046, DEC-051, DEC-062, DEC-073, DEC-075]`
+`[Base: DEC-046, DEC-051, DEC-062, DEC-073, DEC-075, DEC-168]`
 
 1. Os sensores de fumaça, gás, inundação e abertura, a sirene e o alarme vêm prontos da instalação e funcionam desde a
    entrega.
 2. Quando um sensor dispara, a Central toca a **sirene da casa na hora**, sem depender de internet nem do mordomo, e
    avisa **todos os moradores adultos** assim que houver internet. Esse aviso **não pode ser desligado**.
 3. O titular **pode desligar a sirene**.
+4. **Uma vez por mês**, o App AVX lembra o titular de **testar a sirene e os sensores**, com o caminho para eles. O
+   teste é do titular, na própria casa: o App AVX não aciona a sirene sozinho e não testa nada. O titular pode desligar
+   o lembrete em Ajustes › Avisos.
 
 > [!WARNING]
 > **Risco registrado (DEC-062):** **com a sirene desligada, ninguém dentro da casa ouve o alerta** numa emergência
@@ -199,8 +202,7 @@ isso no App AVX). `[Base: DEC-012, DEC-093]`
 > o risco ao cliente não tira a responsabilidade da AVX se o sensor que ela instalou falhar. **Sugestão:** escrever o
 > risco como informação clara (art. 6º, III), recomendar que o titular teste a sirene e os sensores todo mês, e
 > dizer que os sensores da AVX **não substituem** o detector exigido pelo condomínio, pelos bombeiros ou pela norma do
-> imóvel. A decisão de não testar continua do Jean. **Em aberto, na Q-181:** o App AVX lembrar o titular, todo mês, de
-> testar a sirene e os sensores.
+> imóvel. A decisão de não testar continua do Jean; o lembrete de todo mês ao titular (DEC-168) entrou no item 4.
 
 ## 10. A casa sem internet
 
@@ -325,5 +327,4 @@ O atendimento é pelo `sac@avxautomacao.com.br`; os assuntos de dados, pelo `pri
 ## O que falta para publicar
 
 1. A revisão jurídica do Jean, ponto por ponto.
-2. A Q-181 (o lembrete de testar a sirene e os sensores).
-3. A página no site (`avxautomacao`), com a versão e a data, e o contrato da venda citando a versão.
+2. A página no site (`avxautomacao`), com a versão e a data, e o contrato da venda citando a versão.

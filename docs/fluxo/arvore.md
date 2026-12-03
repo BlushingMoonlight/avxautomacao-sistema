@@ -7,7 +7,7 @@ casa, a de [casa.md](casa.md). Para o Jean aprovar e para as sessões do Claude 
 
 **Decidida em 01/12/2026** (DEC-066 a DEC-073, respostas às Q-094 a Q-102); a tela J10 e o horário de silêncio
 entraram em 02/12/2026 (DEC-083, DEC-087), e depois o alarme na própria Segurança, o aviso da casa vazia, o aviso
-para hóspedes e o convite pendente (DEC-093, DEC-095, DEC-096); a tela J11, "Montar a casa", do instalador (DEC-116); em 03/12/2026, a tela JC, o cancelar da mensalidade e o ligar da sirene (DEC-156 a DEC-158). Os códigos das telas (I, A1, J2) são de
+para hóspedes e o convite pendente (DEC-093, DEC-095, DEC-096); a tela J11, "Montar a casa", do instalador (DEC-116); em 03/12/2026, a tela JC, o cancelar da mensalidade e o ligar da sirene (DEC-156 a DEC-158), e o consentimento da criança, o lembrete de testar a sirene e os sensores e o apagar da conversa com o mordomo (DEC-167 a DEC-169). Os códigos das telas (I, A1, J2) são de
 trabalho: os nomes que a pessoa lê vêm na etapa de design.
 
 ## As regras da árvore
@@ -48,7 +48,7 @@ flowchart TD
   I --> A1["Ambiente"]
   A1 --> A2["Aparelho"]
   I --> H["A casa agiu"]
-  I --> AV["O aviso que pede ação<br/>(segurança, casa vazia, cena nova, regra parada)"]
+  I --> AV["O aviso que pede ação<br/>(segurança, casa vazia, cena nova, regra parada,<br/>lembrete de testar a sirene)"]
 
   C --> C1["Cena"]
   C --> C2["Criar cena"]
@@ -81,7 +81,7 @@ flowchart TD
 | --- | --- | --- | --- | --- |
 | **I** | Casa (início) | O aviso que pede ação, se houver (AV); os avisos que chegaram no horário de silêncio (DEC-083); as cenas favoritas (até 4, de cada pessoa); a lista dos ambientes, com o estado de agora; o gêmeo (G), a 1 toque; "A casa agiu" | Ligar uma cena favorita | DEC-007, DEC-044, DEC-067, DEC-068, DEC-083 |
 | **G** | O gêmeo 3D | A casa em 3D, com cada ambiente e aparelho no lugar e o estado de agora; tocar num ambiente abre A1 | Abrir um ambiente | DEC-006, DEC-068, DEC-144 |
-| **AV** | O aviso que pede ação | Um por vez, nesta ordem: sensor de segurança; a casa vazia com a porta destrancada ou o alarme desarmado (titular e morador adulto); cena nova do mordomo para aprovar (titular); regra parada por falta da mensalidade. A parte de uma cena que espera confirmação (porta ou alarme, ligada pelo keypad ou pela assistente de mercado) também é um aviso daqui, junto do da casa vazia (DEC-097) | A ação do aviso (ver, trancar ou armar com confirmação, aprovar, assinar) | DEC-019, DEC-051, DEC-060, DEC-069, DEC-094, DEC-095, DEC-097 |
+| **AV** | O aviso que pede ação | Um por vez, nesta ordem: sensor de segurança; a casa vazia com a porta destrancada ou o alarme desarmado (titular e morador adulto); cena nova do mordomo para aprovar (titular); regra parada por falta da mensalidade; por último, uma vez por mês, o lembrete de testar a sirene e os sensores de segurança (titular, com o caminho para S4; fica até ele abrir S4 ou dispensar; o App AVX não aciona a sirene, DEC-168). A parte de uma cena que espera confirmação (porta ou alarme, ligada pelo keypad ou pela assistente de mercado) também é um aviso daqui, junto do da casa vazia (DEC-097) | A ação do aviso (ver, trancar ou armar com confirmação, aprovar, assinar, ver os sensores) | DEC-019, DEC-051, DEC-060, DEC-069, DEC-094, DEC-095, DEC-097, DEC-168 |
 | **A1** | Ambiente | O clima, a presença (sem identificar ninguém), os aparelhos, as cenas do ambiente | Ligar ou desligar um aparelho | DEC-012, DEC-034 |
 | **A2** | Aparelho | O estado e os comandos dele; o nome (o titular renomeia) | O comando do aparelho | DEC-048 |
 | **H** | A casa agiu | O que o mordomo e as regras fizeram, com a hora e o porquê, sem mostrar quem pediu | Desfazer (1 toque) | DEC-008, DEC-044 |
@@ -94,14 +94,14 @@ flowchart TD
 | **S2** | Alarme | Armado, desarmado ou disparado | Armar ou desarmar, **com confirmação** (também ali mesmo, em S) | DEC-008, DEC-027, DEC-096, DEC-153 |
 | **S3** | Câmeras | As câmeras do cliente; sem vídeo ao vivo | Pedir a foto de agora ao mordomo (DEC-070) | DEC-035, DEC-052 |
 | **S4** | Sensores de segurança | Fumaça, gás, inundação, abertura (a porta aberta de verdade); a sirene, ligada, desligada ou tocando; no fim, separado, "desligar a sirene" (só o titular, com confirmação e o risco escrito antes do sim); com a sirene desligada, no mesmo lugar, "ligar a sirene" (só o titular, sem confirmação) | Ver o que disparou | DEC-051, DEC-062, DEC-153, DEC-154, DEC-158 |
-| **M** | Conversa com o mordomo | A conversa da própria pessoa (só a dela) | Falar ou escrever | DEC-007, DEC-034 |
+| **M** | Conversa com o mordomo | A conversa da própria pessoa (só a dela); no fim, separado, "apagar a conversa" (só a própria, com confirmação e o que sai escrito antes do sim: os pedidos e as respostas dela na Central; o que ela contou de si fica em J10) | Falar ou escrever | DEC-007, DEC-034, DEC-169 |
 | **J** | Ajustes | "Convidar alguém" (titular e morador adulto); os assuntos J1 a J5, J10, J6, J7 e J9, nesta ordem; na casa em instalação, para o instalador, "Montar a casa" (J11) primeiro; o "entregar a casa" (J8) no fim | Abrir o assunto | DEC-024, DEC-116 |
 | **JC** | Convidar alguém | O celular; o papel: morador, já escolhido, ou morador com limites (só o titular vê; os ambientes liberados se escolhem depois, em J1a) | Enviar, que abre o compartilhar do celular | DEC-024, DEC-081, DEC-092, DEC-156 |
 | **J1** | Pessoas | Titulares e moradores; os convites pendentes, cada um com o prazo (7 dias), o reenviar (quem convidou) e o cancelar (o titular); convidar; no fim, compartilhar o aviso para hóspedes e funcionários (titular e morador adulto) | Convidar | DEC-024, DEC-033, DEC-093, DEC-096 |
-| **J1a** | Uma pessoa | Papel, "com limites" e ambientes liberados (o titular), os consentimentos do morador com limites (o titular, como responsável), tirar (o titular), passar a titularidade (o titular); no morador com limites, o que o mordomo lembra dele (o titular corrige e apaga) | Salvar | DEC-024, DEC-026, DEC-033, DEC-034, DEC-072, DEC-087 |
+| **J1a** | Uma pessoa | Papel, "com limites" e ambientes liberados (o titular), os consentimentos do morador com limites (o titular, se declarar que é o responsável legal da criança; se não for, o pai ou a mãe que mora na casa, só esses consentimentos, DEC-167), tirar (o titular), passar a titularidade (o titular); no morador com limites, o que o mordomo lembra dele (o titular corrige e apaga) | Salvar | DEC-024, DEC-026, DEC-033, DEC-034, DEC-072, DEC-087, DEC-167 |
 | **J2** | Regras | As regras e as automações da instalação, cada uma com a origem e se está ligada | Ligar ou desligar (titular) | DEC-008, DEC-046 |
 | **J2a** | Uma regra | "Quando", "se" e "faça"; na de chegar e sair, o consentimento de cada pessoa e a mensalidade | Salvar (titular) | DEC-045, DEC-059, DEC-060, DEC-064 |
-| **J3** | Avisos | Quais avisos e por onde (notificação do App AVX, WhatsApp); o horário de silêncio (das 22h às 7h, até a pessoa mudar); o de segurança não se desliga nem silencia | Escolher (vale na hora, sem salvar) | DEC-040, DEC-051, DEC-081, DEC-083 |
+| **J3** | Avisos | Quais avisos e por onde (notificação do App AVX, WhatsApp); o horário de silêncio (das 22h às 7h, até a pessoa mudar); o de segurança não se desliga nem silencia; o lembrete de testar a sirene e os sensores (titular) se desliga e se liga de novo | Escolher (vale na hora, sem salvar) | DEC-040, DEC-051, DEC-081, DEC-083, DEC-168 |
 | **J4** | Consentimentos | O mordomo na nuvem, o WhatsApp e a localização, cada um com o que autoriza | Dar ou retirar (o morador com limites só vê, DEC-072) | DEC-039, DEC-059, DEC-061, DEC-072 |
 | **J5** | Nome do mordomo | O nome, se os moradores deram um | Salvar | DEC-008 |
 | **J10** | O que o mordomo lembra | A lista do que a própria pessoa contou de si, do mais novo para o mais antigo, cada item com a data; corrigir ou apagar cada um; apagar tudo no fim | Apagar um item | DEC-087 |
@@ -120,17 +120,17 @@ vai para o [instalacao.md](instalacao.md) (o titular, na entrega) e para o [jorn
 | --- | --- | --- | --- | --- |
 | I, G, A1, A2 | tudo | tudo | só os ambientes liberados (DEC-026, DEC-034) | tudo, até a entrega |
 | H (A casa agiu) | sim | sim (DEC-044) | não (DEC-034) | não |
-| AV | todos os avisos | os de segurança (DEC-051) e o da casa vazia (DEC-095); a parte de uma cena que espera confirmação, junto do da casa vazia (DEC-094, DEC-097) | vê na tela o alerta de segurança que está acontecendo, sem aviso no celular (DEC-069) | não |
+| AV | todos os avisos, e o lembrete de testar a sirene e os sensores (DEC-168) | os de segurança (DEC-051) e o da casa vazia (DEC-095); a parte de uma cena que espera confirmação, junto do da casa vazia (DEC-094, DEC-097) | vê na tela o alerta de segurança que está acontecendo, sem aviso no celular (DEC-069) | não |
 | C, C1 | sim; muda e apaga todas (DEC-151) | sim; muda e apaga só as cenas das pessoas (DEC-151) | só as cenas dos ambientes liberados, sem mudar nem apagar; escolhe as próprias favoritas entre elas (DEC-150) | só as cenas de entrega: cria, muda e apaga até a entrega (DEC-151) |
 | C2 | sim | sim | não | sim (cenas de entrega) |
 | C3 | sim | não | não | não |
 | S1, S2 e as portas em S | sim | sim | não | testar (DEC-030) |
 | S3 | sim | sim | só as câmeras dos ambientes liberados | não |
 | S4 | sim, e desligar e ligar a sirene (DEC-062, DEC-154, DEC-158) | ver | vê o alerta que está acontecendo, sem mexer na sirene (DEC-069) | não testa (DEC-073) |
-| M | sim | sim | só pelo App AVX | não |
+| M | sim; apaga a própria conversa (DEC-169) | sim; apaga a própria conversa | só pelo App AVX; apaga a própria conversa | não |
 | JC | sim, com os dois papéis (DEC-156) | só como morador (DEC-156) | não | não |
 | J1 | sim | convidar, reenviar o próprio convite e compartilhar o aviso para hóspedes (DEC-093, DEC-096) | não | não |
-| J1a | sim, inclusive os consentimentos do morador com limites (DEC-072) | não | não | não |
+| J1a | sim, inclusive os consentimentos do morador com limites, se for o responsável legal (DEC-072, DEC-167) | só os consentimentos da criança de quem é o pai ou a mãe, quando o titular não é o responsável (DEC-167) | não | não |
 | J2, J2a | sim | ler | não | montar as da instalação |
 | J3, J5 | sim | sim | J3 só com a notificação do App AVX (DEC-026); J5 sim (DEC-008) | não |
 | J4 | sim | sim | vê o que está autorizado, não muda (DEC-072) | não |
@@ -161,6 +161,7 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Mudar o clima 1 grau | I › ambiente › subir ou descer | 2 (cada grau a mais, mais 1; pela voz, 1 frase para qualquer número) | todo dia ✓ |
 | Abrir ou fechar uma cortina | I › ambiente › a cortina | 2 | todo dia ✓ |
 | Falar com o mordomo | o mordomo, de qualquer tela | 1 (mais o pedido) | todo dia ✓ |
+| Apagar a própria conversa com o mordomo | o mordomo › apagar › confirmar | 3 | resto ✓ (DEC-169) |
 | Ver "A casa agiu" e desfazer | I › A casa agiu › desfazer | 2 | ✓ |
 | Aprovar a cena nova do mordomo | I › o aviso › dar o sim | 2 | ✓ |
 | Trancar ou destrancar a porta | Segurança › trancar ou destrancar › confirmar | 3 | resto ✓ (DEC-153) |
@@ -169,6 +170,8 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Pedir a foto de uma câmera | Segurança › Câmeras › pedir a foto | 3 | resto ✓ |
 | Desligar a sirene (titular) | Segurança › Sensores de segurança › desligar › confirmar | 4 | exceção (DEC-154) |
 | Ligar a sirene de novo (titular) | Segurança › Sensores de segurança › ligar | 3 | resto ✓ (DEC-158) |
+| Ver os sensores pelo lembrete do mês (titular) | I › o aviso › ver os sensores | 2 | ✓ (DEC-168) |
+| Dispensar o lembrete do mês (titular) | I › o aviso › dispensar | 2 | ✓ (DEC-168) |
 | Desligar uma automação da instalação | Ajustes › Regras › desligar na lista | 3 | resto ✓ |
 | Convidar um morador | Ajustes › Convidar alguém › o celular › enviar (abre o compartilhar do celular, DEC-092; os toques dentro dele ficam fora da conta) | 4 | exceção (DEC-071) |
 | Convidar um morador com limites (titular) | Ajustes › Convidar alguém › o celular › com limites › enviar | 5 | exceção (DEC-156) |
@@ -177,6 +180,7 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Cancelar a mensalidade (titular) | Ajustes › Mensalidade › cancelar › confirmar | 4 | exceção (DEC-157) |
 | Escolher os avisos | Ajustes › Avisos › escolher | 3 | resto ✓ |
 | Mudar o horário de silêncio | Ajustes › Avisos › o horário | 3 | resto ✓ |
+| Desligar ou ligar o lembrete de testar a sirene (titular) | Ajustes › Avisos › o lembrete | 3 | resto ✓ (DEC-168) |
 | Ver o que o mordomo lembra | Ajustes › O que o mordomo lembra | 2 | ✓ |
 | Apagar um item do que o mordomo lembra | Ajustes › O que o mordomo lembra › apagar | 3 | resto ✓ |
 | Entregar a casa | Ajustes › Entregar a casa › pedir › confirmar | 4 | exceção (DEC-071) |
@@ -205,7 +209,6 @@ as Q-119, Q-121 e Q-122, as DEC-093, DEC-095 e DEC-096; a Q-123, a DEC-097; a Q-
 que a prancheta de Cenas achou (onde escolher as favoritas, onde mudar e apagar uma cena), viraram as DEC-150 e
 DEC-151; as Q-173 e Q-174, da prancheta de Segurança (as palavras da porta e do alarme, o desligar da sirene),
 as DEC-153 e DEC-154; as Q-175 a Q-177, da prancheta de Ajustes e da revisão de Segurança (a tela JC, o
-cancelar da mensalidade, o ligar da sirene), as DEC-156 a DEC-158.
-
-A prancheta do mordomo achou uma lacuna da tela M, em [questoes-abertas.md](../questoes-abertas.md) e no
-[índice das pranchetas](../design/pranchetas.md): a **Q-182** (se a pessoa apaga a própria conversa, e onde).
+cancelar da mensalidade, o ligar da sirene), as DEC-156 a DEC-158. A Q-180, do rascunho jurídico (o consentimento da criança), virou a DEC-167; a Q-181
+(o lembrete de testar a sirene e os sensores), a DEC-168; e a Q-182, da prancheta do mordomo (apagar a própria
+conversa), a DEC-169. Nenhuma em aberto.
