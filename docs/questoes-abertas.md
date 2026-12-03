@@ -10,16 +10,17 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-187**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-188**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-185 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-172). Em aberto, a Q-186:
+As Q-001 a Q-185 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-172). Em aberto, as Q-186 e Q-187:
 
-- **Q-186** (arvore.md, da seção Ajustes do App AVX em código). Duas ações da prancheta de Ajustes aprovada (DEC-159) têm um número de toques diferente do da árvore. **Mudar o horário de silêncio** fica a 4 (Ajustes › Avisos › Mudar › o horário), e a árvore diz 3, porque a prancheta tem o "Mudar" e, depois, a escolha. **Pôr um aparelho no lugar** (instalador) fica a 5 (Ajustes › Montar a casa › o ambiente › Pôr no lugar, no aparelho › o lugar no gêmeo), e a árvore diz 6, porque o "Pôr no lugar" fica ao lado de cada aparelho. Sugestão: a árvore passa a 4 e a 5, como na prancheta e no código (o silêncio vira exceção, pela DEC-071).
+- **Q-186** (arvore.md, da seção Ajustes do App AVX em código). Duas ações da prancheta de Ajustes aprovada (DEC-159) têm um número de toques diferente do da árvore. **Mudar o horário de silêncio** fica a 4 (Ajustes › Avisos › Mudar › o horário), e a árvore diz 3, porque a prancheta tem o "Mudar" e, depois, a escolha. **Pôr um aparelho no lugar** (instalador) fica a 5 (Ajustes › Montar a casa › o ambiente › Pôr no lugar, no aparelho › o lugar no gêmeo), e a árvore diz 6, porque na prancheta o pôr no lugar parte do próprio aparelho, sem um passo para escolher qual. Sugestão: a árvore passa a 4 e a 5, como na prancheta e no código (o silêncio vira exceção, pela DEC-071).
+- **Q-187** (arvore.md, da revisão da seção Ajustes em código). O lembrete de testar a sirene e os sensores sai uma vez por mês, no dia da entrega, às 10h (DEC-168, DEC-173). Nos meses sem esse dia (uma entrega num dia 29, 30 ou 31), em que dia ele sai? Sugestão: no último dia do mês, às 10h.
 
 As próximas
 nascem no fluxograma (`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no

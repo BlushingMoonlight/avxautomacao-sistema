@@ -239,5 +239,6 @@ A escolha da variante e a lista do que muda são a aprovação de cada prancheta
 fluxograma que as pranchetas acharam viraram decisões: as Q-171 e Q-172, da prancheta de Cenas, as DEC-150 e DEC-151; as
 Q-173 e Q-174, da prancheta de Segurança, as DEC-153 e DEC-154; as Q-175 a Q-177, da prancheta de Ajustes e da revisão
 de Segurança, as DEC-156 a DEC-158; a Q-178, do painel (o que o credenciamento do instalador pede), a DEC-165; e a
-Q-182, da prancheta do mordomo (apagar a própria conversa), a DEC-169. Em aberto, a Q-186, da seção Ajustes em código
-(os toques de mudar o horário de silêncio e de pôr um aparelho no lugar), em [questoes-abertas.md](../questoes-abertas.md).
+Q-182, da prancheta do mordomo (apagar a própria conversa), a DEC-169. Em aberto, as Q-186 e Q-187, da seção Ajustes em
+código (os toques de mudar o horário de silêncio e de pôr um aparelho no lugar; o dia do lembrete do mês), em
+[questoes-abertas.md](../questoes-abertas.md).

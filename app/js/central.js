@@ -20,7 +20,8 @@
 //   seguranca: { portas: [{ id, nome, trancada, responde, desde, vezes: [['abriu' | 'nao-abriu', quando]] }],
 //                alarme: { estado: 'armado' | 'desarmado' | 'disparado', disparou?: { quando, por } },
 //                cameras: [{ id, nome, onde?, ambiente }], sensores: [{ id, tipo, onde, estado, quando? }],
-//                sirene: 'ligada' | 'desligada' | 'tocando', testes? }    o que o papel vê (DEC-153, DEC-154)
+//                sirene: 'ligada' | 'desligada' | 'tocando', testes?, fotoAutorizada }   o que o papel vê (DEC-153,
+//                DEC-154); fotoAutorizada: se quem usa deu o consentimento do mordomo na nuvem, que vê a foto (DEC-166)
 //   ajustes:   o que o papel vê dos ajustes (J a J11): { eu, mordomo, mensalidade: 'ativa' | 'parada' | 'sem', central,
 //                avisos, consentimentos, lembra, pessoas?, convites?, regras?, entrega?, montar?, quemAutorizou? }
 //   mordomo:   a conversa (M), ou null para o instalador: { nome, situacao: 'atende' | 'sem-internet' |
@@ -46,10 +47,10 @@ export class Central {
   async sozinha(_id, _sim) { throw new Error('contrato'); }        // o sim da titular à cena do mordomo (DEC-019)
   async porta(_id, _trancar) { throw new Error('contrato'); }      // sempre depois da confirmação na tela (DEC-153)
   async alarme(_armar) { throw new Error('contrato'); }
-  async pedirFoto(_id) { throw new Error('contrato'); }            // { ok, foto: { quando, viu } }; não fica guardada
+  async pedirFoto(_id) { throw new Error('contrato'); }            // { ok, foto: { quando, viu } }; não fica guardada; só com o consentimento
   async sirene(_ligar) { throw new Error('contrato'); }            // só a titular (DEC-154, DEC-158)
   async testar(_id) { throw new Error('contrato'); }               // o instalador, na casa em instalação (DEC-030)
-  // Os ajustes (J): convidar, cancelar-convite, reenviar-convite, pessoa, consentimento, tirar, titularidade, regra,
+  // Os ajustes (J): convidar, cancelar-convite, reenviar-convite, pessoa, responsavel, consentimento, tirar, titularidade, regra,
   // aviso, lembrete, silencio, nome-mordomo, lembra-corrigir, lembra-apagar, cancelar-mensalidade, renomear-ambiente,
   // criar-ambiente, adicionar-aparelho, por-no-lugar e entregar, cada um com os dados dele
   async ajustar(_oque, _dados) { throw new Error('contrato'); }
