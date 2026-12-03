@@ -10,14 +10,14 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-182**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-183**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-177 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-158). Em aberto, as Q-178 a Q-181. As próximas nascem no fluxograma
+As Q-001 a Q-177 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-158). Em aberto, as Q-178 a Q-182. As próximas nascem no fluxograma
 (`docs/fluxo/`), nos planos (`docs/planos/`) e no design (`docs/design/`), no fim de cada documento.
 
 - **Q-178** (fluxo/frota, prancheta do painel) O que o credenciamento do instalador pede, em P5?
@@ -43,6 +43,14 @@ As Q-001 a Q-177 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-158). Em 
   não é função do produto, e uma função nova passa pelo fluxograma antes.
   *Sugestão:* sim: um aviso por mês ao titular, no início (AV), depois dos de segurança, com o caminho para S4, onde
   ele vê os sensores e a sirene; o teste é do titular, na própria casa, e o App AVX não aciona a sirene sozinho.
+- **Q-182** (design/pranchetas, prancheta do mordomo) A pessoa apaga a própria conversa com o mordomo?
+  A conversa de cada pessoa fica na Central como o histórico (DEC-037, DEC-047), e a pessoa vê, corrige e apaga o que é
+  dela; mas a [árvore](fluxo/arvore.md) não tem onde apagar a conversa (a tela M só tem falar ou escrever), e o que ela
+  contou de si já se apaga em J10 (DEC-087).
+  *Sugestão:* sim: em M, no fim e separado, "apagar a conversa", com confirmação e o que sai escrito antes do sim (os
+  pedidos e as respostas desta pessoa na Central; a lista de J10 fica). M › apagar › confirmar, **3 toques**. Só a
+  própria pessoa apaga a dela; a conversa por mensagem segue a DEC-061 (sai ao retirar o consentimento ou sair da
+  casa).
 
 ## Respondidas
 

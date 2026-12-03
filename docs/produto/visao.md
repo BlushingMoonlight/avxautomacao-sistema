@@ -190,5 +190,5 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 ## Questões abertas para o Jean
 
 As Q-001 a Q-177 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-158). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-178 a Q-181, da prancheta do painel e do rascunho da Política e dos Termos do
-produto.
+[questoes-abertas.md](../questoes-abertas.md): as Q-178 a Q-182, das pranchetas do painel e do mordomo e do rascunho da Política e dos
+Termos do produto.
