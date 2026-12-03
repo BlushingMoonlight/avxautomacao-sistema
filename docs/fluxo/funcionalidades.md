@@ -80,7 +80,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-060 | A mensalidade (o mordomo na nuvem e o acesso de fora), pelo Asaas | T | J6 | DEC-011, DEC-032, DEC-125, DEC-135 | 13 | desenhada |
+| F-060 | A mensalidade (o mordomo na nuvem e o acesso de fora), pelo Asaas | T | J6 | DEC-011, DEC-032, DEC-125, DEC-135; Q-176 | 13 | desenhada; onde cancelar depende de questão (Q-176) |
 | F-061 | A saúde da Central (o resumo simples) | T | J7 | DEC-034 | 5, 6 | desenhada |
 | F-062 | Criar, mudar e renomear ambientes | T (depois da entrega) | J9 | DEC-048, DEC-124 | 6 | desenhada |
 | F-063 | Pedir o "entregar a casa" (reset total), e desistir enquanto espera | T pede ou desiste; A faz, em até 15 dias | J8; P6 | DEC-029, DEC-038, DEC-134 | 6, 7 | desenhada |
