@@ -4,7 +4,52 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-185**.
+Próximo número livre: **DEC-191**.
+
+## DEC-190 — Onde a AVX atende: vale o site
+
+Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Quando o manual da Maria e o site divergem sobre onde a AVX
+atende, vale o site: "Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil". O
+[`maria/conhecimento.md`](../maria/conhecimento.md) já segue o site (R-002). O manual `negocio_avx.md` da Maria, que diz
+"litoral de Santa Catarina", muda num PR da sessão da Maria, no repositório dela; daqui, nada se mexe lá.
+
+## DEC-189 — Reclamação e imprensa vão direto ao Jean
+
+Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Na AVX, a reclamação de cliente e o contato de imprensa
+continuam indo direto ao Jean. A Maria agradece, diz que o Jean vai falar com a pessoa e avisa o Jean com a frase da
+pessoa. Está no [`maria/conhecimento.md`](../maria/conhecimento.md) (o jeito, item 8, e a R-018).
+
+## DEC-188 — A linha de interruptores vem direto do fornecedor; a ficha sai da peça na mão
+
+Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Responde à Q-201. Não há link de anúncio: o Jean compra os
+interruptores e as tomadas da linha da DEC-182 direto do fornecedor na China. A ficha técnica (Q-192 a Q-197) sai das
+peças na mão ou das especificações do fornecedor. O que faltar, a sessão pergunta ao Jean numa lista curta (Q-206).
+
+## DEC-187 — O rádio desligado no chip não quebra o "sem rádio"
+
+Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Responde à Q-204. Os Shelly de quarta geração cabem na regra
+da DEC-181: o Zigbee e o Bluetooth que vêm no chip, desligados no uso, não quebram o "sem rádio". A regra é a casa não
+usar rádio nem gateway.
+
+## DEC-186 — A tomada de 20 A: o módulo que o Jean já tem
+
+Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Responde à Q-203. Na tomada de 20 A, o AVX-Socket usa um
+módulo que corta 20 A, que o Jean já tem. A sessão não pesquisa outro; o modelo e o fornecedor, para a ficha, são a
+Q-205.
+
+## DEC-185 — Os quatro Shelly da casa de teste
+
+Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Responde à Q-199. O Jean aceita os quatro modelos da seção 2
+da [lista de compras](planos/lista-de-compras.md):
+
+- **AVX-Socket:** o Shelly 1PM Gen4, atrás da tomada comum da linha (DEC-182, DEC-184), na tomada de 10 A; a de 20 A
+  é a DEC-186;
+- **AVX-H&T:** o Shelly H&T Gen3;
+- **AVX-MMWave:** o Shelly Presence Gen4;
+- **AVX-Curtain:** o Shelly 2PM Gen4, com um motor de trilho.
+
+**Antes de comprar, o Jean pede à 4Tronics o número de homologação da Anatel de cada um.** O passo está na seção 5 da
+lista. O nobreak e o AVX-Touchpad continuam os da DEC-182, e o AVX-IP, o WiiM Pro.
 
 ## DEC-184 — O nome do produto fica; o modelo por trás é que cumpre a promessa
 

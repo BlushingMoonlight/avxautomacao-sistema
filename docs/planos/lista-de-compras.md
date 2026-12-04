@@ -5,7 +5,7 @@ traz de 2 a 3 modelos, o preço no Brasil com o link e uma recomendação. Daqui
 Q-192 a Q-198, a ficha técnica do [`material.md`](../fluxo/material.md). Foi escrito em 04/12/2026, no horário de
 Brasília, para o Jean escolher.
 
-**Situação: o Jean escolheu em parte, em 04/12/2026, mudou a regra e respondeu às Q-200 e Q-202; a pesquisa por Wi-Fi local está na seção 2.**
+**Situação: o Jean escolheu os modelos em 04/12/2026 (DEC-182 e DEC-185 a DEC-188). Falta a compra, com o passo da Anatel (seção 5), e as medidas das Q-205 e Q-206.**
 
 - **A regra nova (DEC-181):** os aparelhos falam com a Central pela rede Wi-Fi da casa, direto no Home Assistant e
   sem a nuvem (Tasmota, ESPHome ou eWeLink no modo LAN), **sem rádio e sem gateway**. Saem o rádio Zigbee e o
@@ -20,13 +20,16 @@ Brasília, para o Jean escolher.
     AVX-Socket mede (DEC-184): a medição vem de um módulo Wi-Fi local atrás dela.
 - **Respondido pelo Jean em 04/12/2026:** "ignora pets" fica no site, pelo teste dele (DEC-183); o nome e a promessa
   do site ficam, e a lista escolhe um modelo que meça (DEC-184).
-- **A pesquisa por Wi-Fi local, de 04/12/2026, está na seção 2:** a recomendação é a Shelly para o AVX-Socket, o
-  AVX-H&T, o AVX-MMWave e o AVX-Curtain (com um motor de trilho com fio). O WiiM Pro, do AVX-IP, já cumpre a regra.
+- **Escolhido em 04/12/2026 (DEC-185 a DEC-188):** os quatro Shelly da seção 2: o **1PM Gen4** (AVX-Socket, atrás
+  da tomada comum de 10 A), o **H&T Gen3** (AVX-H&T), o **Presence Gen4** (AVX-MMWave) e o **2PM Gen4** com um motor de
+  trilho (AVX-Curtain). Na tomada de 20 A, o módulo que o Jean já tem (DEC-186). O rádio desligado no chip dos Gen4
+  cabe na regra (DEC-187). A linha de interruptores e de tomadas vem direto do fornecedor na China, sem anúncio
+  (DEC-188). O WiiM Pro, do AVX-IP, já cumpre a regra.
 - **Ainda em aberto:**
-  - a escolha dos modelos da seção 2 (Q-199);
-  - o anúncio exato da linha (Q-201);
-  - a tomada de 20 A (Q-203);
-  - o Zigbee e o Bluetooth desligados no chip dos Shelly de quarta geração (Q-204).
+  - o modelo e o fornecedor do módulo de 20 A do Jean (Q-205);
+  - as medidas da linha do fornecedor que faltam na ficha (Q-206);
+  - o motor de trilho: a sessão confirma com o fabricante (a Ambiente G3, a Udinese ou outro) um modelo de 220 V de
+    dois sentidos, com fim de curso, antes da compra (seção 2.4).
 
 A ficha técnica do site troca o Zigbee pelo Wi-Fi, num PR do site (rede: "Wi-Fi da casa, sem gateway e sem a nuvem"). O
 resto da ficha continua "Na proposta" até as respostas.
@@ -61,12 +64,12 @@ WiiM Pro, do AVX-IP, já cumpre a regra (seção 3.6). **Fato** tem fonte; **lei
   ser feita sem app e sem a nuvem; o guia passo a passo não foi aberto, e a casa de teste confere na bancada, em cada
   peça.
 - **O Gen4 tem Zigbee e Bluetooth no mesmo chip do Wi-Fi.** O Zigbee só liga se o botão for apertado 5 vezes, e o
-  Bluetooth serve para a configuração (fabricante). Se isso cabe na regra "sem rádio" é a Q-204.
+  Bluetooth serve para a configuração (fabricante). Cabe na regra "sem rádio" (DEC-187).
 - **Onde comprar:** a 4Tronics se diz "distribuidora oficial" da Shelly no Brasil e dá 12 meses de garantia
   ([4Tronics](https://loja.4tronics.com.br/produtos/shelly-ht-gen3/)). A IDMSHOP também vende, com nota e garantia
   nacional, a preços bem mais altos ([IDMSHOP](https://www.idmshop.com.br/marca/shelly.html)).
 - **A Anatel:** nenhuma página de loja e nenhuma busca mostraram o número de homologação da Shelly. Não está
-  confirmado: a sugestão é pedir o número à loja antes da compra (Q-199).
+  confirmado: o Jean pede o número à loja antes da compra (DEC-185, seção 5).
 - **Sonoff com o firmware de fábrica sai da regra:** o modo LAN precisa da conta eWeLink pelo menos uma vez, para
   pegar a chave do aparelho ("local mode can't work without ewelink credentials", [SonoffLAN](https://github.com/AlexxIT/SonoffLAN)).
   Só entra com o Tasmota gravado, abrindo a peça. Isso não vale para a linha do AVX-Touchpad, que o Jean já usa no
@@ -90,7 +93,7 @@ caixa**.
 
 **Por que o 1PM Gen4:** cobre a tomada de 10 A com folga, é vendido no Brasil pela distribuidora e usa a mesma
 integração local dos outros três. Leitura: cabe atrás da tomada numa caixa 4 × 2 funda, mas apertado; a casa de teste
-mede. **A tomada de 20 A não tem módulo** que corte 20 A dentro da caixa (o relé do 1PM é de 16 A): é a Q-203.
+mede. **A tomada de 20 A não tem módulo** que corte 20 A dentro da caixa (o relé do 1PM é de 16 A): na de 20 A, vai o módulo que o Jean já tem (DEC-186, Q-205).
 
 ### 2.2 O AVX-H&T (temperatura e umidade)
 
@@ -241,10 +244,28 @@ continua local.
 **Por que o Zemismart:** o site fala em "trilhos motorizados", e a obra nova recebe o trilho já com o motor. A recomendação é fraca, como a da tomada: fica de pé só se o modelo exato tiver a página no Zigbee2MQTT, conferida antes da compra; se não tiver, a escolha passa para o Aqara, que diz o Home Assistant na página do fabricante. O Aqara
 fica para a casa pronta com cortina num trilho que já existe, sem ponto na obra.
 
-## 4. As respostas propostas às Q-192 a Q-198 (antes da DEC-181)
+## 4. As respostas propostas às Q-192 a Q-197
 
-Esta seção valia para os modelos Zigbee da seção 3, que saíram pela DEC-181. Fica como registro: as respostas novas
-saem dos modelos Wi-Fi, depois das Q-199 e Q-201.
+### 4.1 Com os modelos escolhidos (DEC-185 a DEC-188)
+
+As propostas que saem dos modelos escolhidos. **Nada aqui é decidido:** cada linha vira resposta quando o Jean
+aprovar a questão dela, e o que nenhuma fonte diz continua "Na proposta" (DEC-188: das peças na mão ou das
+especificações do fornecedor).
+
+| Questão | Produto | A resposta proposta | A fonte | Continua "Na proposta" |
+| --- | --- | --- | --- | --- |
+| Q-192 | AVX-Touchpad (a linha do fornecedor, DEC-182) | Nada ainda | | A caixa, a profundidade, o neutro e a frente de vidro, até a Q-206 |
+| Q-193 | AVX-Socket de 10 A (a tomada da linha mais o Shelly 1PM Gen4) | Caixa 4 × 2 funda, com o neutro: o 1PM Gen4 tem 37 × 42 × 16 mm e pede o neutro | O fabricante do módulo | A profundidade exata, até medir com a tomada da linha (Q-206) |
+| Q-193 | AVX-Socket de 20 A (o módulo do Jean, DEC-186) | Nada ainda | | Tudo, até a Q-205 |
+| Q-194 | AVX-H&T (Shelly H&T Gen3) | 4 pilhas AA ou USB-C: nenhum ponto na obra | O fabricante | Nada |
+| Q-194 | AVX-MMWave (Shelly Presence Gen4) | USB-C de 5 V e 1 A, na parede ou num móvel a cerca de 2 m: uma tomada perto de onde ele fica | O fabricante | Onde fica em cada ambiente, que sai do projeto |
+| Q-195 | AVX-IP (WiiM Pro) | Uma tomada para o adaptador e a rede por Wi-Fi ou por cabo | O fabricante | Onde fica, que depende do som de cada ambiente |
+| Q-196 | AVX-Curtain (Shelly 2PM Gen4 mais o motor) | Um ponto de 220 V com o neutro e o terra junto da ponta do trilho; o 2PM Gen4 (37 × 42 × 16 mm, com o neutro) numa caixa 4 × 2 perto ou no forro, com acesso | O fabricante do módulo | O que o motor pede, até a sessão confirmar o modelo (seção 2.4) |
+| Q-197 | A Central | A placa na tomada, pela fonte de 100 a 240 V, com o nobreak; sem rádio (DEC-181) | Os fabricantes | O lugar na casa e o ponto de rede |
+
+### 4.2 O registro, antes da DEC-181
+
+Esta tabela valia para os modelos Zigbee da seção 3, que saíram pela DEC-181. Fica como registro.
 
 Tiradas dos modelos recomendados. **Nada aqui é decidido.** O que nenhuma fonte diz continua "Na proposta".
 
@@ -265,38 +286,36 @@ nunca recebe um número de anúncio de loja sem essa conferência.
 
 ## 5. Depois da escolha do Jean
 
-1. **Neste repositório, num PR:** a escolha do Jean entre os modelos da seção 2 vira uma DEC que fecha a Q-199 (e as
-   Q-203 e Q-204), e as Q-192 a Q-197 se respondem com o anúncio da linha (Q-201) e com a peça na mão.
-2. **No site, num PR:** a ficha técnica com os valores confirmados, e o PDF gerado de novo pela Action "Material de
+A escolha saiu em 04/12/2026 (DEC-185 a DEC-188). O que vem agora, em ordem:
+
+1. **O passo do Jean, antes de comprar:** pedir à 4Tronics o número de homologação da Anatel de cada um dos quatro
+   Shelly (o 1PM Gen4, o H&T Gen3, o Presence Gen4 e o 2PM Gen4) e conferir no site da Anatel (DEC-185).
+2. **A compra:** o Jean compra os quatro Shelly, o motor de trilho confirmado pela sessão e as peças da linha do
+   fornecedor. A sessão do Claude não compra nem cria conta em loja.
+3. **Na bancada da casa de teste:** cada aparelho entra no Home Assistant sem a nuvem, também na primeira
+   configuração (DEC-181); o AVX-MMWave passa pelo teste com um animal (DEC-183).
+4. **Neste repositório, num PR:** as Q-192 a Q-197 se respondem com as peças na mão, as especificações do fornecedor e
+   as Q-205 e Q-206 (DEC-188).
+5. **No site, num PR:** a ficha técnica com os valores confirmados, e o PDF gerado de novo pela Action "Material de
    vendas".
-3. **A compra:** o Jean compra a lista aprovada para a casa de teste. A sessão do Claude não compra nem cria conta em
-   loja.
 
 A DEC-122 também pede um sensor de fumaça, um de abertura e a fechadura. Eles não são produtos do dicionário e ficam
 para a próxima parte da lista.
 
 ## Questões abertas para o Jean
 
-As Q-200 e Q-202 foram respondidas pelas DEC-183 e DEC-184.
+As Q-199 a Q-204 foram respondidas pelas DEC-183 a DEC-188.
 
-**Q-199** (lista-de-compras.md). O modelo do AVX-Socket (o módulo que mede, DEC-184), do AVX-H&T, do AVX-MMWave e do
-AVX-Curtain (o módulo e o motor), pela regra do Wi-Fi local (DEC-181). O nobreak, o AVX-Touchpad e a tomada comum já
-foram escolhidos (DEC-182), e o WiiM Pro, do AVX-IP, já cumpre a regra.
-Sugestão: os quatro da Shelly da seção 2, comprados na 4Tronics, pedindo antes à loja o número da homologação da
-Anatel; o motor de trilho, de 220 V de dois sentidos e com fim de curso, de um fabricante que a sessão confirma antes;
-e a casa de teste confere, em cada um, a primeira configuração sem a nuvem.
+**Q-205** (lista-de-compras.md). O módulo que corta 20 A, que o Jean já tem (DEC-186): o modelo e o fornecedor, para a
+ficha técnica (o tamanho e se pede o neutro).
+Sugestão: o Jean manda o modelo e o fornecedor, ou uma foto da etiqueta.
 
-**Q-201** (lista-de-compras.md). O anúncio exato da linha de interruptores e de tomada que o Jean compra da China
-(DEC-182): o link ou o nome, para a caixa, a profundidade, o neutro e a corrente da ficha técnica (Q-192 e Q-193).
-Diz também se a frente é de vidro, como o site promete ("vidro de cristal").
-Sugestão: o Jean cola o link do anúncio; a sessão lê a página e a etiqueta da peça e propõe os números.
+**Q-206** (lista-de-compras.md). As medidas da linha de interruptores e de tomadas do fornecedor (DEC-188) que faltam
+na ficha:
+1. a profundidade da peça, em mm;
+2. se pede o neutro;
+3. a caixa da peça de 3 e de 4 teclas (4 × 2 ou 4 × 4);
+4. a corrente da tomada (10 A, 20 A ou as duas);
+5. se a frente é de vidro.
 
-**Q-203** (lista-de-compras.md). A tomada de 20 A do AVX-Socket: nenhum módulo Wi-Fi local achado em 04/12/2026 corta
-20 A dentro da caixa 4 × 2 (o Shelly 1PM Gen4 corta até 16 A).
-Sugestão: na tomada de 20 A, o AVX-Socket mede sem cortar, por um medidor no quadro (o Shelly PM Mini Gen3 só mede até 16 A, então não cobre os 20 A), e o liga e
-desliga, quando o aparelho pedir, fica com um contator no quadro.
-
-**Q-204** (lista-de-compras.md). Os Shelly de quarta geração têm o Zigbee e o Bluetooth no mesmo chip do Wi-Fi,
-desligados no uso (o Bluetooth só na configuração), e vêm de fábrica no perfil Matter sobre Wi-Fi. Cabem na regra "sem rádio" da DEC-181?
-Sugestão: cabem, porque a casa fala só pelo Wi-Fi e não há gateway; a Central desliga o Bluetooth de cada um na
-configuração de fábrica.
+Sugestão: o Jean responde com a peça na mão ou com a especificação do fornecedor.
