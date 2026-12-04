@@ -25,9 +25,11 @@ materiais de vendas, em HTML que vira PDF:
   `outline`; o título, o autor e o `pt-BR` no PDF) num endereço fixo (`material/avx-para-arquitetos.pdf` e
   `material/avx-para-a-sua-casa.pdf`);
 - **a publicação:** a Action "Material de vendas" do site gera os PDFs no artefato de todo PR que mexe no material, e
-  no Merge gera e publica o site inteiro no GitHub Pages; o PDF nunca entra no repositório. O Pages do site passa a
+  no Merge gera e publica o site inteiro no GitHub Pages; o PDF nunca entra no `avxautomacao` (no sistema, fica uma
+  cópia para conferir, com as capturas). O Pages do site passa a
   publicar pela Action, e não mais pela branch `main`;
-- **depois de pronto:** o Jean manda cada PDF ao número da Maria, com a legenda ("material da AVX, para arquitetos",
+- **depois de pronto:** o Jean manda cada PDF ao número da Maria (a agente de vendas do Jean, no ADR 0009 do
+  `saas-standards`), com a legenda ("material da AVX, para arquitetos",
   "material da AVX, para clientes"), e ela manda o PDF com o link da página quando o manual do negócio diz que cabe.
 
 Riscos, do plano: não há dado brasileiro sobre o que o arquiteto espera de um fornecedor de automação (a estrutura é

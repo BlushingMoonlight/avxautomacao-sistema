@@ -21,7 +21,7 @@ As Q-001 a Q-188 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-176). Em 
 de vendas:
 
 - **Q-189** (material.md, do material de vendas). A chamada única é a reunião com o Jean, e o material está no site, que nunca cita o canal de mensagens. Por onde quem recebe marca a reunião? Sugestão: pelo formulário do site (que vai ao workflow 10 e ao cadastro) ou pelo `sac@`, como está nas páginas; quem recebeu da Maria também pode responder na própria conversa.
-- **Q-190** (material.md, do material de vendas). A página 4 do material para arquitetos diz o que fica na parede e o que fica fora da vista, mas não o que cada ponto pede da obra (o neutro, a caixa, o ponto de rede da Central), porque isso não está decidido. Sugestão: o material diz que isso vem na proposta, a partir da planta, até o Jean fechar uma ficha técnica padrão da AVX para o projeto.
+- **Q-190** (material.md, do material de vendas). A página 4 do material para arquitetos diz o que fica na parede e o que fica fora da vista, mas não o que cada ponto pede da instalação elétrica (o neutro, a caixa, o ponto de rede da Central), porque isso não está decidido. Sugestão: o material diz que isso vem na proposta, a partir da planta, até o Jean fechar uma ficha técnica padrão da AVX para o projeto.
 - **Q-191** (material.md, do material de vendas). O material para arquitetos diz "Sem comissão nem reserva técnica: a sua indicação continua técnica." Fica assim? Sugestão: fica, depois da revisão jurídica do Jean (o Código de Ética do CAU).
 
 As próximas

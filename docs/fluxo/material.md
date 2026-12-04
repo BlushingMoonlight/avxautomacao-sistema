@@ -2,7 +2,9 @@
 
 Um documento do fluxograma, escrito com a DEC-177 em 03/12/2026. Conta o material de vendas da AVX: dois PDFs (para
 arquitetos e para quem vai morar na casa), cada um com a sua página no site, que a Maria manda pela conversa quando o
-manual do negócio diz que cabe. Para o Jean aprovar e para as sessões do Claude seguirem.
+manual do negócio diz que cabe. A Maria é a agente de vendas do Jean (ADR 0009 do `saas-standards`); a biblioteca, em
+que ela guarda os materiais, e o manual do negócio, que diz quando cada um cabe, são dela e ficam no sistema dela.
+Para o Jean aprovar e para as sessões do Claude seguirem.
 
 Não diz **como** nada aparece (regra de [LEIA-ME.md](LEIA-ME.md)): o formato e o visual estão na
 [pesquisa do material](../design/material.md). Os papéis são os de [pessoas.md](pessoas.md) (seção 1, quem compra) e o
@@ -31,7 +33,8 @@ flowchart TD
 - **A capa é a prévia na conversa:** quem recebe vê a primeira página antes de abrir, então a promessa está nela.
 - **Cada página se entende sozinha**, porque o PDF é repassado: toda página traz o nome AVX, o assunto dela e o número
   da página ("3 / 8"); a última traz a assinatura da AVX e o endereço do site.
-- **O PDF vai com o link da página:** no celular, o PDF obriga a aproximar para ler, e a página no site não.
+- **O PDF vai com o link da página:** no celular, o PDF obriga a aproximar para ler a letra menor, e a página no site
+  não.
 - **Uma chamada só:** a reunião com o Jean. Da última página aberta ao formulário do site, **1 toque** (a chamada);
   digitar cada campo do formulário conta um toque, como no resto do fluxograma.
 
@@ -57,7 +60,7 @@ pode conferir) e a chamada.
 | 1 | O que é isto, e para mim? | "A automação que não muda o seu projeto." A tecnologia some na arquitetura | O site (Princípio) |
 | 2 | Por que me importa? | As teclas que se multiplicam, a obra que atrasa, o cliente que liga para quem indicou | A situação do arquiteto |
 | 3 | Como funciona? | A planta, a proposta, a instalação: "instalação sem obras, em média 7 dias úteis" | DEC-099, DEC-100; o claim |
-| 4 | O que fica na parede e o que exige obra? | Na parede, só o que se toca (AVX-Touchpad, AVX-Socket); fora da vista, a Central de Controle; o que cada ponto pede da obra vem na proposta | O catálogo do site; o claim do processamento local; Q-190 |
+| 4 | O que fica na parede e o que exige obra? | Na parede, só o que se toca (AVX-Touchpad, AVX-Socket); fora da vista, a Central de Controle; o que cada ponto pede da instalação elétrica vem na proposta | O catálogo do site; o claim do processamento local; Q-190 |
 | 5 | O que a AVX faz? | As 7 categorias, um sistema | O padrão de marca |
 | 6 | E o meu escritório? | A visita técnica ou a planta; o cliente informado como titular; o suporte e a garantia depois da entrega; sem comissão nem reserva técnica | DEC-025, DEC-099; o claim da garantia; Q-191 |
 | 7 | Posso confiar? | ISO 9001 e ISO 27001; as normas e os métodos que a AVX segue; onde ela está | O site (Certificações, Normas) |
@@ -72,7 +75,7 @@ pode conferir) e a chamada.
 | 3 | Como funciona? | O projeto (o simulador ou a visita), a instalação (o claim), a casa entregue com o App AVX e as cenas prontas | DEC-099; F-070; o claim |
 | 4 | Como é o dia a dia? | As cenas, o mordomo em uma frase, o interruptor de sempre | DEC-007, DEC-008 |
 | 5 | O que a AVX faz? | As 7 categorias, um sistema | O padrão de marca |
-| 6 | E sem internet? | "processamento 100% local — a casa funciona com ou sem internet"; os dados da casa ficam na casa; sem internet, param só o mordomo e o acesso de fora | DEC-004, DEC-009, DEC-017 |
+| 6 | E sem internet? | "processamento 100% local — a casa funciona com ou sem internet"; o banco da casa fica na Central, dentro dela; sem internet, param só o mordomo e o acesso de fora | DEC-004, DEC-009, DEC-017 |
 | 7 | Posso confiar? | "5 anos de garantia com check-ups anuais inclusos"; ISO 9001 e ISO 27001; as normas; onde a AVX está | O site |
 | 8 | O que eu faço agora? | Uma reunião com o Jean: conte como você vive na casa | A chamada única, Q-189 |
 
@@ -96,7 +99,8 @@ mensagens. Por onde quem recebe marca a reunião? Sugestão: pelo formulário do
 cadastro) ou pelo `sac@`, como está nas páginas; quem recebeu da Maria também pode responder na própria conversa.
 
 **Q-190** (material.md). A página 4 do material para arquitetos diz o que fica na parede e o que fica fora da vista,
-mas não o que cada ponto pede da obra (o neutro, a caixa, o ponto de rede da Central), porque isso não está decidido.
+mas não o que cada ponto pede da instalação elétrica (o neutro, a caixa, o ponto de rede da Central), porque isso não
+está decidido.
 Sugestão: o material diz que isso vem na proposta, a partir da planta, até o Jean fechar uma ficha técnica padrão da
 AVX para o projeto.
 

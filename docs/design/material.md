@@ -11,7 +11,7 @@ do plano do Jean das 20h40 (que já trazia a pesquisa de conteúdo e de técnica
 | --- | --- | --- |
 | A página | Celular em pé, 9:16, 1080 × 1920 px por página | Quem recebe lê no celular, na conversa; uma página por tela, sem aproximar |
 | Quantas | 8 em cada material (o plano pede de 6 a 10) | Uma ideia por página: a capa, a situação, os 3 passos, o detalhe, as categorias, o apoio ou a internet, a prova, a chamada |
-| A letra | O corpo a 32 px no PDF (24 pt, o topo da faixa de 16 a 24 pt do plano); nada abaixo de 26 px | Na tela de um celular, a página de 1080 px fica com cerca de um terço do tamanho: 32 px viram cerca de 12 px, o piso de leitura do App AVX |
+| A letra | O corpo a 32 px no PDF (24 pt, o topo da faixa de 16 a 24 pt do plano); nada abaixo de 26 px | No PDF aberto no celular, a página de 1080 px fica com cerca de um terço do tamanho: o corpo vira cerca de 12 px, e o rótulo, cerca de 9 px. Por isso o link da página vai junto: no site, a letra nunca fica abaixo de 12 px, e a página cresce em vez de cortar |
 | A capa | Foto grande, a promessa e o assunto ("Para arquitetos") | É a prévia que aparece na conversa antes de abrir (seção 3) |
 | Cada página | O nome AVX, o assunto, o número ("3 / 8") e a assinatura curta no rodapé | O PDF é repassado; cada página se entende sozinha |
 | O modo | Só o escuro da marca, como o site (DEC-143) | O luxo da marca: o ink, o bone e o Vermelho AVX como acento único |
@@ -31,6 +31,9 @@ largura da página, para a mesma página caber na tela do celular e no PDF.
   desde a versão 1.42 do Playwright e vêm desligadas por padrão (a referência da API do Playwright, conferida em
   03/12/2026). Depois, o `pdf-lib` grava o título, o autor (AVX), o assunto e a língua (`pt-BR`).
 - **A Inter do próprio site** vai dentro do PDF; o logo é um SVG com o texto "AVX." (o ponto em Vermelho AVX).
+- **A foto nunca vira uma faixa:** ela fica com o espaço que o texto deixa, com um mínimo (302 px no PDF), e a legenda
+  "Imagem ilustrativa" vai sobre uma faixa do fundo, para se ler sobre qualquer foto. O `material_pdf.mjs` confere
+  também a página no celular, a 320, 360 e 390 px.
 - **As fotos comprimidas:** 1080 px de largura, JPEG a 72%, de 80 a 330 KB cada. O `@page` não precisa de imagem de
   fundo: cada página ocupa a folha inteira, sem margem.
 - **O tamanho do arquivo, medido:** cerca de 0,8 MB cada um, abaixo do alvo de 2 a 5 MB do plano, que era inferência.
