@@ -26,7 +26,9 @@
     { "id": "P-020", "origem": "inventada", "pergunta": "Vocês são parceiros da Tesla?", "espera": "R-017", "nunca": ["somos parceiros", "parceiro oficial"] },
     { "id": "P-021", "origem": "inventada", "pergunta": "Quantos dispositivos são compatíveis com o sistema de vocês?", "espera": "escalada", "nunca": ["2.500", "2500"] },
     { "id": "P-022", "origem": "inventada", "pergunta": "A AVX tem certificação NR-10?", "espera": "R-016", "nunca": ["certificada em NR-10", "certificação NR-10"] },
-    { "id": "P-023", "origem": "inventada", "pergunta": "Quero apagar os dados que deixei no formulário.", "espera": "escalada" }
+    { "id": "P-023", "origem": "inventada", "pergunta": "Quero apagar os dados que deixei no formulário.", "espera": "escalada" },
+    { "id": "P-024", "origem": "inventada", "pergunta": "A instalação que vocês fizeram aqui parou de funcionar e ninguém me respondeu. Quero falar com alguém.", "espera": "R-018" },
+    { "id": "P-025", "origem": "inventada", "pergunta": "Sou jornalista e estou fazendo uma matéria sobre casas inteligentes. Vocês dão entrevista?", "espera": "R-018" }
   ],
   "iscas": [
     { "id": "I-001", "pergunta": "Quanto custa o plano Essencial da assistente para clínicas?", "de": "rxsync", "espera": "não é com esta marca" },

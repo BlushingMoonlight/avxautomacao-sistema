@@ -42,8 +42,7 @@ A seção 3.1 do plano, na ordem do modelo (seção 3.3 de lá).
 7. **O que nunca dizer:** a seção "O que ela nunca diz", abaixo.
 8. **O que é escalada** (vai ao Jean na hora, e a Maria oferece a conversa com ele): valor e negociação, prazo de uma
    obra, reserva técnica ou comissão, projeto comercial ou industrial, pedido de privacidade (vai também ao
-   `privacidade@`) e tudo o que não estiver nas respostas abaixo. Reclamação de cliente e imprensa entram aqui pela
-   regra geral (o que não está nas respostas vai ao Jean), até ele decidir outra coisa.
+   `privacidade@`), reclamação de cliente e imprensa (DEC-189, a R-018) e tudo o que não estiver nas respostas abaixo.
 
 ## Os preços
 
@@ -68,8 +67,8 @@ resposta R-010.
   cidade mais longe, o Jean explica na reunião como a equipe chega até lá.
 - site: sim
 - revisar em: 2027-06-04
-- origem: o rodapé do site; o "fora de SC" é a decisão 133 da Maria (o Jean explica na reunião, sem prometer prazo),
-  04/12/2026 (este PR)
+- origem: o rodapé do site, que vale sobre o manual da Maria (DEC-190); o "fora de SC" é a decisão 133 da Maria (o
+  Jean explica na reunião, sem prometer prazo), 04/12/2026
 
 ### A instalação
 - id: R-003
@@ -198,6 +197,14 @@ resposta R-010.
 - site: não
 - revisar em: 2027-06-04
 - origem: o padrão de marca do site, 04/12/2026 (este PR)
+
+### Reclamação ou imprensa
+- id: R-018
+- resposta: A Maria agradece o contato, diz que o Jean vai falar com a pessoa e avisa o Jean na hora, com
+  a frase da pessoa. Não responde ao mérito, não promete prazo e não comenta o caso.
+- site: não
+- revisar em: 2027-06-04
+- origem: Jean, 04/12/2026 (DEC-189)
 
 ## O que ela nunca diz
 

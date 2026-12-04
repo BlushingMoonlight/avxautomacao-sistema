@@ -99,7 +99,7 @@ dizem a ordem do Merge.
 
 ## 4. O que o Jean compra e faz à mão
 
-**Para comprar** (a lista fechada, com os modelos e os preços, vem num PR para o Jean aprovar, DEC-122; a pesquisa e as recomendações estão na [lista de compras](lista-de-compras.md), esperando a Q-199):
+**Para comprar** (a lista fechada, com os modelos e os preços, vem num PR para o Jean aprovar, DEC-122; a pesquisa e as recomendações estão na [lista de compras](lista-de-compras.md), com os modelos escolhidos na DEC-185; faltam o número da Anatel, pedido pelo Jean, e as Q-205 e Q-206):
 
 - a Central: **Raspberry Pi 5 de 8 GB**, **SSD**, **nobreak pequeno** (DEC-006; o rádio Zigbee saiu pela DEC-181), mais a
   fonte e a caixa;

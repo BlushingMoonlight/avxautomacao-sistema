@@ -135,22 +135,23 @@ A rede é a "Wi-Fi da casa, sem gateway e sem a nuvem" (DEC-181, que respondeu �
 
 As Q-189 a Q-191 viraram as DEC-178 a DEC-180, e a Q-198 (a rede), a DEC-181. As da ficha técnica, cada uma com o campo que fica "Na proposta" até a
 resposta. As respostas propostas, tiradas dos modelos recomendados, estão na seção 4 da
-[lista de compras](../planos/lista-de-compras.md), esperando a escolha do Jean (Q-199):
+[lista de compras](../planos/lista-de-compras.md), com os modelos da DEC-185; o que falta sai das peças na mão ou das
+especificações do fornecedor (DEC-188, Q-205 e Q-206):
 
 **Q-192** (material.md, da ficha técnica). O AVX-Touchpad: a caixa na parede, a profundidade dela e se pede o neutro no ponto. A ficha mostra "Na proposta" nos três.
 Sugestão: caixa 4 × 2 comum, com o neutro no ponto e a profundidade que o modelo escolhido na lista de compras (DEC-122) pedir; o interruptor de vidro de mercado costuma pedir o neutro.
 
 **Q-193** (material.md, da ficha técnica). O AVX-Socket: a caixa, a profundidade e o neutro (a corrente, de 10 A ou de 20 A, já está no site).
-Sugestão: a caixa 4 × 2 comum da tomada, com a profundidade do modelo escolhido na lista de compras (DEC-122).
+Sugestão: na de 10 A, a caixa 4 × 2 funda, com o neutro, para o Shelly 1PM Gen4 (37 × 42 × 16 mm, pede o neutro) caber atrás da tomada; a profundidade exata sai da tomada da linha na mão (Q-206); na de 20 A, o que o módulo do Jean pedir (Q-205).
 
 **Q-194** (material.md, da ficha técnica). O AVX-H&T e o AVX-MMWave: a alimentação (pilha ou fio) e, se for por fio, o ponto, a caixa e o neutro.
-Sugestão: o AVX-H&T a pilha, sem ponto na obra; o AVX-MMWave por fio, com um ponto no teto de cada ambiente que tiver presença, porque o radar fica ligado o tempo todo. Nota de 04/12/2026: os radares Wi-Fi locais pesquisados são de parede ou de móvel, por USB-C, e não de teto; com a escolha da Q-199, o ponto vira uma tomada perto do sensor (seção 2.3 da [lista de compras](../planos/lista-de-compras.md)).
+Sugestão: o AVX-H&T (Shelly H&T Gen3) a pilha, sem ponto na obra; o AVX-MMWave (Shelly Presence Gen4) por USB-C, na parede ou num móvel a cerca de 2 m de altura, com uma tomada perto de onde ele fica em cada ambiente que tiver presença (o fabricante, DEC-185).
 
 **Q-195** (material.md, da ficha técnica). O AVX-IP: o ponto elétrico, a rede (cabo ou sem fio) e onde ele fica.
 Sugestão: uma tomada e um ponto de rede por cabo junto do equipamento de som de cada ambiente.
 
 **Q-196** (material.md, da ficha técnica). O AVX-Curtain: o ponto elétrico do motor, perto do trilho, e o que a obra deixa no forro ou na sanca.
-Sugestão: uma tomada (ou um ponto com o neutro) junto da ponta do trilho, no forro ou na sanca, em cada cortina motorizada.
+Sugestão: um ponto de 220 V com o neutro e o terra junto da ponta do trilho, e lugar para o Shelly 2PM Gen4 (37 × 42 × 16 mm, com o neutro) numa caixa 4 × 2 ali perto ou no forro, com acesso para manutenção (DEC-185).
 
 **Q-197** (material.md, da ficha técnica). O AVX-Pro-Server (a Central): o lugar na casa e o ponto de rede (a alimentação, uma tomada com um nobreak pequeno, já está nas DEC-006 e DEC-122).
 Sugestão: um armário técnico ventilado, junto do roteador, com um ponto de rede por cabo ao roteador e a tomada da Central e do nobreak ali mesmo.

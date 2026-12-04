@@ -99,6 +99,7 @@ sobre os toques de duas ações e o dia do lembrete do mês na [arvore.md](arvor
 conversa com o mordomo em código, sobre o nome da criança no nome de um ambiente, no [mordomo.md](mordomo.md), a
 DEC-176; e as Q-189 a Q-191, do [material.md](material.md) (por onde se marca a reunião, a ficha técnica e a linha da
 reserva técnica), as DEC-178 a DEC-180; e a Q-198, da rede, a DEC-181; e as Q-200 e Q-202, do radar que "ignora pets" e da tomada que mede, as DEC-183 e
-DEC-184. Em aberto, as Q-192 a Q-197, da ficha técnica no [material.md](material.md) (o
-que cada produto pede da obra), e a Q-199, a Q-201, a Q-203 e a Q-204, da [lista de compras](../planos/lista-de-compras.md) (um
-modelo por produto, o anúncio da linha, a tomada de 20 A e o rádio no chip).
+DEC-184; e as Q-199, Q-201, Q-203 e Q-204, dos modelos, da linha do fornecedor, da tomada de 20 A e do rádio no chip, as
+DEC-185 a DEC-188. Em aberto, as Q-192 a Q-197, da ficha técnica no [material.md](material.md) (o
+que cada produto pede da obra), e as Q-205 e Q-206, da [lista de compras](../planos/lista-de-compras.md) (o módulo de
+20 A do Jean e as medidas da linha do fornecedor).
