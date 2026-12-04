@@ -144,7 +144,7 @@ Sugestão: caixa 4 × 2 comum, com o neutro no ponto e a profundidade que o mode
 Sugestão: a caixa 4 × 2 comum da tomada, com a profundidade do modelo escolhido na lista de compras (DEC-122).
 
 **Q-194** (material.md, da ficha técnica). O AVX-H&T e o AVX-MMWave: a alimentação (pilha ou fio) e, se for por fio, o ponto, a caixa e o neutro.
-Sugestão: o AVX-H&T a pilha, sem ponto na obra; o AVX-MMWave por fio, com um ponto no teto de cada ambiente que tiver presença, porque o radar fica ligado o tempo todo.
+Sugestão: o AVX-H&T a pilha, sem ponto na obra; o AVX-MMWave por fio, com um ponto no teto de cada ambiente que tiver presença, porque o radar fica ligado o tempo todo. Nota de 04/12/2026: os radares Wi-Fi locais pesquisados são de parede ou de móvel, por USB-C, e não de teto; com a escolha da Q-199, o ponto vira uma tomada perto do sensor (seção 2.3 da [lista de compras](../planos/lista-de-compras.md)).
 
 **Q-195** (material.md, da ficha técnica). O AVX-IP: o ponto elétrico, a rede (cabo ou sem fio) e onde ele fica.
 Sugestão: uma tomada e um ponto de rede por cabo junto do equipamento de som de cada ambiente.

@@ -56,9 +56,10 @@ WiiM Pro, do AVX-IP, já cumpre a regra (seção 3.6). **Fato** tem fonte; **lei
 
 - **Shelly.** A integração Shelly do Home Assistant é "Local Push": "Integration is communicating directly with the
   device; cloud connection is not needed" ([Home Assistant](https://www.home-assistant.io/integrations/shelly/)). Os
-  modelos de terceira e quarta geração têm página própria e um ponto de acesso (no Gen4, segurar o botão por 5 s), e
-  por isso a primeira configuração pode ser feita sem app e sem a nuvem ([1PM Gen4](https://kb.shelly.cloud/knowledge-base/shelly-1pm-gen4)).
-  Leitura: a casa de teste confere isso na bancada, em cada peça.
+  modelos de terceira e quarta geração têm página própria e um ponto de acesso (no Gen4, segurar o botão por 5 s)
+  ([1PM Gen4](https://kb.shelly.cloud/knowledge-base/shelly-1pm-gen4)). Leitura: por isso a primeira configuração pode
+  ser feita sem app e sem a nuvem; o guia passo a passo não foi aberto, e a casa de teste confere na bancada, em cada
+  peça.
 - **O Gen4 tem Zigbee e Bluetooth no mesmo chip do Wi-Fi.** O Zigbee só liga se o botão for apertado 5 vezes, e o
   Bluetooth serve para a configuração (fabricante). Se isso cabe na regra "sem rádio" é a Q-204.
 - **Onde comprar:** a 4Tronics se diz "distribuidora oficial" da Shelly no Brasil e dá 12 meses de garantia
@@ -292,10 +293,10 @@ Sugestão: o Jean cola o link do anúncio; a sessão lê a página e a etiqueta 
 
 **Q-203** (lista-de-compras.md). A tomada de 20 A do AVX-Socket: nenhum módulo Wi-Fi local achado em 04/12/2026 corta
 20 A dentro da caixa 4 × 2 (o Shelly 1PM Gen4 corta até 16 A).
-Sugestão: na tomada de 20 A, o AVX-Socket mede sem cortar (o Shelly PM Mini Gen3 ou um medidor no quadro), e o liga e
+Sugestão: na tomada de 20 A, o AVX-Socket mede sem cortar, por um medidor no quadro (o Shelly PM Mini Gen3 só mede até 16 A, então não cobre os 20 A), e o liga e
 desliga, quando o aparelho pedir, fica com um contator no quadro.
 
 **Q-204** (lista-de-compras.md). Os Shelly de quarta geração têm o Zigbee e o Bluetooth no mesmo chip do Wi-Fi,
-desligados no uso (o Bluetooth só na configuração). Cabem na regra "sem rádio" da DEC-181?
+desligados no uso (o Bluetooth só na configuração), e vêm de fábrica no perfil Matter sobre Wi-Fi. Cabem na regra "sem rádio" da DEC-181?
 Sugestão: cabem, porque a casa fala só pelo Wi-Fi e não há gateway; a Central desliga o Bluetooth de cada um na
 configuração de fábrica.
