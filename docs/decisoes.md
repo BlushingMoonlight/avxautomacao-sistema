@@ -4,7 +4,45 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-172**.
+Próximo número livre: **DEC-174**.
+
+## DEC-173 — As escolhas da sessão nas DEC-165 a DEC-168, aprovadas, e o que faltava nelas
+
+Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. O que a sessão escolheu ao escrever as DEC-165 a DEC-168, e
+as três sugestões do revisor do #54, ficam aprovados:
+
+- **o credenciamento guarda o número do documento**, não a imagem: a imagem só é conferida (DEC-165);
+- **o lembrete do mês sai no dia da entrega, às 10h** (DEC-168);
+- **quando a própria criança pede ao mordomo** (com o consentimento dado pelo responsável, DEC-167), o pedido dela vai
+  à OpenAI como o de **"um morador"**: sem o nome, sem o histórico e sem a `lembranca` dela; a resposta volta só para
+  ela (completa a DEC-166);
+- **quem marca o pai ou a mãe responsável:** o titular, em J1a, quando declara que não é o responsável legal: ele
+  escolhe, entre os moradores adultos, quem é o pai ou a mãe da criança; esse adulto dá ou retira os consentimentos
+  dela em Ajustes › Pessoas › a criança › o consentimento, a **4 toques** (exceção, como as outras de Pessoas,
+  DEC-071). **Sem pai nem mãe morando na casa**, o consentimento fica sem dar e o mordomo não atende a criança; o resto
+  do App AVX segue para ela (completa a DEC-167);
+- **o lembrete que cai no horário de silêncio** (quando a pessoa mudou o horário e as 10h ficaram dentro dele) espera
+  no início, como os outros avisos do silêncio, e não vai ao celular (DEC-083; completa a DEC-168).
+
+Muda a [arvore.md](fluxo/arvore.md) (J1a e os toques), o [mordomo.md](fluxo/mordomo.md) (seção 3) e o
+[dados.md](fluxo/dados.md) (`consentimentos`, `preferencias_avisos`).
+
+## DEC-172 — Os avisos do silêncio, o "Ajustar" do ambiente e as palavras do lembrete
+
+Respostas do Jean às Q-183 a Q-185, de 03/12/2026, como sugerido; o que já está no código da seção Casa fica:
+
+- **os avisos do horário de silêncio** (Q-183): o link do início abre uma lista, com a hora de cada aviso e, quando
+  houver, o caminho ("Ver"): o que o mordomo fez abre "A casa agiu", e a cena nova abre o aviso dela. **2 toques**:
+  I › o link › ver;
+- **abrir uma luz e renomear a partir do ambiente** (Q-184): "Ajustar", ao lado de cada luz em A1, abre A2; em A2,
+  "Renomear" abre o nome, com "Salvar" e "Agora não". Abrir a luz fica a **3 toques** (I › ambiente › ajustar);
+  renomear, a **5 mais o nome** (exceção, como renomear um ambiente, DEC-071);
+- **as palavras do lembrete do mês** (Q-185): no início, "Lembrete" e "Hora do teste do mês: a sirene e os sensores de
+  segurança.", com "Ver o lembrete"; no aviso, "Para a titular", "Hora de testar a sirene e os sensores", "Uma vez
+  por mês, teste a sirene e os sensores de segurança aqui em casa. O App AVX não toca a sirene sozinho.", com "Ver os
+  sensores" (a ação principal) e "Dispensar", e embaixo "O lembrete se desliga em Ajustes › Avisos."
+
+Muda a [arvore.md](fluxo/arvore.md) (I, A1 e os toques).
 
 ## DEC-171 — Como o código do App AVX é feito
 
@@ -48,7 +86,7 @@ da casa, as conversas de todos saem junto, e a confirmação dele diz isso antes
 aquele consentimento ou sair da casa); o que está no celular fica com a pessoa. O mordomo não apaga a conversa por
 pedido de voz (regra 7 da árvore: o que não volta atrás tem caminho no App AVX).
 
-## DEC-168 — O lembrete de testar a sirene e os sensores, todo mês
+## DEC-168 — O lembrete de testar a sirene e os sensores, todo mês (completada pelas DEC-172 e DEC-173)
 
 Resposta do Jean à Q-181, de 03/12/2026: **sim**, o App AVX lembra o titular, todo mês, de testar a sirene e os
 sensores de segurança. É uma funcionalidade nova, desenhada no fluxograma antes da tela ([arvore.md](fluxo/arvore.md)):
@@ -70,7 +108,7 @@ mensalidade (é da Central); a notificação no celular precisa de internet. A t
 desenho de AV e de S4 já aprovados. Completa as DEC-073 e DEC-075 e muda a seção 9 do rascunho dos
 [Termos](juridico/termos-de-uso-produto.md).
 
-## DEC-167 — Quem dá o consentimento da criança
+## DEC-167 — Quem dá o consentimento da criança (completada pela DEC-173)
 
 Resposta do Jean à Q-180, de 03/12/2026, como sugerido. O consentimento do mordomo (e os outros de J4) do morador com
 limites menor de idade é dado pelo titular **só se ele declarar, ao dar, que é o responsável legal da criança**
@@ -79,7 +117,7 @@ ganha, em Ajustes › Pessoas › a criança (J1a), **só os consentimentos daqu
 continua cuidando do resto de J1a (papel, ambientes, tirar). A declaração fica guardada com o consentimento (data,
 versão do texto e quem declarou, `consentimentos` no [dados.md](fluxo/dados.md)). Completa a DEC-072.
 
-## DEC-166 — O contexto da OpenAI sem quem não consentiu, sem a criança e sem os hóspedes
+## DEC-166 — O contexto da OpenAI sem quem não consentiu, sem a criança e sem os hóspedes (completada pela DEC-173)
 
 Resposta do Jean à Q-179, de 03/12/2026, como sugerido. O contexto completo que vai à OpenAI com o pedido (DEC-035)
 **tira os dados de quem não deu o consentimento do mordomo, da criança e dos hóspedes**: sem nome nem histórico; no

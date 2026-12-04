@@ -190,5 +190,5 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-182 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-169). Em aberto, em
-[questoes-abertas.md](../questoes-abertas.md): as Q-183 a Q-185, da seção Casa do App AVX em código.
+As Q-001 a Q-185 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-172). Nenhuma em aberto
+([questoes-abertas.md](../questoes-abertas.md)).

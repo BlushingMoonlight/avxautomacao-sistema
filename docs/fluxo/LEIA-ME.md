@@ -92,5 +92,5 @@ da prancheta de Segurança, sobre a [arvore.md](arvore.md), as DEC-153 e DEC-154
 prancheta de Ajustes, sobre a [arvore.md](arvore.md), as DEC-156 a DEC-158; a Q-178, da prancheta do painel, sobre o
 [frota.md](frota.md), a DEC-165; as Q-179 a Q-181, do rascunho jurídico ([`docs/juridico/`](../juridico/politica-e-termos.md)), sobre o
 [mordomo.md](mordomo.md), o [dados.md](dados.md) e a [arvore.md](arvore.md), as DEC-166 a DEC-168; e a Q-182, da
-prancheta do mordomo, sobre a [arvore.md](arvore.md), a DEC-169. Em aberto, as Q-183 a Q-185, da seção Casa do App AVX em
-código ([`app/`](../../app/LEIA-ME.md)), sobre a [arvore.md](arvore.md).
+prancheta do mordomo, sobre a [arvore.md](arvore.md), a DEC-169; e as Q-183 a Q-185, da seção Casa do App AVX em
+código ([`app/`](../../app/LEIA-ME.md)), sobre a [arvore.md](arvore.md), a DEC-172. Nenhuma em aberto.

@@ -80,7 +80,9 @@ Para responder, o mordomo lê na Central só o que **a pessoa que pediu** pode v
 o consentimento do mordomo. Quem não deu aparece, no máximo, como "um morador" ("um morador acendeu a sala às 19h"),
 sem nome nem histórico. A **criança** (o morador com limites menor de idade) nunca vai pelo nome, nem com o
 consentimento dado pelo responsável (DEC-167); os **hóspedes**, que o produto não identifica (DEC-012), aparecem só como
-presença ("tem alguém na sala").
+presença ("tem alguém na sala"). Quando a **própria criança** pede (com o consentimento dado pelo responsável), o
+pedido dela vai como o de "um morador", sem o nome, o histórico nem a `lembranca` dela, e a resposta volta só para ela
+(DEC-173). Sem pai nem mãe morando na casa para dar o consentimento, o mordomo não atende a criança (DEC-173).
 
 Ele **não sabe** o que a pessoa não pode ver. O morador com limites não ouve dele nada de um ambiente que não foi
 liberado, nem as regras, nem "A casa agiu" (DEC-034).
