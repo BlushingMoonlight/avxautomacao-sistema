@@ -20,6 +20,7 @@ O site público fica no `BlushingMoonlight/avxautomacao` (GitHub Pages, avxautom
 | `sql/` | O banco `avx` do servidor, com o cadastro de clientes ([LEIA-ME.md](sql/LEIA-ME.md), DEC-118) |
 | `central/` | A configuração da Central: o Home Assistant, o Postgres local e o túnel ([LEIA-ME.md](central/LEIA-ME.md), DEC-163) |
 | `app/` | O App AVX em código, uma seção por PR, com a Central simulada e os testes ([LEIA-ME.md](app/LEIA-ME.md), DEC-171) |
+| `maria/` | O que a Maria pode dizer pela AVX ([conhecimento.md](maria/conhecimento.md), no tom de concierge) e as perguntas que a CI dela confere ([perguntas.json](maria/perguntas.json)), pelo ADR 0014 do `saas-standards` |
 | `scripts/` | O `verificar.mjs` (os documentos, em todo PR) e os do n8n e do SQL (conferir, publicar, aplicar o SQL, cópia diária) |
 | `.github/` | O modelo de PR e as Actions "Conferir", "Conferir n8n", "Conferir o App AVX", "Publicar no banco e no n8n" e "Cópia diária do n8n" |
 
