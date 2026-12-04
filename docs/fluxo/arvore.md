@@ -180,6 +180,7 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Convidar um morador com limites (titular) | Ajustes › Convidar alguém › o celular › com limites › enviar | 5 | exceção (DEC-156) |
 | Compartilhar o aviso para hóspedes e funcionários | Ajustes › Pessoas › compartilhar | 3 | resto ✓ (DEC-093) |
 | Tirar um morador | Ajustes › Pessoas › a pessoa › tirar › confirmar | 5 | exceção (DEC-096) |
+| Marcar o pai ou a mãe como responsável pela criança (titular) | Ajustes › Pessoas › a criança › quem é o responsável | 4 | exceção (DEC-071, DEC-173) |
 | Dar ou retirar o consentimento da criança (o pai ou a mãe, quando o titular não é o responsável) | Ajustes › Pessoas › a criança › o consentimento | 4 | exceção (DEC-071, DEC-173) |
 | Cancelar a mensalidade (titular) | Ajustes › Mensalidade › cancelar › confirmar | 4 | exceção (DEC-157) |
 | Escolher os avisos | Ajustes › Avisos › escolher | 3 | resto ✓ |
@@ -218,4 +219,8 @@ cancelar da mensalidade, o ligar da sirene), as DEC-156 a DEC-158. A Q-180, do r
 conversa), a DEC-169.
 
 As Q-183 a Q-185, da seção Casa em código ([`app/`](../../app/LEIA-ME.md)), viraram a DEC-172, e as escolhas da sessão
-nas DEC-165 a DEC-168, a DEC-173. Nenhuma em aberto.
+nas DEC-165 a DEC-168, a DEC-173.
+
+**Q-186** (arvore.md, da seção Ajustes do App AVX em código). Duas ações da prancheta de Ajustes aprovada (DEC-159) têm um número de toques diferente do da árvore. **Mudar o horário de silêncio** fica a 4 (Ajustes › Avisos › Mudar › o horário), e a árvore diz 3, porque a prancheta tem o "Mudar" e, depois, a escolha. **Pôr um aparelho no lugar** (instalador) fica a 5 (Ajustes › Montar a casa › o ambiente › Pôr no lugar, no aparelho › o lugar no gêmeo), e a árvore diz 6, porque na prancheta o pôr no lugar parte do próprio aparelho, sem um passo para escolher qual. Sugestão: a árvore passa a 4 e a 5, como na prancheta e no código (o silêncio vira exceção, pela DEC-071).
+
+**Q-187** (arvore.md, da revisão da seção Ajustes em código). O lembrete de testar a sirene e os sensores sai uma vez por mês, no dia da entrega, às 10h (DEC-168, DEC-173). Nos meses sem esse dia (uma entrega num dia 29, 30 ou 31), em que dia ele sai? Sugestão: no último dia do mês, às 10h.

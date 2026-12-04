@@ -42,7 +42,7 @@ function grupo(titulo, cenas, papel, n) {
 }
 
 function semMensalidade(estado, secao) {
-  const ver = estado.pessoa.papel === 'titular' ? '<a class="botao botao--principal" href="#/ajustes">Ver a mensalidade</a>' : '';
+  const ver = estado.pessoa.papel === 'titular' ? '<a class="botao botao--principal" href="#/ajustes/mensalidade">Ver a mensalidade</a>' : '';
   return moldura({ nome: 'Cenas', apoio: 'Fora de casa', secao, corpo: `<div class="estado">
     <p class="estado__titulo">O acesso de fora precisa da mensalidade</p>
     <p class="estado__texto">Dentro de casa, tudo segue funcionando como sempre.</p>${ver}</div>` });

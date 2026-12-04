@@ -205,9 +205,10 @@ o "A confirmar" saiu do apagar da conversa, e o desenho ficou o da sugestão. Os
 DEC-166 (o contexto só de quem consentiu) e DEC-167 (o responsável pela criança).
 
 **Com o mordomo, todas as pranchetas do App AVX estão aprovadas**, menos a do gêmeo 3D (DEC-144). O código do App AVX
-(PR 15 do plano) começou pela Casa e seguiu por Cenas e Segurança, na pasta [`app/`](../../app/LEIA-ME.md) (DEC-171),
-com as capturas das telas em código ([Casa](capturas/app-codigo/casa/), [Cenas](capturas/app-codigo/cenas/),
-[Segurança](capturas/app-codigo/seguranca/)) ao lado das da prancheta.
+(PR 15 do plano) começou pela Casa e seguiu por Cenas, Segurança e Ajustes, na pasta [`app/`](../../app/LEIA-ME.md)
+(DEC-171), com as capturas das telas em código ([Casa](capturas/app-codigo/casa/), [Cenas](capturas/app-codigo/cenas/),
+[Segurança](capturas/app-codigo/seguranca/), [Ajustes](capturas/app-codigo/ajustes/)) ao lado das da prancheta. Em
+Ajustes, duas ações ficaram com outro número de toques que o da árvore, pela prancheta aprovada: a Q-186.
 
 ## As pranchetas do painel técnico e do site novo
 
@@ -237,4 +238,6 @@ A escolha da variante e a lista do que muda são a aprovação de cada prancheta
 fluxograma que as pranchetas acharam viraram decisões: as Q-171 e Q-172, da prancheta de Cenas, as DEC-150 e DEC-151; as
 Q-173 e Q-174, da prancheta de Segurança, as DEC-153 e DEC-154; as Q-175 a Q-177, da prancheta de Ajustes e da revisão
 de Segurança, as DEC-156 a DEC-158; a Q-178, do painel (o que o credenciamento do instalador pede), a DEC-165; e a
-Q-182, da prancheta do mordomo (apagar a própria conversa), a DEC-169. Nenhuma em aberto.
+Q-182, da prancheta do mordomo (apagar a própria conversa), a DEC-169. Em aberto, as Q-186 e Q-187, da seção Ajustes em
+código (os toques de mudar o horário de silêncio e de pôr um aparelho no lugar; o dia do lembrete do mês), em
+[questoes-abertas.md](../questoes-abertas.md).

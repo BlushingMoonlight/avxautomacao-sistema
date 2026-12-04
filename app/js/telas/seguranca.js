@@ -48,7 +48,7 @@ export function seguranca(ctx) {
   const apoio = apoioDaSecao(estado);
 
   if (rede === 'fora' && !mensalidade) {
-    const ver = pessoa.papel === 'titular' ? '<a class="botao botao--principal" href="#/ajustes">Ver a mensalidade</a>' : '';
+    const ver = pessoa.papel === 'titular' ? '<a class="botao botao--principal" href="#/ajustes/mensalidade">Ver a mensalidade</a>' : '';
     return moldura({ nome: 'Segurança', apoio, secao: 'seguranca', corpo: `<div class="estado">
       <p class="estado__titulo">O acesso de fora precisa da mensalidade</p>
       <p class="estado__texto">Dentro de casa, as portas, o alarme e os sensores funcionam com ou sem ela; a foto das câmeras precisa dela.</p>${ver}</div>` });
@@ -210,7 +210,7 @@ export function cameras(ctx) {
   if (rede === 'sem-internet' || !mensalidade) {
     const sem = rede === 'sem-internet'
       ? '<div class="aviso"><span class="selo">Sem internet</span><p class="aviso__texto">A foto é vista pelo mordomo, que precisa da internet.</p></div>'
-      : `<div class="aviso"><span class="selo">Sem a mensalidade</span><p class="aviso__texto">A foto é vista pelo mordomo, que precisa da mensalidade. As portas, o alarme e os sensores seguem funcionando.</p>${pessoa.papel === 'titular' ? '<a class="link link--alvo" href="#/ajustes">Ver a mensalidade</a>' : ''}</div>`;
+      : `<div class="aviso"><span class="selo">Sem a mensalidade</span><p class="aviso__texto">A foto é vista pelo mordomo, que precisa da mensalidade. As portas, o alarme e os sensores seguem funcionando.</p>${pessoa.papel === 'titular' ? '<a class="link link--alvo" href="#/ajustes/mensalidade">Ver a mensalidade</a>' : ''}</div>`;
     return moldura({ nome: 'Câmeras', apoio, secao: 'seguranca', voltar, corpo: `${sem}${listaCameras(estado, cams, false)}` });
   }
   if (!estado.seguranca.fotoAutorizada) {

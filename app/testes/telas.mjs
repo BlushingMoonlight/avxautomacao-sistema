@@ -12,6 +12,8 @@
 //   - os toques da árvore, contados: a cena favorita a 1, a luz e o clima a 2, trancar pelo aviso da casa vazia a 2,
 //     o desfazer a 2, ver os sensores pelo lembrete a 2; ligar outra cena a 2, a favorita a 3, mudar e montar uma
 //     cena a 4 mais 1 por estado, apagar a 4 e a cena com a porta a 1 a mais;
+//   - em Ajustes, os toques da árvore (convidar a 4, tirar um morador a 5, cancelar a mensalidade a 4, entregar a casa a
+//     4...) e o que cada papel encontra em J a J11; o horário de silêncio e o pôr no lugar seguem a prancheta (Q-186);
 //   - os comandos: o estado muda na tela, e o aparelho que não responde mostra o erro com o tentar de novo.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 
@@ -159,13 +161,69 @@ const TELAS = [
   ['S4 · desligar a sirene', '', '#/sensores/desligar'],
   ['S4 · sirene desligada', 'cenario=sirene-desligada', '#/sensores'],
   ['S4 · morador', 'papel=morador', '#/sensores'],
-  ['Ainda não no código', '', '#/ajustes'],
+  ['J · titular', '', '#/ajustes'],
+  ['J · morador', 'papel=morador', '#/ajustes'],
+  ['J · morador com limites', 'papel=limites', '#/ajustes'],
+  ['J · instalador', 'papel=instalador', '#/ajustes'],
+  ['J · sem internet', 'rede=sem-internet', '#/ajustes'],
+  ['JC · titular', '', '#/ajustes/convidar'],
+  ['JC · morador', 'papel=morador', '#/ajustes/convidar'],
+  ['JC · número errado', '', '#/ajustes/convidar', [['#app [name="celular"]', '11 9'], '#app .botao--principal']],
+  ['J1 · titular', '', '#/ajustes/pessoas'],
+  ['J1 · morador', 'papel=morador', '#/ajustes/pessoas'],
+  ['J1 · morador responsável', 'papel=morador&responsavel=rafael', '#/ajustes/pessoas'],
+  ['J1a · morador adulto', '', '#/ajustes/pessoas/rafael'],
+  ['J1a · morador com limites', '', '#/ajustes/pessoas/theo'],
+  ['J1a · o pai responsável', 'papel=morador&responsavel=rafael', '#/ajustes/pessoas/theo'],
+  ['J1a · tirar da casa', '', '#/ajustes/pessoas/rafael/tirar'],
+  ['J1a · passar a titularidade', '', '#/ajustes/pessoas/rafael/titularidade'],
+  ['J1a · o que lembra da criança', '', '#/ajustes/pessoas/theo/lembra'],
+  ['J2 · titular', '', '#/ajustes/regras'],
+  ['J2 · sem a mensalidade', 'mensalidade=nao', '#/ajustes/regras'],
+  ['J2 · morador', 'papel=morador', '#/ajustes/regras'],
+  ['J2 · instalador', 'papel=instalador', '#/ajustes/regras'],
+  ['J2a · chegar e sair', '', '#/ajustes/regras/chegar'],
+  ['J2a · da instalação', '', '#/ajustes/regras/luz-sol'],
+  ['J3 · titular', '', '#/ajustes/avisos'],
+  ['J3 · morador', 'papel=morador', '#/ajustes/avisos'],
+  ['J3 · morador com limites', 'papel=limites', '#/ajustes/avisos'],
+  ['J3 · horário de silêncio', '', '#/ajustes/avisos/silencio'],
+  ['J4 · titular', '', '#/ajustes/consentimentos'],
+  ['J4 · retirar', '', '#/ajustes/consentimentos/mordomo/retirar'],
+  ['J4 · morador com limites', 'papel=limites', '#/ajustes/consentimentos'],
+  ['J5 · nome do mordomo', '', '#/ajustes/mordomo'],
+  ['J5 · morador com limites', 'papel=limites', '#/ajustes/mordomo'],
+  ['J10 · titular', '', '#/ajustes/lembra'],
+  ['J10 · corrigir', '', '#/ajustes/lembra/l1'],
+  ['J10 · apagar tudo', '', '#/ajustes/lembra/tudo'],
+  ['J10 · vazio', 'lembra=vazio', '#/ajustes/lembra'],
+  ['J10 · morador com limites', 'papel=limites', '#/ajustes/lembra'],
+  ['J6 · ativa', '', '#/ajustes/mensalidade'],
+  ['J6 · cancelar', '', '#/ajustes/mensalidade/cancelar'],
+  ['J6 · parada', 'mensalidade=parada', '#/ajustes/mensalidade'],
+  ['J6 · sem', 'mensalidade=nao', '#/ajustes/mensalidade'],
+  ['J7 · titular', '', '#/ajustes/central'],
+  ['J7 · sem internet', 'rede=sem-internet', '#/ajustes/central'],
+  ['J7 · instalador', 'papel=instalador', '#/ajustes/central'],
+  ['J9 · ambientes', '', '#/ajustes/ambientes'],
+  ['J9 · renomear', '', '#/ajustes/ambientes/living'],
+  ['J9 · criar', '', '#/ajustes/ambientes/criar'],
+  ['J9 · nome em branco', '', '#/ajustes/ambientes/criar', ['#app .botao--principal']],
+  ['J11 · montar a casa', 'papel=instalador', '#/ajustes/montar'],
+  ['J11 · um ambiente', 'papel=instalador', '#/ajustes/montar/cozinha'],
+  ['J11 · pôr no lugar', 'papel=instalador', '#/ajustes/montar/cozinha/fumaca-cozinha'],
+  ['J11 · adicionar', 'papel=instalador', '#/ajustes/montar/quarto-theo/adicionar'],
+  ['J11 · ambiente vazio', 'papel=instalador', '#/ajustes/montar/quarto-theo'],
+  ['J8 · entregar a casa', '', '#/ajustes/entregar'],
+  ['J8 · confirmar', '', '#/ajustes/entregar/confirmar'],
+  ['J8 · pedido feito', '', '#/ajustes/entregar/confirmar', ['#app .botao--perigo']],
+  ['Ainda não no código', '', '#/mordomo'],
 ];
 let conferidas = 0;
 for (const [nome, q, rota, cliques = []] of TELAS) {
   for (const largura of [320, 390, 820]) for (const tema of ['dark', 'light']) {
     const p = await abrir(q, rota, { largura, tema });
-    for (const c of cliques) { await p.click(c); await p.waitForTimeout(100); }
+    for (const c of cliques) { if (Array.isArray(c)) await p.fill(c[0], c[1]); else await p.click(c); await p.waitForTimeout(100); }
     const r = await p.evaluate(CONFERIR);
     for (const x of [...r, ...p.erros]) falha(`${nome} (${largura}, ${tema === 'dark' ? 'escuro' : 'claro'}): ${x}`);
     conferidas++;
@@ -430,6 +488,134 @@ await toques('', '#/ambiente/living', ['#app [aria-label="Ajustar Luz do teto"]'
   const p = await abrir('rede=central-fora');
   if (!/A Central não respondeu/.test(await textos(p))) falha('a Central fora do ar não mostra o erro');
   else ok('a Central fora do ar mostra o erro, nunca uma tela em branco');
+  await p.close();
+}
+
+// ---------- Ajustes: os toques da árvore, o que cada papel encontra e os comandos ----------
+
+const AJ = '#app .barra a[href="#/ajustes"]';
+const h1 = async p => p.textContent('#app h1');
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/regras"]', '#app [data-oque="regra"][data-id="luz-sol"]'],
+  async p => /A luz que segue o sol[\s\S]*Não/.test(await textos(p)), 'Desligar uma automação da instalação', 3);
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/convidar"]', ['#app [name="celular"]', '11 98888 7766'], '#app .botao--principal'],
+  async p => (await h1(p)) === 'Pessoas' && /termina em\s*66/.test(await textos(p)), 'Convidar um morador', 4);
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/convidar"]', ['#app [name="celular"]', '11 98888 7755'], '#app [data-valor="limites"]', '#app .botao--principal'],
+  async p => /termina em\s*55\s*Morador com limites/.test(await textos(p)), 'Convidar um morador com limites (titular)', 5);
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/pessoas"]', '#app [data-acao="compartilhar"]'],
+  async p => /hóspedes/.test(await p.textContent('#anuncio')), 'Compartilhar o aviso para hóspedes e funcionários', 3);
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/pessoas"]', '#app a[href="#/ajustes/pessoas/rafael"]', '#app a[href="#/ajustes/pessoas/rafael/tirar"]', '#app .botao--perigo'],
+  async p => (await h1(p)) === 'Pessoas' && !/Rafael/.test(await textos(p)), 'Tirar um morador', 5);
+await toques('papel=morador&responsavel=rafael', '#/', [AJ, '#app a[href="#/ajustes/pessoas"]', '#app a[href="#/ajustes/pessoas/theo"]', '#app [data-oque="consentimento"]'],
+  async p => /Não dado/.test(await textos(p)), 'Dar ou retirar o consentimento da criança (o pai)', 4);
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/mensalidade"]', '#app a[href="#/ajustes/mensalidade/cancelar"]', '#app .botao--perigo'],
+  async p => /Sem mensalidade/.test(await textos(p)), 'Cancelar a mensalidade (titular)', 4);
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/avisos"]', '#app [data-tipo="cena"][data-canal="mensagem"]'],
+  async p => (await p.getAttribute('#app [data-tipo="cena"][data-canal="mensagem"]', 'aria-checked')) === 'true', 'Escolher os avisos', 3);
+// A árvore diz 3; a prancheta aprovada tem o "Mudar" e a escolha do horário, 4 (Q-186)
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/avisos"]', '#app a[href="#/ajustes/avisos/silencio"]', '#app [data-horario="23:00-07:00"]'],
+  async p => /Das\s*23:00\s*às\s*07:00/.test(await textos(p)), 'Mudar o horário de silêncio (a prancheta, Q-186)', 4);
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/avisos"]', '#app [data-oque="lembrete"]'],
+  async p => /Desligado/.test(await textos(p)), 'Desligar ou ligar o lembrete de testar a sirene (titular)', 3);
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/lembra"]'],
+  async p => /Gosta da sala a 23 graus/.test(await textos(p)), 'Ver o que o mordomo lembra', 2);
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/lembra"]', '#app [data-oque="lembra-apagar"][data-id="l1"]'],
+  async p => !/Gosta da sala a 23 graus/.test(await textos(p)), 'Apagar um item do que o mordomo lembra', 3);
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/entregar"]', '#app a[href="#/ajustes/entregar/confirmar"]', '#app .botao--perigo'],
+  async p => /Pedido feito/.test(await textos(p)), 'Entregar a casa', 4);
+// O nome escrito fica fora da conta, como no renomear do aparelho (a árvore: "mais o nome")
+{
+  const p = await abrir('', '#/');
+  let n = 0;
+  for (const s of [AJ, '#app a[href="#/ajustes/ambientes"]', '#app a[href="#/ajustes/ambientes/living"]']) { await p.click(s); n++; await p.waitForTimeout(100); }
+  await p.fill('#app [name="valor"]', 'Sala de estar');
+  await p.click('#app .botao--principal'); n++; await p.waitForTimeout(100);
+  if (!/Sala de estar/.test(await textos(p)) || n !== 4) falha(`Renomear um ambiente: ${n} toques, a árvore diz 4`);
+  else ok('Renomear um ambiente: 4 toques, mais o nome');
+  await p.goto(`${BASE}?#/ajustes/ambientes`); await p.waitForSelector('#app h1');
+  n = 0;
+  for (const s of [AJ, '#app a[href="#/ajustes/ambientes"]', '#app a[href="#/ajustes/ambientes/criar"]']) { await p.click(s); n++; await p.waitForTimeout(100); }
+  await p.fill('#app [name="valor"]', 'Escritório');
+  await p.click('#app .botao--principal'); n++; await p.waitForTimeout(100);
+  if (!/Escritório/.test(await textos(p)) || n !== 4) falha(`Criar um ambiente: ${n} toques, a árvore diz 4`);
+  else ok('Criar um ambiente (titular): 4 toques, mais o nome');
+  await p.close();
+}
+await toques('papel=instalador', '#/', [AJ, '#app a[href="#/ajustes/montar"]', '#app a[href="#/ajustes/montar/quarto-theo"]', '#app a[href="#/ajustes/montar/quarto-theo/adicionar"]', '#app [data-modelo="AVX-Touchpad"]'],
+  async p => /AVX-Touchpad/.test(await textos(p)), 'Adicionar um aparelho (instalador)', 5);
+// A árvore diz 6; a prancheta aprovada tem o "Pôr no lugar" em cada aparelho, e escolher o aparelho sai da conta (Q-186)
+await toques('papel=instalador', '#/', [AJ, '#app a[href="#/ajustes/montar"]', '#app a[href="#/ajustes/montar/cozinha"]', '#app a[href="#/ajustes/montar/cozinha/fumaca-cozinha"]', '#app .gemeo'],
+  async p => !/Fora do lugar/.test(await textos(p)), 'Pôr um aparelho no lugar (a prancheta, Q-186)', 5);
+{
+  const p = await abrir('papel=limites', '#/ajustes');
+  const t = await textos(p);
+  if (/Pessoas|Regras|Mensalidade|A Central|Entregar|Convidar/.test(t)) falha('o morador com limites vê Pessoas, Regras, a Mensalidade, a Central, Entregar ou Convidar');
+  await p.goto(`${BASE}?papel=limites#/ajustes/consentimentos`); await p.waitForSelector('#app h1');
+  if (await p.$('#app [data-oque="consentimento"], #app a[href*="retirar"]')) falha('o morador com limites muda o consentimento, que é do responsável (DEC-072)');
+  await p.goto(`${BASE}?papel=limites#/ajustes/lembra`); await p.waitForSelector('#app h1');
+  if (/Apagar/.test(await textos(p))) falha('o morador com limites apaga o que o mordomo lembra (DEC-087)');
+  await p.goto(`${BASE}?papel=limites#/ajustes/pessoas`); await p.waitForSelector('#app h1');
+  if ((await h1(p)) !== 'Ajustes') falha('o morador com limites abre Pessoas pelo endereço');
+  await p.close();
+}
+{
+  const p = await abrir('papel=morador', '#/ajustes');
+  const t = await textos(p);
+  if (/Mensalidade|A Central|Entregar|Ambientes/.test(t)) falha('o morador vê a Mensalidade, a Central, Entregar ou Ambientes, que são da titular');
+  await p.goto(`${BASE}?papel=morador#/ajustes/convidar`); await p.waitForSelector('#app h1');
+  if (await p.$('#app [data-valor="limites"]')) falha('o morador convida um morador com limites, que é da titular (DEC-156)');
+  await p.goto(`${BASE}?papel=morador#/ajustes/regras`); await p.waitForSelector('#app h1');
+  if (await p.$('#app [data-oque="regra"]')) falha('o morador liga ou desliga uma regra, que é só ler para ele');
+  await p.goto(`${BASE}?papel=morador#/ajustes/pessoas/theo`); await p.waitForSelector('#app h1');
+  if (!/não está aqui/.test(await textos(p))) falha('o morador abre a criança de quem não é o responsável (DEC-173)');
+  await p.goto(`${BASE}?papel=morador#/ajustes/pessoas`); await p.waitForSelector('#app h1');
+  if (await p.$('#app [data-oque="cancelar-convite"]') || !(await p.$('#app [data-oque="reenviar-convite"]'))) falha('o morador cancela o convite em vez de reenviar o próprio');
+  await p.close();
+}
+{
+  const p = await abrir('papel=instalador', '#/ajustes');
+  const t = await textos(p);
+  if (!/Montar a casa/.test(t) || /Pessoas|Mensalidade|Consentimentos|Nome do mordomo|Entregar/.test(t)) falha('o instalador não vê o Montar a casa, ou vê o que é da família');
+  await p.goto(`${BASE}?papel=instalador#/ajustes/central`); await p.waitForSelector('#app h1');
+  if (!/Temperatura[\s\S]*°C/.test(await textos(p))) falha('o instalador não vê os sinais técnicos da Central (DEC-030)');
+  await p.close();
+}
+{
+  const p = await abrir('', '#/ajustes/montar');
+  if ((await h1(p)) !== 'Ajustes') falha('a titular abre o Montar a casa, que é só do instalador (DEC-116)');
+  await p.goto(`${BASE}?#/ajustes/central`); await p.waitForSelector('#app h1');
+  if (/°C|2026\.12/.test(await textos(p))) falha('a titular vê os números técnicos da Central, em vez do resumo simples');
+  await p.close();
+}
+{
+  const p = await abrir('', '#/ajustes/convidar');
+  await p.fill('#app [name="celular"]', '11 9'); await p.click('#app .botao--principal'); await p.waitForTimeout(100);
+  if (!/faltam dígitos/.test(await textos(p)) || (await p.inputValue('#app [name="celular"]')) !== '11 9') falha('o número errado no convite não diz o que falta, ou perde o que foi escrito');
+  else ok('o número errado no convite diz o que falta, sem perder o que foi escrito');
+  await p.close();
+}
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/pessoas"]', '#app a[href="#/ajustes/pessoas/theo"]', '#app [data-oque="responsavel"][data-quem="rafael"]'],
+  async p => !(await p.$('#app [data-oque="consentimento"]')) && /Quem dá e retira é o Rafael/.test(await textos(p)), 'Marcar o pai como responsável pela criança (titular)', 4);
+{
+  const p = await abrir('', '#/ajustes/pessoas/theo');
+  await p.click('#app [data-ambiente="cozinha"]'); await p.click('#app .botao--principal'); await p.waitForTimeout(100);
+  await p.goto(`${BASE}?#/ajustes/pessoas/theo`); await p.waitForSelector('#app h1');
+  if ((await p.getAttribute('#app [data-ambiente="cozinha"]', 'aria-checked')) !== 'true') falha('liberar um ambiente para a criança não salva');
+  else ok('a titular libera um ambiente para o morador com limites');
+  await p.close();
+}
+{
+  const p = await abrir('', '#/ajustes/mordomo');
+  await p.fill('#app [name="valor"]', 'Aurora'); await p.click('#app .botao--principal'); await p.waitForTimeout(100);
+  if (!/Aurora/.test(await textos(p))) falha('o nome novo do mordomo não aparece em Ajustes');
+  else ok('o nome do mordomo muda e aparece em Ajustes');
+  await p.close();
+}
+{
+  const p = await abrir('', '#/ajustes/entregar/confirmar');
+  await p.click('#app .botao--perigo'); await p.waitForTimeout(100);
+  await p.click('#app .botao--principal'); await p.waitForTimeout(100);
+  if (!/Pedir para entregar a casa/.test(await textos(p))) falha('desistir de entregar a casa não volta ao começo');
+  else ok('pedir e desistir de entregar a casa');
   await p.close();
 }
 
