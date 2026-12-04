@@ -16,7 +16,7 @@ As Q-159 a Q-164 foram respondidas pelo Jean em 03/12/2026 (DEC-136 a DEC-141), 
 ```mermaid
 flowchart LR
   subgraph Casa[A casa: tudo funciona sem internet]
-    AP[Aparelhos<br/>Zigbee e Matter, keypads]
+    AP[Aparelhos<br/>Wi-Fi local, keypads]
     FE[Fechadura e câmeras do cliente]
     C[Central<br/>Home Assistant OS e Postgres local<br/>a integração da AVX e o App AVX]
     CEL[Celular na casa<br/>App AVX]
@@ -62,7 +62,7 @@ o Headscale e o servidor no túnel, nada disso está no ar.
 
 ## Na casa
 
-- **A Central** (AVX-Pro-Server): o Raspberry Pi 5 de 8 GB, com SSD, nobreak pequeno e rádio Zigbee (DEC-006), com o
+- **A Central** (AVX-Pro-Server): o Raspberry Pi 5 de 8 GB, com SSD e nobreak pequeno, sem rádio: os aparelhos chegam pela rede Wi-Fi da casa (DEC-006, DEC-181), com o
   **Home Assistant OS** (DEC-121).
 - **Um Postgres só**, local (DEC-009): o histórico do Home Assistant e, em esquema próprio, o mordomo e o gêmeo. **Sem
   cópia fora da casa** (DEC-017).

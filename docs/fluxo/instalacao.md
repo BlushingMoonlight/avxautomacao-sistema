@@ -49,7 +49,7 @@ flowchart TD
 
 ## 2. A Central
 
-- A Central de Controle (AVX-Pro-Server) é um **Raspberry Pi 5 de 8 GB**, com SSD, nobreak pequeno e rádio Zigbee
+- A Central de Controle (AVX-Pro-Server) é um **Raspberry Pi 5 de 8 GB**, com SSD e nobreak pequeno, sem rádio (DEC-181),
   dedicado, com o **Home Assistant** e o **Postgres local** (DEC-006, DEC-009).
 - Ela entra no **túnel da frota** com **uma chave própria**, com a etiqueta `central` (DEC-023, ADR 0010); a partir daí,
   manda os **sinais técnicos** ao painel da AVX (DEC-010). Uma Central nunca alcança outra.

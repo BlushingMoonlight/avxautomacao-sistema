@@ -4,7 +4,39 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-181**.
+Próximo número livre: **DEC-183**.
+
+## DEC-182 — O nobreak, o interruptor e a tomada da casa de teste
+
+Escolha do Jean de 04/12/2026, nas perguntas da lista de compras (a Q-199, em parte), registrada em 04/12/2026:
+
+- **o nobreak:** o **Intelbras SNB 600VA** (bivolt e senoidal, segundo a loja);
+- **o AVX-Touchpad:** o interruptor que o Jean já compra da China, de 1 a 4 teclas, branco ou preto, com o **eWeLink
+  no modo LAN** ou com o **Tasmota**, sem a nuvem;
+- **a peça de 1 ou 2 teclas mais a tomada**, da mesma linha, branca ou preta, é o AVX-Socket da casa de teste. **Ela
+  não mede a energia**, e o site promete a "Tomada inteligente 10A/20A com monitoramento": a Q-202 decide.
+
+O anúncio exato da linha (para a caixa, a profundidade e o neutro da ficha técnica) é a Q-201. O AVX-H&T, o
+AVX-MMWave, o AVX-Curtain e o AVX-IP continuam na Q-199, com uma pesquisa nova pela DEC-181. A lista está em
+[`docs/planos/lista-de-compras.md`](planos/lista-de-compras.md).
+
+## DEC-181 — Os aparelhos por Wi-Fi local, sem rádio e sem gateway
+
+Decisão do Jean de 04/12/2026, nas perguntas da lista de compras, registrada em 04/12/2026. O Jean não quer rádio:
+ele só usa o Tasmota ou o eWeLink local, ou coisas que rodem local no Home Assistant, sem rádio e sem gateways. Para o
+AVX-H&T, o AVX-MMWave, o AVX-Curtain e o AVX-IP, respondeu "Sim, tudo Wi-Fi local". Responde à Q-198.
+
+- **Os aparelhos falam com a Central pela rede Wi-Fi da casa**, direto no Home Assistant e sem a nuvem do fabricante:
+  o Tasmota ou o eWeLink no modo LAN, ou outro firmware que rode local no Home Assistant (o ESPHome é a leitura da
+  sessão para "coisas que rodem local"). Vale para todos os produtos, também o AVX-H&T, o AVX-MMWave, o AVX-Curtain e
+  o AVX-IP. A casa de teste confere, em cada aparelho, que nada passa pela nuvem, nem na primeira configuração.
+- **Sai o rádio Zigbee** da Central (DEC-006, DEC-122) e não entra nenhum gateway nem hub. A Central fica com a placa,
+  o SSD, a fonte oficial, a caixa com ventilação e o nobreak.
+- **Sai o "de preferência Zigbee e Matter"** da DEC-006. A ficha técnica do site passa a dizer "Wi-Fi da casa, sem gateway e sem a nuvem".
+- Continua: o catálogo fechado, escolhido e testado pela AVX (DEC-006), e a casa que funciona sem internet (DEC-004).
+
+Substitui em parte a DEC-006 (os aparelhos e o rádio), a DEC-122 (o rádio Zigbee) e a DEC-163 (a DEC curta da
+integração do rádio).
 
 ## DEC-180 — A ficha técnica da AVX para o arquiteto, o terceiro material
 
@@ -297,7 +329,7 @@ Aprovadas como **regras da Central**:
   Headscale, com o passo a passo do orquestrador.
 
 **O complemento do Postgres e a integração do rádio Zigbee** ganham uma DEC curta depois do teste no primeiro
-Raspberry.
+Raspberry. (Em parte substituído pela DEC-181: o rádio Zigbee saiu.)
 
 ## DEC-162 — Aprovado o plano do projeto da casa e do resumo dos números
 
@@ -731,6 +763,9 @@ se credencia como instalador (DEC-030), monta a casa e depois se entrega a casa 
 que é uma exceção da casa de teste.
 
 ## DEC-122 — A lista de compras da casa de teste
+
+Em parte substituída pela DEC-181 (sai o rádio Zigbee); os modelos estão na DEC-182 e na
+[lista de compras](planos/lista-de-compras.md).
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-145 (como sugerido). A casa de teste leva a Central (Raspberry Pi 5 de 8 GB, SSD
 de 256 GB, fonte oficial, caixa com ventilação, nobreak pequeno e o rádio Zigbee); um AVX-Touchpad, um AVX-H&T, um
@@ -1805,6 +1840,9 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-009 e Q
   fechadura nem alarme (DEC-018). No site, o WhatsApp continua fora (padrão do `avxautomacao`).
 
 ## DEC-006 — O que a casa tem
+
+Em parte substituída pela DEC-181: os aparelhos por Wi-Fi local, sem o rádio Zigbee e sem o "de preferência Zigbee
+e Matter".
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-005, Q-006, Q-007, Q-008 e Q-017.
 

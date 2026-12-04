@@ -50,9 +50,9 @@ Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md
 
 ## O que a casa tem (DEC-006)
 
-- **A Central:** a Central de Controle (AVX-Pro-Server) é um **Raspberry Pi 5 de 8 GB**, com SSD, nobreak pequeno e
-  rádio Zigbee dedicado, rodando o **Home Assistant** e um **Postgres local** (ADR 0002 do `saas-standards`, mantido para a AVX pelo item 6 do ADR 0012).
-- **Os aparelhos:** de mercado, escolhidos e testados pela AVX, de preferência **Zigbee e Matter**, num **catálogo
+- **A Central:** a Central de Controle (AVX-Pro-Server) é um **Raspberry Pi 5 de 8 GB**, com SSD e nobreak pequeno,
+  rodando o **Home Assistant** e um **Postgres local** (ADR 0002 do `saas-standards`, mantido para a AVX pelo item 6 do ADR 0012).
+- **Os aparelhos:** de mercado, escolhidos e testados pela AVX, pela **rede Wi-Fi da casa**, sem a nuvem e sem gateway (DEC-181), num **catálogo
   fechado**: o que a AVX instala e garante.
 - **Câmeras:** a AVX não projeta nem instala. Se o cliente já tiver, ou instalar por conta própria, o produto se
   integra a elas.
@@ -190,6 +190,6 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 
 ## Questões abertas para o Jean
 
-As Q-001 a Q-191 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-180). Em aberto, as Q-192 a Q-198, da ficha
-técnica do material de vendas (DEC-180)
+As Q-001 a Q-191 e a Q-198 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-182). Em aberto, as Q-192 a Q-197, da ficha
+técnica do material de vendas (DEC-180), e as Q-199 a Q-202, da lista de compras da casa de teste
 ([questoes-abertas.md](../questoes-abertas.md)).

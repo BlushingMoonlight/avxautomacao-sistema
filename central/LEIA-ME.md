@@ -1,7 +1,7 @@
 # A Central: a configuração do Home Assistant, do Postgres local e do túnel
 
 Para quem prepara a Central na base (DEC-110) e para as sessões do Claude. Esta pasta guarda a configuração da Central
-da AVX (o AVX-Pro-Server): o Raspberry Pi 5 de 8 GB com SSD, nobreak pequeno e rádio Zigbee dedicado (DEC-006), com o
+da AVX (o AVX-Pro-Server): o Raspberry Pi 5 de 8 GB com SSD e nobreak pequeno, sem rádio: os aparelhos chegam pela rede Wi-Fi da casa (DEC-006, DEC-181), com o
 **Home Assistant OS**, o **Postgres local** e o **cliente do túnel** apontado para o Headscale da AVX (DEC-121,
 ADR 0010, ADR 0013). Ela tem o mesmo cuidado do `n8n/`: **nenhum segredo** em arquivo.
 
@@ -70,7 +70,7 @@ As regras da Central (DEC-163) entram aqui.
 
 ## O que só dá para testar com o Raspberry na mão
 
-Nada disto foi testado: depende do Raspberry, do SSD e do rádio Zigbee comprados (DEC-122) e do Headscale montado.
+Nada disto foi testado: depende do Raspberry e do SSD comprados (DEC-122) e do Headscale montado.
 
 1. **O Home Assistant OS no Raspberry Pi 5, ligando pelo SSD.**
 2. **Qual complemento do Postgres** roda no Home Assistant OS do Pi 5 e como o Home Assistant chega a ele (o endereço
@@ -92,8 +92,8 @@ Nada disto foi testado: depende do Raspberry, do SSD e do rádio Zigbee comprado
    outra. Isso se testa com duas Centrais, ou uma Central e um aparelho de teste com outra etiqueta.
 8. **A casa sem internet** (DEC-015): o Home Assistant, o histórico e os aparelhos seguem funcionando com o cabo da
    internet tirado.
-9. **O rádio Zigbee:** qual integração usar com ele fica para quando ele estiver na mão; a escolha vira uma DEC curta,
-   como a do complemento do Postgres (item 2) (DEC-163).
+9. **Os aparelhos por Wi-Fi local** (DEC-181): o Tasmota e o eWeLink no modo LAN entram no Home Assistant sem a nuvem;
+   a casa de teste confere se algum deles pede a nuvem para a primeira configuração. (O rádio Zigbee saiu pela DEC-181.)
 10. **O histórico até o disco encher** (DEC-047): o `recorder` só apaga por dias, então a limpeza pelo disco cheio entra
     com a integração da AVX e se testa com ela (PR 15 ou PR 17, DEC-163).
 11. **O backup só no SSD** (DEC-017): nenhum lugar de guarda fora da Central configurado.
