@@ -50,7 +50,7 @@ Os papéis e o que cada um pode estão em [fluxo/pessoas.md](../fluxo/pessoas.md
 
 ## O que a casa tem (DEC-006)
 
-- **A Central:** a Central de Controle (AVX-Pro-Server) é um **Raspberry Pi 5 de 8 GB**, com SSD, nobreak pequeno e
+- **A Central:** a Central de Controle (AVX-Pro-Server) é um **Raspberry Pi 5 de 8 GB**, com SSD e nobreak pequeno,
   rodando o **Home Assistant** e um **Postgres local** (ADR 0002 do `saas-standards`, mantido para a AVX pelo item 6 do ADR 0012).
 - **Os aparelhos:** de mercado, escolhidos e testados pela AVX, pela **rede Wi-Fi da casa**, sem a nuvem e sem gateway (DEC-181), num **catálogo
   fechado**: o que a AVX instala e garante.

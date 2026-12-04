@@ -23,7 +23,7 @@ Brasília, para o Jean escolher.
     regra: Wi-Fi ou cabo, e controle pela rede local;
   - "ignora pets" no site (Q-200).
 
-A ficha técnica do site troca o Zigbee pelo Wi-Fi, num PR do site (rede: "Wi-Fi, direto na Central, sem a nuvem"). O
+A ficha técnica do site troca o Zigbee pelo Wi-Fi, num PR do site (rede: "Wi-Fi da casa, sem gateway e sem a nuvem"). O
 resto da ficha continua "Na proposta" até as respostas.
 
 ## 1. O que cada modelo precisa cumprir
@@ -31,8 +31,8 @@ resto da ficha continua "Na proposta" até as respostas.
 | Regra | De onde vem |
 | --- | --- |
 | Funciona sem internet: o comando sai da Central, na casa, sem passar pela nuvem do fabricante | DEC-004 |
-| Zigbee ou Matter, de preferência | DEC-006 |
-| Entra no Home Assistant da Central, de preferência com uma página no Zigbee2MQTT ou na integração do Home Assistant | DEC-006, DEC-121 |
+| Wi-Fi local, sem rádio e sem gateway (antes: Zigbee ou Matter, de preferência) | DEC-181 (antes, DEC-006) |
+| Entra no Home Assistant da Central sem a nuvem: pelo Tasmota, pelo eWeLink no modo LAN ou por outra integração local (antes: uma página no Zigbee2MQTT) | DEC-121, DEC-181 |
 | Vendido no Brasil, de preferência com nota fiscal e homologação da Anatel | A casa de teste é no Brasil |
 | Segue o que o site diz de cada produto (o "Interruptor N Teclas" em vidro de cristal, a "Tomada inteligente 10A/20A com monitoramento", o radar que "ignora pets") | O catálogo do site |
 
@@ -47,7 +47,8 @@ a tabela avisa. Nenhum dado de loja vai para a ficha técnica sem a conferência
 ### 2.1 A Central (AVX-Pro-Server)
 
 A placa já está decidida (Raspberry Pi 5 de 8 GB, SSD, fonte oficial e nobreak pequeno, DEC-006 e DEC-122). Aqui
-entram o rádio Zigbee e o nobreak, que ainda não têm modelo.
+entravam o rádio Zigbee, que saiu pela DEC-181, e o nobreak, escolhido pela DEC-182 (o Intelbras SNB 600VA). A tabela
+fica como registro da pesquisa.
 
 | Peça | Modelo | Preço no Brasil (04/12/2026) | O que a fonte diz |
 | --- | --- | --- | --- |
@@ -180,6 +181,7 @@ Sugestão: tirar "ignora pets" do site até a casa de teste mostrar como o radar
 
 **Q-201** (lista-de-compras.md). O anúncio exato da linha de interruptores e de tomada que o Jean compra da China
 (DEC-182): o link ou o nome, para a caixa, a profundidade, o neutro e a corrente da ficha técnica (Q-192 e Q-193).
+Diz também se a frente é de vidro, como o site promete ("vidro de cristal").
 Sugestão: o Jean cola o link do anúncio; a sessão lê a página e a etiqueta da peça e propõe os números.
 
 **Q-202** (lista-de-compras.md). A tomada da linha escolhida não mede a energia (DEC-182), e o site promete a

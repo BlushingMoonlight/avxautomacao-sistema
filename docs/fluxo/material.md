@@ -95,7 +95,7 @@ Q-197, e cada resposta muda a linha dela e a Action gera o PDF de novo.
 | Página | O que responde | O que diz | De onde vem |
 | --- | --- | --- | --- |
 | 1 | O que é isto? | "O que cada produto pede da obra.", junto com o material para arquitetos | DEC-180 |
-| 2 | Como eu leio? | "Na proposta" é o que ainda está sendo definido; os aparelhos são escolhidos e testados pela AVX e falam com a Central pela rede Wi-Fi da casa, sem a nuvem; a lista final de pontos sai na proposta | DEC-006, DEC-100, DEC-181 |
+| 2 | Como eu leio? | "Na proposta" é o que ainda está sendo definido; os aparelhos são escolhidos e testados pela AVX e falam com a Central pela rede Wi-Fi da casa, sem gateway e sem a nuvem; a lista final de pontos sai na proposta | DEC-006, DEC-100, DEC-181 |
 | 3 | O que vai na parede? | O AVX-Touchpad e o AVX-Socket | O catálogo do site; Q-192, Q-193 |
 | 4 | E os sensores? | O AVX-H&T e o AVX-MMWave | O catálogo do site; Q-194 |
 | 5 | E o som e as cortinas? | O AVX-IP e o AVX-Curtain | O catálogo do site; Q-195, Q-196 |
@@ -106,15 +106,15 @@ O que a ficha já diz, e de onde:
 
 | Produto | O que está preenchido | De onde vem | Em aberto |
 | --- | --- | --- | --- |
-| AVX-Touchpad | Ponto elétrico: o do interruptor; rede: Wi-Fi, direto na Central, sem a nuvem | O site ("Interruptor N Teclas"); DEC-181 | Q-192 |
-| AVX-Socket | Ponto elétrico: o da tomada, de 10 A ou de 20 A; rede: Wi-Fi, direto na Central, sem a nuvem | O site ("Tomada inteligente 10A/20A"); DEC-181 | Q-193 |
-| AVX-H&T | Rede: Wi-Fi, direto na Central, sem a nuvem | DEC-181 | Q-194 |
-| AVX-MMWave | Rede: Wi-Fi, direto na Central, sem a nuvem | DEC-181 | Q-194 |
+| AVX-Touchpad | Ponto elétrico: o do interruptor; rede: Wi-Fi da casa, sem gateway e sem a nuvem | O site ("Interruptor N Teclas"); DEC-181 | Q-192 |
+| AVX-Socket | Ponto elétrico: o da tomada, de 10 A ou de 20 A; rede: Wi-Fi da casa, sem gateway e sem a nuvem | O site ("Tomada inteligente 10A/20A"); DEC-181 | Q-193 |
+| AVX-H&T | Rede: Wi-Fi da casa, sem gateway e sem a nuvem | DEC-181 | Q-194 |
+| AVX-MMWave | Rede: Wi-Fi da casa, sem gateway e sem a nuvem | DEC-181 | Q-194 |
 | AVX-IP | Nada ainda | | Q-195 |
-| AVX-Curtain | Rede: Wi-Fi, direto na Central, sem a nuvem | DEC-181 | Q-196 |
+| AVX-Curtain | Rede: Wi-Fi da casa, sem gateway e sem a nuvem | DEC-181 | Q-196 |
 | AVX-Pro-Server | O lugar: fora da vista; a alimentação: uma tomada (a fonte oficial), com um nobreak pequeno junto; sem internet, param só o mordomo e o acesso de fora | O material para arquitetos (DEC-177); DEC-004, DEC-006, DEC-009, DEC-122 | Q-197 |
 
-A rede é a Wi-Fi da casa, direto na Central e sem a nuvem (DEC-181, que respondeu à Q-198).
+A rede é a "Wi-Fi da casa, sem gateway e sem a nuvem" (DEC-181, que respondeu à Q-198).
 
 ## O que o material nunca diz
 

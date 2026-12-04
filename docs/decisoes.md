@@ -10,7 +10,7 @@ Próximo número livre: **DEC-183**.
 
 Escolha do Jean de 04/12/2026, nas perguntas da lista de compras (a Q-199, em parte), registrada em 04/12/2026:
 
-- **o nobreak:** o **Intelbras SNB 600VA** (bivolt, senoidal);
+- **o nobreak:** o **Intelbras SNB 600VA** (bivolt e senoidal, segundo a loja);
 - **o AVX-Touchpad:** o interruptor que o Jean já compra da China, de 1 a 4 teclas, branco ou preto, com o **eWeLink
   no modo LAN** ou com o **Tasmota**, sem a nuvem;
 - **a peça de 1 ou 2 teclas mais a tomada**, da mesma linha, branca ou preta, é o AVX-Socket da casa de teste. **Ela
@@ -22,19 +22,21 @@ AVX-MMWave, o AVX-Curtain e o AVX-IP continuam na Q-199, com uma pesquisa nova p
 
 ## DEC-181 — Os aparelhos por Wi-Fi local, sem rádio e sem gateway
 
-Decisão do Jean de 04/12/2026, nas perguntas da lista de compras, registrada em 04/12/2026: "Não quero nada rádio, eu
-só uso Tasmota ou eWeLink local [...] local no Home Assistant, sem rádio e sem gateways". Responde à Q-198.
+Decisão do Jean de 04/12/2026, nas perguntas da lista de compras, registrada em 04/12/2026. O Jean não quer rádio:
+ele só usa o Tasmota ou o eWeLink local, ou coisas que rodem local no Home Assistant, sem rádio e sem gateways. Para o
+AVX-H&T, o AVX-MMWave, o AVX-Curtain e o AVX-IP, respondeu "Sim, tudo Wi-Fi local". Responde à Q-198.
 
 - **Os aparelhos falam com a Central pela rede Wi-Fi da casa**, direto no Home Assistant e sem a nuvem do fabricante:
-  o Tasmota, o ESPHome ou o eWeLink no modo LAN. Vale para todos os produtos, também o AVX-H&T, o AVX-MMWave, o
-  AVX-Curtain e o AVX-IP.
+  o Tasmota ou o eWeLink no modo LAN, ou outro firmware que rode local no Home Assistant (o ESPHome é a leitura da
+  sessão para "coisas que rodem local"). Vale para todos os produtos, também o AVX-H&T, o AVX-MMWave, o AVX-Curtain e
+  o AVX-IP. A casa de teste confere, em cada aparelho, que nada passa pela nuvem, nem na primeira configuração.
 - **Sai o rádio Zigbee** da Central (DEC-006, DEC-122) e não entra nenhum gateway nem hub. A Central fica com a placa,
   o SSD, a fonte oficial, a caixa com ventilação e o nobreak.
-- **Sai o "de preferência Zigbee e Matter"** da DEC-006. A ficha técnica do site passa a dizer Wi-Fi, sem a nuvem.
+- **Sai o "de preferência Zigbee e Matter"** da DEC-006. A ficha técnica do site passa a dizer "Wi-Fi da casa, sem gateway e sem a nuvem".
 - Continua: o catálogo fechado, escolhido e testado pela AVX (DEC-006), e a casa que funciona sem internet (DEC-004).
-  Sem internet, a rede Wi-Fi da casa segue de pé, e o comando não sai dela.
 
-Substitui em parte a DEC-006 (os aparelhos e o rádio) e a DEC-122 (o rádio Zigbee).
+Substitui em parte a DEC-006 (os aparelhos e o rádio), a DEC-122 (o rádio Zigbee) e a DEC-163 (a DEC curta da
+integração do rádio).
 
 ## DEC-180 — A ficha técnica da AVX para o arquiteto, o terceiro material
 
@@ -327,7 +329,7 @@ Aprovadas como **regras da Central**:
   Headscale, com o passo a passo do orquestrador.
 
 **O complemento do Postgres e a integração do rádio Zigbee** ganham uma DEC curta depois do teste no primeiro
-Raspberry.
+Raspberry. (Em parte substituído pela DEC-181: o rádio Zigbee saiu.)
 
 ## DEC-162 — Aprovado o plano do projeto da casa e do resumo dos números
 
