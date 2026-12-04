@@ -10,27 +10,27 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-203**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-205**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-191 e a Q-198 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-182). Em aberto, as Q-192 a Q-197, da ficha
-técnica (cada campo fica "Na proposta" no material até a resposta), com as respostas propostas na seção 3 da
-[lista de compras](planos/lista-de-compras.md), e as Q-199 a Q-202, da lista de compras:
+As Q-001 a Q-191, a Q-198, a Q-200 e a Q-202 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-184). Em aberto, as Q-192 a Q-197, da ficha
+técnica (cada campo fica "Na proposta" no material até a resposta, e dependem da Q-201 e da peça na mão), com as respostas propostas (antes da DEC-181) na seção 4 da
+[lista de compras](planos/lista-de-compras.md), e a Q-199, a Q-201, a Q-203 e a Q-204, da lista de compras:
 
 - **Q-192** (material.md, da ficha técnica). O AVX-Touchpad: a caixa na parede, a profundidade dela e se pede o neutro no ponto. A ficha mostra "Na proposta" nos três. Sugestão: caixa 4 × 2 comum, com o neutro no ponto e a profundidade que o modelo escolhido na lista de compras (DEC-122) pedir; o interruptor de vidro de mercado costuma pedir o neutro.
 - **Q-193** (material.md, da ficha técnica). O AVX-Socket: a caixa, a profundidade e o neutro (a corrente, de 10 A ou de 20 A, já está no site). Sugestão: a caixa 4 × 2 comum da tomada, com a profundidade do modelo escolhido na lista de compras (DEC-122).
-- **Q-194** (material.md, da ficha técnica). O AVX-H&T e o AVX-MMWave: a alimentação (pilha ou fio) e, se for por fio, o ponto, a caixa e o neutro. Sugestão: o AVX-H&T a pilha, sem ponto na obra; o AVX-MMWave por fio, com um ponto no teto de cada ambiente que tiver presença, porque o radar fica ligado o tempo todo.
+- **Q-194** (material.md, da ficha técnica). O AVX-H&T e o AVX-MMWave: a alimentação (pilha ou fio) e, se for por fio, o ponto, a caixa e o neutro. Sugestão: o AVX-H&T a pilha, sem ponto na obra; o AVX-MMWave por fio, com um ponto no teto de cada ambiente que tiver presença, porque o radar fica ligado o tempo todo. Nota de 04/12/2026: os radares Wi-Fi locais pesquisados são de parede ou de móvel, por USB-C, e não de teto; com a escolha da Q-199, o ponto vira uma tomada perto do sensor (seção 2.3 da [lista de compras](planos/lista-de-compras.md)).
 - **Q-195** (material.md, da ficha técnica). O AVX-IP: o ponto elétrico, a rede (cabo ou sem fio) e onde ele fica. Sugestão: uma tomada e um ponto de rede por cabo junto do equipamento de som de cada ambiente.
 - **Q-196** (material.md, da ficha técnica). O AVX-Curtain: o ponto elétrico do motor, perto do trilho, e o que a obra deixa no forro ou na sanca. Sugestão: uma tomada (ou um ponto com o neutro) junto da ponta do trilho, no forro ou na sanca, em cada cortina motorizada.
 - **Q-197** (material.md, da ficha técnica). O AVX-Pro-Server (a Central): o lugar na casa e o ponto de rede (a alimentação, uma tomada com um nobreak pequeno, já está nas DEC-006 e DEC-122). Sugestão: um armário técnico ventilado, junto do roteador, com um ponto de rede por cabo ao roteador e a tomada da Central e do nobreak ali mesmo.
-- **Q-199** (lista-de-compras.md, da lista de compras da casa de teste). O modelo do AVX-H&T, do AVX-MMWave, do AVX-Curtain e do AVX-IP, agora pela regra do Wi-Fi local (DEC-181); o nobreak, o AVX-Touchpad e a tomada já foram escolhidos (DEC-182). Sugestão: a sessão pesquisa de 2 a 3 modelos de cada um por Wi-Fi local (Tasmota, ESPHome ou eWeLink no modo LAN), num PR seguinte; o WiiM Pro, do AVX-IP, já cumpre a regra (Wi-Fi ou cabo, controle pela rede local).
-- **Q-200** (lista-de-compras.md, da lista de compras da casa de teste). O site diz que o AVX-MMWave "ignora pets", e nenhum radar pesquisado promete isso. Mantém a frase? Sugestão: tirar do site até a casa de teste mostrar como o radar escolhido se comporta com um animal.
+- **Q-199** (lista-de-compras.md, da lista de compras da casa de teste). O modelo do AVX-Socket (o módulo que mede, DEC-184), do AVX-H&T, do AVX-MMWave e do AVX-Curtain (o módulo e o motor), pela regra do Wi-Fi local (DEC-181); o nobreak, o AVX-Touchpad e a tomada comum já foram escolhidos (DEC-182), e o WiiM Pro, do AVX-IP, já cumpre a regra. A pesquisa de 04/12/2026 está na seção 2 da lista. Sugestão: os quatro da Shelly, comprados na 4Tronics, que se diz distribuidora oficial (o Shelly 1PM Gen4 atrás da tomada comum de 10 A; o Shelly H&T Gen3 a pilha; o Shelly Presence Gen4; o Shelly 2PM Gen4 com um motor de trilho de 220 V de dois sentidos e fim de curso, de fabricante a confirmar), pedindo antes à loja o número da homologação da Anatel; e a casa de teste confere, em cada um, a primeira configuração sem a nuvem.
 - **Q-201** (lista-de-compras.md, da lista de compras da casa de teste). O anúncio exato da linha de interruptores e de tomada que o Jean compra da China (DEC-182): o link ou o nome, para a caixa, a profundidade, o neutro e a corrente da ficha técnica (Q-192 e Q-193), e se a frente é de vidro, como o site promete. Sugestão: o Jean cola o link do anúncio; a sessão lê a página e a etiqueta da peça e propõe os números.
-- **Q-202** (lista-de-compras.md, da lista de compras da casa de teste). A tomada da linha escolhida não mede a energia (DEC-182), e o site promete a "Tomada inteligente 10A/20A com monitoramento"; o consumo medido pelas tomadas (`energia`, DEC-034) também depende disso. O que fazer? Sugestão: a sessão pesquisa uma tomada ou um módulo Wi-Fi local que meça (com o Tasmota ou o eWeLink no modo LAN) para o AVX-Socket; até lá, o site tira "com monitoramento".
+- **Q-203** (lista-de-compras.md, da lista de compras da casa de teste). A tomada de 20 A do AVX-Socket: nenhum módulo Wi-Fi local achado em 04/12/2026 corta 20 A dentro da caixa 4 × 2 (o Shelly 1PM Gen4 corta até 16 A). Sugestão: na tomada de 20 A, o AVX-Socket mede sem cortar, por um medidor no quadro (o Shelly PM Mini Gen3 só mede até 16 A, então não cobre os 20 A), e o liga e desliga, quando o aparelho pedir, fica com um contator no quadro.
+- **Q-204** (lista-de-compras.md, da lista de compras da casa de teste). Os Shelly de quarta geração têm o Zigbee e o Bluetooth no mesmo chip do Wi-Fi, desligados no uso (o Bluetooth só na configuração), e vêm de fábrica no perfil Matter sobre Wi-Fi. Cabem na regra "sem rádio" da DEC-181? Sugestão: cabem, porque a casa fala só pelo Wi-Fi e não há gateway; a Central desliga o Bluetooth de cada um na configuração de fábrica.
 
 As próximas
 nascem no fluxograma (`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no
@@ -233,3 +233,5 @@ reusado.
 - Q-190 → DEC-180
 - Q-191 → DEC-179
 - Q-198 → DEC-181
+- Q-200 → DEC-183
+- Q-202 → DEC-184

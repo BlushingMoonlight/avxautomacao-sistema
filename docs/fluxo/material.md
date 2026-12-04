@@ -134,7 +134,7 @@ A rede é a "Wi-Fi da casa, sem gateway e sem a nuvem" (DEC-181, que respondeu �
 ## Questões abertas para o Jean
 
 As Q-189 a Q-191 viraram as DEC-178 a DEC-180, e a Q-198 (a rede), a DEC-181. As da ficha técnica, cada uma com o campo que fica "Na proposta" até a
-resposta. As respostas propostas, tiradas dos modelos recomendados, estão na seção 3 da
+resposta. As respostas propostas, tiradas dos modelos recomendados, estão na seção 4 da
 [lista de compras](../planos/lista-de-compras.md), esperando a escolha do Jean (Q-199):
 
 **Q-192** (material.md, da ficha técnica). O AVX-Touchpad: a caixa na parede, a profundidade dela e se pede o neutro no ponto. A ficha mostra "Na proposta" nos três.
@@ -144,7 +144,7 @@ Sugestão: caixa 4 × 2 comum, com o neutro no ponto e a profundidade que o mode
 Sugestão: a caixa 4 × 2 comum da tomada, com a profundidade do modelo escolhido na lista de compras (DEC-122).
 
 **Q-194** (material.md, da ficha técnica). O AVX-H&T e o AVX-MMWave: a alimentação (pilha ou fio) e, se for por fio, o ponto, a caixa e o neutro.
-Sugestão: o AVX-H&T a pilha, sem ponto na obra; o AVX-MMWave por fio, com um ponto no teto de cada ambiente que tiver presença, porque o radar fica ligado o tempo todo.
+Sugestão: o AVX-H&T a pilha, sem ponto na obra; o AVX-MMWave por fio, com um ponto no teto de cada ambiente que tiver presença, porque o radar fica ligado o tempo todo. Nota de 04/12/2026: os radares Wi-Fi locais pesquisados são de parede ou de móvel, por USB-C, e não de teto; com a escolha da Q-199, o ponto vira uma tomada perto do sensor (seção 2.3 da [lista de compras](../planos/lista-de-compras.md)).
 
 **Q-195** (material.md, da ficha técnica). O AVX-IP: o ponto elétrico, a rede (cabo ou sem fio) e onde ele fica.
 Sugestão: uma tomada e um ponto de rede por cabo junto do equipamento de som de cada ambiente.

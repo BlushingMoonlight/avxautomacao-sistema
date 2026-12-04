@@ -4,7 +4,32 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-183**.
+Próximo número livre: **DEC-185**.
+
+## DEC-184 — O nome do produto fica; o modelo por trás é que cumpre a promessa
+
+Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Responde à Q-202.
+
+- **O site continua com a "Tomada inteligente com monitoramento"** do AVX-Socket.
+- **Os produtos da AVX mantêm o nome comercial** para o cliente e o arquiteto (os nomes do dicionário,
+  [`dados.md`](fluxo/dados.md)), mesmo quando o fornecedor ou o modelo por trás muda. Quem muda é o modelo da lista de
+  compras, nunca o nome nem a promessa do site.
+- **Por isso, a lista de compras escolhe para o AVX-Socket um modelo Wi-Fi local que meça a energia** (DEC-181), para a
+  promessa ser verdade com qualquer fornecedor. A peça de tomada da linha que o Jean compra (DEC-182) não mede. A
+  pesquisa não achou tomada de embutir local que meça; a recomendação é um módulo Wi-Fi local atrás da tomada comum.
+  As opções e a recomendação estão na seção 2.1 da [lista de compras](planos/lista-de-compras.md); a escolha do modelo é a Q-199, e a tomada de
+  20 A, a Q-203.
+
+Completa a DEC-182 (a tomada da casa de teste).
+
+## DEC-183 — "Ignora pets" fica no site, pelo teste do Jean
+
+Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Responde à Q-200. A frase do AVX-MMWave que diz que ele
+ignora os animais ("Ignora seus pets.", na página inicial e no catálogo) **fica no site**: o Jean testou, e o radar
+mmWave dele ignora os animais. Fica registrado como **teste do Jean**, não como promessa do fabricante: nenhuma página
+de fabricante pesquisada promete isso (a da Shelly fala em ajustar a sensibilidade para não pegar animais). A
+sessão propõe, na seção 2.3 da [lista de compras](planos/lista-de-compras.md), que o modelo escolhido (Q-199) passe
+pelo mesmo teste na casa de teste, com um animal, antes de ir a uma casa de cliente.
 
 ## DEC-182 — O nobreak, o interruptor e a tomada da casa de teste
 
