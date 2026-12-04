@@ -184,7 +184,7 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Dar ou retirar o consentimento da criança (o pai ou a mãe, quando o titular não é o responsável) | Ajustes › Pessoas › a criança › o consentimento | 4 | exceção (DEC-071, DEC-173) |
 | Cancelar a mensalidade (titular) | Ajustes › Mensalidade › cancelar › confirmar | 4 | exceção (DEC-157) |
 | Escolher os avisos | Ajustes › Avisos › escolher | 3 | resto ✓ |
-| Mudar o horário de silêncio | Ajustes › Avisos › o horário | 3 | resto ✓ |
+| Mudar o horário de silêncio | Ajustes › Avisos › o horário | 3 | resto ✓ (DEC-174) |
 | Desligar ou ligar o lembrete de testar a sirene (titular) | Ajustes › Avisos › o lembrete | 3 | resto ✓ (DEC-168) |
 | Ver o que o mordomo lembra | Ajustes › O que o mordomo lembra | 2 | ✓ |
 | Apagar um item do que o mordomo lembra | Ajustes › O que o mordomo lembra › apagar | 3 | resto ✓ |
@@ -193,7 +193,7 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Criar um ambiente (instalador ou titular) | Ajustes › Ambientes › criar › o nome | 4 | exceção (DEC-117, DEC-124) |
 | Montar uma cena de entrega (instalador) | Cenas › Criar cena › o nome › os estados › salvar | 4, mais 1 por estado | exceção (DEC-117) |
 | Adicionar um aparelho (instalador) | Ajustes › Montar a casa › o ambiente › adicionar aparelho › o aparelho | 5 | exceção (DEC-124) |
-| Pôr um aparelho no lugar (instalador) | Ajustes › Montar a casa › o ambiente › pôr no lugar › o aparelho › o lugar no gêmeo | 6 | exceção (DEC-124) |
+| Pôr um aparelho no lugar (instalador) | Ajustes › Montar a casa › o ambiente › pôr no lugar › o aparelho › o lugar no gêmeo | 6 | exceção (DEC-124, DEC-174) |
 
 Pela voz, as ações de todo dia são **1 frase**, e o mordomo também faz o convite e o renomear (DEC-071), e as regras
 para o titular (DEC-082), só no App AVX (DEC-081; [mordomo.md](mordomo.md)); a porta, **2** (o pedido e a confirmação), nunca pelo WhatsApp
@@ -219,8 +219,7 @@ cancelar da mensalidade, o ligar da sirene), as DEC-156 a DEC-158. A Q-180, do r
 conversa), a DEC-169.
 
 As Q-183 a Q-185, da seção Casa em código ([`app/`](../../app/LEIA-ME.md)), viraram a DEC-172, e as escolhas da sessão
-nas DEC-165 a DEC-168, a DEC-173.
+nas DEC-165 a DEC-168, a DEC-173. A Q-186, da seção Ajustes em código, virou a DEC-174 (vale a árvore, e a tela mudou:
+o horário de silêncio a 3 toques e o pôr no lugar a 6), e a Q-187, a DEC-175 (nos meses sem o dia da entrega, o
+lembrete sai no último dia, às 10h).
 
-**Q-186** (arvore.md, da seção Ajustes do App AVX em código). Duas ações da prancheta de Ajustes aprovada (DEC-159) têm um número de toques diferente do da árvore. **Mudar o horário de silêncio** fica a 4 (Ajustes › Avisos › Mudar › o horário), e a árvore diz 3, porque a prancheta tem o "Mudar" e, depois, a escolha. **Pôr um aparelho no lugar** (instalador) fica a 5 (Ajustes › Montar a casa › o ambiente › Pôr no lugar, no aparelho › o lugar no gêmeo), e a árvore diz 6, porque na prancheta o pôr no lugar parte do próprio aparelho, sem um passo para escolher qual. Sugestão: a árvore passa a 4 e a 5, como na prancheta e no código (o silêncio vira exceção, pela DEC-071).
-
-**Q-187** (arvore.md, da revisão da seção Ajustes em código). O lembrete de testar a sirene e os sensores sai uma vez por mês, no dia da entrega, às 10h (DEC-168, DEC-173). Nos meses sem esse dia (uma entrega num dia 29, 30 ou 31), em que dia ele sai? Sugestão: no último dia do mês, às 10h.

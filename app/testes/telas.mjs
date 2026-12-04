@@ -13,7 +13,7 @@
 //     o desfazer a 2, ver os sensores pelo lembrete a 2; ligar outra cena a 2, a favorita a 3, mudar e montar uma
 //     cena a 4 mais 1 por estado, apagar a 4 e a cena com a porta a 1 a mais;
 //   - em Ajustes, os toques da árvore (convidar a 4, tirar um morador a 5, cancelar a mensalidade a 4, entregar a casa a
-//     4...) e o que cada papel encontra em J a J11; o horário de silêncio e o pôr no lugar seguem a prancheta (Q-186);
+//     4...) e o que cada papel encontra em J a J11; o horário de silêncio a 3 e o pôr no lugar a 6, como a árvore (DEC-174);
 //   - a conversa com o mordomo (M): aberto a 1 toque de toda tela, o pedido do ambiente, o desfazer a 1 toque, a porta
 //     com o sim, apagar a conversa a 3, cada pessoa só com a dela, a foto que não fica e o instalador sem o mordomo;
 //   - os comandos: o estado muda na tela, e o aparelho que não responde mostra o erro com o tentar de novo.
@@ -189,7 +189,6 @@ const TELAS = [
   ['J3 · titular', '', '#/ajustes/avisos'],
   ['J3 · morador', 'papel=morador', '#/ajustes/avisos'],
   ['J3 · morador com limites', 'papel=limites', '#/ajustes/avisos'],
-  ['J3 · horário de silêncio', '', '#/ajustes/avisos/silencio'],
   ['J4 · titular', '', '#/ajustes/consentimentos'],
   ['J4 · retirar', '', '#/ajustes/consentimentos/mordomo/retirar'],
   ['J4 · morador com limites', 'papel=limites', '#/ajustes/consentimentos'],
@@ -213,7 +212,8 @@ const TELAS = [
   ['J9 · nome em branco', '', '#/ajustes/ambientes/criar', ['#app .botao--principal']],
   ['J11 · montar a casa', 'papel=instalador', '#/ajustes/montar'],
   ['J11 · um ambiente', 'papel=instalador', '#/ajustes/montar/cozinha'],
-  ['J11 · pôr no lugar', 'papel=instalador', '#/ajustes/montar/cozinha/fumaca-cozinha'],
+  ['J11 · qual aparelho', 'papel=instalador', '#/ajustes/montar/cozinha/lugar'],
+  ['J11 · pôr no lugar', 'papel=instalador', '#/ajustes/montar/cozinha/lugar/fumaca-cozinha'],
   ['J11 · adicionar', 'papel=instalador', '#/ajustes/montar/quarto-theo/adicionar'],
   ['J11 · ambiente vazio', 'papel=instalador', '#/ajustes/montar/quarto-theo'],
   ['J8 · entregar a casa', '', '#/ajustes/entregar'],
@@ -536,9 +536,8 @@ await toques('', '#/', [AJ, '#app a[href="#/ajustes/mensalidade"]', '#app a[href
   async p => /Sem mensalidade/.test(await textos(p)), 'Cancelar a mensalidade (titular)', 4);
 await toques('', '#/', [AJ, '#app a[href="#/ajustes/avisos"]', '#app [data-tipo="cena"][data-canal="mensagem"]'],
   async p => (await p.getAttribute('#app [data-tipo="cena"][data-canal="mensagem"]', 'aria-checked')) === 'true', 'Escolher os avisos', 3);
-// A árvore diz 3; a prancheta aprovada tem o "Mudar" e a escolha do horário, 4 (Q-186)
-await toques('', '#/', [AJ, '#app a[href="#/ajustes/avisos"]', '#app a[href="#/ajustes/avisos/silencio"]', '#app [data-horario="23:00-07:00"]'],
-  async p => /Das\s*23:00\s*às\s*07:00/.test(await textos(p)), 'Mudar o horário de silêncio (a prancheta, Q-186)', 4);
+await toques('', '#/', [AJ, '#app a[href="#/ajustes/avisos"]', '#app [data-horario="23:00-07:00"]'],
+  async p => (await p.getAttribute('#app [data-horario="23:00-07:00"]', 'aria-pressed')) === 'true', 'Mudar o horário de silêncio (a árvore, DEC-174)', 3);
 await toques('', '#/', [AJ, '#app a[href="#/ajustes/avisos"]', '#app [data-oque="lembrete"]'],
   async p => /Desligado/.test(await textos(p)), 'Desligar ou ligar o lembrete de testar a sirene (titular)', 3);
 await toques('', '#/', [AJ, '#app a[href="#/ajustes/lembra"]'],
@@ -567,9 +566,8 @@ await toques('', '#/', [AJ, '#app a[href="#/ajustes/entregar"]', '#app a[href="#
 }
 await toques('papel=instalador', '#/', [AJ, '#app a[href="#/ajustes/montar"]', '#app a[href="#/ajustes/montar/quarto-theo"]', '#app a[href="#/ajustes/montar/quarto-theo/adicionar"]', '#app [data-modelo="AVX-Touchpad"]'],
   async p => /AVX-Touchpad/.test(await textos(p)), 'Adicionar um aparelho (instalador)', 5);
-// A árvore diz 6; a prancheta aprovada tem o "Pôr no lugar" em cada aparelho, e escolher o aparelho sai da conta (Q-186)
-await toques('papel=instalador', '#/', [AJ, '#app a[href="#/ajustes/montar"]', '#app a[href="#/ajustes/montar/cozinha"]', '#app a[href="#/ajustes/montar/cozinha/fumaca-cozinha"]', '#app .gemeo'],
-  async p => !/Fora do lugar/.test(await textos(p)), 'Pôr um aparelho no lugar (a prancheta, Q-186)', 5);
+await toques('papel=instalador', '#/', [AJ, '#app a[href="#/ajustes/montar"]', '#app a[href="#/ajustes/montar/cozinha"]', '#app a[href="#/ajustes/montar/cozinha/lugar"]', '#app a[href="#/ajustes/montar/cozinha/lugar/fumaca-cozinha"]', '#app .gemeo'],
+  async p => !/Fora do lugar/.test(await textos(p)), 'Pôr um aparelho no lugar (a árvore, DEC-174)', 6);
 {
   const p = await abrir('papel=limites', '#/ajustes');
   const t = await textos(p);

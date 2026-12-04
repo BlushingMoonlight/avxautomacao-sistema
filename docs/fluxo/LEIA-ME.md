@@ -93,6 +93,7 @@ prancheta de Ajustes, sobre a [arvore.md](arvore.md), as DEC-156 a DEC-158; a Q-
 [frota.md](frota.md), a DEC-165; as Q-179 a Q-181, do rascunho jurídico ([`docs/juridico/`](../juridico/politica-e-termos.md)), sobre o
 [mordomo.md](mordomo.md), o [dados.md](dados.md) e a [arvore.md](arvore.md), as DEC-166 a DEC-168; e a Q-182, da
 prancheta do mordomo, sobre a [arvore.md](arvore.md), a DEC-169; e as Q-183 a Q-185, da seção Casa do App AVX em
-código ([`app/`](../../app/LEIA-ME.md)), sobre a [arvore.md](arvore.md), a DEC-172. Em aberto, as Q-186 e Q-187, da seção Ajustes em código,
-sobre os toques de duas ações e o dia do lembrete do mês na [arvore.md](arvore.md), e a Q-188, da conversa com o
-mordomo em código, sobre o nome da criança no nome de um ambiente, no [mordomo.md](mordomo.md).
+código ([`app/`](../../app/LEIA-ME.md)), sobre a [arvore.md](arvore.md), a DEC-172; as Q-186 e Q-187, da seção Ajustes em código,
+sobre os toques de duas ações e o dia do lembrete do mês na [arvore.md](arvore.md), as DEC-174 e DEC-175; e a Q-188, da
+conversa com o mordomo em código, sobre o nome da criança no nome de um ambiente, no [mordomo.md](mordomo.md), a
+DEC-176.

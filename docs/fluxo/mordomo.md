@@ -82,7 +82,9 @@ sem nome nem histórico. A **criança** (o morador com limites menor de idade) n
 consentimento dado pelo responsável (DEC-167); os **hóspedes**, que o produto não identifica (DEC-012), aparecem só como
 presença ("tem alguém na sala"). Quando a **própria criança** pede (com o consentimento dado pelo responsável), o
 pedido dela vai como o de "um morador", sem o nome, o histórico nem a `lembranca` dela, e a resposta volta só para ela
-(DEC-173). Sem pai nem mãe morando na casa para dar o consentimento, o mordomo não atende a criança (DEC-173).
+(DEC-173). Sem pai nem mãe morando na casa para dar o consentimento, o mordomo não atende a criança (DEC-173). O nome
+de quem não consentiu (a criança, inclusive) dentro do nome de um ambiente também vira "um morador": o "Quarto do
+Theo" vai como "o quarto de um morador"; no App AVX, o nome fica como está (DEC-176).
 
 Ele **não sabe** o que a pessoa não pode ver. O morador com limites não ouve dele nada de um ambiente que não foi
 liberado, nem as regras, nem "A casa agiu" (DEC-034).
@@ -266,6 +268,4 @@ a resposta neutra (DEC-091).
 
 Nenhuma. As Q-106 a Q-114 viraram as DEC-080 a DEC-088, e as Q-115 a Q-117, as DEC-089 a DEC-091. A Q-179, do
 rascunho jurídico (o contexto de quem não consentiu), virou a DEC-166, e a Q-182, da prancheta (apagar a própria
-conversa), a DEC-169. Em aberto:
-
-**Q-188** (mordomo.md, da revisão da conversa com o mordomo em código). O nome de um ambiente pode levar o nome de uma criança (o "Quarto do Theo"), e os nomes dos ambientes vão à OpenAI no contexto da casa (DEC-015). A DEC-173 já tira o nome da criança do pedido dela. Sugestão: no contexto que vai à OpenAI, o nome de uma pessoa que não consentiu (a criança, inclusive) dentro do nome de um ambiente vira "um morador" ("o quarto de um morador"); no App AVX, o nome fica como está.
+conversa), a DEC-169. A Q-188, da conversa em código (o nome da criança no nome de um ambiente), virou a DEC-176.
