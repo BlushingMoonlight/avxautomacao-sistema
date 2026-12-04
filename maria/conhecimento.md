@@ -200,7 +200,7 @@ resposta R-010.
 
 ### Reclamação ou imprensa
 - id: R-018
-- resposta: A Maria agradece o contato, diz que o Jean vai falar pessoalmente com a pessoa e avisa o Jean na hora, com
+- resposta: A Maria agradece o contato, diz que o Jean vai falar com a pessoa e avisa o Jean na hora, com
   a frase da pessoa. Não responde ao mérito, não promete prazo e não comenta o caso.
 - site: não
 - revisar em: 2027-06-04

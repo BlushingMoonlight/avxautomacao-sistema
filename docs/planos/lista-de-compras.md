@@ -118,7 +118,7 @@ Shelly BLU H&T (Bluetooth) e o Sonoff TH (precisa da nuvem para atualizar o sens
 site diz "ignora pets" pelo teste do Jean, e o fabricante fala em ajustar a sensibilidade. A casa de teste ajusta e
 confere com um animal antes de o modelo ir a um cliente. **A obra muda:** os três são de parede ou de móvel, por
 USB-C, e não de teto; o ponto do AVX-MMWave passa a ser uma tomada perto de onde ele fica (a sugestão da Q-194, de um
-ponto no teto, muda com a escolha).
+ponto no teto, mudou com a escolha da DEC-185).
 
 ### 2.4 O AVX-Curtain (o motor de cortina no trilho)
 
