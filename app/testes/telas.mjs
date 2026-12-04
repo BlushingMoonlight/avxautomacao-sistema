@@ -14,6 +14,8 @@
 //     cena a 4 mais 1 por estado, apagar a 4 e a cena com a porta a 1 a mais;
 //   - em Ajustes, os toques da árvore (convidar a 4, tirar um morador a 5, cancelar a mensalidade a 4, entregar a casa a
 //     4...) e o que cada papel encontra em J a J11; o horário de silêncio e o pôr no lugar seguem a prancheta (Q-186);
+//   - a conversa com o mordomo (M): aberto a 1 toque de toda tela, o pedido do ambiente, o desfazer a 1 toque, a porta
+//     com o sim, apagar a conversa a 3, cada pessoa só com a dela, a foto que não fica e o instalador sem o mordomo;
 //   - os comandos: o estado muda na tela, e o aparelho que não responde mostra o erro com o tentar de novo.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 
@@ -217,7 +219,30 @@ const TELAS = [
   ['J8 · entregar a casa', '', '#/ajustes/entregar'],
   ['J8 · confirmar', '', '#/ajustes/entregar/confirmar'],
   ['J8 · pedido feito', '', '#/ajustes/entregar/confirmar', ['#app .botao--perigo']],
-  ['Ainda não no código', '', '#/mordomo'],
+  ['M · titular', '', '#/mordomo'],
+  ['M · aberta no living', '', '#/mordomo/living', [['#app [name="texto"]', 'Apaga aqui.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · ouvindo', '', '#/mordomo/ouvindo'],
+  ['M · vazia', 'mordomo=vazia', '#/mordomo'],
+  ['M · sem nome', 'mordomo=sem-nome', '#/mordomo'],
+  ['M · a porta pede o sim', '', '#/mordomo', [['#app [name="texto"]', 'Destranca a porta da frente.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · a cena pedida', '', '#/mordomo', [['#app [name="texto"]', 'Cria uma cena para ler no living.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · a regra', '', '#/mordomo', [['#app [name="texto"]', 'Quando eu sair de casa, desliga o ar.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · o convite', '', '#/mordomo', [['#app [name="texto"]', 'Convida o celular 11 98888 7766.'], '#app form[data-acao="pedir"] button[type="submit"]', ['#app [name="texto"]', 'Morador.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · renomear', '', '#/mordomo', [['#app [name="texto"]', 'Chama o lavabo de Banheiro.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · a foto', '', '#/mordomo', [['#app [name="texto"]', 'Quem está na porta?'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · o porquê', 'papel=morador', '#/mordomo'],
+  ['M · o tempo e o que lembra', '', '#/mordomo', [['#app [name="texto"]', 'Vai chover amanhã?'], '#app form[data-acao="pedir"] button[type="submit"]', ['#app [name="texto"]', 'Gosto do living a 23 graus.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · não entendeu', '', '#/mordomo', [['#app [name="texto"]', 'Deixa a sala gostosa.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · fora da casa e o caminho', '', '#/mordomo', [['#app [name="texto"]', 'Me passa uma receita de bolo.'], '#app form[data-acao="pedir"] button[type="submit"]', ['#app [name="texto"]', 'Desliga a sirene.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · não pode', 'papel=morador', '#/mordomo', [['#app [name="texto"]', 'Liga a regra de regar a varanda.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · sem internet', 'rede=sem-internet', '#/mordomo'],
+  ['M · a OpenAI fora do ar', 'mordomo=openai', '#/mordomo', [['#app [name="texto"]', 'Fecha a cortina do living.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · sem a mensalidade', 'mensalidade=parada', '#/mordomo'],
+  ['M · sem a mensalidade, morador', 'papel=morador&mensalidade=parada', '#/mordomo'],
+  ['M · o consentimento', 'papel=morador&mordomo=sem-consentimento', '#/mordomo'],
+  ['M · o consentimento, morador com limites', 'papel=limites&mordomo=sem-consentimento', '#/mordomo'],
+  ['M · o Theo', 'papel=limites', '#/mordomo', [['#app [name="texto"]', 'Liga a TV da cozinha.'], '#app form[data-acao="pedir"] button[type="submit"]']],
+  ['M · apagar a conversa', '', '#/mordomo/apagar'],
 ];
 let conferidas = 0;
 for (const [nome, q, rota, cliques = []] of TELAS) {
@@ -616,6 +641,81 @@ await toques('', '#/', [AJ, '#app a[href="#/ajustes/pessoas"]', '#app a[href="#/
   await p.click('#app .botao--principal'); await p.waitForTimeout(100);
   if (!/Pedir para entregar a casa/.test(await textos(p))) falha('desistir de entregar a casa não volta ao começo');
   else ok('pedir e desistir de entregar a casa');
+  await p.close();
+}
+
+// ---------- O mordomo: os toques e as frases da árvore, o que cada papel encontra ----------
+
+const ENVIAR = '#app form[data-acao="pedir"] button[type="submit"]';
+const CAMPO = '#app [name="texto"]';
+await toques('', '#/', ['#app .topo a[href="#/mordomo"]'], async p => (await h1(p)) === 'Íris', 'Abrir o mordomo de qualquer tela', 1);
+await toques('', '#/ambiente/living', ['#app .topo a[href="#/mordomo/living"]', [CAMPO, 'Apaga aqui.'], ENVIAR],
+  async p => /Apaguei a luz do living/.test(await textos(p)), 'Pedir ao mordomo, aberto no ambiente (1 toque e a frase)', 3);
+await toques('', '#/mordomo', [[CAMPO, 'Apaga a luz do living.'], ENVIAR, '#app [data-valor="desfazer"] >> nth=-1'],
+  async p => /Desfeito/.test(await textos(p)), 'Desfazer o que o mordomo fez (1 toque)', 3);
+await toques('', '#/mordomo', [[CAMPO, 'Destranca a porta da frente.'], ENVIAR, '#app .fala .botao--principal'],
+  async p => /Destranquei a porta da frente/.test(await textos(p)), 'A porta pelo mordomo: o pedido e o sim', 3);
+await toques('', '#/', ['#app .topo a[href="#/mordomo"]', '#app a[href="#/mordomo/apagar"]', '#app .botao--perigo'],
+  async p => /Peça em uma frase/.test(await textos(p)), 'Apagar a conversa', 3);
+await toques('', '#/mordomo', ['#app a[href="#/mordomo/ouvindo"]', '#app [data-acao="voz"]'],
+  async p => /Apaguei a luz do living/.test(await textos(p)), 'Falar com o mordomo (a voz simulada)', 2);
+{
+  const p = await abrir('papel=instalador', '#/mordomo');
+  if ((await h1(p)) === 'Íris' || await p.$('#app form[data-acao="pedir"]')) falha('o instalador abre o mordomo pelo endereço');
+  await p.close();
+}
+{
+  const p = await abrir('papel=morador', '#/mordomo');
+  if (/Liga a cena Jantar/.test(await textos(p))) falha('o morador vê a conversa da titular (cada pessoa vê só a dela, DEC-169)');
+  await p.fill(CAMPO, 'Por que a cortina da suíte fechou?'); await p.click(ENVIAR); await p.waitForTimeout(150);
+  if (/Marina/.test(await textos(p))) falha('o mordomo diz ao morador quem pediu (DEC-044)');
+  await p.close();
+}
+{
+  const p = await abrir('papel=limites&mordomo=sem-consentimento', '#/mordomo');
+  if (await p.$('#app [data-acao="consentir-mordomo"]')) falha('o morador com limites autoriza o mordomo sozinho (DEC-072, DEC-167)');
+  await p.close();
+}
+{
+  const p = await abrir('papel=morador&mordomo=sem-consentimento', '#/mordomo');
+  await p.click('#app [data-acao="consentir-mordomo"]'); await p.waitForTimeout(150);
+  if (!(await p.$('#app form[data-acao="pedir"]'))) falha('depois de autorizar, o mordomo não atende');
+  else ok('cada pessoa autoriza o mordomo por si, e ele passa a atender');
+  await p.close();
+}
+{
+  const p = await abrir('', '#/mordomo');
+  await p.fill(CAMPO, 'Quem está na porta?'); await p.click(ENVIAR); await p.waitForTimeout(150);
+  const com = await p.$('#app .foto');
+  await p.goto(`${BASE}?#/cenas`); await p.waitForSelector('#app h1');
+  await p.goto(`${BASE}?#/mordomo`); await p.waitForSelector('#app h1');
+  if (await p.$('#app .foto')) falha('a foto do mordomo volta depois de sair da conversa (DEC-070)');
+  await p.fill(CAMPO, 'Vai chover amanhã?'); await p.click(ENVIAR); await p.waitForTimeout(150);
+  if (!com || await p.$('#app .foto')) falha('a foto do mordomo não aparece, ou continua depois da fala seguinte (DEC-070)');
+  else ok('a foto de agora aparece na resposta e some na fala seguinte');
+  await p.goto(`${BASE}?#/mordomo`); await p.waitForSelector('#app h1');
+  await p.click(ENVIAR); await p.waitForTimeout(150);
+  if (!/Escreva ou fale o pedido/.test(await textos(p))) falha('o pedido em branco não diz o que falta');
+  else ok('o pedido em branco diz o que falta');
+  await p.close();
+}
+{
+  const p = await abrir('papel=morador', '#/mordomo');
+  await p.fill(CAMPO, 'Desliga a sirene.'); await p.click(ENVIAR); await p.waitForTimeout(150);
+  if (/é com você/.test(await textos(p))) falha('o mordomo diz ao morador que desligar a sirene é com ele, que é da titular (DEC-154)');
+  await p.close();
+}
+{
+  const p = await abrir('', '#/ajustes/mordomo');
+  await p.fill('#app [name="valor"]', '<img src=x onerror="window.xss=1">'); await p.click('#app .botao--principal'); await p.waitForTimeout(150);
+  await p.goto(`${BASE}?#/mordomo`); await p.waitForSelector('#app h1');
+  if (await p.evaluate(() => window.xss || document.querySelector('#app .fala img'))) falha('o nome do mordomo entra na conversa como HTML');
+  else ok('o nome do mordomo aparece na conversa como texto');
+  await p.close();
+}
+{
+  const p = await abrir('rede=sem-internet', '#/mordomo');
+  if (await p.$('#app form[data-acao="pedir"]') || !/Liga a cena Jantar/.test(await textos(p))) falha('sem internet, a conversa antiga some ou a entrada continua');
   await p.close();
 }
 

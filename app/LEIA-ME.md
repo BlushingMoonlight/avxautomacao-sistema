@@ -13,8 +13,11 @@ que não fica guardada, os sensores, a sirene da titular e o teste do instalador
 pessoas e os convites, as regras, os avisos, os consentimentos, o nome do mordomo e o que ele lembra, a mensalidade, a
 Central, os ambientes, montar a casa e entregar a casa, cada papel com o que é dele) estão no código, rodando com a
 **Central simulada**. Montar uma regra e assinar a mensalidade dizem que ainda não estão no código: chegam com a
-integração no Home Assistant e com a cobrança. A conversa com o mordomo vem no próximo PR; até lá, a tela dela diz que
-ainda não está no código. O app ainda não está no ar: o endereço
+integração no Home Assistant e com a cobrança. A **conversa com o mordomo** (M, nos balões da variante B) também está
+no código, com o **mordomo simulado** ([`js/mordomo-simulado.js`](js/mordomo-simulado.js)): ele entende poucas frases,
+por palavras, e responde como a prancheta (o que fez, com o desfazer; o sim da porta, da cena, da regra, do convite e
+do nome novo; o caminho do que não faz; só a casa); a voz vira uma frase fixa. A IA de verdade (a OpenAI pela Central,
+DEC-009, DEC-020) entra com a integração. Com ela, as quatro seções e a conversa estão no código. O app ainda não está no ar: o endereço
 `app.avxautomacao.com.br` espera o DNS e o servidor da AVX (plano, seção 4, e PR 14), e a Central de verdade espera a
 integração da AVX no Home Assistant (um PR próprio) e as compras.
 
@@ -28,7 +31,7 @@ integração da AVX no Home Assistant (um PR próprio) e as compras.
 | [`js/app.js`](js/app.js) | Escolhe a tela pelo endereço, pede o estado à Central e manda os comandos |
 | [`js/central.js`](js/central.js) | O **contrato** com a Central: o que o app pede e o que ela devolve, com os nomes do dicionário |
 | [`js/central-simulada.js`](js/central-simulada.js) | A casa inventada das pranchetas (a Marina, o Rafael e o Theo), só na memória da página |
-| [`js/telas/`](js/telas/casa.js) | As telas: a moldura (o topo, o mordomo a 1 toque e a barra), a Casa, as Cenas, a Segurança, os Ajustes e a parte que ainda não está no código |
+| [`js/telas/`](js/telas/casa.js) | As telas: a moldura (o topo, o mordomo a 1 toque e a barra), a Casa, as Cenas, a Segurança, os Ajustes e a conversa com o mordomo |
 | [`js/texto.js`](js/texto.js) | As palavras e os números (23,5 °C, 70%, a saudação pela hora de Brasília) |
 | [`sw.js`](sw.js) e [`manifest.webmanifest`](manifest.webmanifest) | O que faz dele um app instalável que abre sem internet; nunca guarda dado da casa |
 | [`testes/`](testes/telas.mjs) | O conferidor e o teste das telas no Chromium (Action "Conferir o App AVX") |
@@ -92,6 +95,7 @@ toques da árvore e testa os comandos. Com `--capturas`, tira as fotos para o PR
 
 As Q-186 e Q-187, da seção Ajustes: os toques de mudar o horário de silêncio (4) e de pôr um aparelho no lugar (5),
 que seguem a prancheta, e não a árvore; e o dia do lembrete do mês nos meses sem o dia da entrega
-([questoes-abertas.md](../docs/questoes-abertas.md)). Os três pontos que a prancheta da Casa não desenhou (os avisos do silêncio, o "Ajustar" do ambiente e as
+([questoes-abertas.md](../docs/questoes-abertas.md)). E a Q-188, da conversa: o nome de uma criança no nome de um
+ambiente, que vai à OpenAI no contexto da casa. Os três pontos que a prancheta da Casa não desenhou (os avisos do silêncio, o "Ajustar" do ambiente e as
 palavras do lembrete do mês) foram aprovados como estão no código (DEC-172). O botão do gêmeo (G) fica fora do início
 até a peça 12.

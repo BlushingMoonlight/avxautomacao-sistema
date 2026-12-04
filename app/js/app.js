@@ -1,7 +1,7 @@
 // O App AVX: escolhe a tela pelo endereço (#/, #/ambiente/living, #/aparelho/luz-teto, #/agiu, #/aviso/<id>, #/cenas,
 // #/cena/<id>[/porta|apagar|mudar], #/cenas/criar, #/cenas/mordomo, #/seguranca, #/confirmar/<porta|alarme>,
 // #/porta/<id>[/confirmar], #/alarme[/confirmar], #/cameras, #/camera/<id>, #/sensores[/desligar],
-// #/ajustes[/<assunto>[/<item>[/<passo>]]]), pede o
+// #/ajustes[/<assunto>[/<item>[/<passo>]]], #/mordomo[/<ambiente>][/ouvindo|/apagar]), pede o
 // estado à Central e manda os comandos dela. As telas são funções que devolvem o HTML (js/telas/); os toques chegam
 // aqui por data-acao. Nada da casa fica guardado no celular: o estado vive só na memória, enquanto o app está aberto.
 
@@ -10,7 +10,7 @@ import * as casa from './telas/casa.js';
 import * as cenas from './telas/cenas.js';
 import * as seg from './telas/seguranca.js';
 import { ajustes, AVISO_HOSPEDES } from './telas/ajustes.js';
-import { aindaNao } from './telas/outras.js';
+import { mordomo } from './telas/mordomo.js';
 import { quemEntrou } from './telas/moldura.js';
 
 const raiz = document.getElementById('app');
@@ -55,7 +55,8 @@ function desenhar() {
   else if (tela === 'camera') html = seg.camera(ctx, id);
   else if (tela === 'sensores') html = seg.sensores(ctx, id);
   else if (tela === 'ajustes') html = ajustes(ctx, partes.slice(1));
-  else html = aindaNao(ctx, tela);
+  else if (tela === 'mordomo') html = mordomo(ctx, partes.slice(1));
+  else html = casa.inicio(ctx);
   raiz.innerHTML = html;
   document.title = `${raiz.querySelector('h1')?.textContent || 'App AVX'} · App AVX`;
 }
@@ -78,6 +79,20 @@ async function comandar(fazer, deuCerto, depois) {
   if (r.ok && depois && location.hash !== depois) { location.hash = depois; return; }
   await carregar();
   if (foco) raiz.querySelector(foco)?.focus();
+}
+
+// O pedido ao mordomo: a foto de agora, quando vem, fica só na memória, enquanto a conversa está aberta (DEC-070)
+async function pedirAoMordomo(texto, contexto) {
+  const r = await central.pedir(texto, contexto);
+  if (r.ok) fotos = r.foto ? { mordomo: r.foto } : {};
+  return r;
+}
+
+// Depois de um pedido ao mordomo, a última fala aparece e o foco volta ao campo, para o próximo pedido
+function irAoFim() {
+  const ultima = raiz.querySelector('.conversa > li:last-child');
+  if (ultima) { ultima.scrollIntoView({ block: 'nearest' }); avisar(ultima.querySelector('p')?.textContent || ''); }
+  raiz.querySelector('form[data-acao="pedir"] input')?.focus({ preventScroll: true });
 }
 
 const LIMITES = { temperatura: [16, 30], brilho: [10, 100] };
@@ -137,6 +152,11 @@ raiz.addEventListener('click', e => {
       entregar: d.desistir ? 'Você desistiu de entregar a casa.' : 'Pedido feito.' };
     return comandar(() => central.ajustar(oque, d), textos[oque] || 'Salvo.', depois);
   }
+  // A conversa com o mordomo: o toque num botão de uma fala, a voz, o primeiro consentimento e apagar a conversa
+  if (acao === 'mordomo') return comandar(() => central.responderMordomo(id, valor), valor === 'desfazer' ? 'Desfeito.' : null).then(() => setTimeout(irAoFim, 50));
+  if (acao === 'voz') return comandar(() => pedirAoMordomo('', { onde: id, voz: true }), null, id ? `#/mordomo/${id}` : '#/mordomo').then(() => setTimeout(irAoFim, 50));
+  if (acao === 'consentir-mordomo') return comandar(() => central.consentirMordomo(), 'Autorizado.');
+  if (acao === 'apagar-conversa') return comandar(() => central.apagarConversa(), 'Conversa apagada.', depois);
   if (acao === 'compartilhar') {
     // O aviso para hóspedes e funcionários vai pelo compartilhar do celular; sem ele, o texto fica na tela para copiar
     avisar('O aviso para hóspedes e funcionários está pronto para compartilhar.');
@@ -190,6 +210,12 @@ raiz.addEventListener('submit', e => {
     comandar(async () => { const r = await salvar(); novo = r.id; return r; }, 'Cena salva.', async () => `#/cena/${novo}`);
     return;
   }
+  const pedido = e.target.closest('form[data-acao="pedir"]');
+  if (pedido) {
+    e.preventDefault();
+    const texto = String(new FormData(pedido).get('texto') || '');
+    return comandar(() => pedirAoMordomo(texto, { onde: pedido.dataset.id }), null).then(() => setTimeout(irAoFim, 50));
+  }
   const j = e.target.closest('form[data-acao="convidar"], form[data-acao="pessoa"], form[data-acao="nome-mordomo"], form[data-acao="lembra-corrigir"], form[data-acao="renomear-ambiente"], form[data-acao="criar-ambiente"]');
   if (j) {
     e.preventDefault();
@@ -226,7 +252,7 @@ raiz.addEventListener('submit', e => {
 
 window.addEventListener('hashchange', () => {
   // A foto não fica guardada: saiu da tela da câmera, ela some da memória
-  if (!location.hash.startsWith('#/camera/')) fotos = {};
+  if (!location.hash.startsWith('#/camera/') && !location.hash.startsWith('#/mordomo')) fotos = {};
   resultado = null; repetir = null; rascunho = null; desenhar(); window.scrollTo(0, 0); raiz.querySelector('h1')?.focus({ preventScroll: true }); });
 central.ouvir(() => carregar());
 
