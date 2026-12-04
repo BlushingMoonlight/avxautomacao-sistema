@@ -1,6 +1,6 @@
 # Material de vendas: a pesquisa de design, o formato e a técnica do PDF
 
-A pesquisa de design do material de vendas da AVX (DEC-177), o passo 2 do método (fluxo, pesquisa, protótipo em HTML,
+A pesquisa de design do material de vendas da AVX (DEC-177; a ficha técnica, DEC-180), o passo 2 do método (fluxo, pesquisa, protótipo em HTML,
 código; ADR 0004 do `saas-standards`). O fluxo, com o que cada página responde, está em
 [`docs/fluxo/material.md`](../fluxo/material.md). Pesquisada e escrita em 03/12/2026, no horário de Brasília, a partir
 do plano do Jean das 20h40 (que já trazia a pesquisa de conteúdo e de técnica) e de uma conferência das fontes abaixo.
@@ -21,6 +21,23 @@ do plano do Jean das 20h40 (que já trazia a pesquisa de conteúdo e de técnica
 **Luxo é decidir o que não mostrar** (o plano): foto grande, pouco texto por página e o claim com a redação fechada
 como a frase de destaque. Os tokens do material estão no `tokens.css` do site (DEC-177): os tamanhos andam com a
 largura da página, para a mesma página caber na tela do celular e no PDF.
+
+## 1.1 A ficha técnica (DEC-180)
+
+| O quê | A escolha | Por quê |
+| --- | --- | --- |
+| A página | O mesmo formato dos outros dois: 9:16, 1080 × 1920 px, só o escuro, a mesma Action | O Jean pediu o mesmo formato; o arquiteto recebe os dois juntos |
+| Quantas | 7: a capa, como ler, a parede, os sensores, o som e as cortinas, a Central e a chamada | Dois produtos por página, para a tabela caber na letra do material sem aproximar |
+| A tabela | Uma por produto, de duas colunas: o que a obra pede e a resposta; o nome do produto e o que ele é em cima | A tabela simples que o Jean pediu; no celular, duas colunas cabem em 320 px sem rolar para o lado |
+| "Na proposta" | Em letra mais apagada que a resposta, sempre em palavra | O arquiteto vê de relance o que já está fechado e o que ainda vem na proposta; o estado em palavra, além da cor (o sistema de design) |
+| As fotos | Só na capa | A ficha é para consultar; a foto fica para os outros dois materiais |
+
+**A pesquisa da ficha** foi nos repositórios, e não fora, porque o Jean pediu nada inventado: o catálogo do site (o
+nome técnico de cada produto, como "Interruptor N Teclas" e "Tomada inteligente 10A/20A"), o dicionário
+([`dados.md`](../fluxo/dados.md)) e as DEC-004, DEC-006 e DEC-122 (a Central, a rede sem fio de preferência por Zigbee e
+Matter, o nobreak). Nenhum repositório diz a caixa, a profundidade, o neutro nem a alimentação de um produto, porque
+os modelos saem da lista de compras (DEC-122); por isso a maior parte das linhas fica "Na proposta" e vira as Q-192 a
+Q-198, no fim do [`material.md`](../fluxo/material.md) do fluxo.
 
 ## 2. A técnica do PDF
 
@@ -56,10 +73,10 @@ largura da página, para a mesma página caber na tela do celular e no PDF.
 
 ## 4. As capturas
 
-As 16 páginas, tiradas do próprio PDF pelo `node scripts/material_pdf.mjs --capturas=...` do site em 03/12/2026, em
-1080 × 1920 px, e os dois PDFs para abrir no iPad, em [capturas/material/](capturas/material/LEIA-ME.md).
+As 23 páginas, tiradas do próprio PDF pelo `node scripts/material_pdf.mjs --capturas=...` do site em 04/12/2026, em
+1080 × 1920 px, e os três PDFs para abrir no iPad, em [capturas/material/](capturas/material/LEIA-ME.md).
 
 ## Questões abertas para o Jean
 
-As do material (Q-189 a Q-191: por onde se marca a reunião, o que a obra precisa e a linha da reserva técnica) estão no
-fim do [`docs/fluxo/material.md`](../fluxo/material.md).
+As Q-189 a Q-191 viraram as DEC-178 a DEC-180. As da ficha técnica (Q-192 a Q-198: o que cada produto pede da obra)
+estão no fim do [`docs/fluxo/material.md`](../fluxo/material.md).
