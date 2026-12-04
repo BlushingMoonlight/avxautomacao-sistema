@@ -265,11 +265,11 @@ function avisos(ctx) {
     // O lembrete de testar a sirene e os sensores: só a titular, e se desliga (DEC-168)
     if (papel === 'titular' && 'lembrete' in pref) {
       partes.push(grupo('lembrete', 'O lembrete de testar a sirene', `${interruptor('Uma vez por mês', pref.lembrete, `data-acao="ajuste" data-oque="lembrete" data-sim="${!pref.lembrete}"`, ['Ligado', 'Desligado'])}
-        <p class="texto-3">No dia da entrega, às ${num('10:00')}, para testar a sirene e os sensores.</p>`));
+        <p class="texto-3">No dia da entrega, às ${num('10:00')}, para testar a sirene e os sensores. No mês sem esse dia, no último dia do mês.</p>`));
     }
   }
   // O horário de silêncio: os horários direto aqui, e o escolhido vale na hora (DEC-083; 3 toques, a árvore, DEC-174)
-  partes.push(grupo('silencio', 'Horário de silêncio', `<p class="texto-3">${papel === 'limites' ? '' : 'O que chegar nesse tempo espera no início. '}O aviso de segurança nunca silencia.</p>
+  partes.push(grupo('silencio', 'Horário de silêncio', `<p class="texto-3">${papel === 'limites' ? 'Os avisos que chegarem nesse tempo esperam no início.' : 'O que chegar nesse tempo espera no início. O aviso de segurança nunca silencia.'}</p>
     <div class="grupo" role="group" aria-label="Horário de silêncio">${HORARIOS.map(h => {
       const e = h[0] === pref.silencio[0] && h[1] === pref.silencio[1];
       return `<button class="botao botao--largo" type="button" aria-pressed="${e}" data-acao="ajuste" data-oque="silencio" data-horario="${h.join('-')}" data-depois="#/ajustes/avisos">Das ${num(h[0])} às ${num(h[1])}${e ? ' · agora' : ''}</button>`;

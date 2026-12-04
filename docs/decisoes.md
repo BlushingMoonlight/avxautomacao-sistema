@@ -313,6 +313,8 @@ das pranchetas do App AVX; até lá, fica como referência.
 
 ## DEC-159 — A seção Ajustes do App AVX está aprovada, na variante A
 
+Em parte mudada pela DEC-174: o horário de silêncio e o pôr no lugar seguem a árvore, e não a prancheta.
+
 Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. O Jean escolheu a **variante A (uma lista só)** da prancheta
 da seção Ajustes (J, JC e J1 a J11), **sem ajustes**. Com isso, como na Casa, em Cenas e na Segurança (DEC-149,
 DEC-152, DEC-155):
