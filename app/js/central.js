@@ -17,6 +17,11 @@
 //   cenas:     [{ id, nome, onde, ligada, origem: 'entrega' | 'familia' | 'mordomo', dono?, ambientes: [id],
 //                estados: [{ id, nome, tipo, artigo, ligado?, brilho?, aberta? }], porta?: { trancar, armar },
 //                sozinha?: { sim, dias, hora } }]                         (DEC-027, DEC-094, DEC-150, DEC-151)
+//   seguranca: { portas: [{ id, nome, trancada, responde, desde, vezes: [['abriu' | 'nao-abriu', quando]] }],
+//                alarme: { estado: 'armado' | 'desarmado' | 'disparado', disparou?: { quando, por } },
+//                cameras: [{ id, nome, onde?, ambiente }], sensores: [{ id, tipo, onde, estado, quando? }],
+//                sirene: 'ligada' | 'desligada' | 'tocando', testes?, fotoAutorizada }   o que o papel vê (DEC-153,
+//                DEC-154); fotoAutorizada: se quem usa deu o consentimento do mordomo na nuvem, que vê a foto (DEC-166)
 //   favoritasDaPessoa: [id]                                 as favoritas que a pessoa escolheu (DEC-150)
 //   agiu:      [{ id, quando, oque, porque, quem: 'mordomo' | 'regra', desfeito }]   "A casa agiu" (DEC-044)
 //
@@ -34,6 +39,11 @@ export class Central {
   async salvarCena(_cena) { throw new Error('contrato'); }         // { id?, nome, estados, porta? } (DEC-151)
   async apagarCena(_id) { throw new Error('contrato'); }
   async sozinha(_id, _sim) { throw new Error('contrato'); }        // o sim da titular à cena do mordomo (DEC-019)
+  async porta(_id, _trancar) { throw new Error('contrato'); }      // sempre depois da confirmação na tela (DEC-153)
+  async alarme(_armar) { throw new Error('contrato'); }
+  async pedirFoto(_id) { throw new Error('contrato'); }            // { ok, foto: { quando, viu } }; não fica guardada; só com o consentimento
+  async sirene(_ligar) { throw new Error('contrato'); }            // só a titular (DEC-154, DEC-158)
+  async testar(_id) { throw new Error('contrato'); }               // o instalador, na casa em instalação (DEC-030)
   async aparelho(_id, _comando) { throw new Error('contrato'); }   // { ligado } | { brilho } | { temperatura } | { aberta }
   async renomear(_id, _nome) { throw new Error('contrato'); }       // só o titular (DEC-048)
   async desfazer(_id) { throw new Error('contrato'); }

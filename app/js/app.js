@@ -1,11 +1,13 @@
 // O App AVX: escolhe a tela pelo endereço (#/, #/ambiente/living, #/aparelho/luz-teto, #/agiu, #/aviso/<id>, #/cenas,
-// #/cena/<id>[/porta|apagar|mudar], #/cenas/criar, #/cenas/mordomo), pede o
+// #/cena/<id>[/porta|apagar|mudar], #/cenas/criar, #/cenas/mordomo, #/seguranca, #/confirmar/<porta|alarme>,
+// #/porta/<id>[/confirmar], #/alarme[/confirmar], #/cameras, #/camera/<id>, #/sensores[/desligar]), pede o
 // estado à Central e manda os comandos dela. As telas são funções que devolvem o HTML (js/telas/); os toques chegam
 // aqui por data-acao. Nada da casa fica guardado no celular: o estado vive só na memória, enquanto o app está aberto.
 
 import { abrirCentral } from './central.js';
 import * as casa from './telas/casa.js';
 import * as cenas from './telas/cenas.js';
+import * as seg from './telas/seguranca.js';
 import { aindaNao } from './telas/outras.js';
 import { quemEntrou } from './telas/moldura.js';
 
@@ -19,6 +21,7 @@ let ultimo = null;          // a casa e a pessoa da última resposta, para o top
 let erro = null;
 let resultado = null;      // o último comando que não deu certo, para a tela mostrar com o tentar de novo
 let repetir = null;        // o comando que o "Tentar de novo" repete
+let fotos = {};            // a foto de agora de cada câmera, só enquanto a tela dela está aberta (DEC-070)
 
 async function carregar() {
   try { estado = await central.estado(); erro = null; ultimo = { casa: estado.casa, pessoa: estado.pessoa }; } catch (e) { estado = null; erro = e; }
@@ -28,7 +31,7 @@ async function carregar() {
 
 function desenhar() {
   const [tela = '', id, passo] = location.hash.replace(/^#\/?/, '').split('/');
-  const ctx = { estado, erro, resultado, ultimo };
+  const ctx = { estado, erro, resultado, ultimo, fotos };
   let html;
   if (tela === '' || tela === 'casa') html = casa.inicio(ctx);
   else if (tela === 'aviso') html = casa.aviso(ctx, id, passo);
@@ -40,6 +43,13 @@ function desenhar() {
   else if (tela === 'cenas' && id === 'mordomo') html = cenas.doMordomo(ctx);
   else if (tela === 'cenas') html = cenas.lista(ctx);
   else if (tela === 'cena') html = cenas.cena(ctx, id, passo);
+  else if (tela === 'seguranca') html = seg.seguranca(ctx);
+  else if (tela === 'confirmar') html = seg.confirmar(ctx, id);
+  else if (tela === 'porta') html = seg.porta(ctx, id, passo);
+  else if (tela === 'alarme') html = seg.alarme(ctx, id);
+  else if (tela === 'cameras') html = seg.cameras(ctx);
+  else if (tela === 'camera') html = seg.camera(ctx, id);
+  else if (tela === 'sensores') html = seg.sensores(ctx, id);
   else html = aindaNao(ctx, tela);
   raiz.innerHTML = html;
   document.title = `${raiz.querySelector('h1')?.textContent || 'App AVX'} · App AVX`;
@@ -96,6 +106,13 @@ raiz.addEventListener('click', e => {
     return comandar(() => central.favorita(id, sim), sim ? 'Nas suas favoritas.' : 'Fora das suas favoritas.');
   }
   if (acao === 'sozinha') return comandar(() => central.sozinha(id, valor === 'sim'), valor === 'sim' ? 'A cena roda sozinha.' : 'A cena não roda mais sozinha.');
+  if (acao === 'porta') return comandar(() => central.porta(id, valor === 'trancar'), valor === 'trancar' ? 'Porta trancada.' : 'Porta destrancada.', depois);
+  if (acao === 'alarme') return comandar(() => central.alarme(valor === 'armar'), valor === 'armar' ? 'Alarme armado.' : 'Alarme desarmado.', depois);
+  if (acao === 'sirene') return comandar(() => central.sirene(valor === 'ligar'), valor === 'ligar' ? 'Sirene ligada.' : 'Sirene desligada.', depois);
+  if (acao === 'testar') return comandar(() => central.testar(id), 'Respondeu ao teste.');
+  if (acao === 'foto') {
+    return comandar(async () => { const r = await central.pedirFoto(id); if (r.ok) fotos = { [id]: r.foto }; return r; }, 'A foto chegou.', `#/camera/${id}`);
+  }
   if (acao === 'apagar-cena') return comandar(() => central.apagarCena(id), 'Cena apagada.', '#/cenas');
   if (acao === 'ligar') {
     const ligado = b.getAttribute('aria-checked') !== 'true';
@@ -150,7 +167,10 @@ raiz.addEventListener('submit', e => {
   comandar(() => central.renomear(f.dataset.id, String(nome || '')), 'Nome salvo.', `#/aparelho/${f.dataset.id}`);
 });
 
-window.addEventListener('hashchange', () => { resultado = null; repetir = null; desenhar(); window.scrollTo(0, 0); raiz.querySelector('h1')?.focus({ preventScroll: true }); });
+window.addEventListener('hashchange', () => {
+  // A foto não fica guardada: saiu da tela da câmera, ela some da memória
+  if (!location.hash.startsWith('#/camera/')) fotos = {};
+  resultado = null; repetir = null; desenhar(); window.scrollTo(0, 0); raiz.querySelector('h1')?.focus({ preventScroll: true }); });
 central.ouvir(() => carregar());
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
