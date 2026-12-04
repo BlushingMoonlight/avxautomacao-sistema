@@ -38,7 +38,8 @@ flowchart TD
 
 ## 2. Os aparelhos, por categoria
 
-Os aparelhos vêm do **catálogo fechado**, escolhidos e testados pela AVX, de preferência **Zigbee e Matter** (DEC-006).
+Os aparelhos vêm do **catálogo fechado**, escolhidos e testados pela AVX, pela **rede Wi-Fi da casa**, direto no Home Assistant e sem a nuvem do fabricante (Tasmota, ESPHome ou eWeLink no modo
+LAN), sem rádio e sem gateway (DEC-006, DEC-181).
 A lista abaixo são os **exemplos do catálogo do site** (`catalogo.html` do `avxautomacao`), nas categorias do site. O
 que cada um faz é a descrição do catálogo, não uma decisão do produto; a lista fechada do produto entra quando o
 catálogo for revisto.

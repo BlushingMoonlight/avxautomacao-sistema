@@ -35,7 +35,7 @@ largura da página, para a mesma página caber na tela do celular e no PDF.
 **A pesquisa da ficha** foi nos repositórios, e não fora, porque o Jean pediu nada inventado: o catálogo do site (o
 nome técnico de cada produto, como "Interruptor N Teclas" e "Tomada inteligente 10A/20A"), o dicionário
 ([`dados.md`](../fluxo/dados.md)) e as DEC-004, DEC-006 e DEC-122 (a Central, a rede sem fio de preferência por Zigbee e
-Matter, o nobreak). Nenhum repositório diz a caixa, a profundidade, o neutro nem a alimentação de um produto, porque
+Matter, o nobreak; a rede passou a ser a Wi-Fi local pela DEC-181). Nenhum repositório diz a caixa, a profundidade, o neutro nem a alimentação de um produto, porque
 os modelos saem da lista de compras (DEC-122); por isso a maior parte das linhas fica "Na proposta" e vira as Q-192 a
 Q-198, no fim do [`material.md`](../fluxo/material.md) do fluxo.
 

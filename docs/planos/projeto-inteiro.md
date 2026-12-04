@@ -101,7 +101,7 @@ dizem a ordem do Merge.
 
 **Para comprar** (a lista fechada, com os modelos e os preços, vem num PR para o Jean aprovar, DEC-122; a pesquisa e as recomendações estão na [lista de compras](lista-de-compras.md), esperando a Q-199):
 
-- a Central: **Raspberry Pi 5 de 8 GB**, **SSD**, **nobreak pequeno** e **rádio Zigbee dedicado** (DEC-006), mais a
+- a Central: **Raspberry Pi 5 de 8 GB**, **SSD**, **nobreak pequeno** (DEC-006; o rádio Zigbee saiu pela DEC-181), mais a
   fonte e a caixa;
 - os aparelhos da casa de teste, do catálogo do site (um de cada categoria que ele queira testar);
 - uma fechadura com biometria compatível, se quiser testar a porta (DEC-014).

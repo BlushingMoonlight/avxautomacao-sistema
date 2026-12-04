@@ -90,12 +90,12 @@ pode conferir) e a chamada.
 O que cada produto do dicionário ([dados.md](dados.md)) pede da obra, em uma lista simples por produto, com seis
 linhas: ponto elétrico, caixa, profundidade, neutro, rede e alimentação (a Central tem três: o lugar, a rede e a
 alimentação). Só o que está nos repositórios; o resto aparece como **"Na proposta"** até o Jean responder as Q-192 a
-Q-198, e cada resposta muda a linha dela e a Action gera o PDF de novo.
+Q-197, e cada resposta muda a linha dela e a Action gera o PDF de novo.
 
 | Página | O que responde | O que diz | De onde vem |
 | --- | --- | --- | --- |
 | 1 | O que é isto? | "O que cada produto pede da obra.", junto com o material para arquitetos | DEC-180 |
-| 2 | Como eu leio? | "Na proposta" é o que ainda está sendo definido; os aparelhos são escolhidos e testados pela AVX e falam com a Central sem fio, de preferência por Zigbee ou Matter; a lista final de pontos sai na proposta | DEC-006, DEC-100 |
+| 2 | Como eu leio? | "Na proposta" é o que ainda está sendo definido; os aparelhos são escolhidos e testados pela AVX e falam com a Central pela rede Wi-Fi da casa, sem a nuvem; a lista final de pontos sai na proposta | DEC-006, DEC-100, DEC-181 |
 | 3 | O que vai na parede? | O AVX-Touchpad e o AVX-Socket | O catálogo do site; Q-192, Q-193 |
 | 4 | E os sensores? | O AVX-H&T e o AVX-MMWave | O catálogo do site; Q-194 |
 | 5 | E o som e as cortinas? | O AVX-IP e o AVX-Curtain | O catálogo do site; Q-195, Q-196 |
@@ -106,15 +106,15 @@ O que a ficha já diz, e de onde:
 
 | Produto | O que está preenchido | De onde vem | Em aberto |
 | --- | --- | --- | --- |
-| AVX-Touchpad | Ponto elétrico: o do interruptor; rede: sem fio, de preferência Zigbee ou Matter | O site ("Interruptor N Teclas"); DEC-006 | Q-192 |
-| AVX-Socket | Ponto elétrico: o da tomada, de 10 A ou de 20 A; rede: sem fio, de preferência Zigbee ou Matter | O site ("Tomada inteligente 10A/20A"); DEC-006 | Q-193 |
-| AVX-H&T | Rede: sem fio, de preferência Zigbee ou Matter | DEC-006 | Q-194 |
-| AVX-MMWave | Rede: sem fio, de preferência Zigbee ou Matter | DEC-006 | Q-194 |
+| AVX-Touchpad | Ponto elétrico: o do interruptor; rede: Wi-Fi, direto na Central, sem a nuvem | O site ("Interruptor N Teclas"); DEC-181 | Q-192 |
+| AVX-Socket | Ponto elétrico: o da tomada, de 10 A ou de 20 A; rede: Wi-Fi, direto na Central, sem a nuvem | O site ("Tomada inteligente 10A/20A"); DEC-181 | Q-193 |
+| AVX-H&T | Rede: Wi-Fi, direto na Central, sem a nuvem | DEC-181 | Q-194 |
+| AVX-MMWave | Rede: Wi-Fi, direto na Central, sem a nuvem | DEC-181 | Q-194 |
 | AVX-IP | Nada ainda | | Q-195 |
-| AVX-Curtain | Rede: sem fio, de preferência Zigbee ou Matter | DEC-006 | Q-196 |
+| AVX-Curtain | Rede: Wi-Fi, direto na Central, sem a nuvem | DEC-181 | Q-196 |
 | AVX-Pro-Server | O lugar: fora da vista; a alimentação: uma tomada (a fonte oficial), com um nobreak pequeno junto; sem internet, param só o mordomo e o acesso de fora | O material para arquitetos (DEC-177); DEC-004, DEC-006, DEC-009, DEC-122 | Q-197 |
 
-A rede "sem fio, de preferência Zigbee ou Matter" vale até a lista de compras (DEC-122) fechar os modelos (Q-198).
+A rede é a Wi-Fi da casa, direto na Central e sem a nuvem (DEC-181, que respondeu à Q-198).
 
 ## O que o material nunca diz
 
@@ -133,7 +133,7 @@ A rede "sem fio, de preferência Zigbee ou Matter" vale até a lista de compras 
 
 ## Questões abertas para o Jean
 
-As Q-189 a Q-191 viraram as DEC-178 a DEC-180. As da ficha técnica, cada uma com o campo que fica "Na proposta" até a
+As Q-189 a Q-191 viraram as DEC-178 a DEC-180, e a Q-198 (a rede), a DEC-181. As da ficha técnica, cada uma com o campo que fica "Na proposta" até a
 resposta. As respostas propostas, tiradas dos modelos recomendados, estão na seção 3 da
 [lista de compras](../planos/lista-de-compras.md), esperando a escolha do Jean (Q-199):
 
@@ -154,6 +154,3 @@ Sugestão: uma tomada (ou um ponto com o neutro) junto da ponta do trilho, no fo
 
 **Q-197** (material.md, da ficha técnica). O AVX-Pro-Server (a Central): o lugar na casa e o ponto de rede (a alimentação, uma tomada com um nobreak pequeno, já está nas DEC-006 e DEC-122).
 Sugestão: um armário técnico ventilado, junto do roteador, com um ponto de rede por cabo ao roteador e a tomada da Central e do nobreak ali mesmo.
-
-**Q-198** (material.md, da ficha técnica). A rede dos aparelhos: a ficha diz "Sem fio, de preferência Zigbee ou Matter" (DEC-006). Fica assim até a lista de compras (DEC-122), ou a ficha cita o protocolo de cada produto?
-Sugestão: fica assim até a lista de compras fechar os modelos; depois, cada produto ganha o protocolo e a ficha sai de novo pela Action.

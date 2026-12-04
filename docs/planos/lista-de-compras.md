@@ -5,9 +5,26 @@ traz de 2 a 3 modelos, o preço no Brasil com o link e uma recomendação. Daqui
 Q-192 a Q-198, a ficha técnica do [`material.md`](../fluxo/material.md). Foi escrito em 04/12/2026, no horário de
 Brasília, para o Jean escolher.
 
-**Situação: proposta, esperando a escolha do Jean (Q-199).** As recomendações abaixo são **sugestões, não decisões**.
-Nada é comprado e a ficha técnica do site não muda até o Jean escolher. Depois da escolha, as DECs entram neste
-repositório e a ficha muda no site, um PR em cada um, e a Action gera o PDF de novo.
+**Situação: o Jean escolheu em parte, em 04/12/2026, e mudou a regra.**
+
+- **A regra nova (DEC-181):** os aparelhos falam com a Central pela rede Wi-Fi da casa, direto no Home Assistant e
+  sem a nuvem (Tasmota, ESPHome ou eWeLink no modo LAN), **sem rádio e sem gateway**. Saem o rádio Zigbee e o
+  "de preferência Zigbee e Matter" da DEC-006. Por isso, **as recomendações Zigbee da seção 2 ficaram sem efeito:** o
+  rádio, o Topázio, a tomada da Nova Digital, o SNZB-02D, o Ekaza e o trilho Zemismart. Elas ficam abaixo como
+  registro da pesquisa.
+- **Escolhido (DEC-182):**
+  - o nobreak **Intelbras SNB 600VA**;
+  - o AVX-Touchpad: **o interruptor que o Jean já compra da China**, de 1 a 4 teclas, branco ou preto, com o eWeLink
+    no modo LAN ou o Tasmota;
+  - o AVX-Socket: **a peça de 1 ou 2 teclas mais a tomada, da mesma linha**, que **não mede a energia** (Q-202).
+- **Ainda em aberto:**
+  - o anúncio exato da linha (Q-201);
+  - o AVX-H&T, o AVX-MMWave, o AVX-Curtain e o AVX-IP, pela regra nova (Q-199). O WiiM Pro, do AVX-IP, já cumpre a
+    regra: Wi-Fi ou cabo, e controle pela rede local;
+  - "ignora pets" no site (Q-200).
+
+A ficha técnica do site troca o Zigbee pelo Wi-Fi, num PR do site (rede: "Wi-Fi, direto na Central, sem a nuvem"). O
+resto da ficha continua "Na proposta" até as respostas.
 
 ## 1. O que cada modelo precisa cumprir
 
@@ -114,7 +131,10 @@ continua local.
 **Por que o Zemismart:** o site fala em "trilhos motorizados", e a obra nova recebe o trilho já com o motor. A recomendação é fraca, como a da tomada: fica de pé só se o modelo exato tiver a página no Zigbee2MQTT, conferida antes da compra; se não tiver, a escolha passa para o Aqara, que diz o Home Assistant na página do fabricante. O Aqara
 fica para a casa pronta com cortina num trilho que já existe, sem ponto na obra.
 
-## 3. As respostas propostas às Q-192 a Q-198
+## 3. As respostas propostas às Q-192 a Q-198 (antes da DEC-181)
+
+Esta seção valia para os modelos Zigbee da seção 2, que saíram pela DEC-181. Fica como registro: as respostas novas
+saem dos modelos Wi-Fi, depois das Q-199 e Q-201.
 
 Tiradas dos modelos recomendados. **Nada aqui é decidido.** O que nenhuma fonte diz continua "Na proposta".
 
@@ -135,8 +155,9 @@ nunca recebe um número de anúncio de loja sem essa conferência.
 
 ## 4. Depois da escolha do Jean
 
-1. **Neste repositório, num PR:** uma DEC com um modelo por produto, que fecha a Q-199. As Q-192 a Q-198 respondidas
-   com o que a seção 3 confirmou, e as partes que dependem da peça na mão ficam numa questão nova.
+1. **Neste repositório, num PR:** a pesquisa nova do AVX-H&T, do AVX-MMWave e do AVX-Curtain por Wi-Fi local, e uma
+   tomada Wi-Fi local que meça a energia (Q-199, Q-202). Depois da escolha, uma DEC fecha a Q-199, e as Q-192 a Q-197
+   se respondem com o anúncio da linha (Q-201) e com a peça na mão.
 2. **No site, num PR:** a ficha técnica com os valores confirmados, e o PDF gerado de novo pela Action "Material de
    vendas".
 3. **A compra:** o Jean compra a lista aprovada para a casa de teste. A sessão do Claude não compra nem cria conta em
@@ -147,13 +168,22 @@ para a próxima parte da lista.
 
 ## Questões abertas para o Jean
 
-**Q-199** (lista-de-compras.md). Um modelo por produto, para a casa de teste: o rádio Zigbee, o nobreak, o
-AVX-Touchpad, o AVX-Socket, o AVX-H&T, o AVX-MMWave, o AVX-IP e o AVX-Curtain.
-Sugestão: os recomendados da seção 2. São o SLZB-06M, o Ragtech Easy Pro 600VA, o Topázio TPZ-4, a tomada Zigbee 20A
-com medição da Nova Digital (depois de conferir o Zigbee2MQTT), o SNZB-02D, o Ekaza EKAC-T3018, o WiiM Pro e o
-trilho Zemismart (também depois de conferir o Zigbee2MQTT).
+**Q-199** (lista-de-compras.md). O modelo do AVX-H&T, do AVX-MMWave, do AVX-Curtain e do AVX-IP, agora pela regra do
+Wi-Fi local (DEC-181). O nobreak, o AVX-Touchpad e a tomada já foram escolhidos (DEC-182).
+Sugestão: a sessão pesquisa de 2 a 3 modelos de cada um por Wi-Fi local (Tasmota, ESPHome ou eWeLink no modo LAN),
+num PR seguinte. O WiiM Pro, do AVX-IP, já cumpre a regra.
 
 **Q-200** (lista-de-compras.md). O site diz que o AVX-MMWave "ignora pets", no catálogo e na página inicial ("Ignora seus pets."), e nenhum dos três radares
 pesquisados promete isso. Do SNZB-06P24, a [SONOFF](https://sonoff.tech/en-us/products/sonoff-senseguard-presence-core-24ghz-zigbee-human-presence-sensor-snzb-06p24) diz o contrário: ele não filtra os animais. Mantém a frase no
 site?
 Sugestão: tirar "ignora pets" do site até a casa de teste mostrar como o radar escolhido se comporta com um animal.
+
+**Q-201** (lista-de-compras.md). O anúncio exato da linha de interruptores e de tomada que o Jean compra da China
+(DEC-182): o link ou o nome, para a caixa, a profundidade, o neutro e a corrente da ficha técnica (Q-192 e Q-193).
+Sugestão: o Jean cola o link do anúncio; a sessão lê a página e a etiqueta da peça e propõe os números.
+
+**Q-202** (lista-de-compras.md). A tomada da linha escolhida não mede a energia (DEC-182), e o site promete a
+"Tomada inteligente 10A/20A com monitoramento"; o consumo medido pelas tomadas (`energia`, DEC-034) também depende
+disso. O que fazer?
+Sugestão: a sessão pesquisa uma tomada ou um módulo Wi-Fi local que meça (com o Tasmota ou o eWeLink no modo LAN) para
+o AVX-Socket; até lá, o site tira "com monitoramento".
