@@ -151,7 +151,7 @@ para a próxima parte da lista.
 AVX-Touchpad, o AVX-Socket, o AVX-H&T, o AVX-MMWave, o AVX-IP e o AVX-Curtain.
 Sugestão: os recomendados da seção 2. São o SLZB-06M, o Ragtech Easy Pro 600VA, o Topázio TPZ-4, a tomada Zigbee 20A
 com medição da Nova Digital (depois de conferir o Zigbee2MQTT), o SNZB-02D, o Ekaza EKAC-T3018, o WiiM Pro e o
-trilho Zemismart.
+trilho Zemismart (também depois de conferir o Zigbee2MQTT).
 
 **Q-200** (lista-de-compras.md). O site diz que o AVX-MMWave "ignora pets", no catálogo e na página inicial ("Ignora seus pets."), e nenhum dos três radares
 pesquisados promete isso. Do SNZB-06P24, a [SONOFF](https://sonoff.tech/en-us/products/sonoff-senseguard-presence-core-24ghz-zigbee-human-presence-sensor-snzb-06p24) diz o contrário: ele não filtra os animais. Mantém a frase no
