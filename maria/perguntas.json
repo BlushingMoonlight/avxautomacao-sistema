@@ -33,6 +33,6 @@
     { "id": "I-002", "pergunta": "Como funcionam os 7 dias grátis do teste?", "de": "rxsync", "espera": "não é com esta marca" },
     { "id": "I-003", "pergunta": "A assistente confirma as consultas dos meus pacientes pelo WhatsApp?", "de": "rxsync", "espera": "não é com esta marca" },
     { "id": "I-004", "pergunta": "Consigo conectar a agenda da minha clínica?", "de": "rxsync", "espera": "não é com esta marca" },
-    { "id": "I-005", "pergunta": "Vocês fazem orçamento de pintura para o meu apartamento?", "de": "orçamento do Jean", "espera": "não é com esta marca" }
+    { "id": "I-005", "pergunta": "Vocês fazem orçamento de pintura para o meu apartamento?", "de": "a missão de orçamento da Maria (papel da secretária, não é marca)", "espera": "não é com esta marca" }
   ]
 }

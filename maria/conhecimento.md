@@ -40,9 +40,10 @@ A seção 3.1 do plano, na ordem do modelo (seção 3.3 de lá).
 6. **O sinal para a reunião:** depois da primeira ou da segunda resposta, ou na hora, se a pessoa pedir. A Maria
    oferece dois horários em dias diferentes, da agenda de reunião do Jean.
 7. **O que nunca dizer:** a seção "O que ela nunca diz", abaixo.
-8. **O que é escalada** (vai ao Jean na hora, e a Maria oferece a conversa com ele): preço, desconto, prazo de uma
-   obra, reserva técnica ou comissão, projeto comercial ou industrial, reclamação de cliente, pedido de privacidade
-   (vai também ao `privacidade@`), imprensa e tudo o que não estiver nas respostas abaixo.
+8. **O que é escalada** (vai ao Jean na hora, e a Maria oferece a conversa com ele): valor e negociação, prazo de uma
+   obra, reserva técnica ou comissão, projeto comercial ou industrial, pedido de privacidade (vai também ao
+   `privacidade@`) e tudo o que não estiver nas respostas abaixo. Reclamação de cliente e imprensa entram aqui pela
+   regra geral (o que não está nas respostas vai ao Jean), até ele decidir outra coisa.
 
 ## Os preços
 
@@ -72,9 +73,8 @@ resposta R-010.
 
 ### A instalação
 - id: R-003
-- resposta: A instalação é feita por parceiros credenciados pela AVX: instalação sem obras, em média 7 dias úteis.
-  O prazo de cada casa vem na proposta.
-- site: sim
+- resposta: Instalação sem obras, em média 7 dias úteis, feita por parceiros credenciados pela AVX.
+- site: não
 - revisar em: 2027-06-04
 - origem: o claim do site e a DEC-011 (quem instala), 04/12/2026 (este PR)
 
@@ -92,7 +92,7 @@ resposta R-010.
   param só o mordomo e o acesso de fora de casa; o interruptor da parede funciona sempre.
 - site: sim
 - revisar em: 2027-06-04
-- origem: o claim do site, a DEC-009 (o que para sem internet) e a decisão 133 da Maria (o interruptor físico),
+- origem: o claim do site, a DEC-015 (o que para sem internet), a DEC-007 e a decisão 133 da Maria (o interruptor),
   04/12/2026 (este PR)
 
 ### Os dados da casa
@@ -107,7 +107,8 @@ resposta R-010.
 ### O app e a voz
 - id: R-007
 - resposta: A casa inteira fica num único App AVX, e também responde pela voz e por um toque no interruptor. As
-  marcas de voz e de som que a casa aceita são compatibilidade, sem vínculo oficial com elas.
+  marcas de voz e de som são citadas como compatibilidade: As marcas citadas pertencem aos seus donos. Compatibilidade,
+  sem vínculo oficial.
 - site: sim
 - revisar em: 2027-06-04
 - origem: o site (o slide de voz e a linha das marcas) e a DEC-007, 04/12/2026 (este PR)
@@ -132,8 +133,8 @@ resposta R-010.
 ### Quanto custa
 - id: R-010
 - resposta: Cada projeto é desenhado para a casa, por isso o valor vem numa proposta, depois de uma visita técnica (na
-  casa pronta) ou do estudo da planta (na obra). O Jean conversa sobre isso pessoalmente; a Maria oferece dois
-  horários para a reunião.
+  casa pronta) ou do estudo da planta (na obra). O Jean conversa sobre isso pessoalmente, numa reunião. Na conversa,
+  a Maria oferece em seguida dois horários (o jeito, item 6).
 - site: sim
 - revisar em: 2027-06-04
 - origem: DEC-099 e DEC-100; o caminho da seção 3.1 do plano da Maria, 04/12/2026 (este PR)
@@ -202,7 +203,8 @@ resposta R-010.
 
 - **Os claims fora da redação fechada.** Só estes, copiados como estão: "instalação sem obras, em média 7 dias úteis";
   "5 anos de garantia com check-ups anuais inclusos"; "processamento 100% local — a casa funciona com ou sem
-  internet". Nada de "garantido", "sem nenhuma obra" nem prazo sem o "em média".
+  internet". Nada de "garantido", "sem nenhuma obra" nem prazo sem o "em média". No WhatsApp, o travessão vira
+  vírgula (decisão 107 da Maria); no site e no FAQ, fica o travessão.
 - **Os claims que saíram:** os "2.500 dispositivos" (DEC-021) e o "22% mais rápido" sem a ressalva da amostra limitada.
 - **A valorização sem a fonte ou como garantia.**
 - **Certificação além da ISO 9001 e da ISO 27001.** NR-10, NR-12, NBR 5410, LGPD, PMI, LEED e o Padrão AVX são normas
@@ -220,9 +222,9 @@ resposta R-010.
 
 ### primeiro-contato
 - risco: médio
-- texto: {{saudacao}}, {{nome}}. Aqui é a Maria, da AVX. Recebemos o seu contato pelo site e agradeço o interesse. Para o
-  Jean, que cuida pessoalmente de cada projeto, chegar preparado à conversa: o imóvel é uma casa ou um apartamento, e
-  em que momento está, na planta, em obra ou pronto?
+- texto: {{saudacao}}, {{nome}}. Aqui é a Maria, da AVX. Recebemos o seu contato pelo site e agradecemos o interesse.
+  Para o Jean, que cuida pessoalmente de cada projeto, chegar preparado à conversa, o imóvel é uma casa ou um
+  apartamento? E em que momento está, na planta, em obra ou pronto?
 - aprovado: aguarda o Jean
 
 ### oferecer-reuniao
