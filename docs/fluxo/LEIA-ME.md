@@ -65,6 +65,7 @@ DEC-053, o ADR 0011) e na
 | [instalacao.md](instalacao.md) | Da casa vendida à casa entregue: o projeto, a instalação, o gêmeo e a primeira conta |
 | [frota.md](frota.md) | Como a AVX acompanha, atualiza e dá suporte às centrais sem ver a vida da casa, e o "entregar a casa" |
 | [arquitetura.md](arquitetura.md) | O que roda na casa e o que roda na nuvem, o banco local, o projeto guardado pela AVX (DEC-017) e o acesso remoto (ADR 0010) |
+| [material.md](material.md) | O material de vendas (para arquitetos e para quem vai morar na casa): o que cada página responde, para quem e a chamada única (DEC-177) |
 | [funcionalidades.md](funcionalidades.md) | A lista única de tudo o que o produto faz, quem usa, onde fica, a peça do plano que o constrói e o estado de cada item |
 
 ## Termos usados
@@ -96,4 +97,5 @@ prancheta do mordomo, sobre a [arvore.md](arvore.md), a DEC-169; e as Q-183 a Q-
 código ([`app/`](../../app/LEIA-ME.md)), sobre a [arvore.md](arvore.md), a DEC-172; as Q-186 e Q-187, da seção Ajustes em código,
 sobre os toques de duas ações e o dia do lembrete do mês na [arvore.md](arvore.md), as DEC-174 e DEC-175; e a Q-188, da
 conversa com o mordomo em código, sobre o nome da criança no nome de um ambiente, no [mordomo.md](mordomo.md), a
-DEC-176.
+DEC-176. Em aberto, as Q-189 a Q-191, do [material.md](material.md) (por onde se marca a reunião, o que a obra precisa e
+a linha da reserva técnica).

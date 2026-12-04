@@ -16,6 +16,7 @@ aprovados em 03/12/2026 (DEC-161).
 
 ```mermaid
 flowchart TD
+  MV[Material de vendas<br/>o PDF e a página, material.md] -- a reunião com o Jean --> F
   V[Visitante no site] --> S[Simulador<br/>ambientes e aparelhos]
   S -- baixar o resumo --> PDF[O resumo em PDF<br/>no próprio celular]
   S -- solicitar proposta --> F[Formulário de contato<br/>com o resumo na mensagem]
@@ -185,5 +186,5 @@ sobrando.
 
 ## Questões abertas para o Jean
 
-Nenhuma neste documento. As Q-124 a Q-131 viraram as DEC-098 a DEC-105; as do cadastro no banco estão no
+Nenhuma neste documento (as do material de vendas, que leva ao formulário, estão no [material.md](material.md)). As Q-124 a Q-131 viraram as DEC-098 a DEC-105; as do cadastro no banco estão no
 [plano](../planos/cadastro-clientes.md) (Q-132 a Q-134).
