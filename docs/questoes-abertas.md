@@ -10,7 +10,7 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-199**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-201**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
@@ -18,7 +18,8 @@ Entre parênteses, o documento de onde a questão veio.
 ## Em aberto
 
 As Q-001 a Q-191 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-180). Em aberto, as Q-192 a Q-198, da ficha
-técnica (cada campo fica "Na proposta" no material até a resposta):
+técnica (cada campo fica "Na proposta" no material até a resposta), com as respostas propostas na seção 3 da
+[lista de compras](planos/lista-de-compras.md), e as Q-199 e Q-200, da lista de compras:
 
 - **Q-192** (material.md, da ficha técnica). O AVX-Touchpad: a caixa na parede, a profundidade dela e se pede o neutro no ponto. A ficha mostra "Na proposta" nos três. Sugestão: caixa 4 × 2 comum, com o neutro no ponto e a profundidade que o modelo escolhido na lista de compras (DEC-122) pedir; o interruptor de vidro de mercado costuma pedir o neutro.
 - **Q-193** (material.md, da ficha técnica). O AVX-Socket: a caixa, a profundidade e o neutro (a corrente, de 10 A ou de 20 A, já está no site). Sugestão: a caixa 4 × 2 comum da tomada, com a profundidade do modelo escolhido na lista de compras (DEC-122).
@@ -27,6 +28,8 @@ técnica (cada campo fica "Na proposta" no material até a resposta):
 - **Q-196** (material.md, da ficha técnica). O AVX-Curtain: o ponto elétrico do motor, perto do trilho, e o que a obra deixa no forro ou na sanca. Sugestão: uma tomada (ou um ponto com o neutro) junto da ponta do trilho, no forro ou na sanca, em cada cortina motorizada.
 - **Q-197** (material.md, da ficha técnica). O AVX-Pro-Server (a Central): o lugar na casa e o ponto de rede (a alimentação, uma tomada com um nobreak pequeno, já está nas DEC-006 e DEC-122). Sugestão: um armário técnico ventilado, junto do roteador, com um ponto de rede por cabo ao roteador e a tomada da Central e do nobreak ali mesmo.
 - **Q-198** (material.md, da ficha técnica). A rede dos aparelhos: a ficha diz "Sem fio, de preferência Zigbee ou Matter" (DEC-006). Fica assim até a lista de compras (DEC-122), ou a ficha cita o protocolo de cada produto? Sugestão: fica assim até a lista de compras fechar os modelos; depois, cada produto ganha o protocolo e a ficha sai de novo pela Action.
+- **Q-199** (lista-de-compras.md, da lista de compras da casa de teste). Um modelo por produto: o rádio Zigbee, o nobreak, o AVX-Touchpad, o AVX-Socket, o AVX-H&T, o AVX-MMWave, o AVX-IP e o AVX-Curtain. Sugestão: os recomendados da seção 2 da lista (SLZB-06M, Ragtech Easy Pro 600VA, Topázio TPZ-4, a tomada Zigbee 20A com medição da Nova Digital depois de conferir o Zigbee2MQTT, SNZB-02D, Ekaza EKAC-T3018, WiiM Pro e o trilho Zemismart).
+- **Q-200** (lista-de-compras.md, da lista de compras da casa de teste). O site diz que o AVX-MMWave "ignora pets", e nenhum radar pesquisado promete isso. Mantém a frase? Sugestão: tirar do site até a casa de teste mostrar como o radar escolhido se comporta com um animal.
 
 As próximas
 nascem no fluxograma (`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no

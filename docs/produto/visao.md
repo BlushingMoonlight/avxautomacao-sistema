@@ -191,5 +191,5 @@ O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DE
 ## Questões abertas para o Jean
 
 As Q-001 a Q-191 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-180). Em aberto, as Q-192 a Q-198, da ficha
-técnica do material de vendas (DEC-180)
+técnica do material de vendas (DEC-180), e as Q-199 e Q-200, da lista de compras da casa de teste
 ([questoes-abertas.md](../questoes-abertas.md)).

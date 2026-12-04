@@ -99,4 +99,5 @@ sobre os toques de duas ações e o dia do lembrete do mês na [arvore.md](arvor
 conversa com o mordomo em código, sobre o nome da criança no nome de um ambiente, no [mordomo.md](mordomo.md), a
 DEC-176; e as Q-189 a Q-191, do [material.md](material.md) (por onde se marca a reunião, a ficha técnica e a linha da
 reserva técnica), as DEC-178 a DEC-180. Em aberto, as Q-192 a Q-198, da ficha técnica no [material.md](material.md) (o
-que cada produto pede da obra).
+que cada produto pede da obra), e as Q-199 e Q-200, da [lista de compras](../planos/lista-de-compras.md) (um modelo por
+produto e o radar que "ignora pets").

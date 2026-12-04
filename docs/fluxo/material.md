@@ -134,7 +134,8 @@ A rede "sem fio, de preferência Zigbee ou Matter" vale até a lista de compras 
 ## Questões abertas para o Jean
 
 As Q-189 a Q-191 viraram as DEC-178 a DEC-180. As da ficha técnica, cada uma com o campo que fica "Na proposta" até a
-resposta:
+resposta. As respostas propostas, tiradas dos modelos recomendados, estão na seção 3 da
+[lista de compras](../planos/lista-de-compras.md), esperando a escolha do Jean (Q-199):
 
 **Q-192** (material.md, da ficha técnica). O AVX-Touchpad: a caixa na parede, a profundidade dela e se pede o neutro no ponto. A ficha mostra "Na proposta" nos três.
 Sugestão: caixa 4 × 2 comum, com o neutro no ponto e a profundidade que o modelo escolhido na lista de compras (DEC-122) pedir; o interruptor de vidro de mercado costuma pedir o neutro.
