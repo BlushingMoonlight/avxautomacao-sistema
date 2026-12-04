@@ -4,7 +4,40 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-177**.
+Próximo número livre: **DEC-178**.
+
+## DEC-177 — O material de vendas da AVX: para arquitetos e para quem vai morar na casa
+
+Decisão do Jean de 03/12/2026, às 20h40 (o plano do material de vendas), registrada em 03/12/2026. A AVX tem dois
+materiais de vendas, em HTML que vira PDF:
+
+- **AVX para arquitetos** (arquitetos e designers de interiores) e **AVX para a sua casa** (quem vai morar nela), cada
+  um com **uma chamada só: uma reunião com o Jean**;
+- **o formato:** celular em pé (9:16, 1080 × 1920 px por página), de 6 a 10 páginas (saíram 8 em cada), o corpo de 16
+  a 24 pt (saiu a 24 pt); a capa é a prévia na conversa, com a promessa; cada página se entende sozinha; a ordem é a
+  capa, a situação de quem lê, como funciona em 3 passos, a prova (só o que se pode conferir) e a chamada;
+- **o conteúdo:** o padrão de marca do `avxautomacao` inteiro (os claims com a redação fechada, só ISO 9001 e ISO
+  27001 como certificação, "Imagem ilustrativa" nas fotos do banco de imagens, nada inventado); nunca comissão nem
+  "reserva técnica" ao arquiteto (o Código de Ética do CAU, Resolução CAU/BR 52/2013), com a revisão jurídica do Jean;
+  a valorização fica de fora enquanto o portfólio não está no site; nenhum preço;
+- **onde fica:** uma página por material no site (`material/arquiteto/` e `material/cliente/`), com `noindex` e fora do
+  sitemap, e o PDF gerado dela pelo Chromium (o Playwright, com `preferCSSPageSize`, `printBackground`, `tagged` e
+  `outline`; o título, o autor e o `pt-BR` no PDF) num endereço fixo (`material/avx-para-arquitetos.pdf` e
+  `material/avx-para-a-sua-casa.pdf`);
+- **a publicação:** a Action "Material de vendas" do site gera os PDFs no artefato de todo PR que mexe no material, e
+  no Merge gera e publica o site inteiro no GitHub Pages; o PDF nunca entra no `avxautomacao` (no sistema, fica uma
+  cópia para conferir, com as capturas). O Pages do site passa a
+  publicar pela Action, e não mais pela branch `main`;
+- **depois de pronto:** o Jean manda cada PDF ao número da Maria (a agente de vendas do Jean, no ADR 0009 do
+  `saas-standards`), com a legenda ("material da AVX, para arquitetos",
+  "material da AVX, para clientes"), e ela manda o PDF com o link da página quando o manual do negócio diz que cabe.
+
+Riscos, do plano: não há dado brasileiro sobre o que o arquiteto espera de um fornecedor de automação (a estrutura é
+inferência e se ajusta com o que a Maria ouvir), e o número de páginas e o tamanho do arquivo eram inferência (o
+arquivo real tem cerca de 0,8 MB). O material da RXSync (para clínicas) segue o mesmo plano no repositório dela.
+
+Cria o [material.md](fluxo/material.md) do fluxograma e a [pesquisa do material](design/material.md); muda a
+[venda.md](fluxo/venda.md) e a [funcionalidades.md](fluxo/funcionalidades.md) (F-103 e F-104). Abre as Q-189 a Q-191.
 
 ## DEC-176 — O nome de quem não consentiu, no nome de um ambiente, vira "um morador" na OpenAI
 

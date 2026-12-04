@@ -101,6 +101,8 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-077 | O sinal e o restante pelo Asaas | V; o cliente | P3a | DEC-101, DEC-125 | 13 | desenhada |
 | F-078 | A incorporadora: uma proposta por empreendimento | V | P3a | DEC-103 | 7 | desenhada |
 | F-079 | A incorporadora ou o arquiteto informa o morador final, que vira titular na entrega | V, A; o comprador | P3a; P4a | DEC-025 | 7 | desenhada |
+| F-103 | O material de vendas para arquitetos: a página no site e o PDF, com a reunião com o Jean como chamada única | arquiteto; o Jean e a Maria mandam | site (`material/arquiteto/`); a Action "Material de vendas" | DEC-177 | fora do plano | construída |
+| F-104 | O material de vendas para quem vai morar na casa: a página no site e o PDF, com a mesma chamada | morador comprador; o Jean e a Maria mandam | site (`material/cliente/`); a Action "Material de vendas" | DEC-177 | fora do plano | construída |
 
 ## 8. A instalação e a entrega
 
@@ -141,4 +143,5 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 
 Nenhuma. As Q-178 a Q-182 viraram as DEC-165 a DEC-169: a F-094 diz o que o credenciamento pede, a F-040 o contexto
 de quem consentiu, a F-053 o consentimento da criança, e entraram a F-026 (o lembrete de testar a sirene e os
-sensores) e a F-049 (apagar a própria conversa).
+sensores) e a F-049 (apagar a própria conversa). O material de vendas (DEC-177) entrou como F-103 e F-104, construídas; as
+Q-189 a Q-191, que podem mudar o texto delas, estão no [material.md](material.md).
