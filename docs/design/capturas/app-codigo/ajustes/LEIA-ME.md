@@ -7,8 +7,8 @@ pranchetas: a Marina, titular, o Rafael, morador, e o Theo, de 9 anos), tiradas 
 da prancheta estão em [capturas/app/ajustes/](../../app/ajustes/).
 
 Montar uma regra (o instalador) e assinar a mensalidade dizem que ainda não estão no código: chegam com a integração da
-AVX no Home Assistant e com a cobrança. Os toques de mudar o horário de silêncio (4) e de pôr um aparelho no lugar (5)
-seguem a prancheta, e não a árvore (3 e 6): é a Q-186. Na J1a, a titular marca quem é responsável pela criança;
+AVX no Home Assistant e com a cobrança. O horário de silêncio (3 toques) e o pôr no lugar (6)
+seguem a árvore, e não a prancheta (DEC-174). Na J1a, a titular marca quem é responsável pela criança;
 sem a mensalidade, só a regra de chegar e sair para, e as outras seguem se ligando e desligando.
 
 | Tela | Claro | Escuro |
@@ -39,7 +39,6 @@ sem a mensalidade, só a regra de chegar e sair para, e as outras seguem se liga
 | J3, os avisos (a titular) | [390](j3-titular-390-claro.jpg) | [390](j3-titular-390-escuro.jpg) |
 | J3, o morador | [390](j3-morador-390-claro.jpg) | [390](j3-morador-390-escuro.jpg) |
 | J3, o morador com limites | [390](j3-morador-com-limites-390-claro.jpg) | [390](j3-morador-com-limites-390-escuro.jpg) |
-| J3, mudar o horário de silêncio | [390](j3-horario-de-silencio-390-claro.jpg) | [390](j3-horario-de-silencio-390-escuro.jpg) |
 | J4, os consentimentos | [390](j4-titular-390-claro.jpg) | [390](j4-titular-390-escuro.jpg) |
 | J4, retirar | [390](j4-retirar-390-claro.jpg) | [390](j4-retirar-390-escuro.jpg) |
 | J4, o morador com limites (só ver) | [390](j4-morador-com-limites-390-claro.jpg) | [390](j4-morador-com-limites-390-escuro.jpg) |
@@ -63,7 +62,8 @@ sem a mensalidade, só a regra de chegar e sair para, e as outras seguem se liga
 | J9, o nome em branco | [390](j9-nome-em-branco-390-claro.jpg) | [390](j9-nome-em-branco-390-escuro.jpg) |
 | J11, montar a casa (o instalador) | [390](j11-montar-a-casa-390-claro.jpg) | [390](j11-montar-a-casa-390-escuro.jpg) |
 | J11, um ambiente | [390](j11-um-ambiente-390-claro.jpg) | [390](j11-um-ambiente-390-escuro.jpg) |
-| J11, pôr no lugar | [390](j11-por-no-lugar-390-claro.jpg) | [390](j11-por-no-lugar-390-escuro.jpg) |
+| J11, pôr no lugar: qual aparelho | [390](j11-qual-aparelho-390-claro.jpg) | [390](j11-qual-aparelho-390-escuro.jpg) |
+| J11, pôr no lugar: o gêmeo | [390](j11-por-no-lugar-390-claro.jpg) | [390](j11-por-no-lugar-390-escuro.jpg) |
 | J11, adicionar aparelho | [390](j11-adicionar-390-claro.jpg) | [390](j11-adicionar-390-escuro.jpg) |
 | J11, um ambiente vazio | [390](j11-ambiente-vazio-390-claro.jpg) | [390](j11-ambiente-vazio-390-escuro.jpg) |
 | J8, entregar a casa | [390](j8-entregar-a-casa-390-claro.jpg) | [390](j8-entregar-a-casa-390-escuro.jpg) |

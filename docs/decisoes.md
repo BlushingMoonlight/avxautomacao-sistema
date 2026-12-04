@@ -4,7 +4,37 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-174**.
+Próximo número livre: **DEC-177**.
+
+## DEC-176 — O nome de quem não consentiu, no nome de um ambiente, vira "um morador" na OpenAI
+
+Resposta do Jean à Q-188, em 03/12/2026. No contexto que vai à OpenAI, o nome de uma pessoa que não deu o consentimento
+do mordomo (a criança, inclusive) dentro do nome de um ambiente vira "um morador": o "Quarto do Theo" vai como "o
+quarto de um morador". No App AVX e na Central, o nome do ambiente fica como está. Completa as DEC-015, DEC-166 e
+DEC-173.
+
+Muda o [mordomo.md](fluxo/mordomo.md) (seção 3) e o [dados.md](fluxo/dados.md) (a lista do que sai da casa).
+
+## DEC-175 — O lembrete do mês, nos meses sem o dia da entrega
+
+Resposta do Jean à Q-187, em 03/12/2026. O lembrete de testar a sirene e os sensores sai uma vez por mês, no dia da
+entrega, às 10h (DEC-168, DEC-173). Nos meses sem esse dia (uma entrega num dia 29, 30 ou 31), ele sai no **último dia
+do mês, às 10h**.
+
+Muda o [dados.md](fluxo/dados.md) (`preferencias_avisos`).
+
+## DEC-174 — Os toques do horário de silêncio e do pôr no lugar seguem a árvore
+
+Resposta do Jean à Q-186, em 03/12/2026. **Vale a árvore, e a tela muda**, sem mexer na
+[arvore.md](fluxo/arvore.md):
+
+- **mudar o horário de silêncio** fica a **3 toques** (Ajustes › Avisos › o horário): os horários aparecem direto em
+  Avisos, e o escolhido vale na hora (DEC-083), sem o passo do "Mudar" que a prancheta de Ajustes tinha (DEC-159);
+- **pôr um aparelho no lugar** (o instalador) fica a **6 toques** (Ajustes › Montar a casa › o ambiente › pôr no
+  lugar › o aparelho › o lugar no gêmeo): o ambiente tem um "pôr no lugar" só, que leva à lista dos aparelhos fora do
+  lugar, e de lá ao gêmeo.
+
+Muda a seção Ajustes do App AVX em código ([`app/`](../app/LEIA-ME.md)), com as capturas e os testes.
 
 ## DEC-173 — As escolhas da sessão nas DEC-165 a DEC-168, aprovadas, e o que faltava nelas
 

@@ -248,21 +248,12 @@ function regras(ctx, [id]) {
 const HORARIOS = [['22:00', '07:00'], ['23:00', '07:00'], ['22:00', '06:00'], ['21:00', '07:00'], ['23:00', '08:00']];
 const TIPOS_AVISO = [['cena', 'A cena nova do mordomo'], ['agiu', 'O que o mordomo fez'], ['casa-vazia', 'A casa vazia, destrancada ou desarmada']];
 
-function avisos(ctx, [passo]) {
+function avisos(ctx) {
   const { estado, resultado } = ctx;
   const aj = estado.ajustes;
   const papel = estado.pessoa.papel;
   if (papel === 'instalador') return assuntos(ctx);
   const pref = aj.avisos;
-  // Mudar o horário de silêncio: escolher um dos horários, que vale na hora (DEC-083)
-  if (passo === 'silencio') {
-    return tela(estado, 'Horário de silêncio', `${falhou(resultado)}
-      <p class="texto-2">O que chegar nesse tempo espera no início. O aviso de segurança nunca silencia.</p>
-      <div class="grupo" role="group" aria-label="Horário de silêncio">${HORARIOS.map(h => {
-        const e = h[0] === pref.silencio[0] && h[1] === pref.silencio[1];
-        return `<button class="botao botao--largo" type="button" aria-pressed="${e}" data-acao="ajuste" data-oque="silencio" data-horario="${h.join('-')}" data-depois="#/ajustes/avisos">Das ${num(h[0])} às ${num(h[1])}</button>`;
-      }).join('')}</div>`, ['#/ajustes/avisos', 'Avisos']);
-  }
   const partes = [falhou(resultado)];
   if (papel !== 'limites') {
     partes.push(grupo('seg', 'Segurança', `<ul class="lista">${linhaLer('Os sensores de segurança', 'Sempre, por todos os canais que você usa. Não se desliga nem silencia.')}</ul>`));
@@ -277,8 +268,12 @@ function avisos(ctx, [passo]) {
         <p class="texto-3">No dia da entrega, às ${num('10:00')}, para testar a sirene e os sensores.</p>`));
     }
   }
-  partes.push(grupo('silencio', 'Horário de silêncio', `<ul class="lista">${linhaLer(horario(pref.silencio), papel === 'limites' ? '' : 'O que chegar nesse tempo espera no início',
-    '<a class="botao" href="#/ajustes/avisos/silencio" aria-label="Mudar o horário de silêncio">Mudar</a>')}</ul>`));
+  // O horário de silêncio: os horários direto aqui, e o escolhido vale na hora (DEC-083; 3 toques, a árvore, DEC-174)
+  partes.push(grupo('silencio', 'Horário de silêncio', `<p class="texto-3">${papel === 'limites' ? '' : 'O que chegar nesse tempo espera no início. '}O aviso de segurança nunca silencia.</p>
+    <div class="grupo" role="group" aria-label="Horário de silêncio">${HORARIOS.map(h => {
+      const e = h[0] === pref.silencio[0] && h[1] === pref.silencio[1];
+      return `<button class="botao botao--largo" type="button" aria-pressed="${e}" data-acao="ajuste" data-oque="silencio" data-horario="${h.join('-')}" data-depois="#/ajustes/avisos">Das ${num(h[0])} às ${num(h[1])}${e ? ' · agora' : ''}</button>`;
+    }).join('')}</div>`));
   if (papel === 'limites') partes.push('<p class="texto-3">Os seus avisos chegam só pela notificação do App AVX.</p>');
   return tela(estado, 'Avisos', partes.join(''));
 }
@@ -448,7 +443,7 @@ function ambientes(ctx, [id]) {
 
 // ---------- J11 · Montar a casa (o instalador, na casa em instalação) ----------
 
-function montar(ctx, [amb, passo]) {
+function montar(ctx, [amb, passo, qual]) {
   const { estado, resultado } = ctx;
   if (estado.pessoa.papel !== 'instalador') return assuntos(ctx);
   const aj = estado.ajustes;
@@ -464,17 +459,26 @@ function montar(ctx, [amb, passo]) {
         ${grupo('catalogo', 'Do catálogo da AVX', `<ul class="lista">${aj.catalogo.map(x => linhaLer(esc(x), '', escolher(x))).join('')}</ul>`)}
         ${grupo('cliente', 'Do cliente', `<ul class="lista">${linhaLer('Outro aparelho', 'Sem a garantia da AVX', escolher('Outro aparelho'))}</ul>`)}`, voltarAmb);
     }
-    if (passo) {
+    const fora = m.aparelhos.filter(x => !x.lugar);
+    if (passo === 'lugar' && !qual) {
+      // Pôr no lugar: primeiro qual aparelho, entre os que estão fora do lugar
+      if (!fora.length) return tela(estado, nomeDe(amb), '<div class="estado"><p class="estado__titulo">Todos os aparelhos estão no lugar</p></div>', voltarAmb);
+      return tela(estado, nomeDe(amb), `<p>Qual aparelho vai para o lugar?</p>
+        <ul class="lista">${fora.map(x => linhaAbrir(`#/ajustes/montar/${esc(amb)}/lugar/${esc(x.id)}`, esc(x.nome), 'Fora do lugar no gêmeo')).join('')}</ul>`, voltarAmb);
+    }
+    if (passo === 'lugar') {
       // Pôr no lugar: tocar no lugar do aparelho no gêmeo, montado pela equipe da AVX pela planta (DEC-115)
-      const x = m.aparelhos.find(y => y.id === passo);
+      const x = m.aparelhos.find(y => y.id === qual);
       if (!x) return naoEsta(estado, 'Montar a casa');
       return tela(estado, nomeDe(amb), `${falhou(resultado)}<p>Toque no lugar ${x.nome.startsWith('Sensor') ? 'do' : 'de'} ${esc(x.nome.toLowerCase())} no gêmeo.</p>
         <button class="bloco gemeo" type="button" data-acao="ajuste" data-oque="por-no-lugar" data-ambiente="${esc(amb)}" data-id="${esc(x.id)}" data-depois="#/ajustes/montar/${esc(amb)}" aria-label="O gêmeo simulado ${amb === 'cozinha' ? 'da' : 'do'} ${esc(nomeDe(amb).toLowerCase())}: tocar aqui põe ${esc(x.nome.toLowerCase())} no lugar">
           <span class="texto-3">O gêmeo simulado ${amb === 'cozinha' ? 'da' : 'do'} ${esc(nomeDe(amb).toLowerCase())}</span></button>`, voltarAmb);
     }
+    if (passo) return naoEsta(estado, 'Montar a casa');
     const linhas = m.aparelhos.map(x => linhaLer(esc(x.nome), x.lugar ? 'No lugar' : 'Fora do lugar no gêmeo',
-      x.lugar ? '<span class="selo selo--ok">Pronto</span>' : `<a class="botao" href="#/ajustes/montar/${esc(amb)}/${esc(x.id)}" aria-label="Pôr no lugar: ${esc(x.nome)}">Pôr no lugar</a>`)).join('');
+      x.lugar ? '<span class="selo selo--ok">Pronto</span>' : '<span class="selo selo--alerta">Falta</span>')).join('');
     return tela(estado, nomeDe(amb), `${linhas ? `<ul class="lista">${linhas}</ul>` : '<div class="estado"><p class="estado__titulo">Nenhum aparelho aqui ainda</p></div>'}
+      ${fora.length ? `<a class="botao botao--largo" href="#/ajustes/montar/${esc(amb)}/lugar">Pôr no lugar</a>` : ''}
       <a class="botao botao--principal botao--largo" href="#/ajustes/montar/${esc(amb)}/adicionar">Adicionar aparelho</a>`, ['#/ajustes/montar', 'Montar a casa']);
   }
   const amb_ = aj.montar.map(m => {
