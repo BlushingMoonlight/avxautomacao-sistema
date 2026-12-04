@@ -66,7 +66,7 @@ pode conferir) e a chamada.
 | 1 | O que é isto, e para mim? | "A automação que não muda o seu projeto." A tecnologia some na arquitetura | O site (Princípio) |
 | 2 | Por que me importa? | As teclas que se multiplicam, a obra que atrasa, o cliente que liga para quem indicou | A situação do arquiteto |
 | 3 | Como funciona? | A planta, a proposta, a instalação: "instalação sem obras, em média 7 dias úteis" | DEC-099, DEC-100; o claim |
-| 4 | O que fica na parede e o que exige obra? | Na parede, só o que se toca (AVX-Touchpad, AVX-Socket); fora da vista, a Central de Controle; o que cada produto pede da obra está na ficha técnica, com o link | O catálogo do site; o claim do processamento local; DEC-180 |
+| 4 | O que fica na parede e o que exige obra? | Na parede, só o que se toca (AVX-Touchpad, AVX-Socket); fora da vista, a Central de Controle; o que cada produto pede da obra está na ficha técnica, com o link da página dela | O catálogo do site; o claim do processamento local; DEC-180 |
 | 5 | O que a AVX faz? | As 7 categorias, um sistema | O padrão de marca |
 | 6 | E o meu escritório? | A visita técnica ou a planta; o cliente informado como titular; o suporte e a garantia depois da entrega | DEC-025, DEC-099; o claim da garantia |
 | 7 | Posso confiar? | ISO 9001 e ISO 27001; as normas e os métodos que a AVX segue; onde ela está | O site (Certificações, Normas) |
@@ -87,7 +87,7 @@ pode conferir) e a chamada.
 
 ### AVX: ficha técnica (7 páginas)
 
-O que cada produto do dicionário ([dados.md](dados.md)) pede da obra, em uma tabela simples por produto, com seis
+O que cada produto do dicionário ([dados.md](dados.md)) pede da obra, em uma lista simples por produto, com seis
 linhas: ponto elétrico, caixa, profundidade, neutro, rede e alimentação (a Central tem três: o lugar, a rede e a
 alimentação). Só o que está nos repositórios; o resto aparece como **"Na proposta"** até o Jean responder as Q-192 a
 Q-198, e cada resposta muda a linha dela e a Action gera o PDF de novo.
@@ -95,26 +95,26 @@ Q-198, e cada resposta muda a linha dela e a Action gera o PDF de novo.
 | Página | O que responde | O que diz | De onde vem |
 | --- | --- | --- | --- |
 | 1 | O que é isto? | "O que cada produto pede da obra.", junto com o material para arquitetos | DEC-180 |
-| 2 | Como eu leio? | "Na proposta" é o que ainda está sendo definido; os aparelhos são de mercado e falam com a Central sem fio, de preferência por Zigbee e Matter; a lista final de pontos sai na proposta | DEC-006, DEC-100 |
+| 2 | Como eu leio? | "Na proposta" é o que ainda está sendo definido; os aparelhos são escolhidos e testados pela AVX e falam com a Central sem fio, de preferência por Zigbee ou Matter; a lista final de pontos sai na proposta | DEC-006, DEC-100 |
 | 3 | O que vai na parede? | O AVX-Touchpad e o AVX-Socket | O catálogo do site; Q-192, Q-193 |
 | 4 | E os sensores? | O AVX-H&T e o AVX-MMWave | O catálogo do site; Q-194 |
 | 5 | E o som e as cortinas? | O AVX-IP e o AVX-Curtain | O catálogo do site; Q-195, Q-196 |
 | 6 | E a Central? | O AVX-Pro-Server: o lugar, a rede e a alimentação; o claim do processamento local | DEC-004, DEC-006, DEC-122; Q-197 |
-| 7 | O que eu faço agora? | Uma reunião com o Jean: leve a planta, pelo formulário do site | A chamada única, DEC-178 |
+| 7 | O que eu faço agora? | Uma reunião com o Jean: leve a planta; a lista de pontos vem na proposta; pelo formulário do site | A chamada única, DEC-178; DEC-100 |
 
 O que a ficha já diz, e de onde:
 
-| Produto | O que está preenchido | De onde vem | O resto |
+| Produto | O que está preenchido | De onde vem | Em aberto |
 | --- | --- | --- | --- |
-| AVX-Touchpad | Ponto elétrico: o do interruptor; rede: sem fio, até a Central | O site ("Interruptor N Teclas"); DEC-006 | Q-192 |
-| AVX-Socket | Ponto elétrico: o da tomada, de 10 A ou de 20 A; rede: sem fio, até a Central | O site ("Tomada inteligente 10A/20A"); DEC-006 | Q-193 |
-| AVX-H&T | Rede: sem fio, até a Central | DEC-006 | Q-194 |
-| AVX-MMWave | Rede: sem fio, até a Central | DEC-006 | Q-194 |
+| AVX-Touchpad | Ponto elétrico: o do interruptor; rede: sem fio, de preferência Zigbee ou Matter | O site ("Interruptor N Teclas"); DEC-006 | Q-192 |
+| AVX-Socket | Ponto elétrico: o da tomada, de 10 A ou de 20 A; rede: sem fio, de preferência Zigbee ou Matter | O site ("Tomada inteligente 10A/20A"); DEC-006 | Q-193 |
+| AVX-H&T | Rede: sem fio, de preferência Zigbee ou Matter | DEC-006 | Q-194 |
+| AVX-MMWave | Rede: sem fio, de preferência Zigbee ou Matter | DEC-006 | Q-194 |
 | AVX-IP | Nada ainda | | Q-195 |
-| AVX-Curtain | Rede: sem fio, até a Central | DEC-006 | Q-196 |
-| AVX-Pro-Server | O lugar: fora da vista; a alimentação: uma tomada, com um nobreak pequeno junto; sem internet, param só o mordomo e o acesso de fora | O site; DEC-004, DEC-006, DEC-122 | Q-197 |
+| AVX-Curtain | Rede: sem fio, de preferência Zigbee ou Matter | DEC-006 | Q-196 |
+| AVX-Pro-Server | O lugar: fora da vista; a alimentação: uma tomada (a fonte oficial), com um nobreak pequeno junto; sem internet, param só o mordomo e o acesso de fora | O material para arquitetos (DEC-177); DEC-004, DEC-006, DEC-009, DEC-122 | Q-197 |
 
-A rede "sem fio, até a Central" vale até a lista de compras (DEC-122) fechar os modelos (Q-198).
+A rede "sem fio, de preferência Zigbee ou Matter" vale até a lista de compras (DEC-122) fechar os modelos (Q-198).
 
 ## O que o material nunca diz
 
@@ -151,8 +151,8 @@ Sugestão: uma tomada e um ponto de rede por cabo junto do equipamento de som de
 **Q-196** (material.md, da ficha técnica). O AVX-Curtain: o ponto elétrico do motor, perto do trilho, e o que a obra deixa no forro ou na sanca.
 Sugestão: uma tomada (ou um ponto com o neutro) junto da ponta do trilho, no forro ou na sanca, em cada cortina motorizada.
 
-**Q-197** (material.md, da ficha técnica). O AVX-Pro-Server (a Central): o lugar na casa, o ponto de rede e a tomada (a alimentação com um nobreak pequeno já está na DEC-006).
-Sugestão: um armário técnico ventilado, junto do roteador, com um ponto de rede por cabo e uma tomada para a Central e o nobreak.
+**Q-197** (material.md, da ficha técnica). O AVX-Pro-Server (a Central): o lugar na casa e o ponto de rede (a alimentação, uma tomada com um nobreak pequeno, já está nas DEC-006 e DEC-122).
+Sugestão: um armário técnico ventilado, junto do roteador, com um ponto de rede por cabo ao roteador e a tomada da Central e do nobreak ali mesmo.
 
-**Q-198** (material.md, da ficha técnica). A rede dos aparelhos: a ficha diz "Sem fio, até a Central" para os que falam Zigbee ou Matter (DEC-006). Fica assim até a lista de compras (DEC-122), ou a ficha cita o protocolo de cada produto?
-Sugestão: fica "Sem fio, até a Central" até a lista de compras fechar os modelos; depois, cada produto ganha o protocolo e a ficha sai de novo pela Action.
+**Q-198** (material.md, da ficha técnica). A rede dos aparelhos: a ficha diz "Sem fio, de preferência Zigbee ou Matter" (DEC-006). Fica assim até a lista de compras (DEC-122), ou a ficha cita o protocolo de cada produto?
+Sugestão: fica assim até a lista de compras fechar os modelos; depois, cada produto ganha o protocolo e a ficha sai de novo pela Action.

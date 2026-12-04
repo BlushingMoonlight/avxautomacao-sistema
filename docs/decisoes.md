@@ -13,14 +13,14 @@ pelo método (fluxo, pesquisa, protótipo em HTML, código), como **o terceiro m
 com a mesma Action da DEC-177:
 
 - **o que diz:** o que cada produto do dicionário (AVX-Touchpad, AVX-H&T, AVX-MMWave, AVX-IP, AVX-Curtain,
-  AVX-Socket e AVX-Pro-Server) pede da obra, em uma tabela simples por produto: ponto elétrico, caixa, profundidade,
+  AVX-Socket e AVX-Pro-Server) pede da obra, em uma lista simples por produto: ponto elétrico, caixa, profundidade,
   neutro, rede e alimentação (a Central: o lugar, a rede e a alimentação);
 - **nada inventado:** só o que está nos repositórios (o dicionário, as decisões, as pesquisas, o site). O que falta
   vira questão (Q-192 a Q-198), cada uma com uma sugestão, e o campo aparece como **"Na proposta"** até o Jean
   responder;
 - **onde fica:** `material/ficha/` no site e o PDF em `material/avx-ficha-tecnica.pdf`, pela Action "Material de
   vendas"; 7 páginas;
-- **o material do arquiteto cita a ficha** na página 4, com o link do PDF.
+- **o material do arquiteto cita a ficha** na página 4, com o link da página dela.
 
 O fluxo está em [`docs/fluxo/material.md`](fluxo/material.md); a funcionalidade é a F-105.
 
