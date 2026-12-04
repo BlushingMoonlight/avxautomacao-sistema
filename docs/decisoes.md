@@ -4,9 +4,44 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-178**.
+Próximo número livre: **DEC-181**.
+
+## DEC-180 — A ficha técnica da AVX para o arquiteto, o terceiro material
+
+Decisão do Jean de 03/12/2026, às 23h (a resposta à Q-190), registrada em 04/12/2026. O Jean quer a ficha técnica já,
+pelo método (fluxo, pesquisa, protótipo em HTML, código), como **o terceiro material de vendas**, no mesmo formato e
+com a mesma Action da DEC-177:
+
+- **o que diz:** o que cada produto do dicionário (AVX-Touchpad, AVX-H&T, AVX-MMWave, AVX-IP, AVX-Curtain,
+  AVX-Socket e AVX-Pro-Server) pede da obra, em uma lista simples por produto: ponto elétrico, caixa, profundidade,
+  neutro, rede e alimentação (a Central: o lugar, a rede e a alimentação);
+- **nada inventado:** só o que está nos repositórios (o dicionário, as decisões, as pesquisas, o site). O que falta
+  vira questão (Q-192 a Q-198), cada uma com uma sugestão, e o campo aparece como **"Na proposta"** até o Jean
+  responder;
+- **onde fica:** `material/ficha/` no site e o PDF em `material/avx-ficha-tecnica.pdf`, pela Action "Material de
+  vendas"; 7 páginas;
+- **o material do arquiteto cita a ficha** na página 4, com o link da página dela.
+
+O fluxo está em [`docs/fluxo/material.md`](fluxo/material.md); a funcionalidade é a F-105.
+
+## DEC-179 — O material não fala de comissão nem de reserva técnica
+
+Decisão do Jean de 03/12/2026, às 23h (a resposta à Q-191), registrada em 04/12/2026. Sai a frase "Sem comissão nem
+reserva técnica: a sua indicação continua técnica." do material para arquitetos. **O material não fala de comissão nem
+de reserva técnica, nem para negar.** A checagem do `verificar_site.mjs` do site que bloqueia essas palavras no
+material continua, agora sem exceção. Muda em parte a DEC-177.
+
+## DEC-178 — A reunião do material se marca só pelo formulário do site
+
+Decisão do Jean de 03/12/2026, às 23h (a resposta à Q-189), registrada em 04/12/2026. A chamada única dos materiais, a
+reunião com o Jean, se marca **só pelo formulário do site** (o workflow 10 e o cadastro): o `sac@` sai da chamada dos
+dois materiais (ele segue só como o suporte depois da entrega, com a garantia). Quando o PDF chega pela Maria, a
+reunião se marca na própria conversa, mas **o material não cita o canal**. Muda em parte a DEC-177.
 
 ## DEC-177 — O material de vendas da AVX: para arquitetos e para quem vai morar na casa
+
+Em parte mudada pelas DEC-178 (a reunião só pelo formulário), DEC-179 (nada de comissão nem de reserva técnica) e
+DEC-180 (a ficha técnica, o terceiro material).
 
 Decisão do Jean de 03/12/2026, às 20h40 (o plano do material de vendas), registrada em 03/12/2026. A AVX tem dois
 materiais de vendas, em HTML que vira PDF:

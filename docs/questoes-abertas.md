@@ -10,19 +10,23 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-192**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-199**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-188 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-176). Em aberto, as Q-189 a Q-191, do material
-de vendas:
+As Q-001 a Q-191 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-180). Em aberto, as Q-192 a Q-198, da ficha
+técnica (cada campo fica "Na proposta" no material até a resposta):
 
-- **Q-189** (material.md, do material de vendas). A chamada única é a reunião com o Jean, e o material está no site, que nunca cita o canal de mensagens. Por onde quem recebe marca a reunião? Sugestão: pelo formulário do site (que vai ao workflow 10 e ao cadastro) ou pelo `sac@`, como está nas páginas; quem recebeu da Maria também pode responder na própria conversa.
-- **Q-190** (material.md, do material de vendas). A página 4 do material para arquitetos diz o que fica na parede e o que fica fora da vista, mas não o que cada ponto pede da instalação elétrica (o neutro, a caixa, o ponto de rede da Central), porque isso não está decidido. Sugestão: o material diz que isso vem na proposta, a partir da planta, até o Jean fechar uma ficha técnica padrão da AVX para o projeto.
-- **Q-191** (material.md, do material de vendas). O material para arquitetos diz "Sem comissão nem reserva técnica: a sua indicação continua técnica." Fica assim? Sugestão: fica, depois da revisão jurídica do Jean (o Código de Ética do CAU).
+- **Q-192** (material.md, da ficha técnica). O AVX-Touchpad: a caixa na parede, a profundidade dela e se pede o neutro no ponto. A ficha mostra "Na proposta" nos três. Sugestão: caixa 4 × 2 comum, com o neutro no ponto e a profundidade que o modelo escolhido na lista de compras (DEC-122) pedir; o interruptor de vidro de mercado costuma pedir o neutro.
+- **Q-193** (material.md, da ficha técnica). O AVX-Socket: a caixa, a profundidade e o neutro (a corrente, de 10 A ou de 20 A, já está no site). Sugestão: a caixa 4 × 2 comum da tomada, com a profundidade do modelo escolhido na lista de compras (DEC-122).
+- **Q-194** (material.md, da ficha técnica). O AVX-H&T e o AVX-MMWave: a alimentação (pilha ou fio) e, se for por fio, o ponto, a caixa e o neutro. Sugestão: o AVX-H&T a pilha, sem ponto na obra; o AVX-MMWave por fio, com um ponto no teto de cada ambiente que tiver presença, porque o radar fica ligado o tempo todo.
+- **Q-195** (material.md, da ficha técnica). O AVX-IP: o ponto elétrico, a rede (cabo ou sem fio) e onde ele fica. Sugestão: uma tomada e um ponto de rede por cabo junto do equipamento de som de cada ambiente.
+- **Q-196** (material.md, da ficha técnica). O AVX-Curtain: o ponto elétrico do motor, perto do trilho, e o que a obra deixa no forro ou na sanca. Sugestão: uma tomada (ou um ponto com o neutro) junto da ponta do trilho, no forro ou na sanca, em cada cortina motorizada.
+- **Q-197** (material.md, da ficha técnica). O AVX-Pro-Server (a Central): o lugar na casa e o ponto de rede (a alimentação, uma tomada com um nobreak pequeno, já está nas DEC-006 e DEC-122). Sugestão: um armário técnico ventilado, junto do roteador, com um ponto de rede por cabo ao roteador e a tomada da Central e do nobreak ali mesmo.
+- **Q-198** (material.md, da ficha técnica). A rede dos aparelhos: a ficha diz "Sem fio, de preferência Zigbee ou Matter" (DEC-006). Fica assim até a lista de compras (DEC-122), ou a ficha cita o protocolo de cada produto? Sugestão: fica assim até a lista de compras fechar os modelos; depois, cada produto ganha o protocolo e a ficha sai de novo pela Action.
 
 As próximas
 nascem no fluxograma (`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no
@@ -221,3 +225,6 @@ reusado.
 - Q-186 → DEC-174
 - Q-187 → DEC-175
 - Q-188 → DEC-176
+- Q-189 → DEC-178
+- Q-190 → DEC-180
+- Q-191 → DEC-179
