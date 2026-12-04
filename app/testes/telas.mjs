@@ -2,6 +2,7 @@
 // App AVX") e na máquina de quem mexe no app.
 //   node app/testes/telas.mjs                    (precisa do Playwright: npm install --no-save playwright)
 //   node app/testes/telas.mjs --capturas=pasta   (também tira as fotos das telas, em 390 e 820 px, claro e escuro)
+//   node app/testes/telas.mjs --capturas=pasta --so=C   (as fotos só das telas cujo nome começa por C, C1, C2 e C3)
 // O que confere:
 //   - cada tela da seção, em cada papel e em cada estado, em 320, 390 e 820 px, no claro e no escuro: sem erro no
 //     console, nada rolando para o lado, nenhum texto cortado, alvos de toque de 44 px, letra de 12 px no mínimo, um
@@ -9,7 +10,8 @@
 //   - o que cada papel encontra (docs/fluxo/arvore.md): o morador com limites só com os ambientes liberados e sem "A
 //     casa agiu"; os avisos de cada papel; o renomear só da titular;
 //   - os toques da árvore, contados: a cena favorita a 1, a luz e o clima a 2, trancar pelo aviso da casa vazia a 2,
-//     o desfazer a 2, ver os sensores pelo lembrete a 2;
+//     o desfazer a 2, ver os sensores pelo lembrete a 2; ligar outra cena a 2, a favorita a 3, mudar e montar uma
+//     cena a 4 mais 1 por estado, apagar a 4 e a cena com a porta a 1 a mais;
 //   - os comandos: o estado muda na tela, e o aparelho que não responde mostra o erro com o tentar de novo.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 
@@ -20,6 +22,7 @@ try { ({ chromium } = require('playwright')); } catch { console.log('Falta o Pla
 const app = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) || '').split('=')[1];
 const capturas = arg('capturas') ? path.resolve(arg('capturas')) : null;
+const so = arg('so') ? arg('so').split(',') : null;
 if (capturas) fs.mkdirSync(capturas, { recursive: true });
 
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
@@ -104,16 +107,40 @@ const TELAS = [
   ['A2 · cortina', '', '#/aparelho/cortina-living'],
   ['A2 · sem resposta', 'falha=cortina-suite', '#/aparelho/cortina-suite'],
   ['A2 · renomear', '', '#/aparelho/luz-teto/nome'],
-  ['Ainda não no código', '', '#/cenas'],
+  ['C · titular', '', '#/cenas'],
+  ['C · em parte', 'falha=cortina-living', '#/cenas', ['#app [aria-label="Ligar Jantar"]']],
+  ['C · sem internet', 'rede=sem-internet', '#/cenas'],
+  ['C · fora de casa', 'rede=fora', '#/cenas'],
+  ['C · fora, sem a mensalidade', 'rede=fora-sem-mensalidade', '#/cenas'],
+  ['C · morador', 'papel=morador', '#/cenas'],
+  ['C · morador com limites', 'papel=limites', '#/cenas'],
+  ['C · instalador, vazio', 'papel=instalador', '#/cenas'],
+  ['C1 · cena', '', '#/cena/cinema'],
+  ['C1 · do mordomo', '', '#/cena/fim-expediente'],
+  ['C1 · do mordomo, morador', 'papel=morador', '#/cena/fim-expediente'],
+  ['C1 · com a porta e o alarme', '', '#/cena/viajar/porta'],
+  ['C1 · apagar', '', '#/cena/cafe/apagar'],
+  ['C1 · com 4 favoritas', '', '#/cena/chegar', ['#app [data-acao="favorita"]']],
+  ['C1 · morador, cena de entrega', 'papel=morador', '#/cena/cinema'],
+  ['C1 · morador com limites', 'papel=limites', '#/cena/estudar'],
+  ['C2 · criar', '', '#/cenas/criar'],
+  ['C2 · nome em branco', '', '#/cenas/criar', ['#app form .botao--principal']],
+  ['C2 · mudar', '', '#/cena/cafe/mudar'],
+  ['C2 · instalador', 'papel=instalador', '#/cenas/criar'],
+  ['C1 · ligou em parte', 'falha=cortina-living', '#/cena/jantar', ['#app [data-acao="cena"]']],
+  ['C3 · cena do mordomo', '', '#/cenas/mordomo'],
+  ['C3 · vazio', 'cenario=vazio', '#/cenas/mordomo'],
+  ['Ainda não no código', '', '#/seguranca'],
 ];
 let conferidas = 0;
-for (const [nome, q, rota] of TELAS) {
+for (const [nome, q, rota, cliques = []] of TELAS) {
   for (const largura of [320, 390, 820]) for (const tema of ['dark', 'light']) {
     const p = await abrir(q, rota, { largura, tema });
+    for (const c of cliques) { await p.click(c); await p.waitForTimeout(100); }
     const r = await p.evaluate(CONFERIR);
     for (const x of [...r, ...p.erros]) falha(`${nome} (${largura}, ${tema === 'dark' ? 'escuro' : 'claro'}): ${x}`);
     conferidas++;
-    if (capturas && largura !== 320) {
+    if (capturas && largura !== 320 && (!so || so.some(x => nome.startsWith(`${x} ·`)))) {
       const arquivo = `${nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${largura}-${tema === 'dark' ? 'escuro' : 'claro'}.jpg`;
       // Na foto da página inteira, a barra de baixo vai para o fim, onde ela fica no celular ao rolar até o fim
       await p.addStyleTag({ content: '.app > .barra { position: static; }' });
@@ -166,14 +193,48 @@ const textos = p => p.evaluate(() => document.querySelector('#app').textContent)
   if (await p.$('#app a[href="#/mordomo"]')) falha('o instalador vê o mordomo, que a árvore não dá a ele');
   await p.close();
 }
+{
+  const p = await abrir('papel=limites', '#/cenas');
+  const t = await textos(p);
+  if (/Jantar|Criar cena/.test(t)) falha('o morador com limites vê uma cena fora dos ambientes liberados ou o criar cena');
+  await p.goto(`${BASE}?papel=limites#/cena/estudar`); await p.waitForSelector('#app h1');
+  if (/Mudar a cena|Apagar a cena/.test(await textos(p))) falha('o morador com limites muda ou apaga uma cena (DEC-151)');
+  await p.close();
+}
+{
+  const p = await abrir('papel=morador', '#/cenas');
+  if (/espera o seu sim/.test(await textos(p))) falha('o morador vê a cena do mordomo que espera o sim, que é da titular');
+  await p.goto(`${BASE}?papel=morador#/cena/cinema`); await p.waitForSelector('#app h1');
+  if (/Mudar a cena|Apagar a cena/.test(await textos(p))) falha('o morador muda ou apaga uma cena de entrega (DEC-151)');
+  await p.goto(`${BASE}?papel=morador#/cena/cafe`); await p.waitForSelector('#app h1');
+  if (!/Mudar a cena/.test(await textos(p)) || !/Apagar a cena/.test(await textos(p))) falha('o morador não muda nem apaga uma cena das pessoas (DEC-151)');
+  await p.goto(`${BASE}?papel=morador#/cena/fim-expediente`); await p.waitForSelector('#app h1');
+  if (/Tirar o sim/.test(await textos(p))) falha('o morador tira o sim de uma cena do mordomo, que é da titular');
+  await p.close();
+}
+{
+  const p = await abrir('', '#/cena/chegar');
+  await p.click('#app [data-acao="favorita"]'); await p.waitForTimeout(100);
+  if (!/4 favoritas/.test(await textos(p)) || (await p.getAttribute('#app [data-acao="favorita"]', 'aria-checked')) !== 'false') falha('com 4 favoritas, o app não pede para tirar uma antes (DEC-150)');
+  await p.close();
+}
+{
+  const p = await abrir('papel=instalador', '#/cenas/criar');
+  if (/Porta e alarme/.test(await textos(p))) falha('a cena de entrega tranca a porta ou arma o alarme (DEC-094)');
+  await p.close();
+}
 if (!falhas) ok('o que cada papel encontra é o da árvore');
 
 // ---------- 3. Os toques da árvore e os comandos ----------
 
+// Cada passo é um toque; escrever um nome conta como um toque (o campo), como na árvore
 async function toques(q, rota, passos, conferir, nome, meta) {
   const p = await abrir(q, rota);
   let n = 0;
-  for (const s of passos) { await p.click(s); n++; await p.waitForTimeout(100); }
+  for (const s of passos) {
+    if (Array.isArray(s)) await p.fill(s[0], s[1]); else await p.click(s);
+    n++; await p.waitForTimeout(100);
+  }
   const certo = await conferir(p);
   if (!certo) falha(`${nome}: o resultado não apareceu`);
   else if (n !== meta) falha(`${nome}: ${n} toques, a árvore diz ${meta}`);
@@ -200,6 +261,43 @@ await toques('cenario=lembrete', '#/', ['#app .aviso a', '#app .botao--principal
 await toques('cenario=lembrete', '#/', ['#app .aviso a', '#app [data-valor="dispensar"]'],
   async p => !(await p.$('#app .aviso')), 'Dispensar o lembrete do mês', 2);
 
+await toques('', '#/', ['#app .barra a[href="#/cenas"]', '#app [aria-label="Ligar Chegar"]'],
+  async p => /Chegar[\s\S]*Ligada/.test(await p.textContent('#app .lista__linha >> nth=0')), 'Ligar outra cena', 2);
+await toques('papel=morador', '#/', ['#app .barra a[href="#/cenas"]', '#app a[href="#/cena/chegar"]', '#app [data-acao="favorita"]'],
+  async p => (await p.getAttribute('#app [data-acao="favorita"]', 'aria-checked')) === 'true', 'Escolher uma favorita', 3);
+await toques('', '#/', ['#app .barra a[href="#/cenas"]', '#app a[href="#/cena/cafe"]', '#app a[href="#/cena/cafe/mudar"]', '#app [data-id="luz-varanda"]', '#app form .botao--principal'],
+  async p => /Luz da varanda\s*Apagada/.test(await textos(p)), 'Mudar uma cena (1 estado)', 5);
+await toques('', '#/', ['#app .barra a[href="#/cenas"]', '#app a[href="#/cena/cafe"]', '#app a[href="#/cena/cafe/apagar"]', '#app [data-acao="apagar-cena"]'],
+  async p => (await p.textContent('#app h1')) === 'Cenas' && !/Café da manhã/.test(await textos(p)), 'Apagar uma cena', 4);
+await toques('papel=instalador', '#/', ['#app .barra a[href="#/cenas"]', '#app .botao--principal', ['#app input[name="nome"]', 'Chegar'], '#app [data-id="luz-teto"]', '#app form .botao--principal'],
+  async p => (await p.textContent('#app h1')) === 'Chegar' && /Da entrega/.test(await textos(p)), 'Montar uma cena de entrega (1 estado)', 5);
+await toques('', '#/', ['#app .barra a[href="#/cenas"]', '#app [aria-label="Ligar Viajar"]', '#app .botao--principal'],
+  async p => (await p.textContent('#app h1')) === 'Cenas' && /Viajar[\s\S]*Ligada/.test(await textos(p)), 'Ligar a cena que tranca a porta (1 a mais)', 3);
+{
+  const p = await abrir('falha=cortina-living', '#/cenas');
+  await p.click('#app [aria-label="Ligar Jantar"]'); await p.waitForTimeout(100);
+  const t = await textos(p);
+  if (!/Em parte/.test(t) || !/cortina do living não respondeu/.test(t) || !(await p.$('#app [data-acao="tentar"]'))) falha('a cena que liga em parte não diz o que não respondeu, com o tentar de novo');
+  else ok('a cena que liga em parte diz o que não respondeu, com o tentar de novo');
+  await p.close();
+}
+{
+  const p = await abrir('', '#/cenas/mordomo');
+  await p.click('#app .botao--principal'); await p.waitForTimeout(100);
+  const t = await textos(p);
+  if ((await p.textContent('#app h1')) !== 'Cenas' || !/Leitura/.test(t) || /espera o seu sim/.test(t)) falha('o sim à cena do mordomo não a põe em Cenas');
+  else ok('o sim à cena do mordomo a põe em Cenas, rodando sozinha');
+  await p.close();
+}
+{
+  const p = await abrir('', '#/cenas/criar');
+  await p.click('#app [data-id="luz-varanda"]');
+  await p.click('#app form .botao--principal'); await p.waitForTimeout(100);
+  const marcada = await p.getAttribute('#app [data-id="luz-varanda"]', 'aria-checked');
+  if (!/Escreva um nome/.test(await textos(p)) || marcada !== 'true') falha('o nome em branco não pede o nome ou perde os estados marcados');
+  else ok('o nome em branco pede o nome sem perder os estados marcados');
+  await p.close();
+}
 {
   const p = await abrir('falha=cortina-suite', '#/agiu');
   await p.click('#app [data-acao="desfazer"] >> nth=0');

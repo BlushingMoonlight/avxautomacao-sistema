@@ -1,9 +1,11 @@
-// O App AVX: escolhe a tela pelo endereço (#/, #/ambiente/living, #/aparelho/luz-teto, #/agiu, #/aviso/<id>), pede o
+// O App AVX: escolhe a tela pelo endereço (#/, #/ambiente/living, #/aparelho/luz-teto, #/agiu, #/aviso/<id>, #/cenas,
+// #/cena/<id>[/porta|apagar|mudar], #/cenas/criar, #/cenas/mordomo), pede o
 // estado à Central e manda os comandos dela. As telas são funções que devolvem o HTML (js/telas/); os toques chegam
 // aqui por data-acao. Nada da casa fica guardado no celular: o estado vive só na memória, enquanto o app está aberto.
 
 import { abrirCentral } from './central.js';
 import * as casa from './telas/casa.js';
+import * as cenas from './telas/cenas.js';
 import { aindaNao } from './telas/outras.js';
 import { quemEntrou } from './telas/moldura.js';
 
@@ -34,6 +36,10 @@ function desenhar() {
   else if (tela === 'silencio') html = casa.silencio(ctx);
   else if (tela === 'ambiente') html = casa.ambiente(ctx, id);
   else if (tela === 'aparelho') html = casa.aparelho(ctx, id, passo);
+  else if (tela === 'cenas' && id === 'criar') html = cenas.criar(ctx);
+  else if (tela === 'cenas' && id === 'mordomo') html = cenas.doMordomo(ctx);
+  else if (tela === 'cenas') html = cenas.lista(ctx);
+  else if (tela === 'cena') html = cenas.cena(ctx, id, passo);
   else html = aindaNao(ctx, tela);
   raiz.innerHTML = html;
   document.title = `${raiz.querySelector('h1')?.textContent || 'App AVX'} · App AVX`;
@@ -71,10 +77,26 @@ function valorAtual(id, campo) {
 
 raiz.addEventListener('click', e => {
   const b = e.target.closest('[data-acao]');
+  // Na C2, marcar um estado só muda o formulário; a cena vai à Central no "Salvar"
+  if (b?.dataset.acao === 'marcar') {
+    const sim = b.getAttribute('aria-checked') !== 'true';
+    b.setAttribute('aria-checked', String(sim));
+    b.querySelector('.interruptor__estado').textContent = sim ? b.dataset.sim : b.dataset.nao;
+    return;
+  }
   if (!b || b.tagName === 'FORM' || !estado && b.dataset.acao !== 'tentar') return;
   const { acao, id, valor, campo, depois } = b.dataset;
   if (acao === 'tentar') { resultado = null; if (repetir) repetir(); else carregar(); return; }
-  if (acao === 'cena') return comandar(() => central.ligarCena(id), 'Cena ligada.');
+  if (acao === 'cena') {
+    // Com a porta ou o alarme, o sim vem na tela da cena (DEC-094): com-porta tranca e arma; sem-porta, só os aparelhos
+    return comandar(() => central.ligarCena(id, { porta: valor === 'com-porta' }), valor === 'com-porta' ? 'Cena ligada, porta trancada e alarme armado.' : 'Cena ligada.', depois);
+  }
+  if (acao === 'favorita') {
+    const sim = b.getAttribute('aria-checked') !== 'true';
+    return comandar(() => central.favorita(id, sim), sim ? 'Nas suas favoritas.' : 'Fora das suas favoritas.');
+  }
+  if (acao === 'sozinha') return comandar(() => central.sozinha(id, valor === 'sim'), valor === 'sim' ? 'A cena roda sozinha.' : 'A cena não roda mais sozinha.');
+  if (acao === 'apagar-cena') return comandar(() => central.apagarCena(id), 'Cena apagada.', '#/cenas');
   if (acao === 'ligar') {
     const ligado = b.getAttribute('aria-checked') !== 'true';
     return comandar(() => central.aparelho(id, { ligado }), ligado ? 'Ligado.' : 'Desligado.');
@@ -98,6 +120,29 @@ raiz.addEventListener('click', e => {
 });
 
 raiz.addEventListener('submit', e => {
+  const c = e.target.closest('form[data-acao="salvar-cena"]');
+  if (c) {
+    e.preventDefault();
+    const nome = String(new FormData(c).get('nome') || '').trim();
+    if (!nome) {
+      // O nome em branco: o campo diz o que falta, sem perder os estados marcados
+      const campo = c.querySelector('.campo');
+      campo.classList.add('campo--erro');
+      campo.querySelector('input').setAttribute('aria-invalid', 'true');
+      campo.querySelector('.campo__ajuda').textContent = 'Escreva um nome.';
+      campo.querySelector('input').focus();
+      return;
+    }
+    const estados = [...c.querySelectorAll('[data-acao="marcar"][data-id]')].map(x => {
+      const sim = x.getAttribute('aria-checked') === 'true';
+      return x.dataset.tipo === 'cortina' ? { id: x.dataset.id, aberta: sim } : { id: x.dataset.id, ligado: sim };
+    });
+    const porta = Object.fromEntries([...c.querySelectorAll('[data-porta]')].map(x => [x.dataset.porta, x.getAttribute('aria-checked') === 'true']));
+    const salvar = () => central.salvarCena({ id: c.dataset.id || undefined, nome, estados, porta });
+    let novo = null;
+    comandar(async () => { const r = await salvar(); novo = r.id; return r; }, 'Cena salva.', async () => `#/cena/${novo}`);
+    return;
+  }
   const f = e.target.closest('form[data-acao="renomear"]');
   if (!f) return;
   e.preventDefault();
