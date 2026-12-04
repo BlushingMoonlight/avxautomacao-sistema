@@ -5,23 +5,28 @@ traz de 2 a 3 modelos, o preço no Brasil com o link e uma recomendação. Daqui
 Q-192 a Q-198, a ficha técnica do [`material.md`](../fluxo/material.md). Foi escrito em 04/12/2026, no horário de
 Brasília, para o Jean escolher.
 
-**Situação: o Jean escolheu em parte, em 04/12/2026, e mudou a regra.**
+**Situação: o Jean escolheu em parte, em 04/12/2026, mudou a regra e respondeu às Q-200 e Q-202; a pesquisa por Wi-Fi local está na seção 2.**
 
 - **A regra nova (DEC-181):** os aparelhos falam com a Central pela rede Wi-Fi da casa, direto no Home Assistant e
   sem a nuvem (Tasmota, ESPHome ou eWeLink no modo LAN), **sem rádio e sem gateway**. Saem o rádio Zigbee e o
-  "de preferência Zigbee e Matter" da DEC-006. Por isso, **as recomendações Zigbee da seção 2 ficaram sem efeito:** o
+  "de preferência Zigbee e Matter" da DEC-006. Por isso, **as recomendações Zigbee da seção 3 ficaram sem efeito:** o
   rádio, o Topázio, a tomada da Nova Digital, o SNZB-02D, o Ekaza e o trilho Zemismart. Elas ficam abaixo como
   registro da pesquisa.
 - **Escolhido (DEC-182):**
   - o nobreak **Intelbras SNB 600VA**;
   - o AVX-Touchpad: **o interruptor que o Jean já compra da China**, de 1 a 4 teclas, branco ou preto, com o eWeLink
     no modo LAN ou o Tasmota;
-  - o AVX-Socket: **a peça de 1 ou 2 teclas mais a tomada, da mesma linha**, que **não mede a energia** (Q-202).
+  - a peça de 1 ou 2 teclas mais a tomada, da mesma linha, como a tomada comum. Ela não mede a energia, e o
+    AVX-Socket mede (DEC-184): a medição vem de um módulo Wi-Fi local atrás dela.
+- **Respondido pelo Jean em 04/12/2026:** "ignora pets" fica no site, pelo teste dele (DEC-183); o nome e a promessa
+  do site ficam, e a lista escolhe um modelo que meça (DEC-184).
+- **A pesquisa por Wi-Fi local, de 04/12/2026, está na seção 2:** a recomendação é a Shelly para o AVX-Socket, o
+  AVX-H&T, o AVX-MMWave e o AVX-Curtain (com um motor de trilho com fio). O WiiM Pro, do AVX-IP, já cumpre a regra.
 - **Ainda em aberto:**
+  - a escolha dos modelos da seção 2 (Q-199);
   - o anúncio exato da linha (Q-201);
-  - o AVX-H&T, o AVX-MMWave, o AVX-Curtain e o AVX-IP, pela regra nova (Q-199). O WiiM Pro, do AVX-IP, já cumpre a
-    regra: Wi-Fi ou cabo, e controle pela rede local;
-  - "ignora pets" no site (Q-200).
+  - a tomada de 20 A (Q-203);
+  - o Zigbee e o Bluetooth desligados no chip dos Shelly de quarta geração (Q-204).
 
 A ficha técnica do site troca o Zigbee pelo Wi-Fi, num PR do site (rede: "Wi-Fi da casa, sem gateway e sem a nuvem"). O
 resto da ficha continua "Na proposta" até as respostas.
@@ -40,11 +45,114 @@ resto da ficha continua "Na proposta" até as respostas.
 
 **Os preços** foram vistos em 04/12/2026, nas páginas linkadas, e mudam todo dia: são para comparar, não para fechar.
 **Os dados técnicos** vêm da página do fabricante quando ela abriu. Quando só a loja ou a página do Zigbee2MQTT diz,
-a tabela avisa. Nenhum dado de loja vai para a ficha técnica sem a conferência na peça comprada (seção 4).
+a tabela avisa. Nenhum dado de loja vai para a ficha técnica sem a conferência na peça comprada (seção 5).
 
-## 2. Os modelos, produto por produto
+## 2. Os modelos por Wi-Fi local (DEC-181), produto por produto
 
-### 2.1 A Central (AVX-Pro-Server)
+A pesquisa nova, de 04/12/2026, depois da DEC-181. O nobreak e o AVX-Touchpad já foram escolhidos (DEC-182), e o
+WiiM Pro, do AVX-IP, já cumpre a regra (seção 3.6). **Fato** tem fonte; **leitura** é a interpretação da sessão.
+
+**O que vale para todos.**
+
+- **Shelly.** A integração Shelly do Home Assistant é "Local Push": "Integration is communicating directly with the
+  device; cloud connection is not needed" ([Home Assistant](https://www.home-assistant.io/integrations/shelly/)). Os
+  modelos de terceira e quarta geração têm página própria e um ponto de acesso (no Gen4, segurar o botão por 5 s), e
+  por isso a primeira configuração pode ser feita sem app e sem a nuvem ([1PM Gen4](https://kb.shelly.cloud/knowledge-base/shelly-1pm-gen4)).
+  Leitura: a casa de teste confere isso na bancada, em cada peça.
+- **O Gen4 tem Zigbee e Bluetooth no mesmo chip do Wi-Fi.** O Zigbee só liga se o botão for apertado 5 vezes, e o
+  Bluetooth serve para a configuração (fabricante). Se isso cabe na regra "sem rádio" é a Q-204.
+- **Onde comprar:** a 4Tronics se diz "distribuidora oficial" da Shelly no Brasil e dá 12 meses de garantia
+  ([4Tronics](https://loja.4tronics.com.br/produtos/shelly-ht-gen3/)). A IDMSHOP também vende, com nota e garantia
+  nacional, a preços bem mais altos ([IDMSHOP](https://www.idmshop.com.br/marca/shelly.html)).
+- **A Anatel:** nenhuma página de loja e nenhuma busca mostraram o número de homologação da Shelly. Não está
+  confirmado: a sugestão é pedir o número à loja antes da compra (Q-199).
+- **Sonoff com o firmware de fábrica sai da regra:** o modo LAN precisa da conta eWeLink pelo menos uma vez, para
+  pegar a chave do aparelho ("local mode can't work without ewelink credentials", [SonoffLAN](https://github.com/AlexxIT/SonoffLAN)).
+  Só entra com o Tasmota gravado, abrindo a peça. Isso não vale para a linha do AVX-Touchpad, que o Jean já usa no
+  modo LAN ou com o Tasmota (DEC-182).
+- **Tuya sai da regra:** os aparelhos vão pela nuvem do app, e a integração local da comunidade precisa da chave tirada
+  da nuvem. É o caso da Intelbras (Mibo e Izy), da Nova Digital Wi-Fi e da maioria dos motores de cortina Wi-Fi.
+
+### 2.1 O AVX-Socket (a tomada que mede a energia, DEC-184)
+
+**Fato:** nenhuma tomada de embutir 4 × 2 com Wi-Fi que meça a energia e funcione 100% local foi achada no Brasil.
+As que existem vão pelo app: a [Intelbras ETS 2001](https://loja.intelbras.com.br/tomada-interruptor-inteligente-wifi-ets-2001-branco-intelbras/p)
+e a [Nova Digital Wi-Fi 20 A](https://www.casasbahia.com.br/tomada-smart-de-embutir-wi-fi-20a-com-medidor-de-consumo-branco/p/1571500562).
+Por isso, o AVX-Socket vira **a tomada comum da linha (DEC-182) mais um módulo Wi-Fi local que mede, atrás dela, na
+caixa**.
+
+| Modelo | Preço no Brasil (04/12/2026) | O que a fonte diz |
+| --- | --- | --- |
+| **Shelly 1PM Gen4, recomendado** | R$ 170,00 (R$ 161,50 no Pix), em estoque, na [4Tronics](https://loja.4tronics.com.br/produtos/shelly-1pm-gen4/) | Liga, desliga e mede até 16 A a 240 V; 37 × 42 × 16 mm; pede o neutro ("Neutral not needed: No") ([fabricante](https://kb.shelly.cloud/knowledge-base/shelly-1pm-gen4)) |
+| Shelly PM Mini Gen3 | R$ 474,90 na [IDMSHOP](https://www.idmshop.com.br/marca/shelly.html) | **Só mede, sem relé** (a tomada fica sempre ligada), até 16 A; 29 × 34 × 16 mm; borne do neutro ([fabricante](https://kb.shelly.cloud/knowledge-base/shelly-pm-mini-gen3)) |
+| Shelly 1PM Mini Gen4 | Não achado à venda no Brasil | Liga, desliga e mede até 8 A; 29 × 34 × 16 mm ([fabricante](https://kb.shelly.cloud/knowledge-base/shelly-1pm-mini-gen4)) |
+
+**Por que o 1PM Gen4:** cobre a tomada de 10 A com folga, é vendido no Brasil pela distribuidora e usa a mesma
+integração local dos outros três. Leitura: cabe atrás da tomada numa caixa 4 × 2 funda, mas apertado; a casa de teste
+mede. **A tomada de 20 A não tem módulo** que corte 20 A dentro da caixa (o relé do 1PM é de 16 A): é a Q-203.
+
+### 2.2 O AVX-H&T (temperatura e umidade)
+
+| Modelo | Preço no Brasil (04/12/2026) | O que a fonte diz |
+| --- | --- | --- |
+| **Shelly H&T Gen3, recomendado** | R$ 290,00 (R$ 275,50 no Pix) na [4Tronics](https://loja.4tronics.com.br/produtos/shelly-ht-gen3/); R$ 999,90 na IDMSHOP | 4 pilhas AA ("about 1 year") ou USB-C; na pilha, manda quando muda 0,5 °C ou 5 %, ou a cada 2 h; na USB, a cada 5 min ([fabricante](https://kb.shelly.cloud/knowledge-base/shelly-h-t-gen3)). Tem também página no [ESPHome](https://devices.esphome.io/devices/shelly-ht-gen3/) |
+| Apollo TEMP-1 | US$ 24,99 mais o frete; só compra internacional, sem Anatel | ESPHome de fábrica; USB-C ou pilha recarregável, "up to 6 months" ([fabricante](https://apolloautomation.com/products/temp-1)) |
+| Shelly Plus H&T (a geração anterior) | R$ 908,00 na IDMSHOP | Integração Shelly; a ficha não foi conferida |
+
+**Por que o H&T Gen3:** vendido no Brasil, a pilha (sem ponto na obra) e na mesma integração. Fora da regra: o
+Shelly BLU H&T (Bluetooth) e o Sonoff TH (precisa da nuvem para atualizar o sensor, segundo a SonoffLAN).
+
+### 2.3 O AVX-MMWave (o radar de presença)
+
+| Modelo | Preço no Brasil (04/12/2026) | O que a fonte diz |
+| --- | --- | --- |
+| **Shelly Presence Gen4, recomendado** | R$ 540,00 (R$ 513,00 no Pix), em estoque, na [4Tronics](https://loja.4tronics.com.br/produtos/shelly-presence-gen4/) | USB-C de 5 V e 1 A; na parede, no canto ou numa prateleira, a 2 m de altura (a página não fala de teto); 60 a 64 GHz, até 10 zonas. Sobre os animais: ajustar a sensibilidade "to avoid detecting small objects such as pets or robot vacuum cleaners" ([fabricante](https://kb.shelly.cloud/knowledge-base/shelly-presence-gen4)) |
+| Apollo MSR-2 | US$ 57,99; só compra internacional | ESPHome de fábrica; USB-C; 24 GHz, um alvo; a FAQ não fala de animais ([fabricante](https://wiki.apolloautomation.com/products/msr2/faq/)) |
+| Everything Presence Lite | £ 28,00 mais o frete; só compra internacional | ESPHome de fábrica; USB-C; 24 GHz, até 3 pessoas ([loja](https://shop.everythingsmart.io/products/everything-presence-lite)). A documentação, vista só pelo resultado da busca, diz que ele detecta os animais e sugere uma zona acima do chão |
+
+**Por que o Presence Gen4:** o único dos três vendido no Brasil, na mesma integração. **Os animais (DEC-183):** o
+site diz "ignora pets" pelo teste do Jean, e o fabricante fala em ajustar a sensibilidade. A casa de teste ajusta e
+confere com um animal antes de o modelo ir a um cliente. **A obra muda:** os três são de parede ou de móvel, por
+USB-C, e não de teto; o ponto do AVX-MMWave passa a ser uma tomada perto de onde ele fica (a sugestão da Q-194, de um
+ponto no teto, muda com a escolha).
+
+### 2.4 O AVX-Curtain (o motor de cortina no trilho)
+
+**Fato:** nenhum motor de trilho Wi-Fi vendido no Brasil que funcione local, sem a nuvem, foi achado. Os Wi-Fi comuns
+são Tuya, e os Zemismart novos não aceitam mais o Tasmota ([blakadder](https://templates.blakadder.com/zemismart_ZM79E-DT.html)).
+Por isso, o AVX-Curtain vira **um motor de trilho com fio mais um módulo Wi-Fi local de cortina**.
+
+| Módulo | Preço no Brasil (04/12/2026) | O que a fonte diz |
+| --- | --- | --- |
+| **Shelly 2PM Gen4, recomendado** | R$ 230,00 (R$ 218,50 no Pix), em estoque, na [4Tronics](https://loja.4tronics.com.br/produtos/shelly-2pm-gen4/) | Modo cortina, com calibração e detecção de obstáculo; 10 A por canal; 37 × 42 × 16 mm; borne do neutro. "It is recommended to use only motors with electronic or mechanical limit switches" ([fabricante](https://kb.shelly.cloud/knowledge-base/shelly-2pm-gen4)) |
+| Shelly 2PM Gen3 | Cerca de R$ 480 no Mercado Livre, só pelo resultado da busca (a página não abriu); R$ 874,00 na IDMSHOP | O mesmo, da geração anterior ([fabricante](https://kb.shelly.cloud/knowledge-base/shelly-2pm-gen3)) |
+| Sonoff DUALR3 | Cerca de R$ 157 na Pichau, só pelo resultado da busca (a página não abriu) | "Modo Motor" para cortina; o firmware de fábrica pede a conta eWeLink, e o Tasmota se grava abrindo a peça ([blakadder](https://templates.blakadder.com/sonoff_DUALR3.html)) |
+
+**Os motores vendidos no Brasil, sem preço nas páginas:** o da [Ambiente G3](https://www.aecweb.com.br/produto/cortina-motorizada-com-trilho-reto-ou-curvo/41555)
+(bivolt, fim de curso eletrônico, entrada de "contato seco") e o [Udinese UDM06R](https://www.udinese.com.br/pt/todos-produtos-2/motor-de-cortina)
+(bivolt, memoriza o fim de curso; a ligação não aparece na página).
+
+**Por que o 2PM Gen4:** manda 220 V para abrir ou para fechar, então serve para um motor de **220 V de dois sentidos,
+com fim de curso próprio**. Um motor de contato seco, como o da G3, pede outro módulo. Antes da compra, a sessão
+confirma com o fabricante um modelo com os fios de abrir e de fechar em 220 V. **A obra deixa:** um ponto de 220 V
+com o neutro e o terra perto da ponta do trilho, e lugar para o módulo numa caixa 4 × 2 ali perto ou no forro, com
+acesso para manutenção.
+
+### 2.5 O resumo
+
+| Produto | Recomendado | Preço no Brasil (04/12/2026) |
+| --- | --- | --- |
+| AVX-Socket | Shelly 1PM Gen4, atrás da tomada comum de 10 A da linha do Jean | R$ 170,00 (4Tronics) |
+| AVX-H&T | Shelly H&T Gen3, a pilha | R$ 290,00 (4Tronics) |
+| AVX-MMWave | Shelly Presence Gen4 | R$ 540,00 (4Tronics) |
+| AVX-Curtain | Shelly 2PM Gen4 mais um motor de trilho de 220 V de dois sentidos, com fim de curso | R$ 230,00 o módulo (4Tronics); o motor, a confirmar |
+
+Os nomes do cliente e do arquiteto continuam os do dicionário (DEC-184): o modelo por trás pode mudar, o nome e a
+promessa do site, não.
+
+## 3. A primeira pesquisa, por Zigbee (sem efeito pela DEC-181, fica como registro)
+
+### 3.1 A Central (AVX-Pro-Server)
 
 A placa já está decidida (Raspberry Pi 5 de 8 GB, SSD, fonte oficial e nobreak pequeno, DEC-006 e DEC-122). Aqui
 entravam o rádio Zigbee, que saiu pela DEC-181, e o nobreak, escolhido pela DEC-182 (o Intelbras SNB 600VA). A tabela
@@ -67,7 +175,7 @@ Ele funciona com o Zigbee2MQTT e com o ZHA, segundo o fabricante, que diz que o 
 
 **A caixa com ventilação** da DEC-006 ainda não tem modelo: o SSD Kit não traz caixa (o fabricante lista o HAT+, o SSD, o espaçador e os parafusos), e a placa vem sem ela. Fica para a próxima parte da lista, com os sensores de fumaça e de abertura.
 
-### 2.2 O AVX-Touchpad (o interruptor de vidro, de 1 a 4 zonas)
+### 3.2 O AVX-Touchpad (o interruptor de vidro, de 1 a 4 zonas)
 
 | Modelo | Preço no Brasil (04/12/2026) | O que a fonte diz |
 | --- | --- | --- |
@@ -79,7 +187,7 @@ Ele funciona com o Zigbee2MQTT e com o ZHA, segundo o fabricante, que diz que o 
 que ele funciona pela Central, sem a nuvem. Falta a medida da profundidade, que a loja não dá, e falta confirmar que
 a frente é de vidro, como o site promete ("vidro de cristal"): os anúncios dizem "full touch".
 
-### 2.3 O AVX-Socket (a tomada que mede a energia, de 10 A ou de 20 A)
+### 3.3 O AVX-Socket (a tomada que mede a energia, de 10 A ou de 20 A)
 
 | Modelo | Preço no Brasil (04/12/2026) | O que a fonte diz |
 | --- | --- | --- |
@@ -90,14 +198,14 @@ a frente é de vidro, como o site promete ("vidro de cristal"): os anúncios diz
 **A recomendação é fraca:** nenhuma folha de dados de tomada Zigbee com medição abriu nesta pesquisa. Ela fica de
 pé só se o modelo exato tiver a página no Zigbee2MQTT, e isso se confere antes da compra.
 
-### 2.4 O AVX-H&T (temperatura e umidade)
+### 3.4 O AVX-H&T (temperatura e umidade)
 
 | Modelo | Preço no Brasil (04/12/2026) | O que a fonte diz |
 | --- | --- | --- |
 | **SONOFF SNZB-02D, recomendado** | De R$ 116,85 a R$ 199,90 no [Mercado Livre](https://produto.mercadolivre.com.br/MLB-3367777126-sonoff-snzb-02d-zigbee-lcd-sensor-de-umidade-de-temperatura-_JM); US$ 15,90 no [fabricante](https://sonoff.tech/pt-br/products/sonoff-snzb-02d-zigbee-lcd-smart-temperature-humidity-sensor) | "Uses a CR2450 battery" e funciona no [Zigbee2MQTT](https://www.zigbee2mqtt.io/devices/SNZB-02D.html); tem tela |
 | Aqara Temperature and Humidity Sensor | Sem preço achado no Brasil | A pilha CR2032 e a pressão do ar, segundo [análises](https://smart-wired.com/zigbee/best-zigbee-temperature-sensor/) |
 
-### 2.5 O AVX-MMWave (o radar de presença)
+### 3.5 O AVX-MMWave (o radar de presença)
 
 | Modelo | Preço no Brasil (04/12/2026) | O que a fonte diz |
 | --- | --- | --- |
@@ -109,9 +217,9 @@ pé só se o modelo exato tiver a página no Zigbee2MQTT, e isso se confere ante
 240 V. Tem o mesmo formato do ZY-M100, mas isso não prova que seja o mesmo aparelho. Se ele não aparecer no
 Zigbee2MQTT, a escolha passa para o ZY-M100.
 
-**Nenhum dos três diz que ignora os animais,** como o site promete ("ignora pets") (Q-200).
+**Nenhum dos três diz que ignora os animais,** como o site promete ("ignora pets"): a frase fica pelo teste do Jean (DEC-183).
 
-### 2.6 O AVX-IP (o áudio)
+### 3.6 O AVX-IP (o áudio)
 
 | Modelo | Preço no Brasil (04/12/2026) | O que a fonte diz |
 | --- | --- | --- |
@@ -122,7 +230,7 @@ Zigbee2MQTT, a escolha passa para o ZY-M100.
 **O AVX-IP não é Zigbee nem Matter:** o áudio anda pela rede da casa, e a DEC-006 fala "de preferência". O controle
 continua local.
 
-### 2.7 O AVX-Curtain (o motor de cortina no trilho)
+### 3.7 O AVX-Curtain (o motor de cortina no trilho)
 
 | Modelo | Preço no Brasil (04/12/2026) | O que a fonte diz |
 | --- | --- | --- |
@@ -132,9 +240,9 @@ continua local.
 **Por que o Zemismart:** o site fala em "trilhos motorizados", e a obra nova recebe o trilho já com o motor. A recomendação é fraca, como a da tomada: fica de pé só se o modelo exato tiver a página no Zigbee2MQTT, conferida antes da compra; se não tiver, a escolha passa para o Aqara, que diz o Home Assistant na página do fabricante. O Aqara
 fica para a casa pronta com cortina num trilho que já existe, sem ponto na obra.
 
-## 3. As respostas propostas às Q-192 a Q-198 (antes da DEC-181)
+## 4. As respostas propostas às Q-192 a Q-198 (antes da DEC-181)
 
-Esta seção valia para os modelos Zigbee da seção 2, que saíram pela DEC-181. Fica como registro: as respostas novas
+Esta seção valia para os modelos Zigbee da seção 3, que saíram pela DEC-181. Fica como registro: as respostas novas
 saem dos modelos Wi-Fi, depois das Q-199 e Q-201.
 
 Tiradas dos modelos recomendados. **Nada aqui é decidido.** O que nenhuma fonte diz continua "Na proposta".
@@ -154,11 +262,10 @@ Tiradas dos modelos recomendados. **Nada aqui é decidido.** O que nenhuma fonte
 fotografa a etiqueta e mede a peça, e o Jean confere. Só depois a ficha troca o "Na proposta" pelo número. A ficha
 nunca recebe um número de anúncio de loja sem essa conferência.
 
-## 4. Depois da escolha do Jean
+## 5. Depois da escolha do Jean
 
-1. **Neste repositório, num PR:** a pesquisa nova do AVX-H&T, do AVX-MMWave e do AVX-Curtain por Wi-Fi local, e uma
-   tomada Wi-Fi local que meça a energia (Q-199, Q-202). Depois da escolha, uma DEC fecha a Q-199, e as Q-192 a Q-197
-   se respondem com o anúncio da linha (Q-201) e com a peça na mão.
+1. **Neste repositório, num PR:** a escolha do Jean entre os modelos da seção 2 vira uma DEC que fecha a Q-199 (e as
+   Q-203 e Q-204), e as Q-192 a Q-197 se respondem com o anúncio da linha (Q-201) e com a peça na mão.
 2. **No site, num PR:** a ficha técnica com os valores confirmados, e o PDF gerado de novo pela Action "Material de
    vendas".
 3. **A compra:** o Jean compra a lista aprovada para a casa de teste. A sessão do Claude não compra nem cria conta em
@@ -169,23 +276,26 @@ para a próxima parte da lista.
 
 ## Questões abertas para o Jean
 
-**Q-199** (lista-de-compras.md). O modelo do AVX-H&T, do AVX-MMWave, do AVX-Curtain e do AVX-IP, agora pela regra do
-Wi-Fi local (DEC-181). O nobreak, o AVX-Touchpad e a tomada já foram escolhidos (DEC-182).
-Sugestão: a sessão pesquisa de 2 a 3 modelos de cada um por Wi-Fi local (Tasmota, ESPHome ou eWeLink no modo LAN),
-num PR seguinte. O WiiM Pro, do AVX-IP, já cumpre a regra.
+As Q-200 e Q-202 foram respondidas pelas DEC-183 e DEC-184.
 
-**Q-200** (lista-de-compras.md). O site diz que o AVX-MMWave "ignora pets", no catálogo e na página inicial ("Ignora seus pets."), e nenhum dos três radares
-pesquisados promete isso. Do SNZB-06P24, a [SONOFF](https://sonoff.tech/en-us/products/sonoff-senseguard-presence-core-24ghz-zigbee-human-presence-sensor-snzb-06p24) diz o contrário: ele não filtra os animais. Mantém a frase no
-site?
-Sugestão: tirar "ignora pets" do site até a casa de teste mostrar como o radar escolhido se comporta com um animal.
+**Q-199** (lista-de-compras.md). O modelo do AVX-Socket (o módulo que mede, DEC-184), do AVX-H&T, do AVX-MMWave e do
+AVX-Curtain (o módulo e o motor), pela regra do Wi-Fi local (DEC-181). O nobreak, o AVX-Touchpad e a tomada comum já
+foram escolhidos (DEC-182), e o WiiM Pro, do AVX-IP, já cumpre a regra.
+Sugestão: os quatro da Shelly da seção 2, comprados na 4Tronics, pedindo antes à loja o número da homologação da
+Anatel; o motor de trilho, de 220 V de dois sentidos e com fim de curso, de um fabricante que a sessão confirma antes;
+e a casa de teste confere, em cada um, a primeira configuração sem a nuvem.
 
 **Q-201** (lista-de-compras.md). O anúncio exato da linha de interruptores e de tomada que o Jean compra da China
 (DEC-182): o link ou o nome, para a caixa, a profundidade, o neutro e a corrente da ficha técnica (Q-192 e Q-193).
 Diz também se a frente é de vidro, como o site promete ("vidro de cristal").
 Sugestão: o Jean cola o link do anúncio; a sessão lê a página e a etiqueta da peça e propõe os números.
 
-**Q-202** (lista-de-compras.md). A tomada da linha escolhida não mede a energia (DEC-182), e o site promete a
-"Tomada inteligente 10A/20A com monitoramento"; o consumo medido pelas tomadas (`energia`, DEC-034) também depende
-disso. O que fazer?
-Sugestão: a sessão pesquisa uma tomada ou um módulo Wi-Fi local que meça (com o Tasmota ou o eWeLink no modo LAN) para
-o AVX-Socket; até lá, o site tira "com monitoramento".
+**Q-203** (lista-de-compras.md). A tomada de 20 A do AVX-Socket: nenhum módulo Wi-Fi local achado em 04/12/2026 corta
+20 A dentro da caixa 4 × 2 (o Shelly 1PM Gen4 corta até 16 A).
+Sugestão: na tomada de 20 A, o AVX-Socket mede sem cortar (o Shelly PM Mini Gen3 ou um medidor no quadro), e o liga e
+desliga, quando o aparelho pedir, fica com um contator no quadro.
+
+**Q-204** (lista-de-compras.md). Os Shelly de quarta geração têm o Zigbee e o Bluetooth no mesmo chip do Wi-Fi,
+desligados no uso (o Bluetooth só na configuração). Cabem na regra "sem rádio" da DEC-181?
+Sugestão: cabem, porque a casa fala só pelo Wi-Fi e não há gateway; a Central desliga o Bluetooth de cada um na
+configuração de fábrica.

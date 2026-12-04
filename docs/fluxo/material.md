@@ -134,7 +134,7 @@ A rede é a "Wi-Fi da casa, sem gateway e sem a nuvem" (DEC-181, que respondeu �
 ## Questões abertas para o Jean
 
 As Q-189 a Q-191 viraram as DEC-178 a DEC-180, e a Q-198 (a rede), a DEC-181. As da ficha técnica, cada uma com o campo que fica "Na proposta" até a
-resposta. As respostas propostas, tiradas dos modelos recomendados, estão na seção 3 da
+resposta. As respostas propostas, tiradas dos modelos recomendados, estão na seção 4 da
 [lista de compras](../planos/lista-de-compras.md), esperando a escolha do Jean (Q-199):
 
 **Q-192** (material.md, da ficha técnica). O AVX-Touchpad: a caixa na parede, a profundidade dela e se pede o neutro no ponto. A ficha mostra "Na proposta" nos três.
