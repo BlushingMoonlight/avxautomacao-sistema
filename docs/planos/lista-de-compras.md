@@ -19,6 +19,8 @@ repositório e a ficha muda no site, um PR em cada um, e a Action gera o PDF de 
 | Vendido no Brasil, de preferência com nota fiscal e homologação da Anatel | A casa de teste é no Brasil |
 | Segue o que o site diz de cada produto (o "Interruptor N Teclas" em vidro de cristal, a "Tomada inteligente 10A/20A com monitoramento", o radar que "ignora pets") | O catálogo do site |
 
+**A Anatel:** só o Ekaza (na loja) e o anúncio da Orix para a placa dizem a homologação. O WiiM Pro aparece como compra internacional, e os outros não dizem: a casa de teste confere o selo na caixa de cada peça antes de ela entrar no catálogo.
+
 **Os preços** foram vistos em 04/12/2026, nas páginas linkadas, e mudam todo dia: são para comparar, não para fechar.
 **Os dados técnicos** vêm da página do fabricante quando ela abriu. Quando só a loja ou a página do Zigbee2MQTT diz,
 a tabela avisa. Nenhum dado de loja vai para a ficha técnica sem a conferência na peça comprada (seção 4).
@@ -43,9 +45,9 @@ entram o rádio Zigbee e o nobreak, que ainda não têm modelo.
 | Nobreak | SMS Lite 600VA | R$ 549,00 no [Magalu](https://www.magazineluiza.com.br/busca/nobreak+senoidal) | A forma de onda não aparece |
 
 **Por que o SLZB-06M:** pela rede, o rádio pode ficar longe da Central, no melhor lugar da casa para o sinal Zigbee.
-Ele funciona com o Zigbee2MQTT e com o ZHA, segundo o fabricante.
+Ele funciona com o Zigbee2MQTT e com o ZHA, segundo o fabricante, que diz que o suporte do chip dele (EFR32MG21) no Zigbee2MQTT é "experimental": a casa de teste confere.
 
-**A caixa com ventilação** da DEC-006 não foi pesquisada aqui: ela vem com o SSD Kit e a placa, na compra.
+**A caixa com ventilação** da DEC-006 ainda não tem modelo: o SSD Kit não traz caixa (o fabricante lista o HAT+, o SSD, o espaçador e os parafusos), e a placa vem sem ela. Fica para a próxima parte da lista, com os sensores de fumaça e de abertura.
 
 ### 2.2 O AVX-Touchpad (o interruptor de vidro, de 1 a 4 zonas)
 
@@ -56,7 +58,8 @@ Ele funciona com o Zigbee2MQTT e com o ZHA, segundo o fabricante.
 | MOES ZS-US, de vidro, com neutro | US$ 22,99 no [fabricante](https://moeshouse.com/products/zigbee-smart-light-switch-touch-glass-panel-neutral-wire-required-us-standard); sem venda achada no Brasil | "requires a neutral wire"; 100 a 240 V; 10 A; Zigbee 3.0; o padrão americano, que não diz a caixa |
 
 **Por que o Topázio:** é o único dos três que é vendido no Brasil e tem página no Zigbee2MQTT. A página é a prova de
-que ele funciona pela Central, sem a nuvem. Falta a medida da profundidade, que a loja não dá.
+que ele funciona pela Central, sem a nuvem. Falta a medida da profundidade, que a loja não dá, e falta confirmar que
+a frente é de vidro, como o site promete ("vidro de cristal"): os anúncios dizem "full touch".
 
 ### 2.3 O AVX-Socket (a tomada que mede a energia, de 10 A ou de 20 A)
 
@@ -105,10 +108,10 @@ continua local.
 
 | Modelo | Preço no Brasil (04/12/2026) | O que a fonte diz |
 | --- | --- | --- |
-| **Zemismart, trilho motorizado Zigbee (ZM79E-DT), recomendado** | De R$ 1.999,99 a R$ 2.199,99 o trilho com o motor, conforme o tamanho, na [Amazon](https://www.amazon.com.br/Zemismart-Trilho-Cortina-Inteligente-El%C3%A9trico/dp/B0FH27GM91) | Tem página no [Zigbee2MQTT](https://www.zigbee2mqtt.io/devices/ZM79E-DT.html), com a posição, a direção e o limite. A alimentação não foi confirmada numa folha de dados |
+| **Zemismart, trilho motorizado Zigbee, recomendado** | De R$ 1.999,99 a R$ 2.199,99 o trilho com o motor, conforme o tamanho, na [Amazon](https://www.amazon.com.br/Zemismart-Trilho-Cortina-Inteligente-El%C3%A9trico/dp/B0FH27GM91) (o código do anúncio é ZM87E-DT-TY-ZIGBEE, segundo a busca) | Um motor de trilho de código parecido, o [ZM79E-DT, tem página no Zigbee2MQTT](https://www.zigbee2mqtt.io/devices/ZM79E-DT.html), mas com o fabricante Tervix: **a relação com o anúncio não foi confirmada**. A alimentação também não foi confirmada numa folha de dados |
 | Aqara Curtain Driver E1, versão trilho | Sem preço achado no Brasil; cerca de 90 € na Europa | "6000 mAh rechargeable battery" e USB-C opcional; trilho em U (fundo até 8 mm) ou em I (de 10 mm); até 12 kg; Zigbee 3.0; Home Assistant ([fabricante](https://www.aqara.com/en/product/curtain-driver-e1/)). Vai num trilho que já existe, "No tools are needed" |
 
-**Por que o Zemismart:** o site fala em "trilhos motorizados", e a obra nova recebe o trilho já com o motor. O Aqara
+**Por que o Zemismart:** o site fala em "trilhos motorizados", e a obra nova recebe o trilho já com o motor. A recomendação é fraca, como a da tomada: fica de pé só se o modelo exato tiver a página no Zigbee2MQTT, conferida antes da compra; se não tiver, a escolha passa para o Aqara, que diz o Home Assistant na página do fabricante. O Aqara
 fica para a casa pronta com cortina num trilho que já existe, sem ponto na obra.
 
 ## 3. As respostas propostas às Q-192 a Q-198
@@ -119,12 +122,12 @@ Tiradas dos modelos recomendados. **Nada aqui é decidido.** O que nenhuma fonte
 | --- | --- | --- | --- | --- |
 | Q-192 | AVX-Touchpad (Topázio) | Caixa 4 × 2; o neutro no ponto | As lojas, não o fabricante | A profundidade, até medir a peça |
 | Q-193 | AVX-Socket (Nova Digital 20A com medição) | Caixa 4 × 2 | A busca, não o fabricante | A profundidade e o neutro, até a folha de dados do modelo exato |
-| Q-194 | AVX-H&T (SNZB-02D) | A pilha CR2450: nenhum ponto na obra | O Zigbee2MQTT | Nada |
+| Q-194 | AVX-H&T (SNZB-02D) | A pilha CR2450: nenhum ponto na obra | A página do Zigbee2MQTT (a do fabricante não abriu) | Nada |
 | Q-194 | AVX-MMWave (Ekaza) | Embutido no forro, num furo de 53 a 63 mm, com 35 mm de altura, ligado em 100 a 240 V | A loja (a ficha técnica dela) | O neutro, que a página não diz |
-| Q-195 | AVX-IP (WiiM Pro) | Uma tomada para o adaptador e a rede por Wi-Fi ou por cabo | O fabricante | Onde fica, que depende do som de cada ambiente |
-| Q-196 | AVX-Curtain (Zemismart) | O trilho chega com o motor | A Amazon | O ponto elétrico, até a folha de dados |
+| Q-195 | AVX-IP (WiiM Pro) | Uma tomada para o adaptador e a rede por Wi-Fi ou por cabo | O fabricante (que não dá os dados do adaptador) | Onde fica, que depende do som de cada ambiente |
+| Q-196 | AVX-Curtain (Zemismart) | O trilho chega com o motor | A Amazon (loja) | O ponto elétrico, até a folha de dados do modelo exato |
 | Q-197 | A Central | O rádio Zigbee por cabo de rede ou por USB-C; a placa na tomada, pela fonte de 100 a 240 V, com o nobreak | Os fabricantes | O lugar na casa |
-| Q-198 | A rede | Zigbee 3.0 no Touchpad, no Socket, no H&T, no MMWave e no Curtain; Wi-Fi ou cabo no AVX-IP; nenhum Matter na casa de teste | Os fabricantes e as lojas | Nada |
+| Q-198 | A rede | Zigbee 3.0 no MMWave (a loja); Zigbee no Touchpad e no Curtain (o Zigbee2MQTT e a loja) e no H&T (o Zigbee2MQTT); Wi-Fi ou cabo no AVX-IP (o fabricante); nenhum Matter na casa de teste | Como entre parênteses | O AVX-Socket, até o modelo exato ser confirmado |
 
 **Quase tudo o que falta se resolve com a peça na mão:** a casa de teste compra uma de cada, a sessão do Claude
 fotografa a etiqueta e mede a peça, e o Jean confere. Só depois a ficha troca o "Na proposta" pelo número. A ficha
@@ -150,7 +153,7 @@ Sugestão: os recomendados da seção 2. São o SLZB-06M, o Ragtech Easy Pro 600
 com medição da Nova Digital (depois de conferir o Zigbee2MQTT), o SNZB-02D, o Ekaza EKAC-T3018, o WiiM Pro e o
 trilho Zemismart.
 
-**Q-200** (lista-de-compras.md). O catálogo do site diz que o AVX-MMWave "ignora pets", e nenhum dos três radares
+**Q-200** (lista-de-compras.md). O site diz que o AVX-MMWave "ignora pets", no catálogo e na página inicial ("Ignora seus pets."), e nenhum dos três radares
 pesquisados promete isso. Do SNZB-06P24, a [SONOFF](https://sonoff.tech/en-us/products/sonoff-senseguard-presence-core-24ghz-zigbee-human-presence-sensor-snzb-06p24) diz o contrário: ele não filtra os animais. Mantém a frase no
 site?
 Sugestão: tirar "ignora pets" do site até a casa de teste mostrar como o radar escolhido se comporta com um animal.
