@@ -1,0 +1,170 @@
+"""A casa de verdade: o núcleo (nucleo/casa.py) ligado ao Home Assistant da Central.
+
+Cada ambiente é uma área do Home Assistant; cada aparelho, uma entidade da área (pela própria entidade ou pelo
+aparelho dela); as cenas de entrega, as cenas do scenes.yaml, que o instalador monta. A tradução fica no ha_mapa.py,
+que tem testes; este arquivo só lê e chama o Home Assistant, e por isso só se confere na casa de teste
+(central/integracao/LEIA-ME.md).
+"""
+
+import logging
+
+import yaml
+from homeassistant.helpers import area_registry as ar
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
+
+from . import ha_mapa
+from .nucleo.casa import Casa
+
+_LOGGER = logging.getLogger(__name__)
+DOMINIOS_DA_CASA = ("light", "cover", "climate", "media_player", "lock", "alarm_control_panel", "siren", "camera",
+                    "binary_sensor")
+
+
+class CasaHomeAssistant(Casa):
+    def __init__(self, hass):
+        self.hass = hass
+
+    def _entidades(self):
+        """[(entity_id, nome, area_id)] das entidades ligadas, com a área da entidade ou a do aparelho dela."""
+        entidades = er.async_get(self.hass)
+        aparelhos = dr.async_get(self.hass)
+        lista = []
+        for e in entidades.entities.values():
+            if e.disabled_by or ha_mapa.dominio(e.entity_id) not in DOMINIOS_DA_CASA:
+                continue
+            area = e.area_id
+            if not area and e.device_id:
+                d = aparelhos.async_get(e.device_id)
+                area = d.area_id if d else None
+            estado = self.hass.states.get(e.entity_id)
+            nome = e.name or e.original_name or (estado.name if estado else e.entity_id)
+            lista.append((e.entity_id, nome, area))
+        return lista
+
+    def _estado(self, entity_id):
+        s = self.hass.states.get(entity_id)
+        return (s.state, dict(s.attributes)) if s else ("unavailable", {})
+
+    async def ambientes(self):
+        areas = ar.async_get(self.hass).async_list_areas()
+        entidades = self._entidades()
+        lista = []
+        for area in sorted(areas, key=lambda a: a.name):
+            amb = {"id": area.id, "nome": area.name, "genero": "m", "aparelhos": []}
+            sensores = []
+            for entity_id, nome, area_id in entidades:
+                if area_id != area.id:
+                    continue
+                state, atributos = self._estado(entity_id)
+                d = ha_mapa.dominio(entity_id)
+                if d == "climate" and "clima" not in amb:
+                    amb["clima"] = ha_mapa.clima(entity_id, state, atributos)
+                elif d == "binary_sensor":
+                    sensores.append((state, atributos))
+                else:
+                    ap = ha_mapa.aparelho(entity_id, nome, state, atributos)
+                    if ap:
+                        amb["aparelhos"].append(ap)
+            amb["presenca"] = ha_mapa.presenca(sensores)
+            lista.append(amb)
+        return lista
+
+    def _ler_cenas(self):
+        try:
+            with open(self.hass.config.path("scenes.yaml"), encoding="utf-8") as f:
+                return yaml.safe_load(f) or []
+        except FileNotFoundError:
+            return []
+
+    def _gravar_cenas(self, cenas):
+        with open(self.hass.config.path("scenes.yaml"), "w", encoding="utf-8") as f:
+            yaml.safe_dump(cenas, f, allow_unicode=True, sort_keys=False)
+
+    async def cenas_entrega(self):
+        cenas = await self.hass.async_add_executor_job(self._ler_cenas)
+        return [ha_mapa.cena_de_entrega(c) for c in cenas if isinstance(c, dict) and c.get("id")]
+
+    async def salvar_cena_entrega(self, cena):
+        cenas = await self.hass.async_add_executor_job(self._ler_cenas)
+        cenas = [c for c in cenas if not (isinstance(c, dict) and c.get("id") == cena["id"])]
+        cenas.append(ha_mapa.cena_para_o_home_assistant(cena))
+        await self.hass.async_add_executor_job(self._gravar_cenas, cenas)
+        await self.hass.services.async_call("scene", "reload", {}, blocking=True)
+
+    async def apagar_cena_entrega(self, id_):
+        cenas = await self.hass.async_add_executor_job(self._ler_cenas)
+        await self.hass.async_add_executor_job(
+            self._gravar_cenas, [c for c in cenas if not (isinstance(c, dict) and c.get("id") == id_)])
+        await self.hass.services.async_call("scene", "reload", {}, blocking=True)
+
+    async def seguranca(self):
+        portas, cameras, sensores = [], [], []
+        alarme, sirene = None, None
+        nomes = {a.id: a.name for a in ar.async_get(self.hass).async_list_areas()}
+        for entity_id, nome, area_id in self._entidades():
+            state, atributos = self._estado(entity_id)
+            d = ha_mapa.dominio(entity_id)
+            if d == "lock":
+                portas.append({"id": entity_id, "nome": nome, "trancada": state == "locked",
+                               "responde": state not in ha_mapa.INDISPONIVEL})
+            elif d == "alarm_control_panel" and alarme is None:
+                alarme = {"estado": ha_mapa.alarme(state)}
+            elif d == "siren" and sirene is None:
+                sirene = "tocando" if state == "on" else "ligada"
+            elif d == "camera":
+                cameras.append({"id": entity_id, "nome": nome, "ambiente": area_id})
+            elif d == "binary_sensor" and atributos.get("device_class") in ("door", "window", "opening"):
+                sensores.append({"id": entity_id, "tipo": "Abertura", "onde": nomes.get(area_id, nome),
+                                 "estado": "aberta" if state == "on" else "fechada"})
+        return {"portas": portas, "alarme": alarme, "sirene": sirene, "cameras": cameras, "sensores": sensores}
+
+    async def _chamar(self, lista):
+        if not lista:
+            return False
+        try:
+            for dominio, servico, dados in lista:
+                await self.hass.services.async_call(dominio, servico, dados, blocking=True)
+        except Exception:  # o aparelho que não responde não derruba a integração
+            _LOGGER.warning("Um comando da AVX não foi aceito pelo Home Assistant: %s", lista[0][:2])
+            return False
+        return True
+
+    async def comandar(self, aparelho, comando):
+        if self._estado(aparelho)[0] in ha_mapa.INDISPONIVEL:
+            return False
+        return await self._chamar(ha_mapa.servicos(aparelho, comando))
+
+    async def porta(self, porta, trancar):
+        if self._estado(porta)[0] in ha_mapa.INDISPONIVEL:
+            return False
+        return await self._chamar([("lock", "lock" if trancar else "unlock", {"entity_id": porta})])
+
+    def _primeira(self, dominio):
+        return next((e for e, _, _ in self._entidades() if ha_mapa.dominio(e) == dominio), None)
+
+    async def alarme(self, armar):
+        painel = self._primeira("alarm_control_panel")
+        if not painel:
+            return False
+        return await self._chamar([("alarm_control_panel", "alarm_arm_away" if armar else "alarm_disarm",
+                                    {"entity_id": painel})])
+
+    async def sirene(self, ligar):
+        sirene = self._primeira("siren")
+        if not sirene:
+            return False
+        if ligar:
+            return True   # ligar de novo é deixar a sirene pronta para tocar; ela não toca agora
+        return await self._chamar([("siren", "turn_off", {"entity_id": sirene})])
+
+    async def renomear(self, id_, nome):
+        areas = ar.async_get(self.hass)
+        if areas.async_get_area(id_):
+            areas.async_update(id_, name=nome)
+            return True
+        entidades = er.async_get(self.hass)
+        if entidades.async_get(id_):
+            entidades.async_update_entity(id_, name=nome)
+            return True
+        return False

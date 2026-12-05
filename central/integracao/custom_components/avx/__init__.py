@@ -1,7 +1,79 @@
 """A integração da AVX no Home Assistant (DEC-121), para as sessões do Claude e para quem confere os PRs.
 
-Esta pasta vira o componente `avx` do Home Assistant da Central. Por enquanto, só o núcleo (`nucleo/`) está no
-código: a entrada do celular, os papéis e o caminho de cada pedido, em Python puro, sem o Home Assistant, testado com
-uma casa falsa e um relógio fixo. A ligação ao Home Assistant, a porta própria da integração e o banco local entram
-nos PRs seguintes (central/integracao/LEIA-ME.md). O fluxo é o docs/fluxo/integracao.md.
+O componente `avx` do Home Assistant da Central. Ele liga o núcleo (nucleo/, Python puro e testado) à casa de verdade
+(ha.py) e abre a porta própria da integração (porta.py), separada da tela de administração do Home Assistant
+(ADR 0013). O fluxo é o docs/fluxo/integracao.md; o que só a casa de teste confere está no LEIA-ME desta pasta.
+
+No configuration.yaml da Central (os valores vêm do secrets.yaml, nunca do repositório):
+
+    avx:
+      chave_servidor: !secret avx_chave_servidor
+      nome_casa: !secret avx_nome_casa
+      porta: 8124
+      certificado: /ssl/fullchain.pem
+      chave_certificado: /ssl/privkey.pem
+
+O Home Assistant só lê este arquivo quando o componente é carregado: os imports dele ficam dentro das funções, para o
+núcleo e os testes rodarem sem o Home Assistant instalado.
 """
+
+DOMINIO = "avx"
+PORTA = 8124
+
+
+async def async_setup(hass, config):
+    import logging
+    import ssl
+
+    import voluptuous as vol
+    from aiohttp import web
+    from homeassistant.const import EVENT_HOMEASSISTANT_STOP
+    from homeassistant.helpers import config_validation as cv
+
+    from .ha import DOMINIOS_DA_CASA, CasaHomeAssistant
+    from .nucleo.armazem import ArmazemMemoria
+    from .nucleo.integracao import Integracao
+    from .nucleo.relogio import Relogio
+    from .porta import criar_app
+
+    log = logging.getLogger(__name__)
+    esquema = vol.Schema({
+        vol.Required("chave_servidor"): cv.string,
+        vol.Optional("nome_casa", default=""): cv.string,
+        vol.Optional("porta", default=PORTA): cv.port,
+        vol.Optional("certificado"): cv.string,
+        vol.Optional("chave_certificado"): cv.string,
+    })
+    if DOMINIO not in config:
+        return True
+    conf = esquema(config[DOMINIO])
+
+    # Até o banco local (o próximo PR), o armazém é na memória: reiniciar a Central apaga as entradas e as cenas da
+    # família. Só para a casa de teste.
+    integracao = Integracao(CasaHomeAssistant(hass), ArmazemMemoria(), Relogio(), nome_casa=conf["nome_casa"])
+    hass.data[DOMINIO] = integracao
+
+    def mudou(evento):
+        entidade = evento.data.get("entity_id", "")
+        if entidade.split(".", 1)[0] in DOMINIOS_DA_CASA:
+            integracao.mudou()
+    hass.bus.async_listen("state_changed", mudou)
+
+    contexto = None
+    if conf.get("certificado") and conf.get("chave_certificado"):
+        def carregar():
+            ctx = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+            ctx.load_cert_chain(conf["certificado"], conf["chave_certificado"])
+            return ctx
+        contexto = await hass.async_add_executor_job(carregar)
+    else:
+        log.warning("A porta da AVX está sem o certificado: só para a bancada, nunca numa casa.")
+
+    runner = web.AppRunner(criar_app(integracao, conf["chave_servidor"]))
+    await runner.setup()
+    await web.TCPSite(runner, port=conf["porta"], ssl_context=contexto).start()
+
+    async def parar(_evento):
+        await runner.cleanup()
+    hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, parar)
+    return True

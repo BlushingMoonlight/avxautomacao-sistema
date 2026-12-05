@@ -9,6 +9,7 @@ instalador, o entregar a casa e o papel que o portão pergunta) são métodos à
 para o servidor (PR seguinte).
 """
 
+import asyncio
 import inspect
 import re
 import secrets
@@ -137,6 +138,25 @@ class Integracao:
     def mudou(self):
         for fn in list(self._ouvintes):
             fn()
+
+    def nova_fila(self):
+        """Uma fila para quem ouve a casa pela porta: guarda no máximo um "mudou" pendente."""
+        fila = asyncio.Queue(maxsize=1)
+
+        def avisar():
+            if fila.empty():
+                fila.put_nowait(True)
+        fila.avisar = avisar
+        self._ouvintes.append(avisar)
+        return fila
+
+    def largar_fila(self, fila):
+        if fila.avisar in self._ouvintes:
+            self._ouvintes.remove(fila.avisar)
+
+    @staticmethod
+    def pode_de_fora(papel):
+        return papel in PODE_DE_FORA
 
     # O que a pessoa vê
     async def _todas_as_cenas(self):
