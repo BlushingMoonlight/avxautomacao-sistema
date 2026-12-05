@@ -742,7 +742,7 @@ const RESPOSTAS = {
 };
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'Authorization, Content-Type', 'access-control-allow-methods': 'GET, POST' };
 
-async function abrirReal(rota, { largura = 390, tema = 'dark', iphone = false, semCentral = false, guardada = null } = {}) {
+async function abrirReal(rota, { largura = 390, tema = 'dark', iphone = false, semCentral = false, guardada = null, deFora = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: largura, height: 844 }, colorScheme: tema,
     ...(iphone ? { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' } : {}) });
   const p = await ctx.newPage();
@@ -753,6 +753,12 @@ async function abrirReal(rota, { largura = 390, tema = 'dark', iphone = false, s
     p.chamadas.push(q.url());
     if (q.method() === 'OPTIONS') return rt.fulfill({ status: 204, headers: CORS });
     if (semCentral) return rt.abort('connectionrefused');
+    // deFora: fora de casa (o nome da Central não chega) e a casa sem a mensalidade: o portão recusa de fora
+    if (deFora && q.url().startsWith(CENTRAL_DIRETA)) return rt.abort('connectionrefused');
+    if (deFora && q.headers().authorization === 'Bearer chave-do-teste' && !q.url().endsWith('/entrar')) {
+      return rt.fulfill({ status: q.url().endsWith('/ouvir') ? 403 : 200, headers: { ...CORS, 'content-type': 'application/json' },
+        body: JSON.stringify({ ok: false, motivo: 'O acesso de fora precisa da mensalidade.', por: 'fora' }) });
+    }
     const json = (status, corpo) => rt.fulfill({ status, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
     const url = q.url();
     if (url.endsWith('/entrar')) return json(200, RESPOSTAS[JSON.parse(q.postData()).celular] || RESPOSTAS['48999990030']);
@@ -873,6 +879,71 @@ if (capturas) {
       await p.fechar();
     }
   }
+}
+
+{
+  // A entrada guardada que já não vale não derruba o link novo (quem foi tirado e recebeu outro convite)
+  const p = await abrirReal(LINK, { guardada: { central: 'AVX-0142', chave: 'chave-velha' } });
+  await p.waitForTimeout(300);
+  if (!(await p.$('#app [name="celular"]'))) falha('com uma entrada velha guardada, o link novo cai na tela sem o link');
+  else {
+    await entrarCom(p, '48999990003');
+    if (!/Cobertura/.test(await textos(p))) falha('com uma entrada velha guardada, o link novo não leva à casa');
+    else ok('a entrada velha guardada não derruba o link novo');
+  }
+  await p.fechar();
+}
+{
+  // A recusa de fora (sem a mensalidade) não tira a entrada do celular: de volta em casa, ela vale
+  const p = await abrirReal('#/', { guardada: { central: 'AVX-0142', chave: 'chave-do-teste' }, deFora: true });
+  await p.waitForTimeout(1500);                   // o ouvir também tenta e recebe a recusa de fora
+  const t = await textos(p);
+  if (!(await p.evaluate(() => localStorage.getItem('avx.entrada')))) falha('a recusa de fora apagou a entrada do celular');
+  else if (/Abra o link da mensagem/.test(t)) falha('a recusa de fora voltou à tela sem o link');
+  else if (!/mensalidade/.test(t)) falha('a recusa de fora não diz que o acesso de fora precisa da mensalidade');
+  else ok('a recusa de fora diz o motivo e a entrada fica no celular');
+  await p.fechar();
+}
+
+// A CentralReal sozinha, sem o navegador: o comando sem resposta não vai de novo pelo outro caminho, a pergunta leve
+// vai, e a recusa de fora não prende o caminho (DEC-201)
+{
+  const { CentralReal } = await import(new URL('../js/central.js', import.meta.url).href);
+  const chamadas = [];
+  let regra = () => 'ok';
+  const buscar = (url, op) => {
+    chamadas.push(url);
+    const r = regra(url);
+    if (r === 'pendura') return new Promise((_, nao) => op.signal.addEventListener('abort', () => nao(new DOMException('abortado', 'AbortError'))));
+    if (r === 'recusa') return Promise.reject(new TypeError('sem ligação'));
+    const corpo = r === 'fora' ? { ok: false, motivo: 'O acesso de fora precisa da mensalidade.', por: 'fora' } : { ok: true, estado: {} };
+    return Promise.resolve(new Response(JSON.stringify(corpo), { status: 200, headers: { 'content-type': 'application/json' } }));
+  };
+  const c = new CentralReal('AVX-0142', 'chave', { buscar, prazo: 20, prazoComando: 40 });
+  let saiu = false; c.saiu = () => { saiu = true; };
+  const portao = () => chamadas.filter(u => u.includes('/portao/')).length;
+
+  await c.estado();                                                  // acha o caminho de dentro
+  regra = u => (u.includes('/portao/') ? 'ok' : 'pendura');
+  chamadas.length = 0;
+  const r = await c.porta('porta-entrada', true);
+  if (r.ok || portao()) falha('o comando sem resposta foi mandado de novo pelo portão');
+  else ok('o comando sem resposta não vai de novo pelo outro caminho');
+
+  chamadas.length = 0;
+  await c.estado();
+  if (!portao() || c.via !== 1) falha('a pergunta leve sem resposta não tenta o portão');
+  else ok('a pergunta leve sem resposta tenta o portão');
+
+  regra = u => (u.includes('/portao/') ? 'fora' : 'recusa');
+  c.via = 1;
+  const f = await c.pedido('estado', []);
+  if (f.por !== 'fora' || saiu || c.chave !== 'chave' || c.via !== 1) falha('a recusa de fora apaga a chave ou muda o caminho');
+  regra = u => (u.includes('/portao/') ? 'fora' : 'ok');
+  const d = await c.pedido('estado', []);
+  if (!d.ok || c.via !== 0) falha('com a recusa de fora, o app não volta ao caminho de dentro');
+  else if (!saiu) ok('a recusa de fora não prende o portão nem apaga a entrada');
+  c.largar();
 }
 
 // ---------- 5. A cena de entrega guardada sem um aparelho (DEC-198) ----------

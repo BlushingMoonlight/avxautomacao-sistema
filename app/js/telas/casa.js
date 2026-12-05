@@ -89,6 +89,13 @@ function avisoNoInicio(a, papel) {
 // ---------- I · O início ----------
 
 export function inicio({ estado, erro, ultimo }) {
+  if (erro?.por === 'fora') {
+    // A recusa de fora (o morador com limites): a entrada continua valendo dentro de casa (DEC-032, DEC-201)
+    return moldura({ nome: ultimo ? ultimo.casa.nome : 'App AVX', apoio: 'Fora de casa', corpo: `<div class="estado">
+      <p class="estado__titulo">${esc(erro.message)}</p>
+      <p class="estado__texto">Dentro de casa, tudo segue funcionando como sempre.</p>
+      <button class="botao botao--principal" type="button" data-acao="tentar">Tentar de novo</button></div>` });
+  }
   if (erro || !estado) {
     // O topo guarda a casa e a pessoa da última vez que a Central respondeu, só na memória
     return moldura({ nome: ultimo ? ultimo.casa.nome : 'App AVX', apoio: ultimo ? esc(saudacao(ultimo.pessoa.nome, ultimo.pessoa.papel)) : '', corpo: `<div class="estado">
