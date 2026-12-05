@@ -102,7 +102,7 @@ dizem a ordem do Merge.
 Aqui fica o passo a passo de cada tarefa. **A lista do que falta é a Issue "Tarefas do Jean" do `saas-standards`
 (saas-standards#2, ADR 0015)**, que só o orquestrador escreve; esta seção não é lista de pendências.
 
-**Para comprar** (a lista fechada, com os modelos e os preços, vem num PR para o Jean aprovar, DEC-122; a pesquisa e as recomendações estão na [lista de compras](lista-de-compras.md), com os modelos escolhidos na DEC-185; faltam o número da Anatel, pedido pelo Jean, e as Q-205 e Q-206):
+**Para comprar** (a lista fechada, com os modelos e os preços, vem num PR para o Jean aprovar, DEC-122; a pesquisa e as recomendações estão na [lista de compras](lista-de-compras.md), com os modelos escolhidos na DEC-185; falta o número da Anatel, pedido pelo Jean; a lista é a da casa de teste, e não a ficha do produto, DEC-193):
 
 - a Central: **Raspberry Pi 5 de 8 GB**, **SSD**, **nobreak pequeno** (DEC-006; o rádio Zigbee saiu pela DEC-181), mais a
   fonte e a caixa;
