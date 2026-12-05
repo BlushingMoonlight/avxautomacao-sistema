@@ -381,7 +381,7 @@ class Integracao:
         nova = {"id": id_, "nome": nome, "estados": estados}
         if origem == "entrega":
             if await self.casa.salvar_cena_entrega(nova) is False:
-                return _nao("A cena não pôde ser guardada agora. Tente de novo.")
+                return _nao("A cena não pôde ser guardada. Confira o que cada aparelho faz na cena e tente de novo.")
         else:
             nova["origem"] = origem
             nova["dono"] = existente.get("dono") if existente else sessao.pessoa.get("nome", "")

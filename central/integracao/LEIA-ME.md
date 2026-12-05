@@ -117,7 +117,9 @@ internet). E mais, deste passo:
    (AVX-Socket) ainda não tem tipo no contrato do App AVX e não aparece; uma entidade feita só em YAML, sem
    identificador, também não aparece.
 5. Uma cena de entrega montada pelo App AVX do instalador aparecendo no `scenes.yaml` e na tela de cenas do Home
-   Assistant, e a cena mudada pela tela do Home Assistant enquanto o App AVX grava outra (as duas ficam).
+   Assistant, e a cena mudada pela tela do Home Assistant enquanto o App AVX grava outra (as duas ficam). Uma cena
+   inválida de propósito no `scenes.yaml`: o Home Assistant recusa, e o arquivo de antes volta. Um aparelho que a cena
+   não sabe guardar (um clima sem modo) fica de fora da cena; o App AVX ainda não avisa disso.
 6. A fechadura, o alarme e a sirene da casa de teste: se o alarme pede uma senha para armar (este passo arma sem
    senha). A sirene desligada pela titular (DEC-154) ainda não fica guardada: "ligar de novo" não muda nada até o
    passo 3.

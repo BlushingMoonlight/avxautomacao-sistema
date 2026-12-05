@@ -118,8 +118,11 @@ class CasaHomeAssistant(Casa):
                 await self.hass.services.async_call("scene", "reload", {}, blocking=True)
             except HomeAssistantError:
                 _LOGGER.warning("O Home Assistant recusou as cenas novas; o scenes.yaml de antes voltou.")
-                await self.hass.async_add_executor_job(self._voltar_cenas, antes)
-                await self.hass.services.async_call("scene", "reload", {}, blocking=True)
+                try:
+                    await self.hass.async_add_executor_job(self._voltar_cenas, antes)
+                    await self.hass.services.async_call("scene", "reload", {}, blocking=True)
+                except (HomeAssistantError, OSError):
+                    _LOGGER.error("O scenes.yaml de antes também não voltou; confira as cenas na tela do Home Assistant.")
                 return False
         return True
 
