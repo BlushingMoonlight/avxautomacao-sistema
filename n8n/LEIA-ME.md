@@ -39,8 +39,8 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
 **O que o site manda ao 10** (o JSON do formulário, com o cabeçalho `x-avx-origem`): `name`, `email`, `phone`,
 `subject`, `state`, `city`, `message` e o campo escondido `website`; e, desde a DEC-192, `aceite` (só `true` ou `"sim"`
 valem; `"true"` e `"on"` viram "não"), `aceite_versao` (no formato `AAAA-MM-vN`; sem ela, o aceite não vale) e
-`origem: {pagina, referrer, utm_source, utm_medium, utm_campaign}` (o `referrer` pode vir inteiro: o 10 guarda só o
-domínio; a página, só o caminho).
+`origem: {pagina, referrer, utm_source, utm_medium, utm_campaign}` (o site manda no `referrer` só o domínio; um endereço
+inteiro também vale, e o 10 guarda só o domínio; a página, só o caminho).
 
 ## Credenciais
 
