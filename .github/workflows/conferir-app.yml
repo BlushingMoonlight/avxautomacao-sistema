@@ -27,8 +27,10 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Na rotina do dia: só segue se algum commit das últimas 24 horas mexeu em app/.
+  # Só na rotina do dia: segue se algum Merge das últimas 24 horas mexeu em app/. O --first-parent olha os Merges na
+  # main pela data do Merge (sem ele, o git log segue os commits do PR, com a data de quando foram feitos).
   mudou:
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     outputs:
@@ -40,13 +42,13 @@ jobs:
           fetch-depth: 100
       - id: ver
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then echo "rodar=sim" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if [ -n "$(git log --since='24 hours ago' --format=%H -- app/)" ]; then echo "rodar=sim" >> "$GITHUB_OUTPUT"
+          if [ -n "$(git log --first-parent --since='24 hours ago' --format=%H -- app/)" ]; then echo "rodar=sim" >> "$GITHUB_OUTPUT"
           else echo "Nenhum Merge mexeu em app/ nas últimas 24 horas."; echo "rodar=nao" >> "$GITHUB_OUTPUT"; fi
 
   leve:
     needs: mudou
-    if: needs.mudou.outputs.rodar == 'sim'
+    # No PR e no "Run workflow" o mudou é pulado e o leve roda; na rotina do dia, só se o mudou disse sim.
+    if: ${{ !cancelled() && (needs.mudou.result == 'skipped' || needs.mudou.outputs.rodar == 'sim') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -60,6 +62,8 @@ jobs:
 
   telas:
     needs: leve
+    # Explícito: sem ele, o mudou pulado no PR faria o GitHub pular também o telas.
+    if: ${{ !cancelled() && needs.leve.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -71,7 +75,7 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
             ~/.npm
@@ -83,7 +87,7 @@ jobs:
 
   # Só na rotina do dia: a falha na main vira uma Issue, para o orquestrador ler.
   avisar:
-    needs: [leve, telas]
+    needs: [mudou, leve, telas]
     if: failure() && github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -93,6 +97,13 @@ jobs:
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh api "repos/${{ github.repository }}/issues" \
-            -f title="Os testes do App AVX falharam na main ($(TZ=America/Sao_Paulo date '+%d/%m/%Y'))" \
-            -f body="A rodada diária da Action \"Conferir o App AVX\" falhou na main: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Um Merge das últimas 24 horas mexeu em app/."
+          # Uma Issue só, enquanto estiver aberta: a falha de outro dia vira comentário nela.
+          titulo="Os testes do App AVX falharam na main"
+          corpo="A rodada diária da Action \"Conferir o App AVX\" falhou na main em $(TZ=America/Sao_Paulo date '+%d/%m/%Y'): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Um Merge das últimas 24 horas mexeu em app/."
+          num=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" \
+            --jq "[.[] | select(.pull_request == null and .title == \"$titulo\")][0].number // empty")
+          if [ -n "$num" ]; then
+            gh api "repos/${{ github.repository }}/issues/$num/comments" -f body="$corpo"
+          else
+            gh api "repos/${{ github.repository }}/issues" -f title="$titulo" -f body="$corpo"
+          fi
