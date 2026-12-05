@@ -242,7 +242,7 @@ seção 2), e o aviso da C2 quando a cena de entrega fica sem um aparelho. O que
 - **pelo link:** o convite (a moradora convidada) e a entrega (o titular, ao lado do instalador), com a casa e o código
   já preenchidos e o celular para escrever; conferindo; e, no iPhone, o lembrete de pôr o App AVX na Tela de Início;
 - **quando não dá:** o código que não confere (a mesma resposta para errado, vencido ou já usado), muitas tentativas, a
-  primeira entrada pelo portão sem a mensalidade e a Central que não responde;
+  primeira entrada pelo portão sem a mensalidade, a do morador com limites pelo portão e a Central que não responde;
 - **sem o link:** a variante A só orienta (abrir o link ou pedir um código novo); a B também deixa escrever o código da
   Central, o código e o celular à mão;
 - **C2:** a cena de entrega guardada sem o ar-condicionado, com o estado em palavra e "Salvar de novo".

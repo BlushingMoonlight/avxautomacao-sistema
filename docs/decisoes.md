@@ -12,7 +12,8 @@ Decisão técnica da sessão, de 05/12/2026, que detalha a DEC-195 para a pranch
 dela). O passo a passo está no [`integracao.md`](fluxo/integracao.md), seção 2:
 
 - **o link leva o código da Central e o código de entrada depois do "#"**, que o navegador não manda a nenhum
-  servidor; a pessoa escreve só o celular e entra: 2 toques depois do link;
+  servidor; o App AVX lê os dois e limpa o endereço na hora (para o link não ficar no histórico do navegador), e
+  nenhuma parte de fora da AVX roda nessa tela; a pessoa escreve só o celular e entra: 2 toques depois do link;
 - **no iPhone, depois de entrar, o App AVX lembra de pô-lo na Tela de Início**, porque o Safari apaga o que um site
   guarda depois de 7 dias sem uso, menos quando o app está lá;
 - **cada recusa da entrada diz o que fazer** (conferir, esperar, entrar de dentro de casa, tentar de novo, abrir o
