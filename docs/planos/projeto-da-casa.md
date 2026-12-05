@@ -208,7 +208,7 @@ Aprovado em 03/12/2026, com todas as sugestões (DEC-162):
   `central_no` das casas onde o resumo aparece (DEC-139);
 - **o gatilho do `sql/003`** também anota os PDFs da proposta e do contrato.
 
-Falta, do Jean:
+Falta, do Jean (o detalhe; a lista é a Issue "Tarefas do Jean", saas-standards#2, ADR 0015):
 
 - **as bases legais** do projeto da casa e do resumo dos números: tarefa jurídica dele, na revisão da Política do
   produto (DEC-164);

@@ -42,7 +42,7 @@ A seção 3.1 do plano, na ordem do modelo (seção 3.3 de lá).
 7. **O que nunca dizer:** a seção "O que ela nunca diz", abaixo.
 8. **O que é escalada** (vai ao Jean na hora, e a Maria oferece a conversa com ele): valor e negociação, prazo de uma
    obra, reserva técnica ou comissão, projeto comercial ou industrial, pedido de privacidade (vai também ao
-   `privacidade@`), reclamação de cliente e imprensa (DEC-189, a R-018) e tudo o que não estiver nas respostas abaixo.
+   `privacidade@`), reclamação de cliente e imprensa (DEC-189, DEC-191, a R-018) e tudo o que não estiver nas respostas abaixo.
 
 ## Os preços
 
@@ -204,7 +204,7 @@ resposta R-010.
   a frase da pessoa. Não responde ao mérito, não promete prazo e não comenta o caso.
 - site: não
 - revisar em: 2027-06-04
-- origem: Jean, 04/12/2026 (DEC-189)
+- origem: Jean, 04/12/2026 e 05/12/2026 (DEC-189, DEC-191)
 
 ## O que ela nunca diz
 

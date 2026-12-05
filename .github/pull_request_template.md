@@ -4,7 +4,7 @@
 
 ## O que conferir
 
-<!-- O que o revisor e o orquestrador conferem antes do Merge (CI verde, DEC-002), e o que o Jean faz no iPad depois dele. -->
+<!-- O que o revisor e o orquestrador conferem antes do Merge (CI verde, DEC-002), e "O que o Jean faz à mão": só o obrigatório, passo a passo; o orquestrador põe na saas-standards#2 (ADR 0015). -->
 1.
 
 ## Fluxo e design
