@@ -1,8 +1,9 @@
 name: Conferir a integração da Central
 
-# Os testes do núcleo da integração da AVX (central/integracao/): a entrada do celular, os papéis e o caminho de cada
-# pedido, com uma casa falsa e um relógio fixo, sem o Home Assistant e sem rede. Só o Python que já vem na máquina do
-# GitHub, sem dependência: não há o que guardar em cache.
+# Os testes da integração da AVX (central/integracao/): a entrada do celular, os papéis e o caminho de cada pedido, a
+# tradução do Home Assistant e a porta própria, com uma casa falsa e um relógio fixo, sem o Home Assistant e sem rede.
+# Primeiro o leve (o núcleo e a tradução, só com o Python da máquina); depois, só se ele passar, a porta, que precisa
+# do aiohttp (o mesmo servidor web do Home Assistant), instalado num ambiente à parte, com cache.
 # Quando roda (ADR 0016): só no PR que mexe em central/integracao/, neste arquivo ou no contrato do App AVX
 # (app/js/central.js, que o teste compara com os pedidos da integração); um push novo cancela o velho.
 on:
@@ -21,7 +22,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  testes:
+  leve:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -30,3 +31,21 @@ jobs:
           persist-credentials: false
       - run: python3 --version
       - run: python3 -m unittest discover -s central/integracao/testes -t central/integracao -v
+
+  porta:
+    needs: leve
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AIOHTTP: '3.11.18'
+      AVX_EXIGIR_AIOHTTP: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/pip
+          key: pip-aiohttp-${{ runner.os }}-${{ env.AIOHTTP }}
+      - run: python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet "aiohttp==${AIOHTTP}"
+      - run: /tmp/venv/bin/python -m unittest discover -s central/integracao/testes -t central/integracao -v
