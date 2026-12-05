@@ -25,7 +25,7 @@ CHAVE_SERVIDOR = "chave-de-teste-do-servidor"
 class TestePorta(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.integ, self.casa, self.arm, self.rel = montar()
-        self.cliente = TestClient(TestServer(porta.criar_app(self.integ, CHAVE_SERVIDOR)))
+        self.cliente = TestClient(TestServer(porta.criar_app(self.integ, CHAVE_SERVIDOR, sinal_de_vida=0.05)))
         await self.cliente.start_server()
 
     async def asyncTearDown(self):
@@ -75,16 +75,45 @@ class TestePorta(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(r.status, 200)
         self.integ.mudou()
         self.assertEqual(await r.content.readline(), b"mudou\n")
+        self.assertEqual(await r.content.readline(), b".\n")         # o sinal de vida
         r.close()
+
+    async def test_quem_sai_para_de_ouvir(self):
+        chave = await entrar(self.integ, "entrega", "4899990001", "Marina", "titular")
+        r = await self.cliente.get("/avx/v1/ouvir", headers={"Authorization": f"Bearer {chave}"})
+        await self.integ.entregar_casa()
+        self.assertEqual(await r.content.read(), b"")                     # a ligação fecha sem mais nada
+        r.close()
+
+    async def test_um_teto_de_ligacoes_por_chave(self):
+        chave = await entrar(self.integ, "entrega", "4899990001", "Marina", "titular")
+        abertas = [await self.cliente.get("/avx/v1/ouvir", headers={"Authorization": f"Bearer {chave}"})
+                   for _ in range(porta.OUVINTES_POR_CHAVE)]
+        r = await self.cliente.get("/avx/v1/ouvir", headers={"Authorization": f"Bearer {chave}"})
+        self.assertEqual(r.status, 429)
+        for x in abertas:
+            x.close()
+
+    async def test_a_chave_do_servidor_estranha_nao_derruba(self):
+        r = await self.cliente.post("/avx/v1/servidor/papel", json={},
+                                    headers={"Authorization": "Bearer chave-com-ç-e-ã"})
+        self.assertEqual(r.status, 403)
 
 
 @unittest.skipUnless(TEM_AIOHTTP, "sem o aiohttp nesta máquina")
 class TesteCaminho(unittest.TestCase):
     def test_dentro_ou_fora(self):
-        self.assertEqual(porta._via(SimpleNamespace(remote="100.64.0.7")), "fora")
-        self.assertEqual(porta._via(SimpleNamespace(remote="100.127.255.1")), "fora")
-        self.assertEqual(porta._via(SimpleNamespace(remote="192.168.0.20")), "casa")
-        self.assertEqual(porta._via(SimpleNamespace(remote=None)), "casa")
+        via = lambda ip: porta._via(SimpleNamespace(remote=ip))  # noqa: E731
+        self.assertEqual(via("100.64.0.7"), "fora")
+        self.assertEqual(via("100.127.255.1"), "fora")
+        self.assertEqual(via("fd7a:115c:a1e0::7"), "fora")             # o túnel em IPv6
+        self.assertEqual(via("::ffff:100.64.0.7"), "fora")             # o IPv4 do túnel dentro do IPv6
+        self.assertEqual(via("192.168.0.20"), "casa")
+        self.assertEqual(via("fe80::1"), "casa")
+        self.assertIsNone(via("200.150.10.1"))                          # um IPv4 público
+        self.assertIsNone(via("2804:14c::1"))                           # um IPv6 público
+        self.assertIsNone(via(None))
+        self.assertIsNone(via("não é endereço"))
 
 
 if __name__ == "__main__":

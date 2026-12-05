@@ -4,7 +4,23 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-194**.
+Próximo número livre: **DEC-195**.
+
+## DEC-194 — A integração da AVX guarda o que é dela no esquema `avx` e cria as próprias tabelas
+
+Decisão técnica da sessão, de 05/12/2026, dentro das DEC-009 e DEC-121 (o Jean pode mudar). O que a integração da AVX
+guarda na Central (as pessoas, os códigos e as entradas dos celulares, as tentativas erradas, as cenas da família e do
+mordomo e as favoritas) fica em tabelas do esquema `avx` do Postgres local, que já existe pelo
+[`001_casa.sql`](../central/postgres/001_casa.sql):
+
+- **a própria integração cria e atualiza as tabelas** ao subir, com os arquivos de
+  [`central/integracao/custom_components/avx/sql/`](../central/integracao/custom_components/avx/sql/001_entrada.sql),
+  cada um uma vez e anotado em `avx.versoes`, como o `sql/` do servidor (um arquivo aplicado nunca é editado). Assim,
+  uma Central nova ou atualizada fica com as tabelas em dia sem ninguém rodar nada à mão, o que serve às atualizações
+  da frota (PR 21 do [plano](planos/projeto-inteiro.md));
+- **fala com o Postgres pelo asyncpg**, que o Home Assistant instala pelo `manifest.json` da integração; se ele
+  instala no Home Assistant OS do Raspberry é um item da casa de teste;
+- **nenhum dado dessas tabelas sai da casa** (DEC-017), e o código e a chave do celular ficam só pelo resumo.
 
 ## DEC-193 — Cada nome AVX é uma família de produto, não um modelo
 

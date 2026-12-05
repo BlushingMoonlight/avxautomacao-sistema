@@ -2,7 +2,7 @@
 mordomo e as favoritas (docs/fluxo/integracao.md; esquema `avx` do Postgres local, DEC-009, DEC-121).
 
 Aqui fica o armazém na memória, que os testes usam e que diz o que o do Postgres local precisa fazer; o do Postgres
-local entra num PR seguinte, com as tabelas, e implementa os mesmos métodos. Nada daqui sai da casa (DEC-017).
+local é o ArmazemPostgres do banco.py, que implementa os mesmos métodos. Nada daqui sai da casa (DEC-017).
 
 Quem chama (nucleo/entrada.py) faz a entrada de um celular por vez, com uma trava: o armazém não precisa de transação
 entre ler um código e apagá-lo, enquanto a integração rodar num processo só, como no Home Assistant.

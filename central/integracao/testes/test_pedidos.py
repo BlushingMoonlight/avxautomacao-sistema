@@ -188,6 +188,24 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.integ.papel_da_chave(self.theo), "limites")
         self.assertIsNone(await self.integ.papel_da_chave("inventada"))
 
+    async def test_a_primeira_entrada_pelo_portao(self):
+        r = await self.integ.pedido(self.marina, "ajustar", ["convidar", {"celular": "4899990006",
+                                                                          "papel": "limites"}])
+        r2 = await self.integ.pedido(self.marina, "ajustar", ["convidar", {"celular": "4899990007"}])
+        self.assertFalse((await self.integ.entrar("4899990007", r2["codigo"], via="fora"))["ok"])  # sem mensalidade
+        self.integ.mensalidade = True
+        self.assertFalse((await self.integ.entrar("4899990006", r["codigo"], via="fora"))["ok"])   # a criança
+        self.assertTrue((await self.integ.entrar("4899990006", r["codigo"]))["ok"])   # o código continua valendo
+        self.assertTrue((await self.integ.entrar("4899990007", r2["codigo"], via="fora"))["ok"])
+
+    def test_quem_ouve_de_fora(self):
+        self.assertFalse(self.integ.pode_ouvir("titular", "fora"))       # sem mensalidade
+        self.integ.mensalidade = True
+        self.assertTrue(self.integ.pode_ouvir("titular", "fora"))
+        self.assertFalse(self.integ.pode_ouvir("limites", "fora"))
+        self.assertTrue(self.integ.pode_ouvir("limites", "casa"))
+        self.assertFalse(self.integ.pode_ouvir(None, "casa"))
+
     # Os ajustes e o que ainda não está ligado
     async def test_convidar_no_formato_do_app(self):
         r = await self.integ.pedido(self.rafael, "ajustar", ["convidar", {"celular": "(48) 99999-0005",

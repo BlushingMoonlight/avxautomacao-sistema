@@ -13,6 +13,7 @@ class TesteMapa(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(a, {"id": "light.teto", "nome": "Luz do teto", "tipo": "luz", "artigo": "a",
                              "responde": True, "ligado": True, "brilho": 50})
         self.assertFalse(ha_mapa.aparelho("light.teto", "Luz", "unavailable", {})["responde"])
+        self.assertEqual(ha_mapa.aparelho("light.teto", "Luz", "on", {"brightness": 1})["brilho"], 1)
 
     def test_a_cortina_e_a_tv(self):
         self.assertTrue(ha_mapa.aparelho("cover.sala", "Cortina", "opening", {})["aberta"])
@@ -24,7 +25,7 @@ class TesteMapa(unittest.IsolatedAsyncioTestCase):
 
     def test_o_clima_e_a_presenca(self):
         self.assertEqual(ha_mapa.clima("climate.sala", "cool", {"temperature": 23}),
-                         {"id": "climate.sala", "ligado": True, "temperatura": 23})
+                         {"id": "climate.sala", "ligado": True, "temperatura": 23, "responde": True})
         self.assertTrue(ha_mapa.presenca([("off", {"device_class": "door"}), ("on", {"device_class": "occupancy"})]))
         self.assertFalse(ha_mapa.presenca([("on", {"device_class": "door"})]))
 
@@ -43,6 +44,13 @@ class TesteMapa(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(ha_mapa.alarme("armed_away"), "armado")
         self.assertEqual(ha_mapa.alarme("triggered"), "disparado")
         self.assertEqual(ha_mapa.alarme("disarmed"), "desarmado")
+        self.assertEqual(ha_mapa.alarme("arming"), "armado")
+
+    def test_o_clima_na_cena_nunca_vira_on(self):
+        ida = ha_mapa.cena_para_o_home_assistant({"id": "x", "nome": "X", "estados": [
+            {"id": "climate.sala", "ligado": True, "temperatura": 22}, {"id": "climate.suite", "ligado": False}]})
+        self.assertEqual(ida["entities"]["climate.sala"], {"temperature": 22})
+        self.assertEqual(ida["entities"]["climate.suite"], {"state": "off"})
 
     def test_a_cena_vai_e_volta(self):
         do_ha = {"id": "1701", "name": "Jantar", "entities": {"light.teto": {"state": "on", "brightness": 153},

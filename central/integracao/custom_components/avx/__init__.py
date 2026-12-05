@@ -28,7 +28,8 @@ async def async_setup(hass, config):
 
     import voluptuous as vol
     from aiohttp import web
-    from homeassistant.const import EVENT_HOMEASSISTANT_STOP
+    from homeassistant.const import EVENT_HOMEASSISTANT_STOP, EVENT_STATE_CHANGED
+    from homeassistant.core import callback
     from homeassistant.helpers import config_validation as cv
 
     from .ha import DOMINIOS_DA_CASA, CasaHomeAssistant
@@ -50,6 +51,9 @@ async def async_setup(hass, config):
     if DOMINIO not in config:
         return True
     conf = esquema(config[DOMINIO])
+    if len(conf["chave_servidor"]) < 32 or conf["chave_servidor"] == "TROCAR":
+        log.error("A chave do servidor da AVX está curta ou é a do modelo: a integração da AVX não sobe.")
+        return False
 
     # O banco local (o esquema avx do Postgres da Central), com as tabelas em dia ao subir. Sem ele, só na bancada, o
     # armazém é na memória: reiniciar apaga as entradas e as cenas da família.
@@ -63,11 +67,13 @@ async def async_setup(hass, config):
     integracao = Integracao(CasaHomeAssistant(hass), armazem, Relogio(), nome_casa=conf["nome_casa"])
     hass.data[DOMINIO] = integracao
 
+    @callback
     def mudou(evento):
+        # No loop do Home Assistant (o @callback), nunca numa thread à parte: as filas do ouvir são do loop
         entidade = evento.data.get("entity_id", "")
         if entidade.split(".", 1)[0] in DOMINIOS_DA_CASA:
             integracao.mudou()
-    hass.bus.async_listen("state_changed", mudou)
+    hass.bus.async_listen(EVENT_STATE_CHANGED, mudou)
 
     contexto = None
     if conf.get("certificado") and conf.get("chave_certificado"):
@@ -77,9 +83,11 @@ async def async_setup(hass, config):
             return ctx
         contexto = await hass.async_add_executor_job(carregar)
     else:
-        log.warning("A porta da AVX está sem o certificado: só para a bancada, nunca numa casa.")
+        log.warning("A porta da AVX está sem o certificado: só a rede da casa, só para a bancada.")
 
-    runner = web.AppRunner(criar_app(integracao, conf["chave_servidor"]))
+    # O certificado é lido ao subir: quando o servidor manda o renovado, a Central reinicia (central/integracao/LEIA-ME).
+    runner = web.AppRunner(criar_app(integracao, conf["chave_servidor"], com_tls=contexto is not None),
+                           shutdown_timeout=2)
     await runner.setup()
     await web.TCPSite(runner, port=conf["porta"], ssl_context=contexto).start()
 

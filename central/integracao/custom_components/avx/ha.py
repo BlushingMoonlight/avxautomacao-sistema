@@ -6,17 +6,21 @@ que tem testes; este arquivo só lê e chama o Home Assistant, e por isso só se
 (central/integracao/LEIA-ME.md).
 """
 
+import asyncio
 import logging
 
-import yaml
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.util.file import write_utf8_file_atomic
+from homeassistant.util.yaml import dump, load_yaml
 
 from . import ha_mapa
 from .nucleo.casa import Casa
 
 _LOGGER = logging.getLogger(__name__)
+PRAZO = 10   # segundos que um comando espera o aparelho
 DOMINIOS_DA_CASA = ("light", "cover", "climate", "media_player", "lock", "alarm_control_panel", "siren", "camera",
                     "binary_sensor")
 
@@ -24,6 +28,7 @@ DOMINIOS_DA_CASA = ("light", "cover", "climate", "media_player", "lock", "alarm_
 class CasaHomeAssistant(Casa):
     def __init__(self, hass):
         self.hass = hass
+        self._trava_cenas = asyncio.Lock()   # uma escrita do scenes.yaml por vez
 
     def _entidades(self):
         """[(entity_id, nome, area_id)] das entidades ligadas, com a área da entidade ou a do aparelho dela."""
@@ -38,7 +43,7 @@ class CasaHomeAssistant(Casa):
                 d = aparelhos.async_get(e.device_id)
                 area = d.area_id if d else None
             estado = self.hass.states.get(e.entity_id)
-            nome = e.name or e.original_name or (estado.name if estado else e.entity_id)
+            nome = e.name or (estado.name if estado else None) or e.original_name or e.entity_id
             lista.append((e.entity_id, nome, area))
         return lista
 
@@ -72,31 +77,41 @@ class CasaHomeAssistant(Casa):
 
     def _ler_cenas(self):
         try:
-            with open(self.hass.config.path("scenes.yaml"), encoding="utf-8") as f:
-                return yaml.safe_load(f) or []
+            return load_yaml(self.hass.config.path("scenes.yaml")) or []
         except FileNotFoundError:
             return []
 
     def _gravar_cenas(self, cenas):
-        with open(self.hass.config.path("scenes.yaml"), "w", encoding="utf-8") as f:
-            yaml.safe_dump(cenas, f, allow_unicode=True, sort_keys=False)
+        # De uma vez (o arquivo novo ao lado e a troca): uma queda no meio não apaga as cenas
+        write_utf8_file_atomic(self.hass.config.path("scenes.yaml"), dump(cenas))
 
     async def cenas_entrega(self):
         cenas = await self.hass.async_add_executor_job(self._ler_cenas)
         return [ha_mapa.cena_de_entrega(c) for c in cenas if isinstance(c, dict) and c.get("id")]
 
+    async def _mudar_cenas(self, mudar):
+        """Lê o scenes.yaml, muda e grava, uma vez por vez, e recarrega as cenas; False quando não deu."""
+        async with self._trava_cenas:
+            try:
+                cenas = await self.hass.async_add_executor_job(self._ler_cenas)
+                await self.hass.async_add_executor_job(self._gravar_cenas, mudar(list(cenas)))
+                await self.hass.services.async_call("scene", "reload", {}, blocking=True)
+            except (HomeAssistantError, OSError):
+                _LOGGER.warning("As cenas de entrega não puderam ser gravadas agora.")
+                return False
+        return True
+
     async def salvar_cena_entrega(self, cena):
-        cenas = await self.hass.async_add_executor_job(self._ler_cenas)
-        cenas = [c for c in cenas if not (isinstance(c, dict) and c.get("id") == cena["id"])]
-        cenas.append(ha_mapa.cena_para_o_home_assistant(cena))
-        await self.hass.async_add_executor_job(self._gravar_cenas, cenas)
-        await self.hass.services.async_call("scene", "reload", {}, blocking=True)
+        def mudar(cenas):
+            # A cena feita na tela do Home Assistant mantém o que a AVX não usa (o ícone, os metadados)
+            velha = next((c for c in cenas if isinstance(c, dict) and c.get("id") == cena["id"]), {})
+            nova = {**velha, **ha_mapa.cena_para_o_home_assistant(cena)}
+            return [c for c in cenas if c is not velha] + [nova]
+        return await self._mudar_cenas(mudar)
 
     async def apagar_cena_entrega(self, id_):
-        cenas = await self.hass.async_add_executor_job(self._ler_cenas)
-        await self.hass.async_add_executor_job(
-            self._gravar_cenas, [c for c in cenas if not (isinstance(c, dict) and c.get("id") == id_)])
-        await self.hass.services.async_call("scene", "reload", {}, blocking=True)
+        return await self._mudar_cenas(lambda cenas: [c for c in cenas
+                                                      if not (isinstance(c, dict) and c.get("id") == id_)])
 
     async def seguranca(self):
         portas, cameras, sensores = [], [], []
@@ -123,9 +138,10 @@ class CasaHomeAssistant(Casa):
         if not lista:
             return False
         try:
-            for dominio, servico, dados in lista:
-                await self.hass.services.async_call(dominio, servico, dados, blocking=True)
-        except Exception:  # o aparelho que não responde não derruba a integração
+            async with asyncio.timeout(PRAZO):
+                for dominio, servico, dados in lista:
+                    await self.hass.services.async_call(dominio, servico, dados, blocking=True)
+        except Exception:  # o aparelho que não responde, ou que demora, não derruba a integração
             _LOGGER.warning("Um comando da AVX não foi aceito pelo Home Assistant: %s", lista[0][:2])
             return False
         return True
@@ -155,16 +171,22 @@ class CasaHomeAssistant(Casa):
         if not sirene:
             return False
         if ligar:
-            return True   # ligar de novo é deixar a sirene pronta para tocar; ela não toca agora
+            # Ligar de novo é deixar a sirene pronta para tocar; ela não toca agora. A sirene desligada pela titular
+            # (DEC-154) ainda não fica guardada (vem com a CentralReal); até lá, ligar não muda nada.
+            return True
         return await self._chamar([("siren", "turn_off", {"entity_id": sirene})])
 
     async def renomear(self, id_, nome):
-        areas = ar.async_get(self.hass)
-        if areas.async_get_area(id_):
-            areas.async_update(id_, name=nome)
-            return True
-        entidades = er.async_get(self.hass)
-        if entidades.async_get(id_):
-            entidades.async_update_entity(id_, name=nome)
-            return True
+        """Só os ambientes e os aparelhos da casa (DEC-048); um nome de ambiente repetido não passa."""
+        try:
+            areas = ar.async_get(self.hass)
+            if areas.async_get_area(id_):
+                areas.async_update(id_, name=nome)
+                return True
+            entidades = er.async_get(self.hass)
+            if entidades.async_get(id_) and ha_mapa.dominio(id_) in ("light", "cover", "climate", "media_player"):
+                entidades.async_update_entity(id_, name=nome)
+                return True
+        except ValueError:
+            return False
         return False

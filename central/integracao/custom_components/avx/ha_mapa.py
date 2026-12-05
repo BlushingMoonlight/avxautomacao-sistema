@@ -24,7 +24,7 @@ def aparelho(entity_id, nome, state, atributos):
     if tipo[0] == "luz":
         a["ligado"] = state == "on"
         if atributos.get("brightness") is not None:
-            a["brilho"] = round(atributos["brightness"] * 100 / 255)
+            a["brilho"] = max(1, round(atributos["brightness"] * 100 / 255)) if state == "on" else 0
     elif tipo[0] == "cortina":
         a["aberta"] = state in ("open", "opening")
     elif tipo[0] == "tv":
@@ -34,7 +34,7 @@ def aparelho(entity_id, nome, state, atributos):
 
 def clima(entity_id, state, atributos):
     return {"id": entity_id, "ligado": state not in ("off",) + INDISPONIVEL,
-            "temperatura": atributos.get("temperature")}
+            "temperatura": atributos.get("temperature"), "responde": state not in INDISPONIVEL}
 
 
 def presenca(states):
@@ -70,7 +70,8 @@ def servicos(entity_id, comando):
 def alarme(state):
     if state == "triggered":
         return "disparado"
-    return "armado" if str(state).startswith("armed") else "desarmado"
+    # "arming" é o alarme armando (o tempo para sair de casa): para quem olha, já está armado
+    return "armado" if str(state).startswith("armed") or state == "arming" else "desarmado"
 
 
 def cena_de_entrega(config):
@@ -98,7 +99,11 @@ def cena_para_o_home_assistant(cena):
     entidades = {}
     for e in cena["estados"]:
         d, alvo = dominio(e["id"]), {}
-        if "ligado" in e:
+        if "ligado" in e and d == "climate":
+            # O clima só tem o estado "off" ou um modo; ligado, a cena guarda só a temperatura e mantém o modo
+            if not e["ligado"]:
+                alvo["state"] = "off"
+        elif "ligado" in e:
             alvo["state"] = "on" if e["ligado"] else "off"
         if "brilho" in e:
             alvo["brightness"] = round(e["brilho"] * 255 / 100)

@@ -1,7 +1,7 @@
 """A casa vista pelo Home Assistant: o que o núcleo pede a ele (docs/fluxo/integracao.md, seção 3).
 
 Cada ambiente é uma área do Home Assistant; cada aparelho, uma entidade dessa área; as cenas de entrega, as cenas
-dele. A ligação de verdade ao Home Assistant entra num PR seguinte e implementa esta classe; os testes usam uma casa
+dele. A ligação de verdade ao Home Assistant é o ha.py, que implementa esta classe; os testes usam uma casa
 falsa (a CasaFalsa de testes/base.py). Todo comando devolve True quando o aparelho respondeu e False quando não.
 """
 
@@ -36,8 +36,8 @@ class Casa:
     async def renomear(self, id_: str, nome: str) -> bool:
         raise NotImplementedError
 
-    async def salvar_cena_entrega(self, cena: dict) -> None:
+    async def salvar_cena_entrega(self, cena: dict) -> bool:
         raise NotImplementedError
 
-    async def apagar_cena_entrega(self, id_: str) -> None:
+    async def apagar_cena_entrega(self, id_: str) -> bool:
         raise NotImplementedError

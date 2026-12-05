@@ -12,27 +12,41 @@ AVX, pelo túnel. Por ela:
                                   do instalador, o entregar a casa e o papel que o portão pergunta), com a chave do
                                   servidor, que fica só no secrets.yaml da Central
 
-Dentro de casa ou fora: o pedido que chega pelo túnel (os endereços 100.64.0.0/10 do Headscale) é de fora, pelo
-portão; o resto é da rede da casa. Nenhum cabeçalho do pedido decide isso, para ninguém se passar por outro caminho.
+Dentro de casa ou fora, pela lista do que é aceito: o pedido que chega pelo túnel (os endereços do Headscale,
+100.64.0.0/10 e fd7a:115c:a1e0::/48) é de fora, pelo portão; o que chega de um endereço da rede da casa (privado ou
+local) é de dentro; qualquer outro endereço é recusado. Nenhum cabeçalho do pedido decide isso. Sem o certificado (só
+na bancada), o caminho de fora e o do servidor ficam fechados.
 """
 
+import asyncio
 import hmac
 import ipaddress
 import json
 
 from aiohttp import web
 
-TUNEL = ipaddress.ip_network("100.64.0.0/10")
+TUNEL = (ipaddress.ip_network("100.64.0.0/10"), ipaddress.ip_network("fd7a:115c:a1e0::/48"))
+SINAL_DE_VIDA = 25          # segundos entre as linhas de sinal de vida do ouvir, que também derrubam ligação morta
+OUVINTES_POR_CHAVE = 4
+OUVINTES_NO_TOTAL = 50
 ORIGEM_DO_APP = "https://app.avxautomacao.com.br"   # as telas vêm daqui (DEC-137)
 TAMANHO_MAXIMO = 64 * 1024                           # um pedido do App AVX é pequeno; a voz vem com o mordomo (PR 17)
 SERVIDOR = ("mensalidade", "internet", "codigo", "fechar-instalador", "entregar-casa", "papel")
 
 
-def _via(request) -> str:
+def _via(request):
+    """ "fora" (o túnel), "casa" (a rede da casa) ou None (recusado)."""
     try:
-        return "fora" if ipaddress.ip_address(request.remote or "") in TUNEL else "casa"
+        ip = ipaddress.ip_address(request.remote or "")
     except ValueError:
+        return None
+    if getattr(ip, "ipv4_mapped", None):
+        ip = ip.ipv4_mapped
+    if any(ip in rede for rede in TUNEL if rede.version == ip.version):
+        return "fora"
+    if ip.is_private or ip.is_link_local:
         return "casa"
+    return None
 
 
 def _resposta(dados, status=200):
@@ -42,7 +56,10 @@ def _resposta(dados, status=200):
 def _cors():
     return {"Access-Control-Allow-Origin": ORIGEM_DO_APP, "Vary": "Origin",
             "Access-Control-Allow-Headers": "Authorization, Content-Type",
-            "Access-Control-Allow-Methods": "GET, POST", "Cache-Control": "no-store"}
+            "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Max-Age": "600",
+            "Access-Control-Allow-Private-Network": "true", "Cache-Control": "no-store"}
+
+RECUSADO = {"ok": False, "motivo": "Este caminho não chega a esta Central."}
 
 
 async def _json(request):
@@ -58,44 +75,74 @@ def _chave(request):
     return cabecalho[7:].strip() if cabecalho.startswith("Bearer ") else ""
 
 
-def criar_app(integracao, chave_servidor: str) -> web.Application:
-    """O aplicativo da porta. chave_servidor vem do secrets.yaml; sem ela, o caminho do servidor fica fechado."""
+def criar_app(integracao, chave_servidor: str, com_tls: bool = True, sinal_de_vida=SINAL_DE_VIDA) -> web.Application:
+    """O aplicativo da porta. chave_servidor vem do secrets.yaml; sem ela, o caminho do servidor fica fechado. Sem o
+    certificado (com_tls falso, só na bancada), o caminho de fora e o do servidor ficam fechados."""
     app = web.Application(client_max_size=TAMANHO_MAXIMO)
+    ouvintes = {}   # resumo da chave -> quantas ligações abertas
+
+    def caminho(request):
+        via = _via(request)
+        return None if via == "fora" and not com_tls else via
 
     async def opcoes(request):
         return web.Response(status=204, headers=_cors())
 
     async def entrar(request):
+        via = caminho(request)
+        if not via:
+            return _resposta(RECUSADO, 403)
         dados = await _json(request)
         if not dados:
             return _resposta({"ok": False, "motivo": "O pedido veio incompleto."}, 400)
-        return _resposta(await integracao.entrar(str(dados.get("celular", "")), str(dados.get("codigo", ""))))
+        return _resposta(await integracao.entrar(str(dados.get("celular", "")), str(dados.get("codigo", "")),
+                                                 via=via))
 
     async def pedido(request):
+        via = caminho(request)
+        if not via:
+            return _resposta(RECUSADO, 403)
         dados = await _json(request)
         if dados is None:
             return _resposta({"ok": False, "motivo": "O pedido veio incompleto."}, 400)
-        r = await integracao.pedido(_chave(request), request.match_info["pedido"], dados.get("args", []),
-                                    via=_via(request))
+        r = await integracao.pedido(_chave(request), request.match_info["pedido"], dados.get("args", []), via=via)
         return _resposta(r, 401 if r.get("entrar") else 200)
 
     async def ouvir(request):
-        papel = await integracao.papel_da_chave(_chave(request))
-        if not papel or (_via(request) == "fora" and not integracao.pode_de_fora(papel)):
+        via = caminho(request)
+        if not via:
+            return _resposta(RECUSADO, 403)
+        chave = _chave(request)
+        if not integracao.pode_ouvir(await integracao.papel_da_chave(chave), via):
             return _resposta({"ok": False, "motivo": "Entre de novo com o seu celular.", "entrar": True}, 401)
-        resposta = web.StreamResponse(headers={**_cors(), "Content-Type": "text/plain; charset=utf-8"})
-        await resposta.prepare(request)
+        if ouvintes.get(chave, 0) >= OUVINTES_POR_CHAVE or sum(ouvintes.values()) >= OUVINTES_NO_TOTAL:
+            return _resposta({"ok": False, "motivo": "A Central está ocupada. Tente de novo daqui a pouco."}, 429)
+        ouvintes[chave] = ouvintes.get(chave, 0) + 1
         fila = integracao.nova_fila()
         try:
+            resposta = web.StreamResponse(headers={**_cors(), "Content-Type": "text/plain; charset=utf-8"})
+            await resposta.prepare(request)
             while True:
-                await fila.get()
-                await resposta.write(b"mudou\n")
+                try:
+                    await asyncio.wait_for(fila.get(), sinal_de_vida)
+                    linha = b"mudou\n"
+                except asyncio.TimeoutError:
+                    linha = b".\n"          # o sinal de vida, que o App AVX ignora
+                # A cada volta, quem ouve ainda pode? Quem saiu, ou perdeu o acesso de fora, para de ouvir.
+                if not integracao.pode_ouvir(await integracao.papel_da_chave(chave), via):
+                    break
+                await resposta.write(linha)
+            return resposta
         finally:
             integracao.largar_fila(fila)
+            ouvintes[chave] -= 1
+            if not ouvintes[chave]:
+                del ouvintes[chave]
 
     async def servidor(request):
-        recebida = _chave(request)
-        if _via(request) != "fora" or not chave_servidor or not hmac.compare_digest(recebida, chave_servidor):
+        recebida = _chave(request).encode("utf-8")
+        if caminho(request) != "fora" or not chave_servidor or not hmac.compare_digest(
+                recebida, chave_servidor.encode("utf-8")):
             return _resposta({"ok": False, "motivo": "Só o servidor da AVX."}, 403)
         oque = request.match_info["oque"]
         dados = await _json(request) or {}
