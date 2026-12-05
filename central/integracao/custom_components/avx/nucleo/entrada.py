@@ -1,14 +1,20 @@
 """A entrada do celular na Central (docs/fluxo/integracao.md, seção 2; DEC-024, DEC-096, DEC-111).
 
 - O código é conferido na própria Central e serve para uma entrada só.
-- A Central guarda só o resumo do código e da chave (SHA-256), nunca os dois: quem lê o banco não refaz nenhum deles.
-  A chave tem 256 bits ao acaso, então o resumo simples basta; o código, curto, é seguro pelas tentativas contadas.
+- A Central guarda só o resumo do código e da chave (SHA-256), nunca os dois. A chave tem 256 bits ao acaso: quem lê o
+  banco não a refaz. O código, de 6 algarismos, sairia do resumo por tentativa; o que o segura é valer pouco tempo
+  (de 1 hora a 7 dias), servir para uma entrada só e ficar dentro da Central (DEC-017).
+- Uma entrada por vez (a trava): o mesmo código não serve para duas entradas, nem com dois pedidos ao mesmo tempo, e
+  nenhuma tentativa errada se perde na conta.
+- Um código novo para o mesmo celular, do mesmo tipo, substitui o anterior.
 - Errar conta por celular e pela Central inteira; a resposta é sempre a mesma, sem dizer se o celular está na casa.
 """
 
+import asyncio
 import hashlib
 import hmac
 import secrets
+from datetime import timedelta
 
 from . import regras
 from .papeis import PAPEIS
@@ -50,6 +56,7 @@ class Entradas:
     def __init__(self, armazem, relogio):
         self.armazem = armazem
         self.relogio = relogio
+        self._trava = asyncio.Lock()
 
     async def gerar_codigo(self, tipo: str, celular: str, pessoa: dict) -> str:
         """Um código novo para aquele celular: a entrega (titular), o convite (morador) ou o instalador.
@@ -70,6 +77,7 @@ class Entradas:
             raise ValueError("sem celular")
         codigo = "".join(secrets.choice("0123456789") for _ in range(regras.ALGARISMOS_CODIGO))
         agora = self.relogio.agora()
+        await self.armazem.apagar_codigos_do_celular(celular, tipo)
         await self.armazem.gravar_codigo({
             "resumo": _resumo_codigo(celular, codigo), "celular": celular, "tipo": tipo,
             "pessoa": dict(pessoa), "criado": agora, "vence": agora + regras.VALIDADE_CODIGO[tipo],
@@ -94,8 +102,11 @@ class Entradas:
 
     async def entrar(self, celular: str, codigo: str) -> dict:
         """O celular e o código → { ok: True, chave } ou { ok: False, motivo }, sempre o mesmo motivo no erro."""
+        async with self._trava:
+            return await self._entrar(so_digitos(celular), str(codigo or ""))
+
+    async def _entrar(self, celular, codigo):
         agora = self.relogio.agora()
-        celular = so_digitos(celular)
         if await self._esperando("*", agora) or await self._esperando(celular, agora):
             return {"ok": False, "motivo": regras.MOTIVO_ESPERA}
         await self.armazem.apagar_codigos_vencidos(agora)
@@ -123,7 +134,7 @@ class Entradas:
 
     async def conferir(self, chave: str):
         """A chave de um pedido → a Sessao de quem pede, ou None (chave que não existe, que saiu ou que venceu)."""
-        if not chave:
+        if not chave or not isinstance(chave, str):
             return None
         r = resumo(chave)
         entrada = await self.armazem.entrada(r)
@@ -137,17 +148,20 @@ class Entradas:
         if not pessoa:
             await self.armazem.apagar_entrada(r)
             return None
-        await self.armazem.usou_entrada(r, agora)
+        if agora - entrada["usou"] > timedelta(hours=1):   # grava o uso no máximo uma vez por hora
+            await self.armazem.usou_entrada(r, agora)
         return Sessao(pessoa, r)
 
     async def tirar_pessoa(self, pessoa: str) -> None:
-        """Tirar uma pessoa (J1a, DEC-033) apaga as entradas dela na hora."""
+        """Tirar uma pessoa (J1a, DEC-033) apaga as entradas dela na hora e os convites que ela deixou pendentes."""
         await self.armazem.apagar_entradas_da_pessoa(pessoa)
+        await self.armazem.apagar_convites_de(pessoa)
         await self.armazem.apagar_pessoa(pessoa)
 
     async def fechar_instalador(self) -> None:
         """Fim do acesso do instalador: na entrega (DEC-030), no fim da instalação sem titular (DEC-114) ou da visita
         (DEC-049)."""
         await self.armazem.apagar_entradas_do_papel("instalador")
+        await self.armazem.apagar_codigos_do_tipo("instalador")
         for p in await self.armazem.pessoas_do_papel("instalador"):
             await self.armazem.apagar_pessoa(p["id"])

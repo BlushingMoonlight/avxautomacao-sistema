@@ -2,7 +2,7 @@
 
 Cada ambiente é uma área do Home Assistant; cada aparelho, uma entidade dessa área; as cenas de entrega, as cenas
 dele. A ligação de verdade ao Home Assistant entra num PR seguinte e implementa esta classe; os testes usam uma casa
-falsa (testes/casa_falsa.py). Todo comando devolve True quando o aparelho respondeu e False quando não.
+falsa (a CasaFalsa de testes/base.py). Todo comando devolve True quando o aparelho respondeu e False quando não.
 """
 
 

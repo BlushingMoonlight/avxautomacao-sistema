@@ -35,22 +35,31 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 ## O que o núcleo já faz
 
 - **A entrada:** o código de entrega (1 hora, DEC-111), o do convite (7 dias, DEC-096) e o do instalador, cada um para
-  um celular e para uma entrada só. A Central guarda só o resumo do código e da chave, nunca os dois.
+  um celular e para uma entrada só, uma entrada por vez; o código novo para o mesmo celular substitui o anterior. A
+  Central guarda só o resumo do código e da chave, nunca os dois.
 - **Errar o código:** conta por celular e pela Central inteira e pede a espera, sempre com a mesma resposta (Q-208).
 - **A saída:** tirar a pessoa (só o titular, e a casa fica com pelo menos um titular), a entrega ao titular fecha o
-  instalador (DEC-030), o entregar a casa apaga tudo o que é das pessoas, e a entrada sem uso sai (Q-207).
+  instalador (DEC-030) com os códigos dele, quem sai leva os convites que deixou pendentes, o entregar a casa apaga
+  tudo o que é das pessoas, e a entrada sem uso sai (Q-207).
 - **Os pedidos:** o estado da casa filtrado pelo papel, os aparelhos, as cenas (ligar, ligar em parte, a porta com o
   sim, criar, mudar e apagar por origem, as favoritas e o sim do titular à cena do mordomo), a porta, o alarme, a
-  sirene, o teste do instalador, renomear, convidar e tirar.
+  sirene, o teste do instalador (que volta a porta e o alarme como estavam), renomear, e convidar e tirar no formato
+  que o App AVX manda. Um pedido com dados estranhos volta recusado, sem derrubar a integração.
 - **O acesso de fora:** só os adultos, com a mensalidade, e o papel que o portão pergunta.
 
 O que ainda responde "ainda não está ligado nesta Central": desfazer o que a casa fez, responder a um aviso e os
 outros ajustes (as regras, os avisos, os consentimentos, o que o mordomo lembra), que precisam do banco local (PR 3
 acima), e o mordomo (PR 17).
 
+**O estado da casa ainda não está completo:** ele traz a pessoa, a rede, a mensalidade, os ambientes, as cenas, as
+favoritas, a segurança e a situação do mordomo, mas ainda não traz o que os Ajustes leem (a Central, os
+consentimentos, o que o mordomo lembra, as pessoas e os convites) nem os avisos e "A casa agiu". Eles chegam com o
+banco local (PR 3), antes da `CentralReal` (PR 4).
+
 ## Como rodar os testes
 
-Da raiz do repositório, com o Python 3.12 ou mais novo, sem instalar nada:
+Da raiz do repositório, com o Python 3.9 ou mais novo (a Action usa o que vem na máquina do GitHub), sem instalar
+nada:
 
 ```bash
 python3 -m unittest discover -s central/integracao/testes -t central/integracao -v

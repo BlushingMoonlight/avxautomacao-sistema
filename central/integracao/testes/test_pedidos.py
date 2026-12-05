@@ -186,15 +186,66 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(await self.integ.papel_da_chave("inventada"))
 
     # Os ajustes e o que ainda não está ligado
-    async def test_convidar(self):
-        r = await self.integ.pedido(self.rafael, "ajustar", ["convidar", {"nome": "Bia", "celular": "4899990005"}])
+    async def test_convidar_no_formato_do_app(self):
+        r = await self.integ.pedido(self.rafael, "ajustar", ["convidar", {"celular": "(48) 99999-0005",
+                                                                          "papel": "morador"}])
         self.assertTrue(r["ok"], r)
-        self.assertTrue((await self.integ.entrar("4899990005", r["codigo"]))["ok"])
-        r = await self.integ.pedido(self.rafael, "ajustar", ["convidar", {"nome": "Lia", "celular": "4899990006",
-                                                                          "limites": True}])
+        self.assertIn(r["codigo"], r["texto"])
+        chave = (await self.integ.entrar("(48) 99999-0005", r["codigo"]))["chave"]
+        self.assertEqual((await self.integ.entradas.conferir(chave)).papel, "morador")
+
+    async def test_o_convite_com_limites_entra_com_limites(self):
+        r = await self.integ.pedido(self.rafael, "ajustar", ["convidar", {"celular": "4899990006",
+                                                                          "papel": "limites"}])
         self.assertFalse(r["ok"])                                         # só o titular põe limites
-        self.assertFalse((await self.integ.pedido(self.theo, "ajustar", ["convidar", {"nome": "Leo",
-                                                                                      "celular": "1"}]))["ok"])
+        r = await self.integ.pedido(self.marina, "ajustar", ["convidar", {"celular": "4899990006",
+                                                                          "papel": "limites"}])
+        chave = (await self.integ.entrar("4899990006", r["codigo"]))["chave"]
+        sessao = await self.integ.entradas.conferir(chave)
+        self.assertEqual((sessao.papel, sessao.ambientes()), ("limites", set()))
+        self.assertFalse((await self.integ.pedido(chave, "porta", ["porta-frente", False]))["ok"])
+
+    async def test_o_convite_estranho(self):
+        for dados in ({"celular": "1"}, {"celular": "4899990006", "papel": "titular"}, None, ["x"]):
+            self.assertFalse((await self.integ.pedido(self.marina, "ajustar", ["convidar", dados]))["ok"], dados)
+        self.assertFalse((await self.integ.pedido(self.theo, "ajustar", ["convidar",
+                                                                         {"celular": "4899990007"}]))["ok"])
+
+    async def test_tirar_no_formato_do_app(self):
+        self.assertTrue((await self.integ.pedido(self.marina, "ajustar", ["tirar", {"id": "rafael"}]))["ok"])
+        self.assertFalse((await self.integ.pedido(self.rafael, "estado"))["ok"])
+        self.assertFalse((await self.integ.pedido(self.theo, "ajustar", ["tirar", {"id": "marina"}]))["ok"])
+
+    async def test_o_teste_volta_a_porta_como_estava(self):
+        caio = await entrar(self.integ, "instalador", "4899990009", "Caio", "instalador")
+        self.casa.seg["portas"][0]["trancada"] = True
+        self.assertTrue((await self.integ.pedido(caio, "testar", ["porta-frente"]))["ok"])
+        self.assertTrue(self.casa.seg["portas"][0]["trancada"])
+
+    async def test_dados_estranhos_nao_derrubam(self):
+        casos = [
+            (123, "estado", []), (["x"], "estado", []),
+            (self.marina, ["estado"], []), (self.marina, None, []),
+            (self.marina, "aparelho", [["luz-teto"], {"ligado": True}]),
+            (self.marina, "aparelho", ["luz-teto", {"temperatura": float("nan")}]),
+            (self.marina, "ligarCena", ["jantar", "porta"]),
+            (self.marina, "ligarCena", [["jantar"]]),
+            (self.marina, "salvarCena", [{"nome": "X", "porta": "sim",
+                                          "estados": [{"id": "luz-teto", "ligado": True}]}]),
+            (self.marina, "salvarCena", [{"nome": "X", "estados": [{"id": ["luz-teto"]}]}]),
+            (self.marina, "salvarCena", [{"id": ["x"], "nome": "X", "estados": [{"id": "luz-teto"}]}]),
+            (self.marina, "salvarCena", [{"nome": "X" * 61, "estados": [{"id": "luz-teto", "ligado": True}]}]),
+            (self.marina, "renomear", ["living", {"nome": "Sala"}]),
+            (self.marina, "ajustar", [["tirar"], {}]),
+            (self.marina, "favorita", [{"id": "x"}, True]),
+            (self.marina, "porta", [["porta-frente"], True]),
+            (self.marina, "estado", "não é lista"),
+        ]
+        for chave, metodo, args in casos:
+            r = await self.integ.pedido(chave, metodo, args)
+            self.assertIsInstance(r, dict)
+            if metodo != "estado" or chave != self.marina:
+                self.assertFalse(r["ok"], (metodo, args))
 
     async def test_o_que_ainda_nao_esta_ligado_diz_isso(self):
         r = await self.integ.pedido(self.marina, "pedir", ["acende a luz", {}])
