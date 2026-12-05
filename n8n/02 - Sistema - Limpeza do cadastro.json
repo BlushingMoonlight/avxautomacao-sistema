@@ -1,13 +1,9 @@
 {
+  "id": "NCV0CfZnwjaJg9pj",
   "name": "02 - Sistema - Limpeza do cadastro",
   "active": true,
   "nodes": [
     {
-      "parameters": {
-        "content": "## Limpeza do cadastro\n\nTodo dia às 3h37 (Brasília), chama **avx.limpeza_cadastro()** (DEC-118, DEC-119). A regra fica no banco: apaga o cliente que passou do prazo (quem não comprou, 2 anos depois do último contato; quem comprou, 10 anos depois do termo de entrega: a garantia de 5 anos e o prazo fiscal de 5, DEC-031, DEC-108), com os contatos, as propostas, as vendas e as casas vendidas dele. Devolve só quantos saíram. Se falhar, o 01 avisa o sac@.",
-        "height": 260,
-        "width": 440
-      },
       "id": "10f5477c-04ea-52e5-bc69-bd2760be1c38",
       "name": "Leia-me",
       "type": "n8n-nodes-base.stickyNote",
@@ -15,9 +11,22 @@
       "position": [
         -520,
         -160
-      ]
+      ],
+      "parameters": {
+        "content": "## Limpeza do cadastro\n\nTodo dia às 3h37 (Brasília), chama **avx.limpeza_cadastro()** (DEC-118, DEC-119). A regra fica no banco: apaga o cliente que passou do prazo (quem não comprou, 2 anos depois do último contato; quem comprou, 10 anos depois do termo de entrega: a garantia de 5 anos e o prazo fiscal de 5, DEC-031, DEC-108), com os contatos, as propostas, as vendas e as casas vendidas dele. Devolve só quantos saíram. Se falhar, o 01 avisa o sac@.",
+        "height": 260,
+        "width": 440
+      }
     },
     {
+      "id": "cb04ddff-db2f-55f2-acb4-3cec123384f2",
+      "name": "Todo dia de madrugada",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
       "parameters": {
         "rule": {
           "interval": [
@@ -29,22 +38,9 @@
             }
           ]
         }
-      },
-      "id": "cb04ddff-db2f-55f2-acb4-3cec123384f2",
-      "name": "Todo dia de madrugada",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.2,
-      "position": [
-        0,
-        0
-      ]
+      }
     },
     {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "-- Apaga o que passou do prazo do cadastro de clientes (DEC-031, DEC-108). Devolve só a contagem.\nSELECT avx.limpeza_cadastro() AS apagados;",
-        "options": {}
-      },
       "id": "b729319b-0ab7-5ab7-8f10-e8363f0b6290",
       "name": "Apagar o que passou do prazo",
       "type": "n8n-nodes-base.postgres",
@@ -53,6 +49,11 @@
         240,
         0
       ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Apaga o que passou do prazo do cadastro de clientes (DEC-031, DEC-108). Devolve só a contagem.\nSELECT avx.limpeza_cadastro() AS apagados;",
+        "options": {}
+      },
       "credentials": {
         "postgres": {
           "id": "1zQ41bv6iNleGkWh",
@@ -75,12 +76,12 @@
     }
   },
   "settings": {
-    "executionOrder": "v1",
-    "saveDataSuccessExecution": "none",
-    "saveDataErrorExecution": "none",
     "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "guFbIcYeK4e07J5Q",
     "timezone": "America/Sao_Paulo",
-    "availableInMCP": false,
-    "errorWorkflow": "nome:01 - Sistema - Falhas"
+    "executionOrder": "v1",
+    "availableInMCP": false
   }
 }

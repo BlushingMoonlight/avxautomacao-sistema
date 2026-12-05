@@ -276,6 +276,18 @@
       }
     },
     {
+      "id": "e2ad7c8e-70dd-557d-b3f2-758b0f8ebc2f",
+      "name": "Gravar no cadastro",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput",
+      "position": [
+        952,
+        -400
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- Grava o contato no cadastro de clientes (DEC-118): um cliente por e-mail, e o envio. Os valores vão como parâmetros.\nSELECT avx.gravar_contato($1, $2, $3, $4, $5, $6, $7) AS cliente;",
@@ -283,31 +295,14 @@
           "queryReplacement": "={{ $('Conferir o contato').first().json.cadastro }}"
         }
       },
-      "id": "e2ad7c8e-70dd-557d-b3f2-758b0f8ebc2f",
-      "name": "Gravar no cadastro",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        952,
-        -400
-      ],
       "credentials": {
         "postgres": {
           "id": "1zQ41bv6iNleGkWh",
           "name": "Postgres (cadastro AVX)"
         }
-      },
-      "onError": "continueErrorOutput",
-      "retryOnFail": true,
-      "maxTries": 2,
-      "waitBetweenTries": 2000
+      }
     },
     {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
-        "options": {}
-      },
       "id": "8b7dc137-c73a-55f0-a0c3-be1eab14b14b",
       "name": "Responder (recebido, sem cadastro)",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -315,12 +310,14 @@
       "position": [
         1152,
         -120
-      ]
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      }
     },
     {
-      "parameters": {
-        "errorMessage": "O contato do formulário saiu por e-mail, mas não foi gravado no cadastro de clientes."
-      },
       "id": "0807c23f-bbaa-520d-ab8a-4aa80482ca9b",
       "name": "Parar com alerta (cadastro)",
       "type": "n8n-nodes-base.stopAndError",
@@ -328,7 +325,10 @@
       "position": [
         1392,
         -120
-      ]
+      ],
+      "parameters": {
+        "errorMessage": "O contato do formulário saiu por e-mail, mas não foi gravado no cadastro de clientes."
+      }
     }
   ],
   "connections": {
