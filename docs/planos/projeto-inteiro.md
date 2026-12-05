@@ -162,8 +162,8 @@ de teste das atualizações (DEC-127, DEC-133).
 
 ## 6. Riscos
 
-- **Tudo ao mesmo tempo** é muita coisa aberta: o índice #1 mostra a ordem e o que espera o Jean, para nada ficar
-  parado sem dono.
+- **Tudo ao mesmo tempo** é muita coisa aberta: o índice #1 mostra a ordem, e o que espera o Jean está na saas-standards#2
+  (ADR 0015), para nada ficar parado sem dono.
 - **Código antes do fluxograma fechado:** só o cadastro (peça 2), cujo fluxo já está decidido (DEC-098 a DEC-105),
   começa antes do PR 7; o resto espera a peça que o desenha.
 - **A casa de teste é a casa de verdade do Jean:** os dados dela são dados pessoais de verdade (LGPD), e nada deles

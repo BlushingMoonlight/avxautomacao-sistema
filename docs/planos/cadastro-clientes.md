@@ -3,8 +3,8 @@
 O plano para levar o cadastro de clientes da AVX (DEC-022) a um banco próprio, no projeto `avx` do Dokploy (DEC-098,
 ADR 0012 do `saas-standards`). Escrito em 02/12/2026, para o Jean aprovar e para o orquestrador montar o passo a passo.
 
-**Situação: aprovado pelo Jean em 02/12/2026 (DEC-106).** O Jean cria o usuário `avx_n8n`, o banco `avx`, o esquema
-`avx` e a credencial `Postgres (cadastro AVX)` no n8n. A parte 1 (seção 6) começa no PR que traz o `sql/` e o pipeline
+**Situação: aprovado pelo Jean em 02/12/2026 (DEC-106).** O Jean criou o usuário `avx_n8n`, o banco `avx`, o esquema
+`avx` e a credencial `Postgres (cadastro AVX)` no n8n (feito em 02/12/2026). A parte 1 (seção 6) começa no PR que traz o `sql/` e o pipeline
 de SQL, e que substitui a DEC-077. O plano é executado por inteiro agora, junto com o resto do projeto (DEC-107,
 [projeto-inteiro.md](projeto-inteiro.md)).
 
