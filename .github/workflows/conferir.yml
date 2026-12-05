@@ -1,7 +1,9 @@
 name: Conferir
 
-# Confere os documentos em todo PR: títulos, links, o bloco do saas-standards, a numeração das DECs e das questões,
-# nada de visual em docs/fluxo/ e nada parecido com senha ou token (scripts/verificar.mjs). Sem segredo nenhum.
+# A conferência leve, em todo PR, sem paths (ADR 0016, item 2): os documentos (scripts/verificar.mjs: títulos, links, o
+# bloco do saas-standards, a numeração das DECs e das questões, nada de visual em docs/fluxo/ e nada parecido com senha
+# ou token) e o padrão dos workflows do n8n e dos SQL (scripts/conferir_n8n.mjs, que antes era a Action "Conferir n8n",
+# à parte). Os dois são só Node, sem dependência nem segredo: juntos no mesmo job, custam o minuto de um.
 on:
   pull_request:
   workflow_dispatch:
@@ -9,9 +11,15 @@ on:
 permissions:
   contents: read
 
+# Um push novo no mesmo PR cancela a conferência velha (ADR 0016, item 1).
+concurrency:
+  group: conferir-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   conferir:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -20,3 +28,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/verificar.mjs
+      - run: node scripts/conferir_n8n.mjs

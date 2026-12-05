@@ -1,21 +1,56 @@
 name: Conferir o App AVX
 
-# Em todo PR que mexe no App AVX (app/): as cópias do design iguais às do avxautomacao, nenhum valor fora dos tokens e
-# o service worker com todas as telas (app/testes/conferir.mjs); e as telas no Chromium, com a Central simulada, em
-# todos os estados, papéis, tamanhos e modos, com os toques da árvore (app/testes/telas.mjs). Sem segredo nenhum.
+# O App AVX (app/): primeiro o leve, as cópias do design iguais às do avxautomacao, nenhum valor fora dos tokens e o
+# service worker com todas as telas (app/testes/conferir.mjs); depois, só se o leve passar, o pesado: as telas no
+# Chromium, com a Central simulada, em todos os estados, papéis, tamanhos e modos, com os toques da árvore
+# (app/testes/telas.mjs). Sem segredo nenhum.
+# Quando roda (ADR 0016):
+#   - no PR que mexe em app/ ou neste arquivo; um push novo cancela o velho;
+#   - uma vez por dia na main, às 6h15 de Brasília (logo depois da cópia diária do n8n), só se algum Merge mexeu em
+#     app/ nas últimas 24 horas: os testes completos na main, para o caso de um PR ter mudado as telas por um caminho
+#     fora do paths. A falha abre uma Issue neste repositório, e o orquestrador lê. Uma vez por dia basta: o app ainda
+#     não está em nenhuma casa, e o PR já roda o mesmo teste.
 on:
   pull_request:
     paths:
       - 'app/**'
       - '.github/workflows/conferir-app.yml'
+  schedule:
+    - cron: '15 9 * * *'   # 6h15 de Brasília
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: conferir-app-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  conferir:
+  # Só na rotina do dia: segue se algum Merge das últimas 24 horas mexeu em app/. O --first-parent olha os Merges na
+  # main pela data do Merge (sem ele, o git log segue os commits do PR, com a data de quando foram feitos).
+  mudou:
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      rodar: ${{ steps.ver.outputs.rodar }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+          fetch-depth: 100
+      - id: ver
+        run: |
+          if [ -n "$(git log --first-parent --since='24 hours ago' --format=%H -- app/)" ]; then echo "rodar=sim" >> "$GITHUB_OUTPUT"
+          else echo "Nenhum Merge mexeu em app/ nas últimas 24 horas."; echo "rodar=nao" >> "$GITHUB_OUTPUT"; fi
+
+  leve:
+    needs: mudou
+    # No PR e no "Run workflow" o mudou é pulado e o leve roda; na rotina do dia, só se o mudou disse sim.
+    if: ${{ !cancelled() && (needs.mudou.result == 'skipped' || needs.mudou.outputs.rodar == 'sim') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -24,6 +59,51 @@ jobs:
         with:
           node-version: 22
       - run: node app/testes/conferir.mjs
-      - run: npm install --no-save --no-package-lock playwright@1.49.1
+
+  telas:
+    needs: leve
+    # Explícito: sem ele, o mudou pulado no PR faria o GitHub pular também o telas.
+    if: ${{ !cancelled() && needs.leve.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT: '1.49.1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT }}
+      - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
       - run: npx playwright install --with-deps chromium
       - run: node app/testes/telas.mjs
+
+  # Só na rotina do dia: a falha na main vira uma Issue, para o orquestrador ler.
+  avisar:
+    needs: [mudou, leve, telas]
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Uma Issue só, enquanto estiver aberta: a falha de outro dia vira comentário nela.
+          titulo="Os testes do App AVX falharam na main"
+          corpo="A rodada diária da Action \"Conferir o App AVX\" falhou na main em $(TZ=America/Sao_Paulo date '+%d/%m/%Y'): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Um Merge das últimas 24 horas mexeu em app/."
+          num=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" \
+            --jq "[.[] | select(.pull_request == null and .title == \"$titulo\")][0].number // empty")
+          if [ -n "$num" ]; then
+            gh api "repos/${{ github.repository }}/issues/$num/comments" -f body="$corpo"
+          else
+            gh api "repos/${{ github.repository }}/issues" -f title="$titulo" -f body="$corpo"
+          fi

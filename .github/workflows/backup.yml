@@ -3,6 +3,8 @@ name: Cópia diária do n8n
 # Todo dia, e quando o Claude pede uma cópia nova (mudando .github/backup-agora), lê todos os workflows pela API do n8n
 # e grava um arquivo por workflow em n8n/, num commit [backup] na main (DEC-056, ADR 0003). Antes, confere se a última publicação
 # ficou verde, para não gravar uma versão velha por cima de um PR. Cópia do backup.yml do toada-sistema.
+# Uma vez por dia (ADR 0016, item 6): o n8n da AVX muda pouco (o formulário e a limpeza), e a cópia nova do Claude, antes
+# de editar um workflow, vem pelo .github/backup-agora. Não cancela: enfileira com a publicação (item 1).
 on:
   schedule:
     - cron: '0 9 * * *'   # 6h da manhã (Brasília)
@@ -27,6 +29,7 @@ concurrency:
 jobs:
   copiar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       N8N_URL: ${{ secrets.N8N_URL }}
       N8N_API_KEY: ${{ secrets.N8N_API_KEY }}

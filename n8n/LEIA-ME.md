@@ -10,14 +10,14 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
   workflow de erro (menos no próprio 01), escrito `"errorWorkflow": "nome:01 - Sistema - Falhas"`; nunca "Available in
   MCP". Nada de Telegram (DEC-055).
 - **Credenciais:** pelo nome e pelo id do n8n, nunca o valor. O id se lê pelo conector `n8n AVX` (só leitura). Sem o id, a
-  "Conferir n8n" avisa e a "Publicar no banco e no n8n" para sem publicar
+  "Conferir" avisa e a "Publicar no banco e no n8n" para sem publicar
   nada.
 - Nenhum token, senha nem dado de cliente nos arquivos. Nó Postgres: a consulta nunca por expressão; os valores vão nos
   "Query Parameters" (DEC-118).
 
 ## Como entra no n8n
 
-- **Conferir:** a Action "Conferir n8n" roda o `scripts/conferir_n8n.mjs` em todo PR que mexe em `n8n/`.
+- **Conferir:** a Action "Conferir" roda o `scripts/conferir_n8n.mjs` em todo PR, junto com o `verificar.mjs` (ADR 0016).
 - **Publicar:** no Merge que muda `n8n/` ou `sql/`, a Action "Publicar no banco e no n8n" publica os workflows alterados pela API do n8n
   (segredos `N8N_URL` e `N8N_API_KEY`): primeiro o 00 e o 01, depois os `sql/` novos (pelo 00), depois o resto. Um workflow que falhou só volta com "Re-run jobs"
   naquela execução ou com "Run workflow" marcando "Publicar TODOS". Enquanto uma publicação estiver vermelha, a cópia

@@ -100,7 +100,7 @@ flowchart TD
 
 1. **PR 1, `avxautomacao-sistema`** (DEC-074): o pipeline do ADR 0003 (DEC-056), adaptado do
    `toada-sistema` sem a parte do SQL: as Actions **"Publicar no n8n"** (no Merge que muda `n8n/`; hoje "Publicar no banco e no n8n", DEC-118), **"Cópia diária do
-   n8n"** (todo dia e quando o `.github/backup-agora` muda) e **"Conferir n8n"** (em todo PR que mexe em `n8n/`), e os
+   n8n"** (todo dia e quando o `.github/backup-agora` muda) e **"Conferir n8n"** (em todo PR que mexe em `n8n/`; desde o ADR 0016, um passo da "Conferir", em todo PR), e os
    scripts `conferir_n8n.mjs`, `publicar_n8n.mjs`, `backup_n8n.mjs`, `conferir_publicacao.mjs` e `n8n_api.mjs`; e os
    workflows **`01 - Sistema - Falhas`** e **`10 - Site - Formulário de contato`**. Entra quando o id da credencial
    estiver nos arquivos; publicado, o 10 é testado com um envio de mentira (o e-mail chega ao `sac@`).
