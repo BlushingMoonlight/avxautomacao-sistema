@@ -3,7 +3,7 @@
 O fluxo da **integração da AVX** no Home Assistant (DEC-121), a peça da Central que atende o App AVX, guarda o que é da
 casa e fala com o servidor da AVX pelo túnel. É o passo que falta do PR 15 do
 [plano do projeto inteiro](../planos/projeto-inteiro.md): ligar o App AVX à Central de verdade. Para o Jean aprovar e
-para as sessões do Claude construírem; o código fica em [`central/integracao/`](../../central/LEIA-ME.md).
+para as sessões do Claude construírem; o código fica em [`central/integracao/`](../../central/integracao/LEIA-ME.md).
 
 Não diz **como** nada aparece (regra de [LEIA-ME.md](LEIA-ME.md)). Os nomes são os de [dados.md](dados.md); onde cada
 coisa roda é o [arquitetura.md](arquitetura.md); o que o App AVX pede e o que a Central devolve é o contrato do

@@ -1,0 +1,32 @@
+name: Conferir a integração da Central
+
+# Os testes do núcleo da integração da AVX (central/integracao/): a entrada do celular, os papéis e o caminho de cada
+# pedido, com uma casa falsa e um relógio fixo, sem o Home Assistant e sem rede. Só o Python que já vem na máquina do
+# GitHub, sem dependência: não há o que guardar em cache.
+# Quando roda (ADR 0016): só no PR que mexe em central/integracao/, neste arquivo ou no contrato do App AVX
+# (app/js/central.js, que o teste compara com os pedidos da integração); um push novo cancela o velho.
+on:
+  pull_request:
+    paths:
+      - 'central/integracao/**'
+      - 'app/js/central.js'
+      - '.github/workflows/conferir-central.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conferir-central-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: python3 --version
+      - run: python3 -m unittest discover -s central/integracao/testes -t central/integracao -v

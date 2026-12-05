@@ -1,0 +1,215 @@
+"""O caminho de cada pedido (docs/fluxo/integracao.md, seção 3): o papel, os ambientes liberados, as cenas, a
+segurança, o acesso de fora e os ajustes."""
+
+import unittest
+
+from testes.base import entrar, montar
+
+
+class TestePedidos(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.integ, self.casa, self.arm, self.rel = montar()
+        self.marina = await entrar(self.integ, "entrega", "4899990001", "Marina", "titular")
+        self.rafael = await entrar(self.integ, "convite", "4899990002", "Rafael", "morador")
+        self.theo = await entrar(self.integ, "convite", "4899990003", "Theo", "limites",
+                                 ambientes=["quarto-theo"], quarto="quarto-theo")
+        self.mudou = 0
+        self.integ.ouvir(self._contar)
+
+    def _contar(self):
+        self.mudou += 1
+
+    async def estado(self, chave, via="casa"):
+        r = await self.integ.pedido(chave, "estado", via=via)
+        self.assertTrue(r["ok"], r)
+        return r["estado"]
+
+    # O estado da casa
+    async def test_o_titular_ve_a_casa_toda(self):
+        e = await self.estado(self.marina)
+        self.assertEqual([a["id"] for a in e["ambientes"]], ["living", "cozinha", "quarto-theo"])
+        self.assertEqual(e["pessoa"], {"nome": "Marina", "papel": "titular"})
+        self.assertEqual({c["id"] for c in e["cenas"]}, {"jantar", "sair", "estudar"})
+        self.assertEqual(e["rede"], "casa")
+
+    async def test_o_morador_com_limites_ve_so_o_que_e_dele(self):
+        e = await self.estado(self.theo)
+        self.assertEqual([a["id"] for a in e["ambientes"]], ["quarto-theo"])
+        self.assertEqual([c["id"] for c in e["cenas"]], ["estudar"])     # "Sair" toca a casa toda
+        self.assertEqual(e["seguranca"]["portas"], [])
+        self.assertEqual([c["id"] for c in e["seguranca"]["cameras"]], [])
+        self.assertEqual(e["pessoa"]["quarto"], "quarto-theo")
+
+    async def test_a_cena_diz_onde_fica(self):
+        cenas = {c["id"]: c for c in (await self.estado(self.marina))["cenas"]}
+        self.assertEqual(cenas["jantar"]["onde"], "Living e cozinha")
+        self.assertEqual(cenas["sair"]["onde"], "A casa toda")
+        self.assertEqual(cenas["jantar"]["estados"][0]["nome"], "Luz do teto")
+
+    async def test_sem_favoritas_vem_as_da_casa(self):
+        e = await self.estado(self.marina)
+        self.assertTrue(e["favoritasDaCasa"])
+        self.assertEqual([c["id"] for c in e["favoritas"]], ["sair"])
+
+    async def test_o_instalador_nao_tem_mordomo(self):
+        caio = await entrar(self.integ, "instalador", "4899990009", "Caio", "instalador")
+        e = await self.estado(caio)
+        self.assertIsNone(e["mordomo"])
+        self.assertEqual(e["seguranca"]["cameras"], [])
+
+    async def test_a_situacao_do_mordomo(self):
+        self.assertEqual((await self.estado(self.marina))["mordomo"]["situacao"], "sem-mensalidade")
+        self.integ.mensalidade = True
+        self.assertEqual((await self.estado(self.marina))["mordomo"]["situacao"], "sem-consentimento")
+        self.integ.internet = False
+        e = await self.estado(self.marina)
+        self.assertEqual(e["mordomo"]["situacao"], "sem-internet")
+        self.assertEqual(e["rede"], "sem-internet")
+
+    # Os aparelhos
+    async def test_o_comando_vai_ao_home_assistant(self):
+        r = await self.integ.pedido(self.rafael, "aparelho", ["luz-cozinha", {"ligado": True, "brilho": 40}])
+        self.assertTrue(r["ok"], r)
+        self.assertIn(("luz-cozinha", {"ligado": True, "brilho": 40}), self.casa.comandos)
+        self.assertEqual(self.mudou, 1)
+
+    async def test_o_com_limites_so_comanda_o_quarto_dele(self):
+        self.assertTrue((await self.integ.pedido(self.theo, "aparelho", ["luz-theo", {"ligado": False}]))["ok"])
+        r = await self.integ.pedido(self.theo, "aparelho", ["luz-teto", {"ligado": False}])
+        self.assertFalse(r["ok"])
+        self.assertNotIn(("luz-teto", {"ligado": False}), self.casa.comandos)
+
+    async def test_o_comando_estranho_volta(self):
+        for comando in ({"apagar_tudo": True}, {"brilho": 300}, {"ligado": "sim"}, {}, "ligar"):
+            r = await self.integ.pedido(self.marina, "aparelho", ["luz-teto", comando])
+            self.assertFalse(r["ok"], comando)
+        self.assertEqual(self.casa.comandos, [])
+
+    async def test_o_aparelho_que_nao_responde(self):
+        self.casa.mudos.add("luz-teto")
+        r = await self.integ.pedido(self.marina, "aparelho", ["luz-teto", {"ligado": False}])
+        self.assertEqual(r, {"ok": False, "motivo": "Luz do teto não respondeu."})
+
+    async def test_pedido_incompleto(self):
+        self.assertFalse((await self.integ.pedido(self.marina, "aparelho", ["luz-teto"]))["ok"])
+        self.assertFalse((await self.integ.pedido(self.marina, "inventado", []))["ok"])
+
+    # As cenas
+    async def test_ligar_em_parte(self):
+        self.casa.mudos.add("luz-cozinha")
+        r = await self.integ.pedido(self.marina, "ligarCena", ["jantar"])
+        self.assertFalse(r["ok"])
+        self.assertTrue(r["parcial"])
+        self.assertIn("luz da bancada", r["motivo"])
+
+    async def test_a_porta_da_cena_so_com_o_sim(self):
+        r = await self.integ.pedido(self.marina, "salvarCena",
+                                    [{"nome": "Viajar", "estados": [{"id": "luz-teto", "ligado": False}],
+                                      "porta": {"trancar": True, "armar": True}}])
+        self.assertTrue(r["ok"], r)
+        await self.integ.pedido(self.marina, "ligarCena", ["viajar"])
+        self.assertFalse(self.casa.seg["portas"][0]["trancada"])
+        await self.integ.pedido(self.marina, "ligarCena", ["viajar", {"porta": True}])
+        self.assertTrue(self.casa.seg["portas"][0]["trancada"])
+        self.assertEqual(self.casa.seg["alarme"]["estado"], "armado")
+
+    async def test_quem_muda_cada_cena(self):
+        r = await self.integ.pedido(self.rafael, "salvarCena", [{"id": "jantar", "nome": "Jantar",
+                                                                 "estados": [{"id": "luz-teto", "ligado": True}]}])
+        self.assertFalse(r["ok"])                                         # a de entrega não é do morador
+        r = await self.integ.pedido(self.rafael, "salvarCena", [{"nome": "Café da manhã",
+                                                                 "estados": [{"id": "luz-cozinha", "ligado": True}]}])
+        self.assertEqual(r, {"ok": True, "id": "cafe-da-manha"})
+        cena = self.arm.cenas["cafe-da-manha"]
+        self.assertEqual((cena["origem"], cena["dono"]), ("familia", "Rafael"))
+        self.assertFalse((await self.integ.pedido(self.theo, "salvarCena", [{"nome": "X", "estados": []}]))["ok"])
+        self.assertTrue((await self.integ.pedido(self.marina, "apagarCena", ["cafe-da-manha"]))["ok"])
+
+    async def test_o_instalador_monta_as_cenas_de_entrega(self):
+        caio = await entrar(self.integ, "instalador", "4899990009", "Caio", "instalador")
+        r = await self.integ.pedido(caio, "salvarCena", [{"nome": "Chegar",
+                                                          "estados": [{"id": "luz-teto", "ligado": True}]}])
+        self.assertTrue(r["ok"], r)
+        self.assertIn("chegar", [c["id"] for c in self.casa.entrega])
+        self.assertNotIn("chegar", self.arm.cenas)
+
+    async def test_ate_4_favoritas(self):
+        for nome in ("A", "B", "C"):
+            await self.integ.pedido(self.marina, "salvarCena", [{"nome": nome,
+                                                                 "estados": [{"id": "luz-teto", "ligado": True}]}])
+        for id_ in ("a", "b", "c", "jantar"):
+            self.assertTrue((await self.integ.pedido(self.marina, "favorita", [id_, True]))["ok"])
+        self.assertFalse((await self.integ.pedido(self.marina, "favorita", ["sair", True]))["ok"])
+        e = await self.estado(self.marina)
+        self.assertFalse(e["favoritasDaCasa"])
+        self.assertEqual(e["favoritasDaPessoa"], ["a", "b", "c", "jantar"])
+        self.assertEqual((await self.estado(self.rafael))["favoritasDaPessoa"], [])  # cada um, as dele
+
+    async def test_o_com_limites_nao_favorita_o_que_nao_ve(self):
+        self.assertFalse((await self.integ.pedido(self.theo, "favorita", ["jantar", True]))["ok"])
+        self.assertTrue((await self.integ.pedido(self.theo, "favorita", ["estudar", True]))["ok"])
+
+    async def test_a_cena_do_mordomo_roda_sozinha_so_com_o_sim_do_titular(self):
+        await self.arm.gravar_cena({"id": "leitura", "nome": "Leitura", "origem": "mordomo",
+                                    "estados": [{"id": "luz-teto", "brilho": 40}],
+                                    "sozinha": {"sim": False, "dias": "todo dia", "hora": "21:00"}})
+        self.assertFalse((await self.integ.pedido(self.rafael, "sozinha", ["leitura", True]))["ok"])
+        self.assertTrue((await self.integ.pedido(self.marina, "sozinha", ["leitura", True]))["ok"])
+        self.assertTrue(self.arm.cenas["leitura"]["sozinha"]["sim"])
+
+    # A segurança
+    async def test_a_porta_e_dos_adultos(self):
+        self.assertFalse((await self.integ.pedido(self.theo, "porta", ["porta-frente", True]))["ok"])
+        self.assertTrue((await self.integ.pedido(self.rafael, "porta", ["porta-frente", True]))["ok"])
+        self.casa.mudos.add("porta-frente")
+        r = await self.integ.pedido(self.rafael, "porta", ["porta-frente", False])
+        self.assertEqual(r["motivo"], "A porta da frente não respondeu. Ela continua trancada.")
+
+    async def test_a_sirene_e_so_do_titular(self):
+        self.assertFalse((await self.integ.pedido(self.rafael, "sirene", [False]))["ok"])
+        self.assertTrue((await self.integ.pedido(self.marina, "sirene", [False]))["ok"])
+
+    async def test_o_teste_e_so_do_instalador(self):
+        self.assertFalse((await self.integ.pedido(self.marina, "testar", ["porta-frente"]))["ok"])
+        caio = await entrar(self.integ, "instalador", "4899990009", "Caio", "instalador")
+        self.assertTrue((await self.integ.pedido(caio, "testar", ["porta-frente"]))["ok"])
+        self.assertTrue((await self.integ.pedido(caio, "testar", ["alarme"]))["ok"])
+        self.assertFalse((await self.integ.pedido(caio, "porta", ["porta-frente", True]))["ok"])
+
+    # O acesso de fora (DEC-032)
+    async def test_de_fora_so_com_a_mensalidade_e_so_os_adultos(self):
+        self.assertFalse((await self.integ.pedido(self.marina, "estado", via="fora"))["ok"])
+        self.integ.mensalidade = True
+        self.assertEqual((await self.estado(self.marina, via="fora"))["rede"], "fora")
+        self.assertFalse((await self.integ.pedido(self.theo, "estado", via="fora"))["ok"])
+        self.assertEqual(await self.integ.papel_da_chave(self.theo), "limites")
+        self.assertIsNone(await self.integ.papel_da_chave("inventada"))
+
+    # Os ajustes e o que ainda não está ligado
+    async def test_convidar(self):
+        r = await self.integ.pedido(self.rafael, "ajustar", ["convidar", {"nome": "Bia", "celular": "4899990005"}])
+        self.assertTrue(r["ok"], r)
+        self.assertTrue((await self.integ.entrar("4899990005", r["codigo"]))["ok"])
+        r = await self.integ.pedido(self.rafael, "ajustar", ["convidar", {"nome": "Lia", "celular": "4899990006",
+                                                                          "limites": True}])
+        self.assertFalse(r["ok"])                                         # só o titular põe limites
+        self.assertFalse((await self.integ.pedido(self.theo, "ajustar", ["convidar", {"nome": "Leo",
+                                                                                      "celular": "1"}]))["ok"])
+
+    async def test_o_que_ainda_nao_esta_ligado_diz_isso(self):
+        r = await self.integ.pedido(self.marina, "pedir", ["acende a luz", {}])
+        self.assertEqual(r["motivo"], "O mordomo ainda não está ligado nesta Central.")
+        r = await self.integ.pedido(self.marina, "ajustar", ["regra", {}])
+        self.assertEqual(r["motivo"], "Isso ainda não está ligado nesta Central.")
+
+    async def test_todos_os_pedidos_do_contrato_tem_resposta(self):
+        import re
+        from pathlib import Path
+        contrato = Path(__file__).resolve().parents[3] / "app" / "js" / "central.js"
+        metodos = set(re.findall(r"^  (?:async )?(\w+)\(", contrato.read_text(encoding="utf-8"), re.M)) - {"constructor"}
+        from avx.nucleo.papeis import PODE
+        self.assertEqual(metodos - {"ouvir"}, set(PODE))
+
+
+if __name__ == "__main__":
+    unittest.main()

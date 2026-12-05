@@ -1,0 +1,106 @@
+"""O que a integração guarda da casa: as pessoas, os códigos, as entradas, as tentativas, as cenas da família e do
+mordomo e as favoritas (docs/fluxo/integracao.md; esquema `avx` do Postgres local, DEC-009, DEC-121).
+
+Aqui fica o armazém na memória, que os testes usam e que diz o que o do Postgres local precisa fazer; o do Postgres
+local entra num PR seguinte, com as tabelas, e implementa os mesmos métodos. Nada daqui sai da casa (DEC-017).
+"""
+
+from copy import deepcopy
+
+
+class ArmazemMemoria:
+    def __init__(self):
+        self.pessoas: dict[str, dict] = {}        # id -> {id, nome, papel, ambientes?, quarto?, celular}
+        self.codigos: list[dict] = []             # {resumo, celular, tipo, pessoa, criado, vence}
+        self.entradas: dict[str, dict] = {}       # resumo da chave -> {pessoa, celular, entrou, usou}
+        self.tentativas: dict[str, list] = {}     # celular, ou "*" para a Central inteira -> [quando, ...]
+        self.esperas: dict[str, object] = {}      # celular, ou "*" -> até quando espera
+        self.cenas: dict[str, dict] = {}          # as cenas da família e do mordomo: id -> cena
+        self.favoritas: dict[str, list] = {}      # pessoa -> [id da cena]
+
+    # As pessoas
+    async def pessoa(self, id_):
+        return deepcopy(self.pessoas.get(id_))
+
+    async def gravar_pessoa(self, pessoa):
+        self.pessoas[pessoa["id"]] = deepcopy(pessoa)
+
+    async def pessoas_do_papel(self, papel):
+        return [deepcopy(x) for x in self.pessoas.values() if x["papel"] == papel]
+
+    async def apagar_pessoa(self, id_):
+        self.pessoas.pop(id_, None)
+        self.favoritas.pop(id_, None)
+
+    # Os códigos (só o resumo de cada um, nunca o código)
+    async def gravar_codigo(self, codigo):
+        self.codigos.append(deepcopy(codigo))
+
+    async def codigos_do_celular(self, celular):
+        return [deepcopy(c) for c in self.codigos if c["celular"] == celular]
+
+    async def apagar_codigo(self, resumo):
+        self.codigos = [c for c in self.codigos if c["resumo"] != resumo]
+
+    async def apagar_codigos_vencidos(self, agora):
+        self.codigos = [c for c in self.codigos if c["vence"] > agora]
+
+    # As entradas (só o resumo de cada chave, nunca a chave)
+    async def gravar_entrada(self, resumo, entrada):
+        self.entradas[resumo] = deepcopy(entrada)
+
+    async def entrada(self, resumo):
+        return deepcopy(self.entradas.get(resumo))
+
+    async def usou_entrada(self, resumo, quando):
+        if resumo in self.entradas:
+            self.entradas[resumo]["usou"] = quando
+
+    async def apagar_entrada(self, resumo):
+        self.entradas.pop(resumo, None)
+
+    async def apagar_entradas_da_pessoa(self, pessoa):
+        self.entradas = {k: v for k, v in self.entradas.items() if v["pessoa"] != pessoa}
+
+    async def apagar_entradas_do_papel(self, papel):
+        fora = {p for p, x in self.pessoas.items() if x["papel"] == papel}
+        self.entradas = {k: v for k, v in self.entradas.items() if v["pessoa"] not in fora}
+
+    # As tentativas erradas e as esperas
+    async def tentativas_de(self, quem):
+        return list(self.tentativas.get(quem, []))
+
+    async def gravar_tentativas(self, quem, lista):
+        self.tentativas[quem] = list(lista)
+
+    async def espera_de(self, quem):
+        return self.esperas.get(quem)
+
+    async def gravar_espera(self, quem, ate):
+        if ate is None:
+            self.esperas.pop(quem, None)
+        else:
+            self.esperas[quem] = ate
+
+    # As cenas da família e do mordomo
+    async def todas_as_cenas(self):
+        return [deepcopy(c) for c in self.cenas.values()]
+
+    async def gravar_cena(self, cena):
+        self.cenas[cena["id"]] = deepcopy(cena)
+
+    async def apagar_cena(self, id_):
+        self.cenas.pop(id_, None)
+        for k in self.favoritas:
+            self.favoritas[k] = [x for x in self.favoritas[k] if x != id_]
+
+    # As favoritas
+    async def favoritas_de(self, pessoa):
+        return list(self.favoritas.get(pessoa, []))
+
+    async def gravar_favoritas(self, pessoa, lista):
+        self.favoritas[pessoa] = list(lista)
+
+    # Entregar a casa (J8): sai tudo o que é das pessoas
+    async def apagar_tudo(self):
+        self.__init__()
