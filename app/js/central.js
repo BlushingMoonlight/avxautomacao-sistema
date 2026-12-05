@@ -157,6 +157,9 @@ export class CentralReal extends Central {
       }
       const dados = await r.json().catch(() => null);
       clearTimeout(prazo);
+      // O comando que chegou a uma resposta (mesmo de erro do servidor ou cortada no meio) pode ter sido feito: não vai
+      // de novo pelo outro caminho
+      if (!leve && (r.status >= 500 || (!dados && parar.signal.aborted))) throw new Error(SEM_RESPOSTA);
       // O caminho que não chega a esta Central (403 da porta, 404 do portão) conta como sem resposta
       if (!dados || r.status === 403 || r.status === 404 || r.status >= 500) continue;
       if (dados.por === 'fora') { deFora = deFora || { status: r.status, dados }; continue; }
