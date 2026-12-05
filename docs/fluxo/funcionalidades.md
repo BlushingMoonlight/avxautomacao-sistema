@@ -127,7 +127,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-090 | O painel da AVX, com a entrada da equipe (endereço com HTTPS, e-mail da AVX e verificação em duas etapas); cada papel só encontra as seções dele (a venda, Clientes; o suporte, Início e Centrais) | S, A, V | P; P7 | DEC-029, DEC-130, DEC-160 | 7 | desenhada |
 | F-091 | Os sinais técnicos de cada Central, guardados 90 dias | S, A | P1, P1a | DEC-010, DEC-141, DEC-164 | 5, 7 | desenhada |
 | F-092 | Entrar na Central para consertar, pelo servidor da AVX, sem registro | S, A | P1a | DEC-029, DEC-041, DEC-130, DEC-141 | 7, 9 | desenhada |
-| F-093 | As atualizações: primeiro na casa do Jean, depois para todas de uma vez, de madrugada, com a volta sozinha à versão anterior | A | P2, P2a; P1a | DEC-010, DEC-127, DEC-133 | 15 | desenhada |
+| F-093 | As atualizações: primeiro numa casa de teste (Q-212), depois para todas de uma vez, de madrugada, com a volta sozinha à versão anterior | A | P2, P2a; P1a | DEC-010, DEC-127, DEC-133 | 15 | desenhada |
 | F-094 | Credenciar instaladores (o documento com foto, o CNPJ, a NR-10 válida e o contrato) e reabrir o acesso para visitas | A | P5; P4a | DEC-030, DEC-049, DEC-165 | 7 | desenhada |
 | F-095 | O túnel da frota (Headscale) | sistema | servidor; a Central | DEC-023, ADR 0010 | 9 | desenhada |
 | F-096 | A Central sem sinal há 24 horas: no início do painel e um e-mail ao `sac@`; o titular não é avisado | S, A | P, P1 | DEC-010, DEC-131 | 4, 7 | desenhada |

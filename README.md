@@ -12,7 +12,7 @@ O site público fica no `BlushingMoonlight/avxautomacao` (GitHub Pages, avxautom
 | `docs/produto/` | O que é o produto ([visao.md](docs/produto/visao.md)) |
 | `docs/fluxo/` | O esqueleto, sem visual ([LEIA-ME.md](docs/fluxo/LEIA-ME.md): o método e a ordem dos documentos) |
 | `docs/propostas/` | Propostas de ADR para o orquestrador ([acesso à frota](docs/propostas/adr-acesso-frota.md), que virou o ADR 0010) |
-| `docs/planos/` | Planos em vários PRs ([o projeto próprio e o formulário](docs/planos/projeto-proprio.md), ADR 0011; [o design](docs/planos/fase-2.md), ADR 0004; [o cadastro de clientes](docs/planos/cadastro-clientes.md); [o projeto inteiro](docs/planos/projeto-inteiro.md), DEC-107; [a lista de compras da casa de teste](docs/planos/lista-de-compras.md), DEC-122) |
+| `docs/planos/` | Planos em vários PRs ([o projeto próprio e o formulário](docs/planos/projeto-proprio.md), ADR 0011; [o design](docs/planos/fase-2.md), ADR 0004; [o cadastro de clientes](docs/planos/cadastro-clientes.md); [o projeto inteiro](docs/planos/projeto-inteiro.md), DEC-107; [a lista de compras da casa de teste](docs/planos/lista-de-compras.md), um registro, DEC-196) |
 | `docs/juridico/` | O que a Política e os Termos precisam dizer antes do primeiro cliente ([lista](docs/juridico/politica-e-termos.md)) |
 | `docs/decisoes.md` | As decisões (`DEC-NNN`) |
 | `docs/questoes-abertas.md` | O que falta o Jean decidir (`Q-NNN`) |
@@ -32,7 +32,7 @@ Tudo entra por pull request em português, lido por um revisor independente. O M
 
 ## Fases
 
-O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DEC-107), pelo
+O projeto inteiro anda junto, até o produto pronto para a primeira casa de cliente (DEC-107, DEC-196), pelo
 [plano do projeto inteiro](docs/planos/projeto-inteiro.md); o índice é a Issue #1. O fluxograma vem antes de cada peça.
 
 1. **O fluxograma** (`docs/fluxo/`): estrutura, visão e o esqueleto completo.

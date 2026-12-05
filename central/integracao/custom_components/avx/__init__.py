@@ -2,7 +2,8 @@
 
 O componente `avx` do Home Assistant da Central. Ele liga o núcleo (nucleo/, Python puro e testado) à casa de verdade
 (ha.py) e abre a porta própria da integração (porta.py), separada da tela de administração do Home Assistant
-(ADR 0013). O fluxo é o docs/fluxo/integracao.md; o que só a casa de teste confere está no LEIA-ME desta pasta.
+(ADR 0013). O fluxo é o docs/fluxo/integracao.md; como testar num Home Assistant de verdade está no LEIA-ME
+desta pasta.
 
 No configuration.yaml da Central (os valores vêm do secrets.yaml, nunca do repositório):
 

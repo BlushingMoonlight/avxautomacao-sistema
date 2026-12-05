@@ -121,19 +121,19 @@ Postgres local (DEC-009, DEC-121). Nada disso sai da casa, menos o que está na 
 - **Com a Central desligada**, o App AVX abre só as telas, sem o estado da casa, e diz que a Central não responde;
   nenhum comando sai.
 
-## 5. O que só a casa de teste confere
+## 5. Como testar
 
-Fica marcado como **casa de teste**, para o Jean, sem travar o código:
+O teste do Jean não é etapa (DEC-196): quando a integração estiver num Home Assistant, ele confere, quando quiser, o
+que só a casa de verdade mostra. O passo a passo curto está no
+[`central/integracao/LEIA-ME.md`](../../central/integracao/LEIA-ME.md), em "Como testar":
 
-1. A integração instalada no Home Assistant OS do Raspberry, numa porta só dela, separada da tela de administração, com
-   o mesmo certificado do nome da Central (o `http` do `configuration.yaml`).
-2. As áreas, as entidades e as cenas do Home Assistant aparecendo no App AVX com os nomes certos, com os aparelhos da
-   [lista de compras](../planos/lista-de-compras.md).
-3. A entrada do titular na entrega, com o código gerado na Central, num iPhone e num Android, e a chave que continua no
-   iPhone depois de uma semana sem abrir o app (o Safari apaga o que um site guarda depois de 7 dias sem uso, menos
-   quando o app está na Tela de Início).
-4. O App AVX avisado quando a casa muda (o interruptor da parede acendendo a luz aparece no celular).
-5. Sem internet: a casa inteira pelo App AVX dentro de casa, com um roteador que deixa a Central responder o nome.
+1. As áreas, as entidades e as cenas do Home Assistant aparecendo no App AVX com os nomes certos.
+2. A entrada do titular com o código, num iPhone e num Android, e a chave que continua no iPhone depois de uma semana
+   sem abrir o app (o Safari apaga o que um site guarda depois de 7 dias sem uso, menos quando o app está na Tela de
+   Início).
+3. O App AVX avisado quando a casa muda (o interruptor da parede acendendo a luz aparece no celular).
+4. Sem internet: a casa inteira pelo App AVX dentro de casa, com um roteador que deixa a Central responder o nome
+   (só numa Central na casa).
 
 ## Questões abertas para o Jean
 

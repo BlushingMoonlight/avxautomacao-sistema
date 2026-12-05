@@ -65,7 +65,7 @@ pesquisa não muda nenhum valor da marca.
 4. **O Home Assistant fica por baixo.** O App AVX não é um painel do Home Assistant com a marca trocada (DEC-120). O
    painel por seções dele serve só de referência técnica.
 5. **Testar com quem vai usar**, como o Google fez antes de soltar o app novo, mesmo que seja só com o Jean e a família
-   na casa de teste (peça 11 do plano).
+   no teste do Jean (DEC-196).
 
 ## 3. O visual das plataformas, em 2025 e 2026
 

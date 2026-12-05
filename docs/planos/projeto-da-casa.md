@@ -164,7 +164,7 @@ e não na Política do site. A linha nova diz:
 flowchart TD
   A[Jean aprova este plano] --> P1[PR 1 · avxautomacao-sistema<br/>sql/004_projeto_casa.sql: as três tabelas, o gatilho,<br/>a coluna central_no e as funções]
   P1 --> P2[PR 2 · avxautomacao-sistema<br/>os workflows: receber pelo túnel na faixa 30<br/>e conferir o resumo na faixa 20]
-  P2 --> T[Teste na casa de teste, só com dados inventados: a Central manda um projeto<br/>e uma lista de resumos de mentira; o reset apaga os resumos]
+  P2 --> T[O Jean testa quando quiser, só com dados inventados: a Central manda um projeto<br/>e uma lista de resumos de mentira; o reset apaga os resumos]
   T --> P3[PR 3 · avxautomacao<br/>a linha na Política do produto]
   P3 --> R[A gravação de verdade começa]
 ```
@@ -173,7 +173,7 @@ flowchart TD
    depois da aprovação, porque as tabelas vazias não tratam dado.
 2. **PR 2:** os workflows, dentro do PR 14 do plano do projeto inteiro. Dependem do túnel (ADR 0013, o Headscale) e da
    coluna `central_no` (DEC-135). A limpeza diária (o workflow 02) passa a apagar também os arquivos do volume.
-3. **O teste:** na casa de teste, a do Jean, só com um projeto e números inventados. Nada da casa de verdade é gravado
+3. **O teste:** o do Jean, quando ele quiser (DEC-196), só com um projeto e números inventados. Nada da casa de verdade é gravado
    antes da Política.
 4. **PR 3:** a linha na Política do produto, no site (PR 22). Só depois dela uma Central manda dado de verdade, também a
    da casa do Jean.

@@ -8,7 +8,8 @@ fluxo dela é o [`integracao.md`](../../docs/fluxo/integracao.md); o que o App A
 **Situação: o núcleo, a porta, a ligação ao Home Assistant e o banco local estão no código, e nada roda numa Central
 ainda.** O núcleo e a tradução do Home Assistant são Python puro, testados com uma casa falsa e um relógio fixo; a
 porta, com o aiohttp; o banco local, com os mesmos testes do núcleo num Postgres 16 de teste (Action "Conferir a
-integração da Central"). A ligação ao Home Assistant (`ha.py` e `__init__.py`) só se confere na casa de teste. Os
+integração da Central"). A ligação ao Home Assistant (`ha.py` e `__init__.py`) só se confere num Home Assistant de verdade ("Como testar",
+abaixo). Os
 passos:
 
 1. **O núcleo:** a entrada do celular, os papéis e o caminho de cada pedido.
@@ -99,27 +100,20 @@ asyncpg==0.30.0`), um Postgres 16 com o [`001_casa.sql`](../postgres/001_casa.sq
 
 Nenhum teste depende da hora, do dia ou da rede: o relógio é fixo, e a casa é falsa (ADR 0016).
 
-## O que só a casa de teste confere
+## Como testar
 
-Fica para a casa de teste, com o Jean, sem travar o código: os cinco itens do
-[`integracao.md`](../../docs/fluxo/integracao.md), seção 5 (a integração no Home Assistant OS, os nomes do Home
-Assistant no App AVX, a entrada do titular num iPhone e num Android, o App AVX avisado quando a casa muda e a casa sem
-internet). E mais, deste passo:
+O teste do Jean não é etapa nem código (DEC-196): quando ele quiser, num Home Assistant com a integração, confere o
+que os testes daqui não alcançam, e o retorno vira PR. O que vale conferir, em poucas linhas:
 
-1. Copiar a pasta `custom_components/avx` para `/config/custom_components/avx` da Central, ligar o bloco `avx:` do
-   `configuration.yaml` e ver o Home Assistant subir com a integração.
-2. Um pedido à 8124 vindo de um endereço público, ou do IPv6 do túnel, recusado ou tratado como de fora; a 8123 fora
-   do alcance do servidor (as regras do túnel, ADR 0013); e a permissão de rede local que o navegador pode pedir ao
-   App AVX (DEC-145).
-3. O asyncpg instalado pelo Home Assistant OS no Raspberry (o `manifest.json` pede), o endereço do Postgres do
-   complemento no `avx_banco_url` e as tabelas aparecendo no esquema `avx` ao subir.
-4. Os aparelhos da casa de teste aparecendo com o tipo certo: a luz, a cortina, o clima e a TV. A tomada
-   (AVX-Socket) ainda não tem tipo no contrato do App AVX e não aparece; uma entidade feita só em YAML, sem
-   identificador, também não aparece.
-5. Uma cena de entrega montada pelo App AVX do instalador aparecendo no `scenes.yaml` e na tela de cenas do Home
-   Assistant, e a cena mudada pela tela do Home Assistant enquanto o App AVX grava outra (as duas ficam). Uma cena
-   inválida de propósito no `scenes.yaml`: o Home Assistant recusa, e o arquivo de antes volta. Um aparelho que a cena
-   não sabe guardar (um clima sem modo) fica de fora da cena; o App AVX ainda não avisa disso.
-6. A fechadura, o alarme e a sirene da casa de teste: se o alarme pede uma senha para armar (este passo arma sem
-   senha). A sirene desligada pela titular (DEC-154) ainda não fica guardada: "ligar de novo" não muda nada até o
-   passo 3.
+1. **Sobe:** a pasta `custom_components/avx` em `/config/custom_components/avx`, o bloco `avx:` do
+   `configuration.yaml` ligado, e o Home Assistant sobe com a integração e cria as tabelas do esquema `avx`.
+2. **A casa aparece:** os aparelhos com o tipo certo (a luz, a cortina, o clima, a TV). A tomada ainda não tem tipo no
+   contrato do App AVX e não aparece; uma entidade feita só em YAML, sem identificador, também não.
+3. **As cenas:** uma cena de entrega gravada pelo App AVX aparece no `scenes.yaml` e na tela de cenas do Home
+   Assistant. Um aparelho que a cena não sabe guardar (um clima sem modo) fica de fora, e o App AVX ainda não avisa.
+4. **A porta, o alarme e a sirene:** se o alarme pede uma senha para armar (a integração arma sem senha). A sirene
+   desligada pela titular (DEC-154) ainda não fica guardada.
+5. **De fora:** um pedido à 8124 que não vem da rede da casa nem do túnel é recusado; no teste no Dokploy, um pedido
+   de um container fora do Compose do Home Assistant não chega à 8124 (`central/teste-no-dokploy.md`, seção 3).
+
+Os itens do [`integracao.md`](../../docs/fluxo/integracao.md), seção 5, completam a lista.
