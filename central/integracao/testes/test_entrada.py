@@ -48,8 +48,11 @@ class TesteEntrada(unittest.IsolatedAsyncioTestCase):
     async def test_o_erro_tem_sempre_a_mesma_resposta(self):
         await self.integ.entradas.gerar_codigo("convite", "4899990002",
                                                {"id": "rafael", "nome": "Rafael", "papel": "morador"})
-        na_casa = await self.integ.entrar("4899990002", "000000")
-        fora_da_casa = await self.integ.entrar("4811112222", "000000")
+        codigo = await self.integ.entradas.gerar_codigo("convite", "4899990003",
+                                                        {"id": "bia", "nome": "Bia", "papel": "morador"})
+        errado = "000000" if codigo != "000000" else "111111"
+        na_casa = await self.integ.entrar("4899990003", errado)
+        fora_da_casa = await self.integ.entrar("4811112222", errado)
         self.assertEqual(na_casa, fora_da_casa)
         self.assertEqual(na_casa["motivo"], regras.MOTIVO_CODIGO)
 
@@ -103,19 +106,55 @@ class TesteEntrada(unittest.IsolatedAsyncioTestCase):
         await entrar(self.integ, "entrega", "4899990001", "Marina", "titular")
         titular = await entrar(self.integ, "convite", "4899990004", "Ana", "titular")
         rafael = await entrar(self.integ, "convite", "4899990002", "Rafael", "morador")
-        r = await self.integ.pedido(titular, "ajustar", ["tirar", {"pessoa": "rafael"}])
+        r = await self.integ.pedido(titular, "ajustar", ["tirar", {"id": "rafael"}])
         self.assertTrue(r["ok"], r)
         self.assertIsNone(await self.integ.entradas.conferir(rafael))
 
     async def test_a_casa_fica_com_pelo_menos_um_titular(self):
         marina = await entrar(self.integ, "entrega", "4899990001", "Marina", "titular")
-        r = await self.integ.pedido(marina, "ajustar", ["tirar", {"pessoa": "marina"}])
+        r = await self.integ.pedido(marina, "ajustar", ["tirar", {"id": "marina"}])
         self.assertFalse(r["ok"])
 
     async def test_entregar_a_casa_apaga_todas_as_entradas(self):
         marina = await entrar(self.integ, "entrega", "4899990001", "Marina", "titular")
         await self.integ.entregar_casa()
         self.assertIsNone(await self.integ.entradas.conferir(marina))
+
+    async def test_depois_da_entrega_o_codigo_do_instalador_nao_vale(self):
+        codigo = await self.integ.entradas.gerar_codigo("instalador", "4899990009",
+                                                        {"id": "caio", "nome": "Caio", "papel": "instalador"})
+        await entrar(self.integ, "entrega", "4899990001", "Marina", "titular")
+        self.assertFalse((await self.integ.entrar("4899990009", codigo))["ok"])
+
+    async def test_quem_sai_leva_os_convites_pendentes(self):
+        marina = await entrar(self.integ, "entrega", "4899990001", "Marina", "titular")
+        rafael = await entrar(self.integ, "convite", "4899990002", "Rafael", "morador")
+        convite = await self.integ.pedido(rafael, "ajustar", ["convidar", {"celular": "4899990005"}])
+        await self.integ.pedido(marina, "ajustar", ["tirar", {"id": "rafael"}])
+        self.assertFalse((await self.integ.entrar("4899990005", convite["codigo"]))["ok"])
+
+    async def test_o_codigo_novo_substitui_o_anterior(self):
+        p = {"id": "bia", "nome": "Bia", "papel": "morador"}
+        velho = await self.integ.entradas.gerar_codigo("convite", "4899990005", p)
+        novo = await self.integ.entradas.gerar_codigo("convite", "4899990005", p)
+        if velho != novo:
+            self.assertFalse((await self.integ.entrar("4899990005", velho))["ok"])
+        self.assertTrue((await self.integ.entrar("4899990005", novo))["ok"])
+
+    async def test_dois_pedidos_ao_mesmo_tempo_nao_usam_o_codigo_duas_vezes(self):
+        import asyncio
+        arm = self.arm
+        original = arm.codigos_do_celular
+
+        async def devagar(celular):           # um armazém que cede a vez, como o do Postgres
+            lista = await original(celular)
+            await asyncio.sleep(0)
+            return lista
+        arm.codigos_do_celular = devagar
+        codigo = await self.integ.entradas.gerar_codigo("convite", "4899990005",
+                                                        {"id": "bia", "nome": "Bia", "papel": "morador"})
+        r = await asyncio.gather(self.integ.entrar("4899990005", codigo), self.integ.entrar("4899990005", codigo))
+        self.assertEqual(sorted(x["ok"] for x in r), [False, True])
 
     async def test_codigos_com_papel_errado_nao_nascem(self):
         with self.assertRaises(ValueError):

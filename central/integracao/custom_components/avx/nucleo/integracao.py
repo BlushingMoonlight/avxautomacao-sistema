@@ -11,6 +11,8 @@ para o servidor (PR seguinte).
 
 import asyncio
 import inspect
+import logging
+import math
 import re
 import secrets
 import unicodedata
@@ -23,6 +25,9 @@ from .papeis import (INSTALADOR, LIMITES, MORADOR, PODE, PODE_AJUSTE, PODE_DE_FO
 
 COMANDOS = ("ligado", "aberta", "brilho", "temperatura")
 AINDA_NAO = "Isso ainda não está ligado nesta Central."
+INCOMPLETO = "O pedido veio incompleto."
+NOME_MAX = 60                     # um nome de cena, de ambiente ou de aparelho
+_LOGGER = logging.getLogger(__name__)
 MORDOMO_AINDA_NAO = "O mordomo ainda não está ligado nesta Central."
 
 
@@ -46,11 +51,17 @@ def _comando_valido(comando):
             if isinstance(v, bool) or not isinstance(v, int) or not 0 <= v <= 100:
                 return False
         elif k == "temperatura":
-            if isinstance(v, bool) or not isinstance(v, (int, float)):
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or not 5 <= v <= 40:
                 return False
         else:
             return False
     return True
+
+
+def _nome(valor):
+    """Um nome escrito pela pessoa: texto, sem espaço nas pontas, até NOME_MAX letras; "" quando não serve."""
+    nome = valor.strip() if isinstance(valor, str) else ""
+    return nome if len(nome) <= NOME_MAX else ""
 
 
 def _id_de(nome):
@@ -86,7 +97,7 @@ class Integracao:
         sessao = await self.entradas.conferir(chave)
         if not sessao:
             return _nao("Entre de novo com o seu celular.", entrar=True)
-        if metodo not in PODE:
+        if not isinstance(metodo, str) or metodo not in PODE:
             return _nao("Esse pedido não existe.")
         if via == "fora":
             if sessao.papel not in PODE_DE_FORA:
@@ -100,14 +111,19 @@ class Integracao:
             mordomo = metodo in ("pedir", "responderMordomo", "consentirMordomo", "apagarConversa", "pedirFoto")
             return _nao(MORDOMO_AINDA_NAO if mordomo else AINDA_NAO)
         if not isinstance(args, (list, tuple)):
-            return _nao("O pedido veio incompleto.")
+            return _nao(INCOMPLETO)
         if metodo == "estado":
             return await fazer(sessao, via)
         try:
             inspect.signature(fazer).bind(sessao, *args)
         except TypeError:
-            return _nao("O pedido veio incompleto.")
-        return await fazer(sessao, *args)
+            return _nao(INCOMPLETO)
+        # Cada pedido confere os tipos do que recebe; esta rede só segura o que escapar, sem derrubar a integração.
+        try:
+            return await fazer(sessao, *args)
+        except (TypeError, AttributeError, KeyError, ValueError):
+            _LOGGER.warning("Um pedido %s com dados estranhos foi recusado.", metodo)
+            return _nao(INCOMPLETO)
 
     # O que vem do servidor pelo túnel
     async def papel_da_chave(self, chave):
@@ -259,21 +275,21 @@ class Integracao:
     # Os aparelhos
     async def _aparelho(self, sessao, id_, comando):
         todos = await self.casa.ambientes()
-        ap = self._aparelhos(todos).get(id_)
+        ap = self._aparelhos(todos).get(id_) if isinstance(id_, str) else None
         liberados = sessao.ambientes()
         if not ap or (liberados is not None and ap["ambiente"] not in liberados):
             return _nao("Esse aparelho não está aqui.")
         if not _comando_valido(comando):
-            return _nao("O pedido veio incompleto.")
+            return _nao(INCOMPLETO)
         if not await self.casa.comandar(id_, comando):
             return _nao(f"{ap['nome']} não respondeu.")
         self.mudou()
         return _sim()
 
     async def _renomear(self, sessao, id_, nome):
-        nome = str(nome or "").strip()
-        if not nome:
-            return _nao("Escreva um nome.")
+        nome = _nome(nome)
+        if not nome or not isinstance(id_, str):
+            return _nao("Escreva um nome, com até 60 letras.")
         if not await self.casa.renomear(id_, nome):
             return _nao("Esse nome não pôde ser trocado agora. Tente de novo.")
         self.mudou()
@@ -284,6 +300,8 @@ class Integracao:
         return next((c for c in await self._todas_as_cenas() if c["id"] == id_), None)
 
     async def _ligar_cena(self, sessao, id_, opcoes=None):
+        if opcoes is not None and not isinstance(opcoes, dict):
+            return _nao(INCOMPLETO)
         todos = await self.casa.ambientes()
         cena = next((c for c in await self._cenas_visiveis(sessao, todos) if c["id"] == id_), None)
         if not cena:
@@ -295,7 +313,8 @@ class Integracao:
                 falhou.append(e)
         # A porta e o alarme só com o sim de quem liga, e só para os adultos (DEC-094, DEC-026)
         porta = cena.get("porta") or {}
-        if (opcoes or {}).get("porta") and porta and sessao.papel in (TITULAR, MORADOR):
+        quer_porta = isinstance(opcoes, dict) and opcoes.get("porta") is True
+        if quer_porta and porta and sessao.papel in (TITULAR, MORADOR):
             if porta.get("trancar"):
                 for p in (await self.casa.seguranca()).get("portas", []):
                     if not await self.casa.porta(p["id"], True):
@@ -313,22 +332,24 @@ class Integracao:
         return _sim()
 
     async def _salvar_cena(self, sessao, cena):
-        if not isinstance(cena, dict):
-            return _nao("O pedido veio incompleto.")
-        nome = str(cena.get("nome") or "").strip()
+        if not isinstance(cena, dict) or not isinstance(cena.get("porta"), (dict, type(None))):
+            return _nao(INCOMPLETO)
+        nome = _nome(cena.get("nome"))
         if not nome:
-            return _nao("Escreva um nome.")
+            return _nao("Escreva um nome, com até 60 letras.")
         aparelhos = self._aparelhos(await self.casa.ambientes())
         estados = []
         for e in cena.get("estados") or []:
-            if not isinstance(e, dict) or e.get("id") not in aparelhos:
+            if not isinstance(e, dict) or not isinstance(e.get("id"), str) or e["id"] not in aparelhos:
                 return _nao("Um dos aparelhos da cena não está mais aqui.")
             comando = {k: v for k, v in e.items() if k in COMANDOS}
             if comando and not _comando_valido(comando):
-                return _nao("O pedido veio incompleto.")
+                return _nao(INCOMPLETO)
             estados.append({"id": e["id"], **comando})
         if not estados:
             return _nao("Escolha pelo menos um aparelho.")
+        if cena.get("id") is not None and not isinstance(cena.get("id"), str):
+            return _nao(INCOMPLETO)
         existente = await self._achar_cena(cena["id"]) if cena.get("id") else None
         if cena.get("id") and (not existente or not pode_mudar_cena(sessao.papel, existente["origem"])):
             return _nao("Essa cena não pode ser mudada por você.")
@@ -349,7 +370,7 @@ class Integracao:
             nova["dono"] = existente.get("dono") if existente else sessao.pessoa.get("nome", "")
             if existente and existente.get("sozinha"):
                 nova["sozinha"] = existente["sozinha"]
-            porta = cena.get("porta") or {}
+            porta = cena.get("porta") if isinstance(cena.get("porta"), dict) else {}
             if origem == "familia" and (porta.get("trancar") or porta.get("armar")):
                 nova["porta"] = {"trancar": bool(porta.get("trancar")), "armar": bool(porta.get("armar"))}
             await self.armazem.gravar_cena(nova)
@@ -420,45 +441,51 @@ class Integracao:
         seg = await self.casa.seguranca()
         p = next((x for x in seg.get("portas", []) if x["id"] == id_), None)
         if p:
-            certo = await self.casa.porta(id_, True) and await self.casa.porta(id_, False)
+            # Tranca e destranca, e volta como estava: na visita (DEC-049), a família mora na casa
+            antes = bool(p.get("trancada"))
+            certo = await self.casa.porta(id_, not antes) and await self.casa.porta(id_, antes)
             if not certo:
                 return _nao(f"A {p['nome'].lower()} não respondeu ao teste. Confira a fechadura e tente de novo.")
         elif id_ == "alarme":
-            if not (await self.casa.alarme(True) and await self.casa.alarme(False)):
+            armado = (seg.get("alarme") or {}).get("estado") == "armado"
+            if not (await self.casa.alarme(not armado) and await self.casa.alarme(armado)):
                 return _nao("O alarme não respondeu ao teste. Confira a central do alarme e tente de novo.")
         else:
             return _nao("Isso não está aqui para testar.")
         self.mudou()
         return _sim()
 
-    # Os ajustes (J)
+    # Os ajustes (J), no formato do App AVX (app/js/app.js e app/js/telas/ajustes.js)
     async def _ajustar(self, sessao, oque, dados=None):
-        if oque not in PODE_AJUSTE:
+        if not isinstance(oque, str) or oque not in PODE_AJUSTE:
             return _nao(AINDA_NAO)
         if sessao.papel not in PODE_AJUSTE[oque]:
             return _nao("Isso não é liberado para você nesta casa.")
         dados = dados if isinstance(dados, dict) else {}
         if oque == "convidar":
-            limites = bool(dados.get("limites"))
-            if limites and sessao.papel != TITULAR:
+            # { celular, papel: 'morador' | 'limites' }; o nome vem de quem entra
+            papel = dados.get("papel", MORADOR)
+            if papel not in (MORADOR, LIMITES):
+                return _nao(INCOMPLETO)
+            if papel == LIMITES and sessao.papel != TITULAR:
                 return _nao("Só o titular convida um morador com limites.")       # DEC-034
-            pessoa = {"id": secrets.token_hex(8), "nome": str(dados.get("nome") or "").strip(),
-                      "papel": LIMITES if limites else MORADOR, "convidado_por": sessao.id}
-            if limites:
-                pessoa["ambientes"] = [str(x) for x in dados.get("ambientes") or []]
-            if not pessoa["nome"]:
-                return _nao("Escreva o nome de quem você está convidando.")
-            try:
-                codigo = await self.entradas.gerar_codigo("convite", dados.get("celular"), pessoa)
-            except ValueError:
-                return _nao("Escreva o celular de quem você está convidando.")
-            return _sim(codigo=codigo)
+            celular = "".join(ch for ch in str(dados.get("celular") or "") if ch.isdigit())
+            if not 10 <= len(celular) <= 13:
+                return _nao("Confira o número: faltam dígitos.")
+            pessoa = {"id": secrets.token_hex(8), "nome": "", "papel": papel, "convidado_por": sessao.id}
+            if papel == LIMITES:
+                pessoa["ambientes"] = []        # o titular libera os ambientes em J1a (DEC-026)
+            codigo = await self.entradas.gerar_codigo("convite", celular, pessoa)
+            quem = sessao.pessoa.get("nome") or "Alguém da casa"
+            return _sim(codigo=codigo, texto=f"{quem} convidou você para a casa no App AVX. O código vale 7 dias: "
+                                             f"{codigo}")
         if oque == "tirar":
-            alvo = await self.armazem.pessoa(str(dados.get("pessoa") or ""))
+            # { id }; o titular tira moradores e outro titular (DEC-033), e a casa fica com um titular (DEC-024)
+            alvo = await self.armazem.pessoa(dados.get("id")) if isinstance(dados.get("id"), str) else None
             if not alvo or alvo["papel"] == INSTALADOR:
                 return _nao("Essa pessoa não está na casa.")
             if alvo["papel"] == TITULAR and len(await self.armazem.pessoas_do_papel(TITULAR)) <= 1:
-                return _nao("A casa precisa de pelo menos um titular.")              # DEC-024
+                return _nao("A casa precisa de pelo menos um titular.")
             await self.entradas.tirar_pessoa(alvo["id"])
             self.mudou()
             return _sim()

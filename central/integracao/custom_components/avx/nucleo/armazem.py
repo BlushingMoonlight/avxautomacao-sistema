@@ -3,6 +3,9 @@ mordomo e as favoritas (docs/fluxo/integracao.md; esquema `avx` do Postgres loca
 
 Aqui fica o armazém na memória, que os testes usam e que diz o que o do Postgres local precisa fazer; o do Postgres
 local entra num PR seguinte, com as tabelas, e implementa os mesmos métodos. Nada daqui sai da casa (DEC-017).
+
+Quem chama (nucleo/entrada.py) faz a entrada de um celular por vez, com uma trava: o armazém não precisa de transação
+entre ler um código e apagá-lo, enquanto a integração rodar num processo só, como no Home Assistant.
 """
 
 from copy import deepcopy
@@ -41,6 +44,15 @@ class ArmazemMemoria:
 
     async def apagar_codigo(self, resumo):
         self.codigos = [c for c in self.codigos if c["resumo"] != resumo]
+
+    async def apagar_codigos_do_tipo(self, tipo):
+        self.codigos = [c for c in self.codigos if c["tipo"] != tipo]
+
+    async def apagar_codigos_do_celular(self, celular, tipo):
+        self.codigos = [c for c in self.codigos if not (c["celular"] == celular and c["tipo"] == tipo)]
+
+    async def apagar_convites_de(self, pessoa):
+        self.codigos = [c for c in self.codigos if c["pessoa"].get("convidado_por") != pessoa]
 
     async def apagar_codigos_vencidos(self, agora):
         self.codigos = [c for c in self.codigos if c["vence"] > agora]
