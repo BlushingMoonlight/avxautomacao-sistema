@@ -1,13 +1,9 @@
 {
+  "id": "iOBwPEk7HiRpvRDU",
   "name": "11 - Site - Avisar a Maria",
   "active": true,
   "nodes": [
     {
-      "parameters": {
-        "width": 640,
-        "height": 300,
-        "content": "## 11 - Site - Avisar a Maria\n\nTodo minuto, manda à Maria (a assistente que atende pela AVX, ADR 0014) os avisos que o banco pôs na fila `avx.maria_saida` (o formulario.enviado, que o workflow 10 grava, e o pessoa.esquecer, do pedido do titular) e grava o resultado: 2xx entregue; 400, 401, 403 e 409 erro; o resto tenta de novo com a espera dobrada, até 7 dias (sql/003, DEC-192).\n\n**Nasce desligado:** nada entra na fila com a lista \"tipos\" vazia na `avx.maria_config`, e nada sai sem a \"url\" e a \"chave_eventos\" de lá (o Jean cola no terminal do Postgres quando ligar; nunca no repositório). Não guarda execuções: o corpo tem o nome e o telefone. Recusado ou desistido vai ao 01, sem dado pessoal."
-      },
       "id": "63311c71-7d99-4dfa-8994-68677b432379",
       "name": "Leia-me",
       "type": "n8n-nodes-base.stickyNote",
@@ -15,9 +11,22 @@
       "position": [
         -40,
         -380
-      ]
+      ],
+      "parameters": {
+        "width": 640,
+        "height": 300,
+        "content": "## 11 - Site - Avisar a Maria\n\nTodo minuto, manda à Maria (a assistente que atende pela AVX, ADR 0014) os avisos que o banco pôs na fila `avx.maria_saida` (o formulario.enviado, que o workflow 10 grava, e o pessoa.esquecer, do pedido do titular) e grava o resultado: 2xx entregue; 400, 401, 403 e 409 erro; o resto tenta de novo com a espera dobrada, até 7 dias (sql/003, DEC-192).\n\n**Nasce desligado:** nada entra na fila com a lista \"tipos\" vazia na `avx.maria_config`, e nada sai sem a \"url\" e a \"chave_eventos\" de lá (o Jean cola no terminal do Postgres quando ligar; nunca no repositório). Não guarda execuções: o corpo tem o nome e o telefone. Recusado ou desistido vai ao 01, sem dado pessoal."
+      }
     },
     {
+      "id": "c0f90dfe-017c-46fa-8bf1-2d967badf9ca",
+      "name": "Todo minuto",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
       "parameters": {
         "rule": {
           "interval": [
@@ -27,22 +36,9 @@
             }
           ]
         }
-      },
-      "id": "c0f90dfe-017c-46fa-8bf1-2d967badf9ca",
-      "name": "Todo minuto",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.2,
-      "position": [
-        0,
-        0
-      ]
+      }
     },
     {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "-- sql/003: os avisos na hora, com o endereço e a chave da Maria (da avx.maria_config). Sem eles, nada volta e o workflow para aqui.\nSELECT evento_id, tipo, url, chave, corpo FROM avx.maria_saida_lote(20);",
-        "options": {}
-      },
       "id": "9d7f97f6-5d5b-4548-93ac-b9db64e394d3",
       "name": "Ler a fila",
       "type": "n8n-nodes-base.postgres",
@@ -51,6 +47,11 @@
         224,
         0
       ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- sql/003: os avisos na hora, com o endereço e a chave da Maria (da avx.maria_config). Sem eles, nada volta e o workflow para aqui.\nSELECT evento_id, tipo, url, chave, corpo FROM avx.maria_saida_lote(20);",
+        "options": {}
+      },
       "credentials": {
         "postgres": {
           "id": "1zQ41bv6iNleGkWh",
@@ -59,6 +60,16 @@
       }
     },
     {
+      "id": "0c98b090-e792-4913-bcc0-1d6ac07a9976",
+      "name": "Mandar à Maria",
+      "notes": "POST /webhook/api/v1/eventos da Maria, com o cabeçalho x-ml-chave (a chave dos eventos da AVX, lida da avx.maria_config). Sem resposta: o código 0, e tenta de novo.",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        448,
+        0
+      ],
       "parameters": {
         "method": "POST",
         "url": "={{ $json.url }}",
@@ -83,26 +94,9 @@
             }
           }
         }
-      },
-      "id": "0c98b090-e792-4913-bcc0-1d6ac07a9976",
-      "name": "Mandar à Maria",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "onError": "continueRegularOutput",
-      "position": [
-        448,
-        0
-      ],
-      "notes": "POST /webhook/api/v1/eventos da Maria, com o cabeçalho x-ml-chave (a chave dos eventos da AVX, lida da avx.maria_config). Sem resposta: o código 0, e tenta de novo."
+      }
     },
     {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "-- sql/003: 2xx entregue (o corpo sai); 400, 401, 403 e 409 erro; o resto (429, 5xx, sem resposta) tenta de novo.\nSELECT avx.maria_saida_resultado($1::uuid, $2::integer) AS estado, $3::text AS tipo, $2::integer AS codigo;",
-        "options": {
-          "queryReplacement": "={{ [ $('Ler a fila').item.json.evento_id, Number($json.statusCode) || 0, $('Ler a fila').item.json.tipo ] }}"
-        }
-      },
       "id": "dfd0dd36-baad-4193-8aa9-7732ecb69ab2",
       "name": "Gravar o resultado",
       "type": "n8n-nodes-base.postgres",
@@ -111,6 +105,13 @@
         672,
         0
       ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- sql/003: 2xx entregue (o corpo sai); 400, 401, 403 e 409 erro; o resto (429, 5xx, sem resposta) tenta de novo.\nSELECT avx.maria_saida_resultado($1::uuid, $2::integer) AS estado, $3::text AS tipo, $2::integer AS codigo;",
+        "options": {
+          "queryReplacement": "={{ [ $('Ler a fila').item.json.evento_id, Number($json.statusCode) || 0, $('Ler a fila').item.json.tipo ] }}"
+        }
+      },
       "credentials": {
         "postgres": {
           "id": "1zQ41bv6iNleGkWh",
@@ -119,6 +120,14 @@
       }
     },
     {
+      "id": "8ee9d227-9a55-4019-8d91-090f2333d1d4",
+      "name": "Recusado ou desistido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        0
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -143,20 +152,9 @@
         },
         "looseTypeValidation": true,
         "options": {}
-      },
-      "id": "8ee9d227-9a55-4019-8d91-090f2333d1d4",
-      "name": "Recusado ou desistido?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        896,
-        0
-      ]
+      }
     },
     {
-      "parameters": {
-        "errorMessage": "={{ 'Um aviso à Maria (' + $json.tipo + ') ' + ($json.estado === 'erro' ? 'foi recusado por ela (código ' + $json.codigo + '): confira a chave e o tipo ligado do lado dela.' : 'não foi entregue em 7 dias (último código ' + $json.codigo + ').') + ' A fila é a avx.maria_saida.' }}"
-      },
       "id": "46372696-b593-4e5e-9fdc-5c820749a747",
       "name": "Parar com alerta (aviso à Maria)",
       "type": "n8n-nodes-base.stopAndError",
@@ -164,7 +162,10 @@
       "position": [
         1120,
         -80
-      ]
+      ],
+      "parameters": {
+        "errorMessage": "={{ 'Um aviso à Maria (' + $json.tipo + ') ' + ($json.estado === 'erro' ? 'foi recusado por ela (código ' + $json.codigo + '): confira a chave e o tipo ligado do lado dela.' : 'não foi entregue em 7 dias (último código ' + $json.codigo + ').') + ' A fila é a avx.maria_saida.' }}"
+      }
     }
   ],
   "connections": {
