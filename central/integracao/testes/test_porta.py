@@ -110,6 +110,7 @@ class TesteCaminho(unittest.TestCase):
         self.assertEqual(via("::ffff:100.64.0.7"), "fora")             # o IPv4 do túnel dentro do IPv6
         self.assertEqual(via("192.168.0.20"), "casa")
         self.assertEqual(via("fe80::1"), "casa")
+        self.assertIsNone(via("172.30.32.5"))                           # a rede dos complementos não é a casa
         self.assertIsNone(via("200.150.10.1"))                          # um IPv4 público
         self.assertIsNone(via("2804:14c::1"))                           # um IPv6 público
         self.assertIsNone(via(None))

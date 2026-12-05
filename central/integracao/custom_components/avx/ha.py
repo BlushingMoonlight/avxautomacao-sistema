@@ -86,26 +86,67 @@ class CasaHomeAssistant(Casa):
         write_utf8_file_atomic(self.hass.config.path("scenes.yaml"), dump(cenas))
 
     async def cenas_entrega(self):
-        cenas = await self.hass.async_add_executor_job(self._ler_cenas)
+        try:
+            cenas = await self.hass.async_add_executor_job(self._ler_cenas)
+        except HomeAssistantError:
+            _LOGGER.warning("O scenes.yaml não pôde ser lido; as cenas de entrega ficam de fora por agora.")
+            return []
         return [ha_mapa.cena_de_entrega(c) for c in cenas if isinstance(c, dict) and c.get("id")]
 
+    def _texto_das_cenas(self):
+        try:
+            with open(self.hass.config.path("scenes.yaml"), encoding="utf-8") as f:
+                return f.read()
+        except FileNotFoundError:
+            return ""
+
+    def _voltar_cenas(self, texto):
+        write_utf8_file_atomic(self.hass.config.path("scenes.yaml"), texto)
+
     async def _mudar_cenas(self, mudar):
-        """Lê o scenes.yaml, muda e grava, uma vez por vez, e recarrega as cenas; False quando não deu."""
+        """Lê o scenes.yaml, muda e grava, uma vez por vez, e recarrega as cenas; False quando não deu. Se o Home
+        Assistant recusa o arquivo novo, o antigo volta, e nenhuma cena da casa se perde."""
         async with self._trava_cenas:
             try:
+                antes = await self.hass.async_add_executor_job(self._texto_das_cenas)
                 cenas = await self.hass.async_add_executor_job(self._ler_cenas)
                 await self.hass.async_add_executor_job(self._gravar_cenas, mudar(list(cenas)))
-                await self.hass.services.async_call("scene", "reload", {}, blocking=True)
             except (HomeAssistantError, OSError):
                 _LOGGER.warning("As cenas de entrega não puderam ser gravadas agora.")
                 return False
+            try:
+                await self.hass.services.async_call("scene", "reload", {}, blocking=True)
+            except HomeAssistantError:
+                _LOGGER.warning("O Home Assistant recusou as cenas novas; o scenes.yaml de antes voltou.")
+                await self.hass.async_add_executor_job(self._voltar_cenas, antes)
+                await self.hass.services.async_call("scene", "reload", {}, blocking=True)
+                return False
         return True
 
+    def _modos_do_clima(self, cena):
+        """O modo atual de cada clima da cena (ou o primeiro modo dele que não é desligado)."""
+        modos = {}
+        for e in cena["estados"]:
+            if ha_mapa.dominio(e["id"]) != "climate":
+                continue
+            s = self.hass.states.get(e["id"])
+            if not s:
+                continue
+            if s.state not in ("off",) + ha_mapa.INDISPONIVEL:
+                modos[e["id"]] = s.state
+            else:
+                modos[e["id"]] = next((m for m in s.attributes.get("hvac_modes", []) if m != "off"), None)
+        return modos
+
     async def salvar_cena_entrega(self, cena):
+        modos = self._modos_do_clima(cena)
+        if not ha_mapa.cena_para_o_home_assistant(cena, modos)["entities"]:
+            return False
+
         def mudar(cenas):
             # A cena feita na tela do Home Assistant mantém o que a AVX não usa (o ícone, os metadados)
             velha = next((c for c in cenas if isinstance(c, dict) and c.get("id") == cena["id"]), {})
-            nova = {**velha, **ha_mapa.cena_para_o_home_assistant(cena)}
+            nova = {**velha, **ha_mapa.cena_para_o_home_assistant(cena, modos)}
             return [c for c in cenas if c is not velha] + [nova]
         return await self._mudar_cenas(mudar)
 

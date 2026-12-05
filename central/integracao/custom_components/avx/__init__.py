@@ -58,7 +58,11 @@ async def async_setup(hass, config):
     # O banco local (o esquema avx do Postgres da Central), com as tabelas em dia ao subir. Sem ele, só na bancada, o
     # armazém é na memória: reiniciar apaga as entradas e as cenas da família.
     if conf.get("banco"):
-        pool = await banco.abrir(conf["banco"])
+        # O que lê o disco (os arquivos de sql/ e o próprio asyncpg) roda fora do loop do Home Assistant
+        import importlib
+        await hass.async_add_executor_job(importlib.import_module, "asyncpg")
+        textos = await hass.async_add_executor_job(banco.ler_sql)
+        pool = await banco.abrir(conf["banco"], textos)
         armazem = banco.ArmazemPostgres(pool)
     else:
         pool = None

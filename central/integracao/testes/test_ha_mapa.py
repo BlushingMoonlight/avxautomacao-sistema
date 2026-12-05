@@ -46,11 +46,21 @@ class TesteMapa(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(ha_mapa.alarme("disarmed"), "desarmado")
         self.assertEqual(ha_mapa.alarme("arming"), "armado")
 
-    def test_o_clima_na_cena_nunca_vira_on(self):
+    def test_o_clima_na_cena_vai_com_o_modo(self):
         ida = ha_mapa.cena_para_o_home_assistant({"id": "x", "nome": "X", "estados": [
-            {"id": "climate.sala", "ligado": True, "temperatura": 22}, {"id": "climate.suite", "ligado": False}]})
-        self.assertEqual(ida["entities"]["climate.sala"], {"temperature": 22})
+            {"id": "climate.sala", "ligado": True, "temperatura": 22}, {"id": "climate.suite", "ligado": False}]},
+            {"climate.sala": "cool"})
+        self.assertEqual(ida["entities"]["climate.sala"], {"state": "cool", "temperature": 22})
         self.assertEqual(ida["entities"]["climate.suite"], {"state": "off"})
+
+    def test_nenhuma_entidade_sai_sem_estado(self):
+        ida = ha_mapa.cena_para_o_home_assistant({"id": "x", "nome": "X", "estados": [
+            {"id": "climate.sala", "ligado": True}, {"id": "light.a", "brilho": 40}, {"id": "cover.b"},
+            {"id": "media_player.tv"}, {"id": "light.c", "ligado": False}]})
+        for entidade, alvo in ida["entities"].items():
+            self.assertIsInstance(alvo.get("state"), str, entidade)
+        self.assertEqual(set(ida["entities"]), {"light.a", "light.c"})
+        self.assertEqual(ida["entities"]["light.a"], {"state": "on", "brightness": 102})
 
     def test_a_cena_vai_e_volta(self):
         do_ha = {"id": "1701", "name": "Jantar", "entities": {"light.teto": {"state": "on", "brightness": 153},

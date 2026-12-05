@@ -26,6 +26,9 @@ import json
 from aiohttp import web
 
 TUNEL = (ipaddress.ip_network("100.64.0.0/10"), ipaddress.ip_network("fd7a:115c:a1e0::/48"))
+# A rede interna dos complementos do Home Assistant OS: um complemento de proxy ou de túnel faria a internet parecer a
+# rede da casa. Ela não é a casa, e é recusada.
+COMPLEMENTOS = ipaddress.ip_network("172.30.32.0/23")
 SINAL_DE_VIDA = 25          # segundos entre as linhas de sinal de vida do ouvir, que também derrubam ligação morta
 OUVINTES_POR_CHAVE = 4
 OUVINTES_NO_TOTAL = 50
@@ -44,6 +47,8 @@ def _via(request):
         ip = ip.ipv4_mapped
     if any(ip in rede for rede in TUNEL if rede.version == ip.version):
         return "fora"
+    if ip.version == 4 and ip in COMPLEMENTOS:
+        return None
     if ip.is_private or ip.is_link_local:
         return "casa"
     return None

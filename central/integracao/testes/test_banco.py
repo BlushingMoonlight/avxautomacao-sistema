@@ -56,6 +56,15 @@ class TesteAplicar(unittest.IsolatedAsyncioTestCase):
         finally:
             await pool.close()
 
+    async def test_entregar_a_casa_limpa_todas_as_tabelas(self):
+        pool = await banco.abrir(DSN)
+        try:
+            tabelas = {r["tablename"] for r in await pool.fetch(
+                "SELECT tablename FROM pg_tables WHERE schemaname = 'avx'")}
+            self.assertEqual(tabelas - {"versoes"}, set(banco.ArmazemPostgres.TABELAS))
+        finally:
+            await pool.close()
+
     def test_os_nomes_dos_arquivos(self):
         numeros = [n for n, _ in banco.arquivos_sql()]
         self.assertEqual(numeros, list(range(1, len(numeros) + 1)))

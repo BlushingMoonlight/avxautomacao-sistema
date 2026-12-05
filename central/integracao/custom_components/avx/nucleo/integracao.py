@@ -357,7 +357,9 @@ class Integracao:
             if not isinstance(e, dict) or not isinstance(e.get("id"), str) or e["id"] not in aparelhos:
                 return _nao("Um dos aparelhos da cena não está mais aqui.")
             comando = {k: v for k, v in e.items() if k in COMANDOS}
-            if comando and not _comando_valido(comando):
+            if not comando:
+                return _nao("Escolha o que cada aparelho faz na cena.")
+            if not _comando_valido(comando):
                 return _nao(INCOMPLETO)
             estados.append({"id": e["id"], **comando})
         if not estados:

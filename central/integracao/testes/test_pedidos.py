@@ -254,6 +254,7 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
             (self.marina, "salvarCena", [{"nome": "X", "porta": "sim",
                                           "estados": [{"id": "luz-teto", "ligado": True}]}]),
             (self.marina, "salvarCena", [{"nome": "X", "estados": [{"id": ["luz-teto"]}]}]),
+            (self.marina, "salvarCena", [{"nome": "X", "estados": [{"id": "luz-teto"}]}]),     # só o id
             (self.marina, "salvarCena", [{"id": ["x"], "nome": "X", "estados": [{"id": "luz-teto"}]}]),
             (self.marina, "salvarCena", [{"nome": "X" * 61, "estados": [{"id": "luz-teto", "ligado": True}]}]),
             (self.marina, "renomear", ["living", {"nome": "Sala"}]),

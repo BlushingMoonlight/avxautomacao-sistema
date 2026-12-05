@@ -94,22 +94,34 @@ def cena_de_entrega(config):
     return {"id": str(config.get("id") or ""), "nome": str(config.get("name") or ""), "estados": estados}
 
 
-def cena_para_o_home_assistant(cena):
-    """A cena de entrega do contrato → o formato do scenes.yaml (o contrário de cena_de_entrega)."""
+def cena_para_o_home_assistant(cena, modos=None):
+    """A cena de entrega do contrato → o formato do scenes.yaml (o contrário de cena_de_entrega).
+
+    Toda entidade vai com um "state" de texto, ou fica de fora: o Home Assistant recusa o scenes.yaml inteiro quando
+    uma entidade não tem estado. modos: o modo atual de cada clima ({entity_id: "cool"}), para o clima ligado.
+    """
     entidades = {}
     for e in cena["estados"]:
         d, alvo = dominio(e["id"]), {}
-        if "ligado" in e and d == "climate":
-            # O clima só tem o estado "off" ou um modo; ligado, a cena guarda só a temperatura e mantém o modo
-            if not e["ligado"]:
+        if d == "light":
+            if e.get("ligado") is False:
                 alvo["state"] = "off"
-        elif "ligado" in e:
-            alvo["state"] = "on" if e["ligado"] else "off"
-        if "brilho" in e:
-            alvo["brightness"] = round(e["brilho"] * 255 / 100)
-        if "aberta" in e:
+            elif e.get("ligado") is True or "brilho" in e:
+                alvo["state"] = "on"
+                if "brilho" in e:
+                    alvo["brightness"] = max(1, round(e["brilho"] * 255 / 100))
+        elif d == "cover" and "aberta" in e:
             alvo["state"] = "open" if e["aberta"] else "closed"
-        if "temperatura" in e and d == "climate":
-            alvo["temperature"] = e["temperatura"]
-        entidades[e["id"]] = alvo
+        elif d == "media_player" and "ligado" in e:
+            alvo["state"] = "on" if e["ligado"] else "off"
+        elif d == "climate":
+            if e.get("ligado") is False:
+                alvo["state"] = "off"
+            elif (e.get("ligado") is True or "temperatura" in e) and (modos or {}).get(e["id"]):
+                # O clima só tem o estado "off" ou um modo: ligado, a cena guarda o modo atual dele
+                alvo["state"] = modos[e["id"]]
+                if "temperatura" in e:
+                    alvo["temperature"] = e["temperatura"]
+        if alvo.get("state"):
+            entidades[e["id"]] = alvo
     return {"id": cena["id"], "name": cena["nome"], "entities": entidades}

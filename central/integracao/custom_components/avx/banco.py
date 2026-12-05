@@ -8,6 +8,7 @@
 Usa o asyncpg, que o manifest.json pede ao Home Assistant. Nenhum dado daqui sai da casa (DEC-017).
 """
 
+import asyncio
 import json
 import re
 from pathlib import Path
@@ -27,20 +28,38 @@ def arquivos_sql():
     return lista
 
 
+def ler_sql():
+    """[(número, texto)] de cada arquivo de sql/, em ordem. Lê o disco: no Home Assistant, roda fora do loop."""
+    return [(n, p.read_text(encoding="utf-8")) for n, p in arquivos_sql()]
+
+
+def _json(valor):
+    return json.dumps(valor, default=str)   # uma data vira texto ISO
+
+
 async def _preparar(conexao):
-    await conexao.set_type_codec("jsonb", encoder=json.dumps, decoder=json.loads, schema="pg_catalog")
+    await conexao.set_type_codec("jsonb", encoder=_json, decoder=json.loads, schema="pg_catalog")
 
 
-async def abrir(dsn):
-    """O conjunto de conexões ao banco casa, já com as tabelas em dia."""
+async def abrir(dsn, textos=None, tentativas=5, espera=3):
+    """O conjunto de conexões ao banco casa, já com as tabelas em dia. O Postgres do complemento pode subir depois do
+    Home Assistant: tenta algumas vezes antes de desistir. textos: o ler_sql() já feito fora do loop."""
     import asyncpg
-    pool = await asyncpg.create_pool(dsn, min_size=1, max_size=4, init=_preparar)
-    await aplicar(pool)
+    for vez in range(tentativas):
+        try:
+            pool = await asyncpg.create_pool(dsn, min_size=1, max_size=4, init=_preparar)
+            break
+        except (OSError, asyncpg.PostgresError):
+            if vez == tentativas - 1:
+                raise
+            await asyncio.sleep(espera)
+    await aplicar(pool, textos if textos is not None else ler_sql())
     return pool
 
 
-async def aplicar(pool):
+async def aplicar(pool, textos=None):
     """Aplica os arquivos de sql/ que faltam; devolve os números aplicados agora."""
+    textos = textos if textos is not None else ler_sql()
     aplicados = []
     async with pool.acquire() as c:
         await c.execute("SELECT pg_advisory_lock($1)", TRAVA)
@@ -48,11 +67,11 @@ async def aplicar(pool):
             await c.execute("CREATE TABLE IF NOT EXISTS avx.versoes (numero integer PRIMARY KEY, "
                             "aplicado timestamptz NOT NULL DEFAULT now())")
             feitos = {r["numero"] for r in await c.fetch("SELECT numero FROM avx.versoes")}
-            for numero, caminho in arquivos_sql():
+            for numero, texto in textos:
                 if numero in feitos:
                     continue
                 async with c.transaction():
-                    await c.execute(caminho.read_text(encoding="utf-8"))
+                    await c.execute(texto)
                     await c.execute("INSERT INTO avx.versoes (numero) VALUES ($1)", numero)
                 aplicados.append(numero)
         finally:
@@ -188,7 +207,7 @@ class ArmazemPostgres:
             await c.execute("DELETE FROM avx.cenas WHERE id = $1", id_)
             await c.execute("DELETE FROM avx.favoritas WHERE cena = $1", id_)
 
-    # As favoritas
+    # As favoritas (a chave (pessoa, cena) não deixa repetir; o núcleo nunca repete)
     async def favoritas_de(self, pessoa):
         return [r["cena"] for r in await self.pool.fetch(
             "SELECT cena FROM avx.favoritas WHERE pessoa = $1 ORDER BY ordem", pessoa)]
@@ -199,7 +218,8 @@ class ArmazemPostgres:
             await c.executemany("INSERT INTO avx.favoritas (pessoa, cena, ordem) VALUES ($1, $2, $3)",
                                 [(pessoa, cena, i) for i, cena in enumerate(lista)])
 
-    # Entregar a casa (J8)
+    # Entregar a casa (J8): todas as tabelas do esquema, menos avx.versoes (o test_banco.py confere a lista)
+    TABELAS = ("pessoas", "codigos", "entradas", "tentativas", "esperas", "cenas", "favoritas")
+
     async def apagar_tudo(self):
-        await self.pool.execute("TRUNCATE avx.pessoas, avx.codigos, avx.entradas, avx.tentativas, avx.esperas, "
-                                "avx.cenas, avx.favoritas")
+        await self.pool.execute("TRUNCATE " + ", ".join(f"avx.{t}" for t in self.TABELAS))
