@@ -184,7 +184,7 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
 
 ## Como o projeto anda
 
-O projeto inteiro anda junto, até uma instalação de teste na casa do Jean (DEC-107), pelo
+O projeto inteiro anda junto, até o produto pronto para a primeira casa de cliente (DEC-107, DEC-196), pelo
 [plano do projeto inteiro](../planos/projeto-inteiro.md); o índice é a Issue #1. O fluxograma completo em
 [`docs/fluxo/`](../fluxo/LEIA-ME.md) vem antes de cada peça: nada é construído sem o trecho que o desenha.
 

@@ -1,8 +1,10 @@
-# Plano: o projeto inteiro da AVX, até a instalação de teste na casa do Jean
+# Plano: o projeto inteiro da AVX, até o produto pronto para a primeira casa de cliente
 
 O plano de tudo o que falta para a AVX funcionar de ponta a ponta, para o Jean, o orquestrador e as sessões do Claude.
-Escrito em 02/12/2026, com a decisão do Jean de montar **o projeto inteiro agora, todas as peças, integralmente**, até
-uma **instalação de teste na casa dele**, sem sobrar nada no fim (DEC-107). Substitui a regra de a Fase 1 ser só
+Escrito em 02/12/2026, com a decisão do Jean de montar **o projeto inteiro agora, todas as peças, integralmente**, sem
+sobrar nada no fim (DEC-107), até o produto pronto para a primeira casa de cliente. **O teste do Jean não é etapa**
+(DEC-196): quando uma parte fica pronta, a sessão diz "pode testar" no relatório, ele usa e traz o retorno, e o
+retorno vira PR. Substitui a regra de a Fase 1 ser só
 documentos (DEC-003, na parte das fases) e junta o antigo plano da Fase 2 ([fase-2.md](fase-2.md), o design pelo
 ADR 0004), que continua valendo como o passo a passo do design.
 
@@ -18,17 +20,17 @@ DEC-106).
 | 2 | **O cadastro de clientes** | O banco `avx`, o pipeline de SQL, o workflow 10 gravando o contato, a limpeza e a Política nova | Servidor da AVX ([plano](cadastro-clientes.md)) | Criar o usuário, o banco, o esquema e as credenciais; o segredo `DEPLOY_TOKEN` |
 | 3 | **O design em HTML** (ADR 0004) | A pesquisa, os tokens e os componentes, as pranchetas do site novo, do App AVX e do painel técnico | O `avxautomacao` (público) e `docs/design/` aqui | Aprovar cada prancheta pelas capturas, no iPad |
 | 4 | **O servidor da AVX** | Os workflows das faixas da DEC-057 (o painel, a frota, os avisos, a assinatura) e as tabelas que eles usam | O n8n e o banco `avx` | Nada além das peças 2 e 7 |
-| 5 | **A Central** | O Raspberry com o Home Assistant, o Postgres local, o cliente do túnel e o que liga a casa ao App AVX e ao mordomo | Na casa | Comprar o equipamento (peça 9) |
+| 5 | **A Central** | O Raspberry com o Home Assistant, o Postgres local, o cliente do túnel e o que liga a casa ao App AVX e ao mordomo | Na casa | Nada: o equipamento é escolhido e comprado em cada projeto (DEC-193) |
 | 6 | **O App AVX** | As telas da [árvore](../fluxo/arvore.md), do protótipo aprovado ao código | App web instalável: as telas em `app.avxautomacao.com.br`, guardadas no celular; os dados e os comandos, da Central (DEC-120, DEC-137) | Aprovar o protótipo |
 | 7 | **O painel técnico** | A frota, os clientes (a venda), as casas vendidas e as visitas | Servidor da AVX | Aprovar o protótipo |
 | 8 | **O mordomo** | A OpenAI, as conversas no App AVX e no WhatsApp, as frases prontas (DEC-088) | A Central (direto à OpenAI, DEC-136) e o n8n da AVX | A conta da OpenAI, o projeto do mordomo e a chave de administrador (DEC-146) |
 | 9 | **O Headscale e a Evolution** | O túnel da frota (ADR 0010) e o WhatsApp do mordomo (DEC-053) | O projeto `avx` do Dokploy | Montar pelo painel, com o passo a passo do orquestrador; o número do WhatsApp |
-| 10 | **As compras e o trabalho à mão** | O equipamento da Central e os aparelhos da casa de teste | — | Comprar e montar (seção 4) |
-| 11 | **A instalação de teste** | A casa do Jean, pelo [instalacao.md](../fluxo/instalacao.md), até a entrega e as [jornadas](../fluxo/jornadas.md) | A casa do Jean | Estar na casa |
+| 10 | ~~As compras~~ | Saiu: o teste do Jean não é etapa (DEC-196) | — | — |
+| 11 | ~~A instalação de teste~~ | Saiu: o Jean testa cada parte quando ela fica pronta (DEC-196, seção 5) | — | — |
 | 12 | **O gêmeo 3D** | A tela do gêmeo (G) no App AVX e a ferramenta com que a equipe da AVX monta o gêmeo pela planta (DEC-115) | O App AVX e o painel técnico | Aprovar o protótipo |
 | 13 | **A cobrança** | O sinal e o restante por Pix ou boleto (DEC-101) e a mensalidade (DEC-011, DEC-032), pelo Asaas (DEC-125) | O n8n da AVX e a conta do Asaas | Abrir a conta da AVX no Asaas (seção 4) |
-| 14 | **A assinatura pelo gov.br** | O contrato (DEC-100) e o termo de entrega (DEC-112) | Fora do sistema, no começo (DEC-126) | Assinar pelo gov.br |
-| 15 | **As atualizações** | A versão testada numa casa de teste e liberada para todas de uma vez (DEC-010, DEC-133) | Servidor da AVX e as Centrais | A casa de teste é a dele (DEC-127) |
+| 14 | **A assinatura pelo gov.br** | O contrato (DEC-100) e o termo de entrega (DEC-112) | Fora do sistema, no começo (DEC-126) | Nada: o cliente e a AVX assinam em cada venda |
+| 15 | **As atualizações** | A versão testada antes e liberada para todas de uma vez (DEC-010, DEC-133) | Servidor da AVX e as Centrais | Onde a versão roda primeiro (Q-212) |
 | 16 | **A Política e os Termos completos** | A [lista jurídica](../juridico/politica-e-termos.md) virando os textos do produto, antes do primeiro cliente | O `avxautomacao` | A revisão jurídica (tarefa do Jean) |
 
 ## 2. A ordem
@@ -39,7 +41,6 @@ flowchart TD
   C[2. O cadastro de clientes<br/>banco, SQL, workflow 10, Política] --> S[4. O servidor da AVX<br/>os outros workflows]
   F --> S
   H[9. Headscale e Evolution<br/>o Jean monta] --> CE[5. A Central<br/>Home Assistant, Postgres, túnel]
-  K[10. As compras<br/>o Jean compra] --> CE
   F --> CE
   D --> APP[6. O App AVX]
   D --> P[7. O painel técnico]
@@ -54,16 +55,16 @@ flowchart TD
   S --> COB[13. A cobrança<br/>a conta da AVX no Asaas]
   CE --> ON[15. As atualizações]
   F --> J[16. A Política e os Termos<br/>a revisão do Jean]
-  APP --> T[11. A instalação de teste<br/>na casa do Jean]
-  COB --> T
-  ON --> T
-  J --> T
-  P --> T
-  M --> T
+  APP --> PRONTO[O produto pronto<br/>para a primeira casa de cliente]
+  COB --> PRONTO
+  ON --> PRONTO
+  J --> PRONTO
+  P --> PRONTO
+  M --> PRONTO
 ```
 
-O cadastro (peça 2) e o fluxograma (peça 1) andam juntos, porque não dependem um do outro. As compras e o Headscale
-podem começar já, porque levam tempo.
+O cadastro (peça 2) e o fluxograma (peça 1) andam juntos, porque não dependem um do outro. O Headscale
+pode começar já, porque leva tempo.
 
 ## 3. Os PRs, em ordem
 
@@ -84,7 +85,7 @@ dizem a ordem do Merge.
 | 10 | As pranchetas do App AVX, uma seção por PR (o índice em [`docs/design/pranchetas.md`](../design/pranchetas.md)): aprovadas a Casa, Cenas, Segurança, Ajustes e o mordomo (DEC-149 a DEC-170); a do gêmeo, depois do teste num Android (DEC-144) | site e sistema (as capturas) | 3 | PR 9 |
 | 11 | As pranchetas do painel técnico: aprovadas (DEC-160); a prancheta sai do site no PR 16 | site | 3 | PR 9 |
 | 12 | As pranchetas do site novo: aprovadas (DEC-161); a prancheta sai do site no PR 18 | site | 3 | PR 9 |
-| 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, na pasta [`central/`](../../central/LEIA-ME.md) (DEC-121, DEC-163); os arquivos estão prontos, e a montagem espera o Headscale e as compras | sistema | 5 | PR 6, o ADR 0013 (DEC-141), o Headscale e as compras |
+| 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, na pasta [`central/`](../../central/LEIA-ME.md) (DEC-121, DEC-163); os arquivos estão prontos, e a montagem numa Central espera o Headscale | sistema | 5 | PR 6, o ADR 0013 (DEC-141) e o Headscale |
 | 14 | Os workflows do servidor: a frota, os avisos, a assinatura, o portão do App AVX | sistema | 4 | PRs 5 e 6, o ADR 0013 (DEC-141), o DNS (seção 4) e o PR 14a |
 | 14a | O plano das tabelas `projetos_casa` e `numeros_resumo`, com a linha nova na Política (DEC-140): [projeto-da-casa.md](projeto-da-casa.md), aprovado (DEC-162) | sistema | 4 | — |
 | 15 | O App AVX, uma seção por PR, a partir das pranchetas aprovadas, na pasta [`app/`](../../app/LEIA-ME.md) (DEC-120, DEC-171): a Casa, Cenas, Segurança, Ajustes e a conversa com o mordomo saíram, com a Central simulada e o mordomo simulado; vem a integração da AVX no Home Assistant, que liga o app à Central de verdade: o fluxo dela está no [`integracao.md`](../fluxo/integracao.md), e o código em [`central/integracao/`](../../central/integracao/LEIA-ME.md): o núcleo, a porta, a ligação ao Home Assistant e o banco local saíram (DEC-194); a `CentralReal` vem em seguida | sistema, numa pasta própria (DEC-120) | 6 | PRs 10 e 13 |
@@ -93,21 +94,18 @@ dizem a ordem do Merge.
 | 18 | O site novo | site | 3 | PR 12 |
 | 19 | O gêmeo 3D: a tela no App AVX e a ferramenta da equipe | sistema | 12 | PRs 10, 11 e 13 |
 | 20 | A cobrança: o sinal, o restante e a mensalidade | sistema | 13 | PR 14 e a conta de teste do Asaas |
-| 21 | As atualizações: a versão, a casa de teste, a liberação para todas e a volta sozinha | sistema | 15 | PRs 13 e 14 |
+| 21 | As atualizações: a versão, onde ela roda primeiro (Q-212), a liberação para todas e a volta sozinha | sistema | 15 | PRs 13 e 14 |
 | 22 | A Política e os Termos do produto: o rascunho saiu em [`docs/juridico/`](../juridico/politica-de-privacidade-produto.md) (a [Política](../juridico/politica-de-privacidade-produto.md) e os [Termos](../juridico/termos-de-uso-produto.md)), as decisões de negócio dele foram tomadas (DEC-164), e a página no site espera a revisão jurídica | sistema, depois site | 16 | PRs 6 e 7, e a revisão jurídica |
-| 23 | A instalação de teste: o roteiro, o que deu certo e o que mudar | sistema | 11 | Todos acima |
+| 23 | ~~A instalação de teste~~: saiu (DEC-196); o retorno do teste do Jean vira PR quando ele trouxer | — | — | — |
 
 ## 4. O que o Jean compra e faz à mão (o detalhe)
 
 Aqui fica o passo a passo de cada tarefa. **A lista do que falta é a Issue "Tarefas do Jean" do `saas-standards`
 (saas-standards#2, ADR 0015)**, que só o orquestrador escreve; esta seção não é lista de pendências.
 
-**Para comprar** (a lista fechada, com os modelos e os preços, vem num PR para o Jean aprovar, DEC-122; a pesquisa e as recomendações estão na [lista de compras](lista-de-compras.md), com os modelos escolhidos na DEC-185; falta o número da Anatel, pedido pelo Jean; a lista é a da casa de teste, e não a ficha do produto, DEC-193):
-
-- a Central: **Raspberry Pi 5 de 8 GB**, **SSD**, **nobreak pequeno** (DEC-006; o rádio Zigbee saiu pela DEC-181), mais a
-  fonte e a caixa;
-- os aparelhos da casa de teste, do catálogo do site (um de cada categoria que ele queira testar);
-- uma fechadura com biometria compatível, se quiser testar a porta (DEC-014).
+**Para comprar:** nada como etapa do projeto (DEC-196). Os modelos que o Jean escolheu para testar em casa estão na
+[lista de compras](lista-de-compras.md), como registro, para quando ele quiser; o equipamento de cada cliente é escolhido
+em cada projeto (DEC-193).
 
 **Para fazer à mão** (sempre com o passo a passo do orquestrador; o Dokploy fica sem MCP, ADR 0005):
 
@@ -131,11 +129,11 @@ Aqui fica o passo a passo de cada tarefa. **A lista do que falta é a Issue "Tar
    - **quando:** a conta de teste do Asaas (o ambiente de testes dele) antes do PR 20, para a sessão construir a
      cobrança sem dinheiro de verdade; a conta de produção antes do primeiro cliente. A tarefa está na
      saas-standards#2. É a conta da AVX: o Asaas de produção do RXSync é outra conta, de outro projeto.
-7. Assinar pelo **gov.br**, no portal, o contrato e o termo de entrega da casa de teste (DEC-126).
+7. Saiu (DEC-196): o contrato e o termo de entrega da casa do Jean. O gov.br vale para os clientes (DEC-126).
 8. A **revisão jurídica** da Política e dos Termos do produto, antes do primeiro cliente (`docs/juridico/`).
 9. Aprovar as pranchetas do design pelas capturas, no iPad. **Feito** em 03/12/2026 (DEC-149 a DEC-161 e DEC-170),
    menos a do gêmeo 3D, que espera o teste num Android de entrada.
-10. Montar a Central e a casa de teste, e fazer a entrega a si mesmo.
+10. Saiu (DEC-196): montar a Central e fazer a entrega a si mesmo. O Jean testa cada parte quando ela fica pronta (seção 5).
 11. O **DNS do `avxautomacao.com.br`**, uma vez, no painel onde o domínio está, com o passo a passo do orquestrador
     (DEC-137, DEC-130). Entram:
     - `app.avxautomacao.com.br`, apontando para a VPS (o portão do App AVX);
@@ -152,13 +150,12 @@ Aqui fica o passo a passo de cada tarefa. **A lista do que falta é a Issue "Tar
     Nunca o nome de um cliente num nome do DNS nem no certificado (os certificados ficam num registro público). O
     site (`avxautomacao.com.br`) não muda.
 
-## 5. A instalação de teste
+## 5. O teste do Jean
 
-A casa do Jean faz todo o caminho do [instalacao.md](../fluxo/instalacao.md): a Central preparada na base (DEC-110), a
-montagem da casa (DEC-116), as cenas de entrega, os testes, o projeto da casa guardado pela AVX (DEC-113) e a entrega
-pelo código (DEC-111). Depois, as [jornadas](../fluxo/jornadas.md) uma a uma, e o que não funcionar vira questão ou PR.
-Nela, o Jean é instalador e titular ao mesmo tempo, como exceção da casa de teste (DEC-123), e ela é também a casa
-de teste das atualizações (DEC-127, DEC-133).
+O teste do Jean não é etapa do projeto nem código (DEC-196). Ele testa naturalmente, como testa a Maria: quando uma
+parte fica pronta, a sessão diz no relatório "pode testar X", com um "como testar" curto; ele usa e traz o retorno, e o
+retorno vira PR. Nada de código, teste automatizado ou workflow é feito só para a casa dele: o que ele testa é o que o
+cliente recebe.
 
 ## 6. Riscos
 
@@ -166,9 +163,11 @@ de teste das atualizações (DEC-127, DEC-133).
   (ADR 0015), para nada ficar parado sem dono.
 - **Código antes do fluxograma fechado:** só o cadastro (peça 2), cujo fluxo já está decidido (DEC-098 a DEC-105),
   começa antes do PR 7; o resto espera a peça que o desenha.
-- **A casa de teste é a casa de verdade do Jean:** os dados dela são dados pessoais de verdade (LGPD), e nada deles
-  entra em PR, Issue, commit ou log.
+- **O teste do Jean usa a casa de verdade dele:** os dados dela são dados pessoais de verdade (LGPD), e nada deles
+  entra em PR, Issue, commit ou log, também no retorno do teste.
 
 ## Questões abertas para o Jean
 
-Nenhuma. As Q-143 a Q-146 e as Q-148 a Q-151 viraram as DEC-120 a DEC-123 e DEC-125 a DEC-128.
+- **Q-212.** Onde a versão nova da Central roda primeiro, já que a casa do Jean deixou de ser a casa de teste das
+  atualizações (DEC-196). Sugestão: até a primeira casa de cliente não há frota para atualizar; a partir dela, uma
+  Central só de teste na base da AVX, por pelo menos 7 dias, como a DEC-127 já previa "com mais clientes".

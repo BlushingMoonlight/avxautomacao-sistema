@@ -18,6 +18,7 @@ seção.
 | [`postgres/001_casa.sql`](postgres/001_casa.sql) | O banco `casa`, os usuários do histórico e da integração da AVX, e o esquema `avx` |
 | [`postgres/LEIA-ME.md`](postgres/LEIA-ME.md) | Como montar o Postgres local e o que nunca fazer |
 | [`tunel/tailscale.yaml`](tunel/tailscale.yaml) | As opções do cliente do túnel: o Headscale da AVX, a etiqueta `central` e nada oferecido à rede do túnel |
+| [`teste-no-dokploy.md`](teste-no-dokploy.md) | O teste do Jean: o Home Assistant num container no projeto `avx` do Dokploy, sem Raspberry, e como as peças da casa chegam a ele (DEC-197) |
 
 A **integração da AVX** (a peça do Home Assistant que atende o App AVX e fala com o servidor pelo túnel, DEC-121) fica
 em [`central/integracao/`](integracao/LEIA-ME.md), ao lado desta configuração, porque roda na Central; o fluxo dela
@@ -98,7 +99,7 @@ Nada disto foi testado: depende do Raspberry e do SSD comprados (DEC-122) e do H
 8. **A casa sem internet** (DEC-015): o Home Assistant, o histórico e os aparelhos seguem funcionando com o cabo da
    internet tirado.
 9. **Os aparelhos por Wi-Fi local** (DEC-181): o Tasmota e o eWeLink no modo LAN entram no Home Assistant sem a nuvem;
-   a casa de teste confere se algum deles pede a nuvem para a primeira configuração. (O rádio Zigbee saiu pela DEC-181.)
+   confere-se, na primeira instalação, se algum deles pede a nuvem para a primeira configuração. (O rádio Zigbee saiu pela DEC-181.)
 10. **O histórico até o disco encher** (DEC-047): o `recorder` só apaga por dias, então a limpeza pelo disco cheio entra
     com a integração da AVX e se testa com ela (PR 15 ou PR 17, DEC-163).
 11. **O backup só no SSD** (DEC-017): nenhum lugar de guarda fora da Central configurado.

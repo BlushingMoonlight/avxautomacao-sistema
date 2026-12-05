@@ -4,7 +4,51 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-196**.
+Próximo número livre: **DEC-198**.
+
+## DEC-197 — No teste do Jean, o Home Assistant num container no Dokploy, sem Raspberry
+
+Decisão do Jean de 05/12/2026. No teste dele **não entra Raspberry Pi**: ele usa o Home Assistant num container, no
+projeto `avx` do Dokploy (Linux). **O produto dos clientes não muda:** a Central fica na casa, com o Home Assistant e
+o Postgres local, e funciona sem internet (DEC-004, DEC-006). O como está em
+[`central/teste-no-dokploy.md`](../central/teste-no-dokploy.md):
+
+- **as peças da casa saem da casa até a VPS**, sem porta aberta no roteador: os Shelly e o Tasmota pelo MQTT com TLS,
+  num broker do projeto `avx`; o que só fala na rede local (o eWeLink no modo LAN, o WiiM, o infravermelho, a
+  descoberta local) precisa de um emissor que saia pelo MQTT ou de uma ponte na casa pelo túnel da AVX (ADR 0010), ou
+  fica fora do teste;
+- **quem monta é o Jean, dentro do projeto `avx`**, com o passo a passo do documento e do orquestrador; a entrada do
+  broker pela internet mexe no Traefik ou na VPS, de todos os projetos, e espera o ok do orquestrador (ADR 0011);
+- **a integração da AVX roda igual nos dois, sem caminho especial:** a mesma pasta, o mesmo bloco `avx:` e um
+  Postgres com o `001_casa.sql`; a porta dela (a 8124) nunca passa pelo Traefik, e no teste é alcançada só pelo
+  túnel, como numa Central. "Dentro de casa" e a casa sem internet só se conferem numa Central na casa.
+
+O Postgres do teste é um serviço só dele no projeto `avx`, separado do Postgres do n8n e do banco `avx` do servidor
+(leitura da sessão, que o Jean pode mudar): o dado da casa não se mistura com o da AVX (DEC-017).
+
+## DEC-196 — O teste do Jean não é etapa do projeto
+
+Decisão do Jean de 05/12/2026. O teste na casa dele **não é etapa do projeto nem código**. Ele testa naturalmente,
+como testa a Maria: quando uma parte fica pronta, a sessão diz no relatório "pode testar X", com um "como testar"
+curto; ele usa e traz o retorno, e o retorno vira PR.
+
+- **Saem das etapas, dos planos e das Issues:** a instalação de teste como peça e como PR do
+  [plano](planos/projeto-inteiro.md) (as peças 10 e 11 e o PR 23), a compra da Central e dos aparelhos como tarefa,
+  "montar a Central e fazer a entrega a si mesmo", e o contrato e o termo de entrega a si mesmo pelo gov.br. A
+  assinatura pelo gov.br continua valendo para os clientes (DEC-126).
+- **Nada de código, teste automatizado ou workflow feito só para a casa do Jean.** O produto é um só; o que ele testa é
+  o que o cliente recebe.
+- **A [lista de compras](planos/lista-de-compras.md) fica como registro dos modelos que o Jean escolheu**, marcada como
+  "a casa de teste", para quando ele quiser comprar; não é etapa nem ficha do produto (DEC-193).
+- **Os "itens 1 a 6 para a casa de teste"** do [`central/integracao/LEIA-ME.md`](../central/integracao/LEIA-ME.md)
+  viram um "como testar" curto, para quando o Jean quiser.
+- **Os dados da casa do Jean são dados pessoais de verdade** (LGPD): nada deles entra em PR, Issue, commit ou log,
+  também no retorno do teste.
+
+Substitui a DEC-107 na parte da meta (o projeto inteiro anda até o produto pronto para a primeira casa de cliente, não
+até uma instalação de teste), a DEC-122 na parte da compra como etapa e a DEC-123 (o Jean instalador e titular da
+própria casa). Substitui em parte a DEC-127: a casa do Jean deixa de ser a casa de teste das atualizações, porque o
+teste dele não tem Central; onde a versão nova roda primeiro é a Q-212.
 
 ## DEC-195 — A entrada do celular na Central: as respostas às Q-207 a Q-211
 
@@ -915,6 +959,8 @@ o morador final, quando informado, só recebe o código de entrada (DEC-111). Co
 
 ## DEC-127 — A casa de teste das atualizações é a casa do Jean (as ondas, substituídas pela DEC-133)
 
+Em parte substituída pela DEC-196 (a casa do Jean deixa de ser a casa de teste das atualizações; onde a versão roda primeiro é a Q-212).
+
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-150 (como sugerido). Toda versão nova roda primeiro na **Central da casa do
 Jean**, por **pelo menos 7 dias**, antes de ir ~~em ondas~~ às outras (DEC-010; desde a DEC-133, para todas de uma vez); com mais clientes, entra uma Central só de
 teste na base da AVX.
@@ -942,7 +988,9 @@ aparelho, 5 toques; pôr um aparelho no lugar do gêmeo, 6) ficam como **exceç�
 DEC-117: são trabalho do instalador, só na casa em instalação, e a tela some na entrega. **Criar um ambiente pelo
 titular** (4 toques, em J9) entra na mesma exceção da DEC-117.
 
-## DEC-123 — Na casa de teste, o Jean é instalador e titular
+## DEC-123 — Na casa de teste, o Jean é instalador e titular (substituída pela DEC-196)
+
+Substituída pela DEC-196 (o teste do Jean não é etapa: não há entrega a si mesmo).
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-146 (como sugerido). Só na casa de teste: como administrador (DEC-029), o Jean
 se credencia como instalador (DEC-030), monta a casa e depois se entrega a casa pelo código (DEC-111). Fica registrado
@@ -950,8 +998,8 @@ que é uma exceção da casa de teste.
 
 ## DEC-122 — A lista de compras da casa de teste
 
-Em parte substituída pela DEC-181 (sai o rádio Zigbee); os modelos estão na DEC-182 e na
-[lista de compras](planos/lista-de-compras.md).
+Em parte substituída pela DEC-181 (sai o rádio Zigbee) e pela DEC-196 (a compra não é etapa do projeto); os modelos
+estão na DEC-182 e na [lista de compras](planos/lista-de-compras.md).
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-145 (como sugerido). A casa de teste leva a Central (Raspberry Pi 5 de 8 GB, SSD
 de 256 GB, fonte oficial, caixa com ventilação, nobreak pequeno e o rádio Zigbee); um AVX-Touchpad, um AVX-H&T, um
@@ -1085,6 +1133,8 @@ fim da garantia**, o prazo geral dos tributos (Código Tributário Nacional, art
 Jean:** confirmar antes do primeiro cliente.
 
 ## DEC-107 — O projeto inteiro agora, até a instalação de teste
+
+Em parte substituída pela DEC-196 (a meta: o produto pronto para a primeira casa de cliente; o teste do Jean não é etapa).
 
 Resposta do Jean de 02/12/2026, registrada em 02/12/2026. Responde à Q-132, **não como sugerido**. O Jean quer o **projeto inteiro montado agora,
 todas as peças, integralmente**, para no fim não sobrar nada e ele fazer uma **instalação de teste na casa dele**.

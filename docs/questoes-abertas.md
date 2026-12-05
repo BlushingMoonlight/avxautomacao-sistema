@@ -10,14 +10,18 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-212**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-213**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-211 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-195). Nenhuma em aberto agora. As próximas
+As Q-001 a Q-211 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-195). Em aberto:
+
+- **Q-212** (frota.md). Onde a versão nova da Central roda primeiro, já que a casa do Jean deixou de ser a casa de teste das atualizações (DEC-196). Sugestão: até a primeira casa de cliente não há frota para atualizar; a partir dela, uma Central só de teste na base da AVX, por pelo menos 7 dias, como a DEC-127 já previa "com mais clientes".
+
+As próximas
 nascem no fluxograma (`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no
 fim de cada documento.
 

@@ -49,9 +49,11 @@ O método está em [`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.md) (DEC-003):
    [`docs/planos/fase-2.md`](docs/planos/fase-2.md)).
 
 **O projeto inteiro, agora (DEC-107):** todas as peças (o fluxograma que falta, o design em HTML, o servidor e o banco,
-a Central, o App AVX, o painel técnico, o mordomo, o Headscale e a Evolution) andam juntas, até uma instalação de teste
-na casa do Jean, pelo plano [`docs/planos/projeto-inteiro.md`](docs/planos/projeto-inteiro.md). Substitui a regra de a
-Fase 1 ser só documentos. O fluxograma continua vindo antes de cada peça: nada é construído sem o trecho de
+a Central, o App AVX, o painel técnico, o mordomo, o Headscale e a Evolution) andam juntas, até o produto pronto para a
+primeira casa de cliente, pelo plano [`docs/planos/projeto-inteiro.md`](docs/planos/projeto-inteiro.md). Substitui a
+regra de a Fase 1 ser só documentos. **O teste do Jean não é etapa nem código (DEC-196):** quando uma parte fica
+pronta, o relatório diz "pode testar X", com um "como testar" curto; o retorno dele vira PR. Nada é feito só para a
+casa dele. O fluxograma continua vindo antes de cada peça: nada é construído sem o trecho de
 `docs/fluxo/` que o desenha. O índice é a Issue #1.
 
 ## Decisões, questões e Issues

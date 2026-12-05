@@ -2,8 +2,8 @@
 
 Cada ambiente é uma área do Home Assistant; cada aparelho, uma entidade da área (pela própria entidade ou pelo
 aparelho dela); as cenas de entrega, as cenas do scenes.yaml, que o instalador monta. A tradução fica no ha_mapa.py,
-que tem testes; este arquivo só lê e chama o Home Assistant, e por isso só se confere na casa de teste
-(central/integracao/LEIA-ME.md).
+que tem testes; este arquivo só lê e chama o Home Assistant, e por isso só se confere num Home Assistant de verdade
+("Como testar", no central/integracao/LEIA-ME.md).
 """
 
 import asyncio

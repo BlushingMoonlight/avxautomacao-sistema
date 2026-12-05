@@ -9,7 +9,10 @@ de cada peça são escolhidos em cada projeto, conforme o orçamento do cliente.
 comprar para a casa de teste; a ficha técnica do [`material.md`](../fluxo/material.md) diz só o que cada família faz
 e o que a obra costuma pedir, em termos gerais.
 
-**Situação: o Jean escolheu os modelos da casa de teste em 04/12/2026 (DEC-182, DEC-185 a DEC-187). Falta a compra, com o passo da Anatel (seção 5).**
+**Situação: o Jean escolheu os modelos da casa de teste em 04/12/2026 (DEC-182, DEC-185 a DEC-187). A lista é um
+registro, não uma etapa do projeto (DEC-196):** o Jean compra quando quiser testar em casa, e o teste dele não é código
+nem etapa. A Central da seção 3.1 (o Raspberry) não entra no teste dele, que roda o Home Assistant num container no
+projeto `avx` do Dokploy (DEC-197).
 
 - **A regra nova (DEC-181):** os aparelhos falam com a Central pela rede Wi-Fi da casa, direto no Home Assistant e
   sem a nuvem (Tasmota, ESPHome ou eWeLink no modo LAN), **sem rádio e sem gateway**. Saem o rádio Zigbee e o
@@ -291,18 +294,17 @@ Tiradas dos modelos recomendados. **Nada aqui é decidido.** O que nenhuma fonte
 fotografa a etiqueta e mede a peça, e o Jean confere. As medidas ficam nas notas da casa de teste, nunca na ficha do
 produto (DEC-193), e nenhuma nota recebe um número de anúncio de loja sem essa conferência.
 
-## 5. Depois da escolha do Jean
+## 5. Quando o Jean quiser comprar
 
-A escolha saiu em 04/12/2026 (DEC-185 a DEC-188). O que vem agora, em ordem:
+A escolha saiu em 04/12/2026 (DEC-185 a DEC-188). Nada daqui é etapa do projeto (DEC-196); quando o Jean quiser:
 
-1. **O passo do Jean, antes de comprar** (a tarefa está na saas-standards#2): pedir à 4Tronics o número de homologação da Anatel de cada um dos quatro
+1. **Antes de comprar:** pedir à 4Tronics o número de homologação da Anatel de cada um dos quatro
    Shelly (o 1PM Gen4, o H&T Gen3, o Presence Gen4 e o 2PM Gen4) e conferir no site da Anatel (DEC-185).
 2. **A compra:** o Jean compra os quatro Shelly, o motor de trilho confirmado pela sessão e as peças da linha do
    fornecedor. A sessão do Claude não compra nem cria conta em loja.
-3. **Na bancada da casa de teste:** cada aparelho entra no Home Assistant sem a nuvem, também na primeira
-   configuração (DEC-181); o AVX-MMWave passa pelo teste com um animal (DEC-183).
-4. **Na bancada, para a casa de teste:** a sessão do Claude fotografa a etiqueta e mede cada peça, e o Jean confere; as
-   medidas ficam nas notas da casa de teste, não na ficha do produto (DEC-193).
+3. **No uso:** o que o Jean notar (um aparelho que pede a nuvem na primeira configuração, DEC-181; o AVX-MMWave com um
+   animal, DEC-183) vira PR. As medidas de cada peça, se ele mandar, ficam nas notas dele, não na ficha do produto
+   (DEC-193).
 
 A DEC-122 também pede um sensor de fumaça, um de abertura e a fechadura. Eles não são produtos do dicionário e ficam
 para a próxima parte da lista.
