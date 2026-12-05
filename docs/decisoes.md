@@ -23,10 +23,14 @@ seções 7.8, 8 e 14.3; ADR 0014 do `saas-standards`), pedido pelo Jean em 05/12
 - **O aviso à Maria** (`formulario.enviado`, com o `pessoa.cidade` que a ficha da AVX como concierge usa,
   marialuisa-sistema#120): o banco põe o aviso na fila `avx.maria_saida` na mesma transação em que grava o contato,
   e o **workflow 11 "Site - Avisar a Maria"** manda a cada minuto, com o reenvio da seção 8.6 (espera dobrada até 24
-  horas, por até 7 dias; o corpo sai da fila quando termina e a linha, 30 dias depois). Recusado ou desistido vai ao
-  01, sem dado pessoal. O `ref_externa` é o número do contato.
-- **O pedido do titular que apaga** (o workflow 03) manda também o `pessoa.esquecer`, quando o aviso está
-  configurado, e tira da fila o aviso que ainda não saiu.
+  horas, por até 7 dias; o corpo sai da fila quando termina e a linha, 30 dias depois). O plano diz que o negócio
+  tenta uma vez na hora; a AVX tenta no minuto seguinte, pelo 11, para o contato nunca esperar a Maria. Recusado ou
+  desistido depois de tentar vai ao 01, sem dado pessoal; o que nunca saiu por falta do endereço ou da chave desiste em
+  silêncio em 7 dias. O `ref_externa` é o número do contato. O telefone que a Maria não aceitaria (sem o 55 ou com o
+  DDD inválido) vai vazio, para ela não recusar o aviso inteiro.
+- **O pedido do titular que apaga** (o workflow 03) manda também um `pessoa.esquecer` por contato da pessoa, com o
+  telefone de hoje, quando o tipo `pessoa.esquecer` está na lista `tipos` (a Maria procura pelo primeiro contato que
+  recebeu ou pelo telefone), e tira da fila o aviso que ainda não saiu.
 - **A publicação do conhecimento:** a Action "Publicar na Maria" manda o `maria/conhecimento.md` no Merge, e o
   `scripts/maria_conhecimento.mjs` confere em todo PR (o modelo do `saas-standards`, os claims com a redação fechada
   do site, a revisão em até 6 meses, o modelo de alto risco só com "travado" e as perguntas).

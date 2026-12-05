@@ -36,6 +36,12 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
 | 10 - Site - Formulário de contato | Webhook `POST /formulario-avx`, só do site da AVX | Confere o contato, limita a 30 por hora, **grava primeiro** o contato no cadastro, com a origem, a campanha e o aceite (`avx.receber_contato`, DEC-192), e depois manda o aviso por e-mail ao `sac@` pelo Resend; o banco põe o aviso à Maria na fila, se ligado |
 | 11 - Site - Avisar a Maria | Todo minuto | Manda à Maria (ADR 0014) os avisos da fila `avx.maria_saida` (o `formulario.enviado` e o `pessoa.esquecer`) e grava o resultado, com o reenvio da seção 8.6 do plano dela; recusado ou desistido vai ao 01. **Nasce desligado:** sem os tipos, o endereço e a chave na `avx.maria_config`, nada entra nem sai (sql/003, DEC-192) |
 
+**O que o site manda ao 10** (o JSON do formulário, com o cabeçalho `x-avx-origem`): `name`, `email`, `phone`,
+`subject`, `state`, `city`, `message` e o campo escondido `website`; e, desde a DEC-192, `aceite` (só `true` ou `"sim"`
+valem; `"true"` e `"on"` viram "não"), `aceite_versao` (no formato `AAAA-MM-vN`; sem ela, o aceite não vale) e
+`origem: {pagina, referrer, utm_source, utm_medium, utm_campaign}` (o `referrer` pode vir inteiro: o 10 guarda só o
+domínio; a página, só o caminho).
+
 ## Credenciais
 
 | Nome no n8n | Tipo | Quem usa | Quem cria |

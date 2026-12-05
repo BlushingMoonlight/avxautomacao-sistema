@@ -82,15 +82,17 @@ COMMENT ON COLUMN avx.maria_saida.fim_em IS 'Quando saiu de pendente; a linha é
 -- ---------------------------------------------------------------------------------------------------------------
 -- 4. Montar e gravar um aviso
 -- ---------------------------------------------------------------------------------------------------------------
--- O telefone só com dígitos e com o 55 na frente (o celular do cadastro tem de 10 a 13 dígitos).
+-- O telefone só com dígitos e com o 55 na frente (o celular do cadastro tem de 10 a 13 dígitos). O que a Maria não
+-- aceitaria (sem o 55, DDD inválido) vai vazio: ela recusaria o evento inteiro com 400 por causa do telefone.
 CREATE OR REPLACE FUNCTION avx.maria_telefone(p_celular text)
 RETURNS text
 LANGUAGE sql
 IMMUTABLE
 SET search_path = avx, public
 AS $fn$
-  SELECT CASE WHEN d = '' THEN NULL WHEN length(d) IN (10, 11) THEN '55' || d ELSE d END
-  FROM (SELECT regexp_replace(coalesce(p_celular, ''), '[^0-9]', '', 'g') AS d) x;
+  SELECT CASE WHEN t ~ '^55[1-9][1-9][0-9]{8,9}$' THEN t END
+  FROM (SELECT CASE WHEN length(d) IN (10, 11) THEN '55' || d ELSE d END AS t
+        FROM (SELECT regexp_replace(coalesce(p_celular, ''), '[^0-9]', '', 'g') AS d) x) y;
 $fn$;
 COMMENT ON FUNCTION avx.maria_telefone(text) IS 'O celular do cadastro como a Maria recebe: só dígitos, com o 55 na frente (sql/003).';
 
@@ -199,7 +201,8 @@ BEGIN
   END IF;
   -- O que não bate com o formato vira vazio, em vez de perder o contato.
   IF v_celular !~ '^[0-9]{10,13}$' THEN v_celular := NULL; END IF;
-  IF v_uf !~ '^[A-Z]{2}$' THEN v_uf := NULL; END IF;
+  IF v_uf <> ALL (ARRAY['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ',
+                         'RN','RS','RO','RR','SC','SP','SE','TO']) THEN v_uf := NULL; END IF;
   IF v_versao !~ '^[0-9]{4}-[0-9]{2}-v[0-9]{1,3}$' THEN v_versao := NULL; END IF;
   -- O aceite só vale com a versão do texto que a pessoa viu.
   IF v_versao IS NULL THEN v_aceite := false; END IF;
@@ -328,7 +331,8 @@ DECLARE
   v_apagados integer;
   c          avx.clientes;
   v_contato  bigint;
-  v_id       uuid := gen_random_uuid();
+  v_id       uuid;
+  v_tipos    text[];
 BEGIN
   -- Quem comprou fica pelo prazo fiscal e do contrato (DEC-031, DEC-108): o pedido não apaga a venda.
   IF EXISTS (SELECT 1 FROM avx.clientes x JOIN avx.propostas p ON p.cliente_id = x.id JOIN avx.vendas v ON v.proposta_id = p.id
@@ -347,16 +351,19 @@ BEGIN
     DELETE FROM avx.maria_saida s
      WHERE s.estado = 'pendente' AND s.tipo = 'formulario.enviado'
        AND s.ref_externa IN (SELECT t.id::text FROM avx.contatos t WHERE t.cliente_id = c.id);
-    -- Com o aviso à Maria configurado, ela esquece a pessoa também: pelo último contato e pelo telefone.
-    SELECT max(t.id) INTO v_contato FROM avx.contatos t WHERE t.cliente_id = c.id;
-    IF v_contato IS NOT NULL
-       AND EXISTS (SELECT 1 FROM avx.maria_config WHERE nome = 'url' AND btrim(valor) ~ '^https://')
-       AND EXISTS (SELECT 1 FROM avx.maria_config WHERE nome = 'chave_eventos' AND length(btrim(valor)) >= 32) THEN
-      INSERT INTO avx.maria_saida (evento_id, tipo, ref_externa, corpo)
-      VALUES (v_id, 'pessoa.esquecer', v_contato::text, jsonb_build_object(
-        'versao', 1, 'evento_id', v_id, 'tipo', 'pessoa.esquecer', 'ocorrido_em', avx.maria_hora(now()),
-        'ref_externa', v_contato::text, 'pessoa', jsonb_build_object('telefone', avx.maria_telefone(c.celular))))
-      ON CONFLICT (tipo, ref_externa) DO NOTHING;
+    -- Com "pessoa.esquecer" na lista dos tipos, ela esquece a pessoa também: um aviso por contato, porque a Maria
+    -- guarda o primeiro contato que recebeu e procura pela referência ou pelo telefone (o de hoje, se mudou). Entra na
+    -- fila mesmo se a url ou a chave sumirem depois: sem elas, o lote desiste em 7 dias.
+    SELECT string_to_array(regexp_replace(valor, '\s', '', 'g'), ',') INTO v_tipos FROM avx.maria_config WHERE nome = 'tipos';
+    IF v_tipos IS NOT NULL AND 'pessoa.esquecer' = ANY (v_tipos) THEN
+      FOR v_contato IN SELECT t.id FROM avx.contatos t WHERE t.cliente_id = c.id ORDER BY t.id LOOP
+        v_id := gen_random_uuid();
+        INSERT INTO avx.maria_saida (evento_id, tipo, ref_externa, corpo)
+        VALUES (v_id, 'pessoa.esquecer', v_contato::text, jsonb_build_object(
+          'versao', 1, 'evento_id', v_id, 'tipo', 'pessoa.esquecer', 'ocorrido_em', avx.maria_hora(now()),
+          'ref_externa', v_contato::text, 'pessoa', jsonb_build_object('telefone', avx.maria_telefone(c.celular))))
+        ON CONFLICT (tipo, ref_externa) DO NOTHING;
+      END LOOP;
     END IF;
   END IF;
   DELETE FROM avx.clientes WHERE lower(email) = lower(btrim(p_email));
@@ -364,7 +371,7 @@ BEGIN
   RETURN v_apagados;
 END
 $fn$;
-COMMENT ON FUNCTION avx.apagar_cliente(text) IS 'Workflow 03 (o pedido do titular): apaga uma pessoa que não comprou nem indicou quem comprou (com os contatos e as propostas), pelo e-mail, e, com o aviso à Maria configurado, põe o pessoa.esquecer na fila. Devolve quantas saíram (0 ou 1) (sql/002; o aviso, sql/003).';
+COMMENT ON FUNCTION avx.apagar_cliente(text) IS 'Workflow 03 (o pedido do titular): apaga uma pessoa que não comprou nem indicou quem comprou (com os contatos e as propostas), pelo e-mail, e, com "pessoa.esquecer" na lista dos tipos, põe na fila um pessoa.esquecer por contato. Devolve quantas saíram (0 ou 1) (sql/002; o aviso, sql/003).';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 8. Ninguém além do dono (avx_n8n)
