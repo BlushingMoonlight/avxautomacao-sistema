@@ -88,6 +88,8 @@ class TesteEntrada(unittest.IsolatedAsyncioTestCase):
         chave = await entrar(self.integ, "convite", "4899990002", "Rafael", "morador")
         self.rel.andar(timedelta(days=365 * 5))
         self.assertIsNotNone(await self.integ.entradas.conferir(chave))   # DEC-195: vale enquanto morar na casa
+        guardada = await self.integ.entradas.armazem.entrada(resumo(chave))
+        self.assertNotIn("usou", guardada)                                # e a Central não anota o uso
 
     async def test_chave_inventada_nao_entra(self):
         r = await self.integ.pedido("uma-chave-qualquer", "estado")
