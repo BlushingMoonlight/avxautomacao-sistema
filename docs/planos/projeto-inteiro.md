@@ -97,7 +97,10 @@ dizem a ordem do Merge.
 | 22 | A Política e os Termos do produto: o rascunho saiu em [`docs/juridico/`](../juridico/politica-de-privacidade-produto.md) (a [Política](../juridico/politica-de-privacidade-produto.md) e os [Termos](../juridico/termos-de-uso-produto.md)), as decisões de negócio dele foram tomadas (DEC-164), e a página no site espera a revisão jurídica | sistema, depois site | 16 | PRs 6 e 7, e a revisão jurídica |
 | 23 | A instalação de teste: o roteiro, o que deu certo e o que mudar | sistema | 11 | Todos acima |
 
-## 4. O que o Jean compra e faz à mão
+## 4. O que o Jean compra e faz à mão (o detalhe)
+
+Aqui fica o passo a passo de cada tarefa. **A lista do que falta é a Issue "Tarefas do Jean" do `saas-standards`
+(saas-standards#2, ADR 0015)**, que só o orquestrador escreve; esta seção não é lista de pendências.
 
 **Para comprar** (a lista fechada, com os modelos e os preços, vem num PR para o Jean aprovar, DEC-122; a pesquisa e as recomendações estão na [lista de compras](lista-de-compras.md), com os modelos escolhidos na DEC-185; faltam o número da Anatel, pedido pelo Jean, e as Q-205 e Q-206):
 
@@ -126,11 +129,12 @@ dizem a ordem do Merge.
      depois da aprovação, a **chave da API** (só no n8n da AVX, como credencial, nunca no GitHub) e o **token dos avisos
      de pagamento** (o webhook);
    - **quando:** a conta de teste do Asaas (o ambiente de testes dele) antes do PR 20, para a sessão construir a
-     cobrança sem dinheiro de verdade; a conta de produção antes do primeiro cliente. Enquanto
-     ela não existir, a dependência fica como pendência no `BACKLOG.md` do `saas-standards`, pelo orquestrador.
+     cobrança sem dinheiro de verdade; a conta de produção antes do primeiro cliente. A tarefa está na
+     saas-standards#2. É a conta da AVX: o Asaas de produção do RXSync é outra conta, de outro projeto.
 7. Assinar pelo **gov.br**, no portal, o contrato e o termo de entrega da casa de teste (DEC-126).
 8. A **revisão jurídica** da Política e dos Termos do produto, antes do primeiro cliente (`docs/juridico/`).
-9. Aprovar as pranchetas do design pelas capturas, no iPad.
+9. Aprovar as pranchetas do design pelas capturas, no iPad. **Feito** em 03/12/2026 (DEC-149 a DEC-161 e DEC-170),
+   menos a do gêmeo 3D, que espera o teste num Android de entrada.
 10. Montar a Central e a casa de teste, e fazer a entrega a si mesmo.
 11. O **DNS do `avxautomacao.com.br`**, uma vez, no painel onde o domínio está, com o passo a passo do orquestrador
     (DEC-137, DEC-130). Entram:
@@ -158,8 +162,8 @@ de teste das atualizações (DEC-127, DEC-133).
 
 ## 6. Riscos
 
-- **Tudo ao mesmo tempo** é muita coisa aberta: o índice #1 mostra a ordem e o que espera o Jean, para nada ficar
-  parado sem dono.
+- **Tudo ao mesmo tempo** é muita coisa aberta: o índice #1 mostra a ordem, e o que espera o Jean está na saas-standards#2
+  (ADR 0015), para nada ficar parado sem dono.
 - **Código antes do fluxograma fechado:** só o cadastro (peça 2), cujo fluxo já está decidido (DEC-098 a DEC-105),
   começa antes do PR 7; o resto espera a peça que o desenha.
 - **A casa de teste é a casa de verdade do Jean:** os dados dela são dados pessoais de verdade (LGPD), e nada deles

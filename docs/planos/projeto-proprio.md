@@ -127,11 +127,12 @@ Com o PR 3, o bloco dos `CLAUDE.md` passou à versão v9 do `saas-standards` (AD
 citar o workflow 41. Os dois `CLAUDE.md` da AVX estão no v9 (DEC-079), e o fechamento daqui (o 41 fora do
 `fluxo/dados.md`, da `produto/visao.md` e deste plano) entrou junto.
 
-## 5. O que depende do Jean
+## 5. O que depende do Jean (o detalhe; a lista é a saas-standards#2, ADR 0015)
 
 - ~~Conferir no `sac@` o primeiro aviso de teste~~: feito, o teste passou.
 - ~~Dar o ok ao PR 3~~: feito, os avisos da AVX saíram da Central RXSync.
-- **Conta própria da OpenAI** (ADR 0011, item 3), para o mordomo, antes da entrega que construir o mordomo.
+- **Conta própria da OpenAI** (ADR 0011, item 3), para o mordomo, antes da entrega que construir o mordomo: o passo a
+  passo é o item 5 da seção 4 do [plano do projeto inteiro](projeto-inteiro.md).
 
 ## Questões abertas para o Jean
 

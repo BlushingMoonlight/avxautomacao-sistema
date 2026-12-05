@@ -50,7 +50,9 @@ o `001_sistema.sql`: primeiro cria só a `avx.sql_aplicados` e a `avx.aplicar_sq
 `String.replace` do JavaScript e estraga o SQL. Os valores vão sempre como parâmetro (`$1`, `$2`... nas "Query
 Parameters"), e o conferidor barra consulta montada por expressão.
 
-## O que o Jean faz, uma vez, antes do primeiro Merge com `sql/`
+## O que o Jean fez, uma vez, antes do primeiro Merge com `sql/`
+
+**Feito em 02/12/2026** (DEC-106, DEC-118). Fica como registro e como o passo a passo, se um dia precisar refazer.
 
 Tudo pelo iPad, no navegador. Nenhuma senha nem token vai para o GitHub, PR ou chat.
 

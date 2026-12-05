@@ -4,7 +4,17 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-191**.
+Próximo número livre: **DEC-192**.
+
+## DEC-191 — A cautela da reclamação e da imprensa fica; o manual da Maria já segue o site
+
+Resposta do Jean de 05/12/2026, registrada em 05/12/2026.
+
+- **Completa a DEC-189:** na reclamação de cliente e no contato de imprensa, a Maria não responde ao mérito, não
+  promete prazo e não comenta o caso. Só agradece, diz que o Jean vai falar com a pessoa e avisa o Jean com a frase
+  dela. É a R-018 do [`maria/conhecimento.md`](../maria/conhecimento.md), que já dizia isso como cautela da sessão.
+- **Fecha a DEC-190:** a sessão da Maria trocou o "litoral de Santa Catarina" do manual dela pelo texto do site
+  (marialuisa-sistema#118).
 
 ## DEC-190 — Onde a AVX atende: vale o site
 

@@ -288,7 +288,7 @@ nunca recebe um número de anúncio de loja sem essa conferência.
 
 A escolha saiu em 04/12/2026 (DEC-185 a DEC-188). O que vem agora, em ordem:
 
-1. **O passo do Jean, antes de comprar:** pedir à 4Tronics o número de homologação da Anatel de cada um dos quatro
+1. **O passo do Jean, antes de comprar** (a tarefa está na saas-standards#2): pedir à 4Tronics o número de homologação da Anatel de cada um dos quatro
    Shelly (o 1PM Gen4, o H&T Gen3, o Presence Gen4 e o 2PM Gen4) e conferir no site da Anatel (DEC-185).
 2. **A compra:** o Jean compra os quatro Shelly, o motor de trilho confirmado pela sessão e as peças da linha do
    fornecedor. A sessão do Claude não compra nem cria conta em loja.
