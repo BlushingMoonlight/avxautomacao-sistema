@@ -87,7 +87,7 @@ flowchart TD
 | **H** | A casa agiu | O que o mordomo e as regras fizeram, com a hora e o porquê, sem mostrar quem pediu | Desfazer (1 toque) | DEC-008, DEC-044 |
 | **C** | Cenas | As cenas da casa: de entrega, das pessoas e as do mordomo | Ligar uma cena | DEC-027 |
 | **C1** | Cena | O que ela liga; se roda sozinha (o sim do titular); "nas suas favoritas", ligado ou desligado (até 4; com 4, pede para tirar uma antes); "mudar a cena", que abre a C2 com os estados dela; no fim, separado, "apagar a cena", com confirmação | Ligar | DEC-019, DEC-150, DEC-151 |
-| **C2** | Criar cena (ou mudar, vinda da C1) | Os estados escolhidos, ambiente por ambiente | Salvar | DEC-027, DEC-151 |
+| **C2** | Criar cena (ou mudar, vinda da C1) | Os estados escolhidos, ambiente por ambiente; depois de salvar a cena de entrega, o aparelho que ficou de fora, se algum ficou, e por quê | Salvar | DEC-027, DEC-151, DEC-198 |
 | **C3** | Cenas que o mordomo criou | As que esperam o sim do titular | Dar o sim (titular) | DEC-008, DEC-019 |
 | **S** | Segurança | As portas, cada uma com o estado (trancada ou destrancada) e o trancar ou destrancar ali mesmo (com confirmação); o alarme, com o estado (armado, desarmado ou disparado) e o armar ou desarmar ali mesmo (com confirmação); as câmeras; os sensores | Trancar ou destrancar uma porta, **com confirmação** | DEC-008, DEC-027, DEC-096, DEC-153 |
 | **S1** | Uma porta | Trancada ou destrancada, o último "abriu" e "não abriu" | Trancar ou destrancar, **com confirmação** | DEC-008, DEC-014, DEC-027, DEC-153 |
@@ -111,7 +111,8 @@ flowchart TD
 | **J11** | Montar a casa | Só na casa em instalação, só o instalador; some na entrega. Os ambientes, cada um com "adicionar aparelho" (do catálogo ou do cliente, DEC-049) e "pôr no lugar" no gêmeo (montado pela equipe da AVX pela planta, DEC-115); as câmeras do cliente; os sensores de segurança | Adicionar um aparelho | DEC-006, DEC-049, DEC-115, DEC-116 |
 | **J8** | Entregar a casa | O que o reset total apaga e o que fica; depois do pedido, que ele foi feito e o prazo de até 15 dias | Pedir (titular), com confirmação; depois do pedido, a ação passa a ser desistir | DEC-029, DEC-038, DEC-134 |
 
-**A entrada** fica fora da árvore: o celular e o código (DEC-024); o convite abre a entrada do morador. O passo a passo
+**A entrada** fica fora da árvore: o link da mensagem abre a entrada já com a casa e o código, e a pessoa escreve o
+celular e entra (DEC-024, DEC-195, DEC-198); o convite abre a entrada do morador. O passo a passo
 vai para o [instalacao.md](instalacao.md) (o titular, na entrega) e para o [jornadas.md](jornadas.md) (o morador convidado, jornada 1).
 
 ## O que cada papel encontra
@@ -176,6 +177,7 @@ Pela regra do [LEIA-ME.md](LEIA-ME.md), a confirmação conta como toque. Meta: 
 | Abrir uma luz, para o brilho | I › ambiente › ajustar | 3 | resto ✓ (DEC-172) |
 | Renomear um aparelho (titular) | I › ambiente › ajustar › renomear › o nome › salvar | 5, mais o nome | exceção (DEC-071, DEC-172) |
 | Desligar uma automação da instalação | Ajustes › Regras › desligar na lista | 3 | resto ✓ |
+| Entrar pela primeira vez, pelo link | o link › o celular › entrar (o link fica fora da conta, como o compartilhar) | 2 | ✓ (DEC-198) |
 | Convidar um morador | Ajustes › Convidar alguém › o celular › enviar (abre o compartilhar do celular, DEC-092; os toques dentro dele ficam fora da conta) | 4 | exceção (DEC-071) |
 | Convidar um morador com limites (titular) | Ajustes › Convidar alguém › o celular › com limites › enviar | 5 | exceção (DEC-156) |
 | Compartilhar o aviso para hóspedes e funcionários | Ajustes › Pessoas › compartilhar | 3 | resto ✓ (DEC-093) |

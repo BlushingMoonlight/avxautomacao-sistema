@@ -30,6 +30,7 @@ O código da seção (PR 15 do plano) nasce dos componentes e das capturas. O "a
 | **Segurança** | S (a Segurança), S1 (a porta), S2 (o alarme), S3 (as câmeras), S4 (os sensores de segurança) | Saiu do site; o HTML aprovado é o commit `dcaa262` do `avxautomacao` | [390, escuro](capturas/app/seguranca/seguranca-a-390-escuro.jpg) · [390, claro](capturas/app/seguranca/seguranca-a-390-claro.jpg) · [820, escuro](capturas/app/seguranca/seguranca-a-820-escuro.jpg) · [820, claro](capturas/app/seguranca/seguranca-a-820-claro.jpg) | **Aprovada** em 03/12/2026, a variante A, sem ajustes (DEC-155) |
 | **Ajustes** | J (os assuntos), JC (convidar alguém), J1 a J11 | Saiu do site; o HTML aprovado é o commit `d1fb9ca` do `avxautomacao` | [390, escuro, 1](capturas/app/ajustes/ajustes-a-390-escuro-1.jpg) · [390, escuro, 2](capturas/app/ajustes/ajustes-a-390-escuro-2.jpg) · [390, claro, 1](capturas/app/ajustes/ajustes-a-390-claro-1.jpg) · [390, claro, 2](capturas/app/ajustes/ajustes-a-390-claro-2.jpg) · [820, escuro, 1](capturas/app/ajustes/ajustes-a-820-escuro-1.jpg) · [820, escuro, 2](capturas/app/ajustes/ajustes-a-820-escuro-2.jpg) · [820, claro, 1](capturas/app/ajustes/ajustes-a-820-claro-1.jpg) · [820, claro, 2](capturas/app/ajustes/ajustes-a-820-claro-2.jpg) | Aprovada em 03/12/2026, na variante A (DEC-159) |
 | **O mordomo** | M (a conversa) | Saiu do site; o HTML aprovado é o commit `ed8bb75` do `avxautomacao` | [390, escuro, 1](capturas/app/mordomo/mordomo-b-390-escuro-1.jpg) · [390, escuro, 2](capturas/app/mordomo/mordomo-b-390-escuro-2.jpg) · [390, claro, 1](capturas/app/mordomo/mordomo-b-390-claro-1.jpg) · [390, claro, 2](capturas/app/mordomo/mordomo-b-390-claro-2.jpg) · [820, escuro, 1](capturas/app/mordomo/mordomo-b-820-escuro-1.jpg) · [820, escuro, 2](capturas/app/mordomo/mordomo-b-820-escuro-2.jpg) · [820, claro, 1](capturas/app/mordomo/mordomo-b-820-claro-1.jpg) · [820, claro, 2](capturas/app/mordomo/mordomo-b-820-claro-2.jpg) | Aprovada em 03/12/2026, na variante B (DEC-170) |
+| **A entrada** | A entrada pelo link (o convite e a entrega), os estados de quando não dá, a tela sem o link (variantes A e B) e o aviso da C2 quando a cena de entrega é guardada sem um aparelho | [`/prototipo/app/entrada/`](https://avxautomacao.com.br/prototipo/app/entrada/) | [390, escuro](capturas/app/entrada/entrada-a-390-escuro.jpg) · [390, claro](capturas/app/entrada/entrada-a-390-claro.jpg) · [820, escuro](capturas/app/entrada/entrada-a-820-escuro.jpg) · [820, claro](capturas/app/entrada/entrada-a-820-claro.jpg) · [sem o link, B, escuro](capturas/app/entrada/entrada-b-390-escuro.jpg) · [sem o link, B, claro](capturas/app/entrada/entrada-b-390-claro.jpg) | Esperando a aprovação do Jean (a variante A ou B da tela sem o link) |
 
 ## A prancheta da Casa
 
@@ -232,6 +233,22 @@ credenciamento do instalador pede (a Q-178) virou a DEC-165: o painel em código
 o Início com a promessa, as frases da marca, a linha AVX, a demonstração do App AVX, as marcas compatíveis, o portfólio
 com a valorização, como funciona e a chamada final, nenhuma como ação principal. O portfólio só entra no site
 publicado com o primeiro projeto real aprovado.
+
+## A prancheta da entrada
+
+A primeira entrada de um celular na casa, pelo fluxo da DEC-195 e da DEC-198 ([integracao.md](../fluxo/integracao.md),
+seção 2), e o aviso da C2 quando a cena de entrega fica sem um aparelho. O que ela mostra:
+
+- **pelo link:** o convite (a moradora convidada) e a entrega (o titular, ao lado do instalador), com a casa e o código
+  já preenchidos e o celular para escrever; conferindo; e, no iPhone, o lembrete de pôr o App AVX na Tela de Início;
+- **quando não dá:** o código que não confere (a mesma resposta para errado, vencido ou já usado), muitas tentativas, a
+  primeira entrada pelo portão sem a mensalidade e a Central que não responde;
+- **sem o link:** a variante A só orienta (abrir o link ou pedir um código novo); a B também deixa escrever o código da
+  Central, o código e o celular à mão;
+- **C2:** a cena de entrega guardada sem o ar-condicionado, com o estado em palavra e "Salvar de novo".
+
+Os toques são os do fluxograma: o link fica fora da conta, e entrar leva 2 (o celular e entrar). Nenhuma tela muda o
+fluxo. A tela de entrada não tem a barra das seções, porque a pessoa ainda não está na casa.
 
 ## Questões abertas para o Jean
 
