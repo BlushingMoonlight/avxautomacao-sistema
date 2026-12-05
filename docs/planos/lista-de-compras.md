@@ -1,11 +1,15 @@
 # Plano: a lista de compras da casa de teste, um modelo por produto
 
-A pesquisa dos modelos da casa de teste (DEC-122). Para cada produto do dicionário ([`dados.md`](../fluxo/dados.md)),
-traz de 2 a 3 modelos, o preço no Brasil com o link e uma recomendação. Daqui saem também as respostas propostas às
-Q-192 a Q-198, a ficha técnica do [`material.md`](../fluxo/material.md). Foi escrito em 04/12/2026, no horário de
+A pesquisa dos modelos **da casa de teste** (DEC-122). Para cada família do dicionário ([`dados.md`](../fluxo/dados.md)),
+traz de 2 a 3 modelos, o preço no Brasil com o link e uma recomendação. Foi escrito em 04/12/2026, no horário de
 Brasília, para o Jean escolher.
 
-**Situação: o Jean escolheu os modelos em 04/12/2026 (DEC-182 e DEC-185 a DEC-188). Falta a compra, com o passo da Anatel (seção 5), e as medidas das Q-205 e Q-206.**
+**Isto é a casa de teste, não a ficha do produto** (DEC-193): cada nome AVX é uma família, e o modelo e o fornecedor
+de cada peça são escolhidos em cada projeto, conforme o orçamento do cliente. Os modelos daqui são os que o Jean vai
+comprar para a casa de teste; a ficha técnica do [`material.md`](../fluxo/material.md) diz só o que cada família faz
+e o que a obra costuma pedir, em termos gerais.
+
+**Situação: o Jean escolheu os modelos da casa de teste em 04/12/2026 (DEC-182, DEC-185 a DEC-187). Falta a compra, com o passo da Anatel (seção 5).**
 
 - **A regra nova (DEC-181):** os aparelhos falam com a Central pela rede Wi-Fi da casa, direto no Home Assistant e
   sem a nuvem (Tasmota, ESPHome ou eWeLink no modo LAN), **sem rádio e sem gateway**. Saem o rádio Zigbee e o
@@ -25,14 +29,14 @@ Brasília, para o Jean escolher.
   trilho (AVX-Curtain). Na tomada de 20 A, o módulo que o Jean já tem (DEC-186). O rádio desligado no chip dos Gen4
   cabe na regra (DEC-187). A linha de interruptores e de tomadas vem direto do fornecedor na China, sem anúncio
   (DEC-188). O WiiM Pro, do AVX-IP, já cumpre a regra.
+- **Respondido pelo Jean em 05/12/2026 (DEC-193):** as Q-192 a Q-197, a Q-205 e a Q-206 saem, porque a ficha não traz
+  modelo nem medida: o módulo de 20 A do Jean e as medidas da linha são da casa de teste, conferidos na bancada.
 - **Ainda em aberto:**
-  - o modelo e o fornecedor do módulo de 20 A do Jean (Q-205);
-  - as medidas da linha do fornecedor que faltam na ficha (Q-206);
   - o motor de trilho: a sessão confirma com o fabricante (a Ambiente G3, a Udinese ou outro) um modelo de 220 V de
     dois sentidos, com fim de curso, antes da compra (seção 2.4).
 
-A ficha técnica do site troca o Zigbee pelo Wi-Fi, num PR do site (rede: "Wi-Fi da casa, sem gateway e sem a nuvem"). O
-resto da ficha continua "Na proposta" até as respostas.
+A ficha técnica do site é por família desde a DEC-193 (o que faz e o que a obra costuma pedir; o modelo e as medidas
+são definidos no projeto).
 
 ## 1. O que cada modelo precisa cumprir
 
@@ -244,7 +248,10 @@ continua local.
 **Por que o Zemismart:** o site fala em "trilhos motorizados", e a obra nova recebe o trilho já com o motor. A recomendação é fraca, como a da tomada: fica de pé só se o modelo exato tiver a página no Zigbee2MQTT, conferida antes da compra; se não tiver, a escolha passa para o Aqara, que diz o Home Assistant na página do fabricante. O Aqara
 fica para a casa pronta com cortina num trilho que já existe, sem ponto na obra.
 
-## 4. As respostas propostas às Q-192 a Q-197
+## 4. As respostas propostas às Q-192 a Q-197 (sem efeito pela DEC-193, fica como registro)
+
+As Q-192 a Q-197 foram respondidas pela DEC-193: a ficha não traz modelo nem medida. As tabelas abaixo ficam como
+registro do que os modelos da casa de teste pedem da obra, para a bancada conferir.
 
 ### 4.1 Com os modelos escolhidos (DEC-185 a DEC-188)
 
@@ -294,28 +301,12 @@ A escolha saiu em 04/12/2026 (DEC-185 a DEC-188). O que vem agora, em ordem:
    fornecedor. A sessão do Claude não compra nem cria conta em loja.
 3. **Na bancada da casa de teste:** cada aparelho entra no Home Assistant sem a nuvem, também na primeira
    configuração (DEC-181); o AVX-MMWave passa pelo teste com um animal (DEC-183).
-4. **Neste repositório, num PR:** as Q-192 a Q-197 se respondem com as peças na mão, as especificações do fornecedor e
-   as Q-205 e Q-206 (DEC-188).
-5. **No site, num PR:** a ficha técnica com os valores confirmados, e o PDF gerado de novo pela Action "Material de
-   vendas".
+4. **Na bancada, para a casa de teste:** a sessão do Claude fotografa a etiqueta e mede cada peça, e o Jean confere; as
+   medidas ficam nas notas da casa de teste, não na ficha do produto (DEC-193).
 
 A DEC-122 também pede um sensor de fumaça, um de abertura e a fechadura. Eles não são produtos do dicionário e ficam
 para a próxima parte da lista.
 
 ## Questões abertas para o Jean
 
-As Q-199 a Q-204 foram respondidas pelas DEC-183 a DEC-188.
-
-**Q-205** (lista-de-compras.md). O módulo que corta 20 A, que o Jean já tem (DEC-186): o modelo e o fornecedor, para a
-ficha técnica (o tamanho e se pede o neutro).
-Sugestão: o Jean manda o modelo e o fornecedor, ou uma foto da etiqueta.
-
-**Q-206** (lista-de-compras.md). As medidas da linha de interruptores e de tomadas do fornecedor (DEC-188) que faltam
-na ficha:
-1. a profundidade da peça, em mm;
-2. se pede o neutro;
-3. a caixa da peça de 3 e de 4 teclas (4 × 2 ou 4 × 4);
-4. a corrente da tomada (10 A, 20 A ou as duas);
-5. se a frente é de vidro.
-
-Sugestão: o Jean responde com a peça na mão ou com a especificação do fornecedor.
+Nenhuma. As Q-199 a Q-204 foram respondidas pelas DEC-183 a DEC-188, e as Q-205 e Q-206, pela DEC-193.

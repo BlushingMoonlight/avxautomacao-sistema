@@ -103,7 +103,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-079 | A incorporadora ou o arquiteto informa o morador final, que vira titular na entrega | V, A; o comprador | P3a; P4a | DEC-025 | 7 | desenhada |
 | F-103 | O material de vendas para arquitetos: a página no site e o PDF, com a reunião com o Jean como chamada única | arquiteto; o Jean e a Maria mandam | site (`material/arquiteto/`); a Action "Material de vendas" | DEC-177 a DEC-180 | fora do plano | construída |
 | F-104 | O material de vendas para quem vai morar na casa: a página no site e o PDF, com a mesma chamada | morador comprador; o Jean e a Maria mandam | site (`material/cliente/`); a Action "Material de vendas" | DEC-177, DEC-178 | fora do plano | construída |
-| F-105 | A ficha técnica para o arquiteto: o que cada produto pede da obra, com "Na proposta" no que falta, a página no site e o PDF | arquiteto; o Jean e a Maria mandam | site (`material/ficha/`); a Action "Material de vendas" | DEC-180 | fora do plano | construída |
+| F-105 | A ficha técnica para o arquiteto: o que cada família faz e o que a obra costuma pedir, com o modelo e as medidas definidos no projeto, a página no site e o PDF | arquiteto; o Jean e a Maria mandam | site (`material/ficha/`); a Action "Material de vendas" | DEC-180, DEC-193 | fora do plano | construída |
 
 ## 8. A instalação e a entrega
 
@@ -145,5 +145,4 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 Nenhuma. As Q-178 a Q-182 viraram as DEC-165 a DEC-169: a F-094 diz o que o credenciamento pede, a F-040 o contexto
 de quem consentiu, a F-053 o consentimento da criança, e entraram a F-026 (o lembrete de testar a sirene e os
 sensores) e a F-049 (apagar a própria conversa). O material de vendas (DEC-177) entrou como F-103 e F-104, construídas, e a
-ficha técnica (DEC-180) como F-105; as Q-192 a Q-198, que preenchem os campos "Na proposta" dela, estão no
-[material.md](material.md).
+ficha técnica (DEC-180) como F-105, por família desde a DEC-193 ([material.md](material.md)).

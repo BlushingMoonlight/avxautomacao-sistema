@@ -45,7 +45,8 @@ Os termos que todos os documentos usam, com o mesmo sentido.
 
 **Os produtos do site** (nomes do `avxautomacao`): AVX-Touchpad (keypads), AVX-H&T (temperatura e umidade),
 AVX-MMWave (radar de presença), AVX-IP (multimídia), AVX-Curtain (cortinas), AVX-Socket (tomadas que medem energia),
-AVX-Pro-Server (a Central) e o App AVX.
+AVX-Pro-Server (a Central) e o App AVX. **Cada nome AVX é uma família de produto, não um modelo** (DEC-193): o modelo e
+o fornecedor de cada peça são escolhidos em cada projeto, conforme o orçamento do cliente; o nome continua o mesmo.
 
 **As categorias**, na ordem do site: Central de Controle · Iluminação · Elétrica & Acabamentos · Climatização ·
 Cortinas & Persianas · Multimídia · AI Security.

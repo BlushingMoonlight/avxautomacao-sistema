@@ -4,7 +4,30 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-193**.
+Próximo número livre: **DEC-194**.
+
+## DEC-193 — Cada nome AVX é uma família de produto, não um modelo
+
+Decisão do Jean de 05/12/2026, registrada em 05/12/2026. Responde às Q-192 a Q-197, à Q-205 e à Q-206.
+
+- **Os nomes AVX** (AVX-Touchpad, AVX-Socket, AVX-H&T, AVX-MMWave, AVX-IP, AVX-Curtain e AVX-Pro-Server) **são
+  famílias de produto**, não modelos fixos. O nome existe para o cliente e o arquiteto não se perderem; um nome serve
+  para vários modelos.
+- **O modelo e o fornecedor de cada peça são escolhidos em cada projeto,** conforme o orçamento do cliente. O Jean já
+  tem todos os tipos de peça, de instalações anteriores.
+- **A ficha técnica** ([`material.md`](fluxo/material.md)) diz, de cada família, o que ela faz e o que a obra costuma
+  pedir em termos gerais (o ponto elétrico com o neutro, a caixa na parede, o ponto de rede, a tomada perto, o lugar
+  ventilado para a Central), com "o modelo e as medidas são definidos no projeto". Nada de modelo de fornecedor,
+  medida em milímetros nem corrente fixa como se fosse do produto. Sai o "Na proposta" campo por campo.
+- **A lista de compras** ([`lista-de-compras.md`](planos/lista-de-compras.md)) continua com os modelos que o Jean vai
+  comprar, como **a casa de teste**, não como a ficha do produto.
+- **O site:** a ficha técnica do material passa a ser por família (PR em par no `avxautomacao`). O catálogo continua
+  com a "Tomada inteligente 10A/20A com monitoramento": as duas correntes são da família, e isso não contradiz a
+  decisão.
+
+Substitui a DEC-188 (a ficha que saía da peça na mão) e, em parte, a DEC-180 (o "Na proposta" campo por campo e as
+seis linhas por produto). Completa a DEC-184 (o nome fica; o modelo por trás é que muda). As DEC-182, DEC-185 e DEC-186
+continuam valendo como os modelos da casa de teste.
 
 ## DEC-192 — O contato do site grava primeiro e avisa a Maria (desligado)
 
@@ -67,7 +90,7 @@ Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Na AVX, a reclamação
 continuam indo direto ao Jean. A Maria agradece, diz que o Jean vai falar com a pessoa e avisa o Jean com a frase da
 pessoa. Está no [`maria/conhecimento.md`](../maria/conhecimento.md) (o jeito, item 8, e a R-018).
 
-## DEC-188 — A linha de interruptores vem direto do fornecedor; a ficha sai da peça na mão
+## DEC-188 — A linha de interruptores vem direto do fornecedor; a ficha sai da peça na mão (substituída pela DEC-193)
 
 Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Responde à Q-201. Não há link de anúncio: o Jean compra os
 interruptores e as tomadas da linha da DEC-182 direto do fornecedor na China. A ficha técnica (Q-192 a Q-197) sai das
@@ -156,7 +179,7 @@ AVX-H&T, o AVX-MMWave, o AVX-Curtain e o AVX-IP, respondeu "Sim, tudo Wi-Fi loca
 Substitui em parte a DEC-006 (os aparelhos e o rádio), a DEC-122 (o rádio Zigbee) e a DEC-163 (a DEC curta da
 integração do rádio).
 
-## DEC-180 — A ficha técnica da AVX para o arquiteto, o terceiro material
+## DEC-180 — A ficha técnica da AVX para o arquiteto, o terceiro material (substituída em parte pela DEC-193)
 
 Decisão do Jean de 03/12/2026, às 23h (a resposta à Q-190), registrada em 04/12/2026. O Jean quer a ficha técnica já,
 pelo método (fluxo, pesquisa, protótipo em HTML, código), como **o terceiro material de vendas**, no mesmo formato e
