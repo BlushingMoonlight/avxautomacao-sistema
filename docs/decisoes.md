@@ -4,7 +4,23 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-198**.
+Próximo número livre: **DEC-199**.
+
+## DEC-198 — A entrada pelo link e o aparelho que fica de fora da cena de entrega
+
+Decisão técnica da sessão, de 05/12/2026, que detalha a DEC-195 para a prancheta da entrada (o Jean muda na aprovação
+dela). O passo a passo está no [`integracao.md`](fluxo/integracao.md), seção 2:
+
+- **o link leva o código da Central e o código de entrada depois do "#"**, que o navegador não manda a nenhum
+  servidor; o App AVX lê os dois e limpa o endereço na hora (para o link não ficar no histórico do navegador), e
+  nenhuma parte de fora da AVX roda nessa tela; a pessoa escreve só o celular e entra: 2 toques depois do link;
+- **no iPhone, depois de entrar, o App AVX lembra de pô-lo na Tela de Início**, porque o Safari apaga o que um site
+  guarda depois de 7 dias sem uso, menos quando o app está lá;
+- **cada recusa da entrada diz o que fazer** (conferir, esperar, entrar de dentro de casa, tentar de novo, abrir o
+  link), sem dizer se o celular está na casa (DEC-195);
+- **na cena de entrega, o aparelho que o Home Assistant não sabe guardar numa cena** (um clima que não diz o modo)
+  fica de fora, e a tela C2 diz qual e por quê, depois de salvar; o resto da cena fica guardado. Entra no código com a
+  `CentralReal`.
 
 ## DEC-197 — No teste do Jean, o Home Assistant num container no Dokploy, sem Raspberry
 

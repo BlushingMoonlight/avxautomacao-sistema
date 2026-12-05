@@ -42,6 +42,38 @@ A entrada é pelo celular, com um código (DEC-024). Há três códigos, todos c
 entrega vão num link que leva também o código da Central, que não diz nada; o App AVX guarda esse código junto com a
 chave, e o portão não guarda que celular é de que casa (DEC-195).
 
+**A entrada, passo a passo** (DEC-198):
+
+1. A pessoa recebe a mensagem (o convite, o código de entrega ou o código novo de quem trocou de celular) pelo
+   compartilhar de quem mandou, e abre o link. O instalador, na entrega, manda o link ao titular ali mesmo, na casa.
+2. O App AVX abre na entrada, já com a casa e o código: o link leva o código da Central e o código de entrada depois do
+   "#", a parte do endereço que o navegador não manda a nenhum servidor (nem ao portão). O App AVX lê os dois e limpa o
+   endereço na hora, para o link não ficar no histórico do navegador; e nenhuma parte de fora da AVX roda nessa tela.
+3. A pessoa escreve o celular (o mesmo do convite) e entra: **2 toques** depois do link, que fica fora da conta, como
+   o compartilhar (DEC-092).
+4. A Central confere e devolve a chave. No iPhone, o App AVX lembra de pô-lo na Tela de Início: o Safari apaga o que um
+   site guarda depois de 7 dias sem uso, menos quando o app está lá, e sem a chave a pessoa precisaria de um código
+   novo.
+5. O primeiro uso segue: os consentimentos, um por vez, quando ela usar cada coisa (DEC-039).
+
+O que a entrada diz quando não dá:
+
+- **o código não confere** (errado, vencido ou já usado, sempre a mesma resposta, DEC-195): confira o celular e o
+  código, ou peça um código novo a quem mandou;
+- **muitas tentativas:** esperar 15 minutos (DEC-195);
+- **pelo portão, sem a mensalidade:** o acesso de fora precisa da mensalidade; entrar de dentro de casa, na rede da
+  casa (DEC-032). Essa resposta vem antes de a Central conferir o código;
+- **pelo portão, o morador com limites:** o código conferiu, mas a entrada é feita dentro de casa (DEC-026); o código
+  continua valendo;
+- **a Central não responde, ou o celular está sem internet:** a entrada de um celular novo precisa da Central e, de
+  fora, da internet; tentar de novo. Quando o pedido não chega, o código não é gasto; se a Central conferiu e a
+  resposta se perdeu no caminho, ele já foi usado, e a pessoa pede um código novo;
+- **sem o link** (o App AVX aberto direto, sem entrada guardada): a tela diz para abrir o link da mensagem, ou pedir um
+  código novo ao titular (ou à AVX, o titular). As duas opções, para o Jean escolher na prancheta:
+  - **A, só pelo link:** nenhum campo; a casa só se acha pelo link (DEC-195);
+  - **B, também à mão:** o código da Central, o código e o celular, e entrar: 4 toques. A mensagem passa a trazer o
+    código da Central por escrito, além do link. Escolhida a B, uma decisão nova detalha a DEC-195.
+
 ```mermaid
 sequenceDiagram
   participant P as A pessoa (App AVX)
@@ -90,7 +122,7 @@ coluna "Quem pode" segue a [árvore](arvore.md); o instalador só na casa em ins
 | O estado da casa (`estado`) | Todos, cada um com o que vê | Junta os ambientes, os aparelhos e as cenas do Home Assistant com o que ela guarda (as pessoas, as cenas da família, as favoritas, os avisos), filtrado pelo papel | Home Assistant e Postgres local |
 | Um aparelho (`aparelho`): ligar, brilho, temperatura, abrir | Titular, morador e instalador; o com limites, só nos ambientes liberados | O comando ao aparelho, pelo Home Assistant | Home Assistant |
 | Ligar uma cena (`ligarCena`) | Os mesmos, com o que a cena liga; a porta e o alarme, só com o sim (DEC-094) | Cada estado da cena, pelo Home Assistant; se um não responde, a resposta diz que ligou em parte | Home Assistant e Postgres local |
-| Criar, mudar e apagar uma cena (`salvarCena`, `apagarCena`) | O titular, todas; o morador, as da família; o instalador, as de entrega (DEC-030, DEC-151); o com limites, nenhuma (DEC-026) | Guarda a cena da família; a de entrega vira cena do Home Assistant | Postgres local; Home Assistant |
+| Criar, mudar e apagar uma cena (`salvarCena`, `apagarCena`) | O titular, todas; o morador, as da família; o instalador, as de entrega (DEC-030, DEC-151); o com limites, nenhuma (DEC-026) | Guarda a cena da família; a de entrega vira cena do Home Assistant, e o aparelho que o Home Assistant não sabe guardar numa cena (um clima que não diz o modo) fica de fora, e a resposta diz qual: entra no código com a `CentralReal` (DEC-198) | Postgres local; Home Assistant |
 | As favoritas (`favorita`) | Cada pessoa, as dela, até 4 (DEC-150) | Guarda as favoritas daquela pessoa | Postgres local |
 | A cena do mordomo rodar sozinha (`sozinha`) | Só o titular (DEC-019) | Guarda o sim ou o tira | Postgres local |
 | A porta, o alarme (`porta`, `alarme`) | Titular e morador; o instalador, só o teste (`testar`, DEC-030) | O comando, depois da confirmação na tela (DEC-153) | Home Assistant |
