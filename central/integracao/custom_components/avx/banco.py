@@ -150,16 +150,13 @@ class ArmazemPostgres:
     # As entradas
     async def gravar_entrada(self, resumo, entrada):
         await self.pool.execute(
-            "INSERT INTO avx.entradas (resumo, pessoa, celular, entrou, usou) VALUES ($1, $2, $3, $4, $5)",
-            resumo, entrada["pessoa"], entrada["celular"], entrada["entrou"], entrada["usou"])
+            "INSERT INTO avx.entradas (resumo, pessoa, celular, entrou) VALUES ($1, $2, $3, $4)",
+            resumo, entrada["pessoa"], entrada["celular"], entrada["entrou"])
 
     async def entrada(self, resumo):
-        r = await self.pool.fetchrow("SELECT pessoa, celular, entrou, usou FROM avx.entradas WHERE resumo = $1",
+        r = await self.pool.fetchrow("SELECT pessoa, celular, entrou FROM avx.entradas WHERE resumo = $1",
                                      resumo)
         return dict(r) if r else None
-
-    async def usou_entrada(self, resumo, quando):
-        await self.pool.execute("UPDATE avx.entradas SET usou = $2 WHERE resumo = $1", resumo, quando)
 
     async def apagar_entrada(self, resumo):
         await self.pool.execute("DELETE FROM avx.entradas WHERE resumo = $1", resumo)

@@ -25,7 +25,7 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 
 | Arquivo | O que é |
 | --- | --- |
-| [`custom_components/avx/nucleo/regras.py`](custom_components/avx/nucleo/regras.py) | Os valores da entrada num lugar só: quanto vale cada código, as tentativas, a espera e o prazo sem uso (os das Q-207, Q-208 e Q-211 até a resposta) |
+| [`custom_components/avx/nucleo/regras.py`](custom_components/avx/nucleo/regras.py) | Os valores da entrada num lugar só: quanto vale cada código, as tentativas e a espera (DEC-195) |
 | [`custom_components/avx/nucleo/entrada.py`](custom_components/avx/nucleo/entrada.py) | A entrada do celular: o código, a chave, as tentativas erradas, tirar a pessoa e o fim do acesso do instalador |
 | [`custom_components/avx/nucleo/papeis.py`](custom_components/avx/nucleo/papeis.py) | Quem pode o quê, pedido por pedido, e o acesso de fora só dos adultos |
 | [`custom_components/avx/nucleo/integracao.py`](custom_components/avx/nucleo/integracao.py) | O caminho de cada pedido do contrato e o que vem do servidor pelo túnel |
@@ -35,7 +35,7 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 | [`custom_components/avx/porta.py`](custom_components/avx/porta.py) | A porta própria: entrar, os pedidos com a chave, ouvir a casa e o caminho só do servidor, que chega pelo túnel com a chave dele |
 | [`custom_components/avx/ha_mapa.py`](custom_components/avx/ha_mapa.py) | A tradução, com testes: a entidade do Home Assistant vira o aparelho do contrato, o comando vira o serviço, e a cena do `scenes.yaml` vira a cena de entrega |
 | [`custom_components/avx/ha.py`](custom_components/avx/ha.py) | A casa de verdade: lê as áreas, as entidades e as cenas do Home Assistant e chama os serviços dele |
-| [`custom_components/avx/banco.py`](custom_components/avx/banco.py) e [`sql/`](custom_components/avx/sql/001_entrada.sql) | O banco local: as tabelas do esquema `avx`, que a integração aplica ao subir, cada arquivo uma vez (DEC-194), e o armazém no Postgres |
+| [`custom_components/avx/banco.py`](custom_components/avx/banco.py) e [`sql/`](custom_components/avx/sql/) (o `001_entrada.sql` e o `002_entrada_sem_prazo.sql`) | O banco local: as tabelas do esquema `avx`, que a integração aplica ao subir, cada arquivo uma vez (DEC-194), e o armazém no Postgres |
 | [`custom_components/avx/__init__.py`](custom_components/avx/__init__.py) e [`manifest.json`](custom_components/avx/manifest.json) | O componente `avx`: lê o bloco `avx:` do `configuration.yaml`, liga tudo e abre a porta com o certificado |
 | [`testes/`](testes/base.py) | A casa falsa e os testes |
 
@@ -44,10 +44,10 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 - **A entrada:** o código de entrega (1 hora, DEC-111), o do convite (7 dias, DEC-096) e o do instalador, cada um para
   um celular e para uma entrada só, uma entrada por vez; o código novo para o mesmo celular substitui o anterior. A
   Central guarda só o resumo do código e da chave, nunca os dois.
-- **Errar o código:** conta por celular e pela Central inteira e pede a espera, sempre com a mesma resposta (Q-208).
+- **Errar o código:** conta por celular e pela Central inteira e pede a espera, sempre com a mesma resposta (DEC-195).
 - **A saída:** tirar a pessoa (só o titular, e a casa fica com pelo menos um titular), a entrega ao titular fecha o
   instalador (DEC-030) com os códigos dele, quem sai leva os convites que deixou pendentes, o entregar a casa apaga
-  tudo o que é das pessoas, e a entrada sem uso sai (Q-207).
+  tudo o que é das pessoas. A entrada vale enquanto a pessoa morar na casa, sem prazo por falta de uso (DEC-195).
 - **Os pedidos:** o estado da casa filtrado pelo papel, os aparelhos, as cenas (ligar, ligar em parte, a porta com o
   sim, criar, mudar e apagar por origem, as favoritas e o sim do titular à cena do mordomo), a porta, o alarme, a
   sirene, o teste do instalador (que volta a porta e o alarme como estavam), renomear, e convidar e tirar no formato

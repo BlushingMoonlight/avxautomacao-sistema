@@ -4,7 +4,33 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-195**.
+Próximo número livre: **DEC-196**.
+
+## DEC-195 — A entrada do celular na Central: as respostas às Q-207 a Q-211
+
+Decisão do Jean, de 05/12/2026, que responde às Q-207 a Q-211 da [integração](fluxo/integracao.md) (seção 2):
+
+- **Q-207: a entrada vale enquanto a pessoa morar na casa.** Ela sai quando o titular tira a pessoa (J1a, DEC-033) ou
+  na entrega da casa (J8, DEC-029); o instalador sai como antes (DEC-030, DEC-049, DEC-114). **Não há prazo por falta
+  de uso:** a sugestão de 1 ano sem uso saiu. Por isso a Central também não anota mais quando cada entrada foi usada:
+  a coluna `usou` sai no
+  [`002_entrada_sem_prazo.sql`](../central/integracao/custom_components/avx/sql/002_entrada_sem_prazo.sql) da
+  integração (guardar menos, LGPD).
+- **Q-208: 5 tentativas erradas seguidas no mesmo celular, ou 20 na Central inteira; depois, 15 minutos de espera**,
+  com a mesma resposta sempre, sem dizer se o celular está na casa. Quem já entrou não é afetado.
+- **Q-209: o código novo de quem trocou de celular ou apagou o App AVX.** Para um morador, o titular gera em Ajustes ›
+  Pessoas › a pessoa (J1a), que chega pelo compartilhar do celular dele, como o convite (DEC-092); o morador adulto não
+  gera (DEC-033). Para o titular, outro titular da casa gera do mesmo jeito; o titular único pede à AVX, e o
+  administrador gera pelo painel, como o código de entrega (DEC-111, P4a).
+- **Q-210: o App AVX acha a casa pelo link.** O convite e o código de entrega vão num link que leva também o código da
+  Central, que não diz nada (DEC-137); o App AVX guarda esse código junto com a chave. O portão não guarda que celular
+  é de que casa.
+- **Q-211: o instalador entra com um código que o servidor manda à Central pelo túnel** quando o administrador passa a
+  casa ao instalador (P4) ou a reabre para uma visita (P4a); o administrador o manda ao instalador pelo compartilhar do
+  próprio celular, como o código de entrega (DEC-111). Vale 7 dias.
+
+Os valores ficam num lugar só, o
+[`nucleo/regras.py`](../central/integracao/custom_components/avx/nucleo/regras.py) da integração.
 
 ## DEC-194 — A integração da AVX guarda o que é dela no esquema `avx` e cria as próprias tabelas
 

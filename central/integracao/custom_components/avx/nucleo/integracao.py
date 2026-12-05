@@ -146,7 +146,7 @@ class Integracao:
         return sessao.papel if sessao else None
 
     async def gerar_codigo(self, tipo, celular, nome, papel):
-        """O código de entrega gerado pelo administrador (DEC-111) ou o do instalador (Q-211)."""
+        """O código de entrega gerado pelo administrador (DEC-111) ou o do instalador (DEC-195)."""
         return await self.entradas.gerar_codigo(tipo, celular, {"id": secrets.token_hex(8), "nome": nome,
                                                                 "papel": papel})
 

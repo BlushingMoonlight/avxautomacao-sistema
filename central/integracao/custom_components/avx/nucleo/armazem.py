@@ -15,7 +15,7 @@ class ArmazemMemoria:
     def __init__(self):
         self.pessoas: dict[str, dict] = {}        # id -> {id, nome, papel, ambientes?, quarto?, celular}
         self.codigos: list[dict] = []             # {resumo, celular, tipo, pessoa, criado, vence}
-        self.entradas: dict[str, dict] = {}       # resumo da chave -> {pessoa, celular, entrou, usou}
+        self.entradas: dict[str, dict] = {}       # resumo da chave -> {pessoa, celular, entrou}
         self.tentativas: dict[str, list] = {}     # celular, ou "*" para a Central inteira -> [quando, ...]
         self.esperas: dict[str, object] = {}      # celular, ou "*" -> até quando espera
         self.cenas: dict[str, dict] = {}          # as cenas da família e do mordomo: id -> cena
@@ -63,10 +63,6 @@ class ArmazemMemoria:
 
     async def entrada(self, resumo):
         return deepcopy(self.entradas.get(resumo))
-
-    async def usou_entrada(self, resumo, quando):
-        if resumo in self.entradas:
-            self.entradas[resumo]["usou"] = quando
 
     async def apagar_entrada(self, resumo):
         self.entradas.pop(resumo, None)

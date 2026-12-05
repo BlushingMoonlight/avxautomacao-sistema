@@ -14,7 +14,6 @@ import asyncio
 import hashlib
 import hmac
 import secrets
-from datetime import timedelta
 
 from . import regras
 from .papeis import PAPEIS
@@ -135,28 +134,23 @@ class Entradas:
         await self.armazem.gravar_pessoa(pessoa)
         chave = secrets.token_urlsafe(32)
         await self.armazem.gravar_entrada(resumo(chave), {
-            "pessoa": pessoa["id"], "celular": celular, "entrou": agora, "usou": agora,
+            "pessoa": pessoa["id"], "celular": celular, "entrou": agora,
         })
         return {"ok": True, "chave": chave}
 
     async def conferir(self, chave: str):
-        """A chave de um pedido → a Sessao de quem pede, ou None (chave que não existe, que saiu ou que venceu)."""
+        """A chave de um pedido → a Sessao de quem pede, ou None (chave que não existe ou que saiu). A entrada não vence
+        por falta de uso (DEC-195), e a Central não anota quando ela é usada."""
         if not chave or not isinstance(chave, str):
             return None
         r = resumo(chave)
         entrada = await self.armazem.entrada(r)
         if not entrada:
             return None
-        agora = self.relogio.agora()
-        if agora - entrada["usou"] > regras.ENTRADA_SEM_USO:
-            await self.armazem.apagar_entrada(r)
-            return None
         pessoa = await self.armazem.pessoa(entrada["pessoa"])
         if not pessoa:
             await self.armazem.apagar_entrada(r)
             return None
-        if agora - entrada["usou"] > timedelta(hours=1):   # grava o uso no máximo uma vez por hora
-            await self.armazem.usou_entrada(r, agora)
         return Sessao(pessoa, r)
 
     async def tirar_pessoa(self, pessoa: str) -> None:

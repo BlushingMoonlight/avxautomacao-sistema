@@ -1,7 +1,6 @@
 """Os valores da entrada do celular, num lugar só (docs/fluxo/integracao.md, seção 2).
 
-Os que vêm de uma decisão citam a DEC. Os que esperam o Jean citam a questão aberta e usam a sugestão dela até a
-resposta: quando ele responder, muda só aqui.
+Cada valor cita a decisão de onde vem; mudar um valor é mudar só aqui.
 """
 
 from datetime import timedelta
@@ -10,17 +9,17 @@ from datetime import timedelta
 VALIDADE_CODIGO = {
     "entrega": timedelta(hours=1),     # DEC-111
     "convite": timedelta(days=7),      # DEC-096
-    "instalador": timedelta(days=7),   # Q-211, até a resposta
+    "instalador": timedelta(days=7),   # DEC-195
 }
 
-# Errar o código (Q-208, até a resposta): tantas erradas seguidas no mesmo celular, ou na Central inteira, e depois
+# Errar o código (DEC-195): tantas erradas seguidas no mesmo celular, ou na Central inteira, e depois
 # a espera. A resposta é sempre a mesma, sem dizer se o celular está na casa.
 TENTATIVAS_CELULAR = 5
 TENTATIVAS_CENTRAL = 20
 ESPERA = timedelta(minutes=15)
 
-# A entrada que ninguém usa por tanto tempo sai sozinha (Q-207, até a resposta).
-ENTRADA_SEM_USO = timedelta(days=365)
+# A entrada vale enquanto a pessoa morar na casa (DEC-195): sem prazo por falta de uso. Ela sai quando a pessoa é
+# tirada, na entrega da casa ou no fim do acesso do instalador.
 
 # Quantos algarismos tem o código (os 6 de sempre; as tentativas acima é que seguram quem tenta adivinhar).
 ALGARISMOS_CODIGO = 6
