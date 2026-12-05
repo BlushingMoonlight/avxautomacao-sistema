@@ -118,7 +118,7 @@ de quem mora ali (LGPD). Voz, imagem e biometria são sensíveis (DEC-012, DEC-0
   arquivo; nós em português, começando pelo que fazem. A Action "Publicar no banco e no n8n" publica no Merge (e manda os
   `sql/` novos ao workflow 00); a "Cópia diária do
   n8n" grava o que está no n8n (commit `[backup]` na `main`, feito pela própria Action, a exceção do `saas-standards`);
-  a "Conferir n8n" roda o `scripts/conferir_n8n.mjs` em todo PR que mexe em `n8n/`. Antes de editar um workflow, peça
+  a "Conferir" roda o `scripts/conferir_n8n.mjs` em todo PR, junto com o `verificar.mjs` (ADR 0016). Antes de editar um workflow, peça
   uma cópia nova (rode a "Cópia diária do n8n" pelo "Run workflow", pela API do GitHub) e trabalhe em cima dela;
   nunca edite só na tela do n8n. Credencial entra no arquivo pelo nome e pelo id, nunca o valor; o id se lê pelo
   conector `n8n AVX` (só leitura). Mais em [`n8n/LEIA-ME.md`](n8n/LEIA-ME.md).

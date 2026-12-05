@@ -21,6 +21,7 @@ permissions:
   contents: read
   id-token: write
 
+# A publicação não cancela: enfileira (ADR 0016, item 1).
 concurrency:
   group: publicar
   cancel-in-progress: false
@@ -31,6 +32,7 @@ jobs:
     # avx-backup) com a mensagem começando por [backup].
     if: ${{ !(github.event_name == 'push' && github.event.head_commit.author.name == 'avx-backup' && startsWith(github.event.head_commit.message, '[backup]')) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       N8N_URL: ${{ secrets.N8N_URL }}
       N8N_API_KEY: ${{ secrets.N8N_API_KEY }}

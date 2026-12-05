@@ -1,4 +1,4 @@
-// Confere os arquivos de n8n/ e de sql/ antes de publicar (Action "Conferir n8n" em todo PR que mexe neles, e a
+// Confere os arquivos de n8n/ e de sql/ antes de publicar (Action "Conferir" em todo PR, junto com o verificar.mjs, ADR 0016; e a
 // "Publicar no banco e no n8n" antes de publicar). Sai com código 1 se algo não bate. Adaptado do
 // scripts/conferir_n8n.mjs do toada-sistema (DEC-118).
 // Uso: node scripts/conferir_n8n.mjs
