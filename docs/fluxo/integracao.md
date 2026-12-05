@@ -35,9 +35,12 @@ A entrada é pelo celular, com um código (DEC-024). Há três códigos, todos c
   sem titular, a entrega espera o morador final ser informado (DEC-114);
 - **o do convite**, para o morador: vale 7 dias (DEC-096);
 - **o do instalador**, para a casa que ele instala, quando o administrador abre o acesso (DEC-104) ou o reabre para
-  uma visita (DEC-049): como ele chega ao instalador é a Q-211.
+  uma visita (DEC-049): o servidor manda o código à Central pelo túnel, e o administrador o manda ao instalador pelo
+  compartilhar do próprio celular, como o código de entrega; vale 7 dias (DEC-195).
 
-**Como o App AVX acha a casa na primeira entrada** ("o login diz qual é a casa", DEC-137) é a Q-210.
+**Como o App AVX acha a casa na primeira entrada** ("o login diz qual é a casa", DEC-137): o convite e o código de
+entrega vão num link que leva também o código da Central, que não diz nada; o App AVX guarda esse código junto com a
+chave, e o portão não guarda que celular é de que casa (DEC-195).
 
 ```mermaid
 sequenceDiagram
@@ -68,8 +71,13 @@ sequenceDiagram
   DEC-029) apaga todas. **A entrada do instalador** sai na entrega ao titular (DEC-030) ou, na unidade sem titular,
   quando o administrador dá a instalação por terminada (DEC-114); a da visita, no fim da visita (DEC-049).
 - **Errar o código:** a Central conta as tentativas erradas de cada celular e também as da Central inteira e, depois
-  de algumas seguidas, pede para esperar antes de tentar de novo, sem dizer se o celular existe (Q-208).
-- **Por quanto tempo a entrada vale** é a Q-207. **Como quem trocou de celular pega um código novo** é a Q-209.
+  de 5 seguidas no mesmo celular, ou 20 na Central inteira, pede 15 minutos de espera, sem dizer se o celular existe
+  (DEC-195).
+- **A entrada vale enquanto a pessoa morar na casa:** sai só quando ela é tirada ou na entrega da casa, sem prazo por
+  falta de uso (DEC-195).
+- **Quem trocou de celular, ou apagou o App AVX, pega um código novo:** o morador, com o titular, em J1a, pelo
+  compartilhar, como o convite; o titular, com outro titular ou, se é o único, com o administrador pelo painel, como o
+  código de entrega (DEC-195).
 
 ## 3. O caminho de cada pedido
 
@@ -129,27 +137,4 @@ Fica marcado como **casa de teste**, para o Jean, sem travar o código:
 
 ## Questões abertas para o Jean
 
-**Q-207** (integracao.md). Por quanto tempo vale a entrada de um celular na Central. Sugestão: enquanto a pessoa estiver
-na casa; ela sai quando a pessoa é tirada, na entrega da casa, ou depois de 1 ano sem nenhum uso naquele celular, e aí
-a pessoa entra de novo com um código.
-
-**Q-208** (integracao.md). Quantas tentativas erradas do código antes de esperar. Sugestão: 5 tentativas erradas
-seguidas no mesmo celular, ou 20 na Central inteira; depois, 15 minutos de espera, e a resposta é sempre a mesma, sem
-dizer se o celular está na casa. A conta por celular segura quem tenta adivinhar um código; a da Central inteira segura
-quem tenta muitos celulares com poucas tentativas em cada um. O custo: quem errar 20 vezes de propósito trava a entrada
-de celular novo da casa inteira por 15 minutos (quem já entrou não é afetado).
-
-**Q-209** (integracao.md). Como quem trocou de celular, ou apagou o App AVX, pega um código novo. Sugestão: para um
-morador, o titular gera em Ajustes › Pessoas › a pessoa (J1a), que chega pelo compartilhar do celular dele, como o
-convite (DEC-092): 1 ação a mais na J1a, sem tela nova; o morador adulto não gera, porque tirar e repor uma pessoa é do
-titular (DEC-033). Para o titular, outro titular da casa gera do mesmo jeito; o titular único pede à AVX, e o
-administrador gera pelo painel, como o código de entrega (DEC-111, P4a).
-
-**Q-210** (integracao.md). Como o App AVX acha a casa na primeira entrada, já que o endereço é um só para todas as
-casas (DEC-137). Sugestão: o convite e o código de entrega vão num link que leva também o código da Central, que não
-diz nada (DEC-137); o App AVX guarda esse código junto com a chave. O portão não guarda que celular é de que casa.
-
-**Q-211** (integracao.md). Como o instalador entra na Central da casa que instala. Sugestão: quando o administrador
-passa a casa ao instalador (P4) ou reabre para uma visita (P4a), o servidor manda à Central, pelo túnel, um código
-para o celular do instalador, que o administrador manda pelo compartilhar do próprio celular, como o código de
-entrega (DEC-111).
+Nenhuma. As Q-207 a Q-211 foram respondidas na DEC-195.

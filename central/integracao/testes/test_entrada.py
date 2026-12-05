@@ -84,14 +84,10 @@ class TesteEntrada(unittest.IsolatedAsyncioTestCase):
             self.rel.andar(regras.ESPERA + timedelta(minutes=1))
         self.assertTrue((await self.integ.entrar("4899990002", codigo))["ok"])
 
-    async def test_a_entrada_sem_uso_por_um_ano_sai(self):
+    async def test_a_entrada_nao_vence_por_falta_de_uso(self):
         chave = await entrar(self.integ, "convite", "4899990002", "Rafael", "morador")
-        self.rel.andar(regras.ENTRADA_SEM_USO - timedelta(days=1))
-        self.assertIsNotNone(await self.integ.entradas.conferir(chave))
-        self.rel.andar(regras.ENTRADA_SEM_USO - timedelta(days=1))
-        self.assertIsNotNone(await self.integ.entradas.conferir(chave))   # o uso de antes renovou o prazo
-        self.rel.andar(regras.ENTRADA_SEM_USO + timedelta(days=1))
-        self.assertIsNone(await self.integ.entradas.conferir(chave))
+        self.rel.andar(timedelta(days=365 * 5))
+        self.assertIsNotNone(await self.integ.entradas.conferir(chave))   # DEC-195: vale enquanto morar na casa
 
     async def test_chave_inventada_nao_entra(self):
         r = await self.integ.pedido("uma-chave-qualquer", "estado")
