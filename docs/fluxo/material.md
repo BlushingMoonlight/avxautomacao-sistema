@@ -110,10 +110,10 @@ O que a obra costuma pedir, família por família:
 | AVX-Touchpad | Acende as luzes e chama as cenas, no lugar do interruptor | O ponto do interruptor, com o neutro, numa caixa na parede |
 | AVX-Socket | Liga, desliga e mede a energia do que está na tomada | O ponto da tomada, com o neutro, numa caixa na parede; a corrente segue o circuito do projeto |
 | AVX-H&T | Mede a temperatura e a umidade, para o clima e as cenas | Em geral, nada na obra; conforme o modelo, uma tomada perto |
-| AVX-MMWave | Percebe quem está no ambiente, mesmo parado | Uma tomada perto, ou um ponto na parede ou no forro, conforme o modelo |
+| AVX-MMWave | Percebe a presença de pessoas no ambiente | Uma tomada perto, ou um ponto na parede ou no forro, conforme o modelo |
 | AVX-IP | Leva o som da casa a cada ambiente e ao home theater | Uma tomada perto do equipamento de som; conforme o projeto, um ponto de rede junto |
 | AVX-Curtain | Abre e fecha as cortinas, sozinho ou nas cenas | Um ponto com o neutro perto do trilho, com lugar no forro ou na sanca e acesso para manutenção |
-| AVX-Pro-Server | Comanda a casa inteira, na própria casa | Um lugar ventilado e fora da vista, perto do roteador, com um ponto de rede e uma tomada para ela e o nobreak pequeno que vai junto; sem internet, param só o mordomo e o acesso de fora |
+| AVX-Pro-Server | Comanda a casa inteira, na própria casa | Um lugar ventilado e fora da vista, com um ponto de rede e uma tomada para ela e o nobreak pequeno que vai junto; sem internet, param só o mordomo e o acesso de fora |
 
 A rede é a "Wi-Fi da casa, sem gateway e sem a nuvem" (DEC-181, que respondeu à Q-198); nas tabelas da ficha, "Wi-Fi
 da casa, sem a nuvem", e o "sem gateway" fica na página 2.

@@ -1,4 +1,4 @@
-# Plano: a lista de compras da casa de teste, um modelo por produto
+# Plano: a lista de compras da casa de teste, um modelo por família
 
 A pesquisa dos modelos **da casa de teste** (DEC-122). Para cada família do dicionário ([`dados.md`](../fluxo/dados.md)),
 traz de 2 a 3 modelos, o preço no Brasil com o link e uma recomendação. Foi escrito em 04/12/2026, no horário de
@@ -97,7 +97,7 @@ caixa**.
 
 **Por que o 1PM Gen4:** cobre a tomada de 10 A com folga, é vendido no Brasil pela distribuidora e usa a mesma
 integração local dos outros três. Leitura: cabe atrás da tomada numa caixa 4 × 2 funda, mas apertado; a casa de teste
-mede. **A tomada de 20 A não tem módulo** que corte 20 A dentro da caixa (o relé do 1PM é de 16 A): na de 20 A, vai o módulo que o Jean já tem (DEC-186, Q-205).
+mede. **A tomada de 20 A não tem módulo** que corte 20 A dentro da caixa (o relé do 1PM é de 16 A): na de 20 A, vai o módulo que o Jean já tem (DEC-186, DEC-193).
 
 ### 2.2 O AVX-H&T (temperatura e umidade)
 
@@ -255,9 +255,9 @@ registro do que os modelos da casa de teste pedem da obra, para a bancada confer
 
 ### 4.1 Com os modelos escolhidos (DEC-185 a DEC-188)
 
-As propostas que saem dos modelos escolhidos. **Nada aqui é decidido:** cada linha vira resposta quando o Jean
-aprovar a questão dela, e o que nenhuma fonte diz continua "Na proposta" (DEC-188: das peças na mão ou das
-especificações do fornecedor).
+O registro do que os modelos escolhidos para a casa de teste pedem da obra, para a bancada conferir. As questões
+foram respondidas pela DEC-193 (a ficha é por família, sem modelo nem medida); a coluna "Continua 'Na proposta'" é de
+antes dela.
 
 | Questão | Produto | A resposta proposta | A fonte | Continua "Na proposta" |
 | --- | --- | --- | --- | --- |
@@ -288,8 +288,8 @@ Tiradas dos modelos recomendados. **Nada aqui é decidido.** O que nenhuma fonte
 | Q-198 | A rede | Zigbee 3.0 no MMWave (a loja); Zigbee no Touchpad e no Curtain (o Zigbee2MQTT e a loja) e no H&T (o Zigbee2MQTT); Wi-Fi ou cabo no AVX-IP (o fabricante); nenhum Matter na casa de teste | Como entre parênteses | O AVX-Socket, até o modelo exato ser confirmado |
 
 **Quase tudo o que falta se resolve com a peça na mão:** a casa de teste compra uma de cada, a sessão do Claude
-fotografa a etiqueta e mede a peça, e o Jean confere. Só depois a ficha troca o "Na proposta" pelo número. A ficha
-nunca recebe um número de anúncio de loja sem essa conferência.
+fotografa a etiqueta e mede a peça, e o Jean confere. As medidas ficam nas notas da casa de teste, nunca na ficha do
+produto (DEC-193), e nenhuma nota recebe um número de anúncio de loja sem essa conferência.
 
 ## 5. Depois da escolha do Jean
 

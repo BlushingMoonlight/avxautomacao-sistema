@@ -25,9 +25,12 @@ Decisão do Jean de 05/12/2026, registrada em 05/12/2026. Responde às Q-192 a Q
   com a "Tomada inteligente 10A/20A com monitoramento": as duas correntes são da família, e isso não contradiz a
   decisão.
 
-Substitui a DEC-188 (a ficha que saía da peça na mão) e, em parte, a DEC-180 (o "Na proposta" campo por campo e as
-seis linhas por produto). Completa a DEC-184 (o nome fica; o modelo por trás é que muda). As DEC-182, DEC-185 e DEC-186
-continuam valendo como os modelos da casa de teste.
+Substitui em parte a DEC-188 (a ficha que saía da peça na mão; a linha continua vindo direto do fornecedor, para a casa
+de teste) e a DEC-180 (o "Na proposta" campo por campo e as seis linhas por produto). Completa a DEC-184 (o nome fica; o
+modelo por trás é que muda) e a DEC-186 (o modelo do módulo de 20 A fica na casa de teste, não na ficha). As DEC-182,
+DEC-185 e DEC-186 continuam valendo como os modelos da casa de teste. O "no forro" e o "na sanca" da ficha, ditos
+"conforme o modelo", vêm do que os modelos pesquisados pedem (a seção 4 da lista de compras), e o "ventilado" da
+Central, da caixa com ventilação (DEC-181).
 
 ## DEC-192 — O contato do site grava primeiro e avisa a Maria (desligado)
 
@@ -90,7 +93,7 @@ Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Na AVX, a reclamação
 continuam indo direto ao Jean. A Maria agradece, diz que o Jean vai falar com a pessoa e avisa o Jean com a frase da
 pessoa. Está no [`maria/conhecimento.md`](../maria/conhecimento.md) (o jeito, item 8, e a R-018).
 
-## DEC-188 — A linha de interruptores vem direto do fornecedor; a ficha sai da peça na mão (substituída pela DEC-193)
+## DEC-188 — A linha de interruptores vem direto do fornecedor; a ficha sai da peça na mão (substituída em parte pela DEC-193)
 
 Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Responde à Q-201. Não há link de anúncio: o Jean compra os
 interruptores e as tomadas da linha da DEC-182 direto do fornecedor na China. A ficha técnica (Q-192 a Q-197) sai das
@@ -102,7 +105,7 @@ Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Responde à Q-204. Os 
 da DEC-181: o Zigbee e o Bluetooth que vêm no chip, desligados no uso, não quebram o "sem rádio". A regra é a casa não
 usar rádio nem gateway.
 
-## DEC-186 — A tomada de 20 A: o módulo que o Jean já tem
+## DEC-186 — A tomada de 20 A: o módulo que o Jean já tem (completada pela DEC-193)
 
 Resposta do Jean de 04/12/2026, registrada em 04/12/2026. Responde à Q-203. Na tomada de 20 A, o AVX-Socket usa um
 módulo que corta 20 A, que o Jean já tem. A sessão não pesquisa outro; o modelo e o fornecedor, para a ficha, são a
