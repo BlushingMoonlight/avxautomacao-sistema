@@ -20,8 +20,10 @@ seção.
 | [`tunel/tailscale.yaml`](tunel/tailscale.yaml) | As opções do cliente do túnel: o Headscale da AVX, a etiqueta `central` e nada oferecido à rede do túnel |
 
 A **integração da AVX** (a peça do Home Assistant que atende o App AVX e fala com o servidor pelo túnel, DEC-121) fica
-em `central/integracao/`, ao lado desta configuração, porque roda na Central; o fluxo dela está no
-[`integracao.md`](../docs/fluxo/integracao.md), e o código entra com o App AVX (PR 15) e com o mordomo (PR 17). O App
+em [`central/integracao/`](integracao/LEIA-ME.md), ao lado desta configuração, porque roda na Central; o fluxo dela
+está no [`integracao.md`](../docs/fluxo/integracao.md). O núcleo (a entrada do celular, os papéis e o caminho de cada
+pedido) está no código; a ligação ao Home Assistant, a porta própria e o banco local vêm em seguida, e o mordomo no
+PR 17. O App
 AVX, que fala com ela, fica na pasta própria dele, `app/` (DEC-120).
 
 ```mermaid
