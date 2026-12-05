@@ -4,7 +4,45 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-192**.
+Próximo número livre: **DEC-193**.
+
+## DEC-192 — O contato do site grava primeiro e avisa a Maria (desligado)
+
+05/12/2026. O lado da AVX do passo 13 do plano da Maria (`docs/planos/maria-funcionaria.md` do `marialuisa-sistema`,
+seções 7.8, 8 e 14.3; ADR 0014 do `saas-standards`), pedido pelo Jean em 05/12/2026.
+
+- **O workflow 10 grava primeiro** o contato no cadastro e depois manda o e-mail ao `sac@` (antes, era o contrário).
+  Se o e-mail não sair, o contato já está guardado e a pessoa vê o ok; se a gravação falhar, o e-mail sai mesmo assim;
+  a pessoa vê o erro só quando nenhum dos dois deu certo. O 01 avisa o `sac@` em toda falha
+  ([`venda.md`](fluxo/venda.md), seção 2).
+- **O contato guarda de onde veio:** só o caminho da página, só o domínio do site que mandou a pessoa e a campanha do
+  endereço (`utm_source`, `utm_medium`, `utm_campaign`), e **o aceite** da caixa "Aceito que a AVX fale comigo por
+  mensagem no celular, inclusive pela assistente virtual dela" (seção 11.4 do plano), desmarcada e nunca
+  obrigatória, com a versão do texto e a hora. Saem com o contato, pelos prazos da DEC-031
+  ([`dados.md`](fluxo/dados.md), seção 2: `contato_origem`, `contato_campanha`, `aceite_mensagem`, `aviso_maria`).
+- **O aviso à Maria** (`formulario.enviado`, com o `pessoa.cidade` que a ficha da AVX como concierge usa,
+  marialuisa-sistema#120): o banco põe o aviso na fila `avx.maria_saida` na mesma transação em que grava o contato,
+  e o **workflow 11 "Site - Avisar a Maria"** manda a cada minuto, com o reenvio da seção 8.6 (espera dobrada até 24
+  horas, por até 7 dias; o corpo sai da fila quando termina e a linha, 30 dias depois). O plano diz que o negócio
+  tenta uma vez na hora; a AVX tenta no minuto seguinte, pelo 11, para o contato nunca esperar a Maria. Recusado ou
+  desistido depois de tentar vai ao 01, sem dado pessoal; o que nunca saiu por falta do endereço ou da chave desiste em
+  silêncio em 7 dias. O `ref_externa` é o número do contato. O telefone que a Maria não aceitaria (sem o 55 ou com o
+  DDD inválido) vai vazio, para ela não recusar o aviso inteiro.
+- **O pedido do titular que apaga** (o workflow 03) manda também um `pessoa.esquecer` por contato da pessoa, com o
+  telefone de hoje, quando o tipo `pessoa.esquecer` está na lista `tipos` (a Maria procura pelo primeiro contato que
+  recebeu ou pelo telefone), e tira da fila o aviso que ainda não saiu.
+- **A publicação do conhecimento:** a Action "Publicar na Maria" manda o `maria/conhecimento.md` no Merge, e o
+  `scripts/maria_conhecimento.mjs` confere em todo PR (o modelo do `saas-standards`, os claims com a redação fechada
+  do site, a revisão em até 6 meses, o modelo de alto risco só com "travado" e as perguntas).
+- **Tudo nasce desligado e sem chave no repositório:** nada entra na fila enquanto a lista `tipos` da
+  `avx.maria_config` estiver vazia (liga por SQL num PR, depois da Política v6 no site e da ordem de ligar do plano), e
+  nada sai sem o endereço e a chave dos eventos, que o Jean cola no terminal do Postgres. A publicação do conhecimento
+  só manda com os segredos `MARIA_URL` e `MARIA_CHAVE_CONHECIMENTO` no GitHub.
+- **A numeração:** este é o `sql/003`; o SQL do projeto da casa passa a ser o `sql/004` (o plano
+  [`projeto-da-casa.md`](planos/projeto-da-casa.md) foi atualizado; as DECs antigas que citam o `sql/003` dele valem
+  para o `sql/004`).
+- **Fica para depois:** a volta da Maria (`pessoa.saiu`, o webhook `/webhook/maria/saida` da seção 8.4), que nasce
+  desligada do lado dela, e o `orcamento.pedido`, quando houver a ficha técnica.
 
 ## DEC-191 — A cautela da reclamação e da imprensa fica; o manual da Maria já segue o site
 

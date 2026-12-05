@@ -127,6 +127,11 @@ de quem mora ali (LGPD). Voz, imagem e biometria são sensíveis (DEC-012, DEC-0
 - `app/` (DEC-120, DEC-171): o App AVX em código, uma seção por PR, a partir da prancheta aprovada; o design é a cópia fixa
   do `avxautomacao` (`app/design/ORIGEM.md`), e a Action "Conferir o App AVX" roda os testes das telas. Mais em
   [`app/LEIA-ME.md`](app/LEIA-ME.md).
+- `maria/` (ADR 0014, DEC-192): o que a Maria pode dizer pela AVX (`conhecimento.md`, no modelo
+  `templates/maria-conhecimento.md` do `saas-standards`) e as perguntas (`perguntas.json`); o
+  `scripts/maria_conhecimento.mjs` confere na "Conferir", e a Action "Publicar na Maria" manda no Merge. O aviso do
+  contato à Maria (o `sql/003` e o workflow 11) e a publicação nascem desligados; o endereço e as chaves nunca entram
+  no repositório.
 
 ## Antes de abrir o PR
 

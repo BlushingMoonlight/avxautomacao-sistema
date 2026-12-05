@@ -59,7 +59,9 @@ flowchart TD
   `01 - Sistema - Falhas` avisa por e-mail ao `sac@`, só com o workflow, o nó e o tipo do erro (DEC-074; para onde vai a
   falha é a DEC-076).
 - As execuções não ficam guardadas no n8n: nem as que dão certo, nem as de erro, nem as manuais (DEC-056).
-- O cadastro de clientes próprio (DEC-022) vem depois, numa entrega desenhada no fluxograma.
+- O cadastro de clientes próprio (DEC-022) veio depois: o 10 grava o contato no cadastro (DEC-119) e, desde a
+  DEC-192, grava primeiro e manda o e-mail depois, com o aviso à Maria (o fluxo de hoje está no
+  [`venda.md`](../fluxo/venda.md), seção 2).
 
 ## 3. O projeto da AVX no Dokploy
 

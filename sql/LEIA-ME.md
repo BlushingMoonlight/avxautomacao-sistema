@@ -24,6 +24,7 @@ esquema `avx`, nunca no `public`. O usuário `avx_n8n` é o dono do banco e do e
 | --- | --- |
 | `001_sistema.sql` | A `avx.sql_aplicados` e a `avx.aplicar_sql` (o aplicador) |
 | `002_cadastro.sql` | O cadastro de clientes ([plano](../docs/planos/cadastro-clientes.md)): as 5 tabelas, a `avx.gravar_contato` (o workflow 10), a `avx.limpeza_cadastro` (os prazos da DEC-031 e da DEC-108) e o pedido do titular (`avx.ver_cliente`, `avx.corrigir_cliente`, `avx.apagar_cliente`) |
+| `003_maria_saida.sql` | O aviso à Maria ([DEC-192](../docs/decisoes.md)): a origem, a campanha e o aceite do contato, a `avx.receber_contato` (o workflow 10 grava antes do e-mail), a fila `avx.maria_saida` e a `avx.maria_config` (desligadas), as funções do workflow 11 e o `pessoa.esquecer` no pedido do titular |
 
 ## Como um arquivo chega ao banco (DEC-118, ADR 0003)
 

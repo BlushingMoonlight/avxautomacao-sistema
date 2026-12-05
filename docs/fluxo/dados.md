@@ -52,8 +52,8 @@ Cortinas & Persianas · Multimídia · AI Security.
 
 ## 2. Cadastro de clientes (fica na AVX)
 
-Quem pediu proposta, comprou ou indicou (DEC-022). O formulário do site vai ao workflow 10 do n8n da AVX, que manda o
-aviso por e-mail ao `sac@` e, depois que ele sai, grava o contato no cadastro (DEC-119). O cadastro fica no banco `avx`
+Quem pediu proposta, comprou ou indicou (DEC-022). O formulário do site vai ao workflow 10 do n8n da AVX, que grava primeiro
+o contato no cadastro e depois manda o aviso por e-mail ao `sac@` (DEC-119, DEC-192). O cadastro fica no banco `avx`
 do projeto `avx` do Dokploy, separado do banco do n8n (DEC-098, DEC-118, ADR 0012), pelo
 [plano](../planos/cadastro-clientes.md); a coluna **Fica** desta seção diz **AVX**: esse banco. O caminho até ele está
 no [venda.md](venda.md). Nada passa pelo RXSync (DEC-079).
@@ -72,9 +72,13 @@ no [venda.md](venda.md). Nada passa pelo RXSync (DEC-079).
 | `endereco_obra` | O endereço da casa vendida, gravado só depois do aceite da proposta, ou para a visita técnica (DEC-099, DEC-105); nunca em PR, Issue nem log | AVX | Pessoa | V, A, I (só da casa que instala, até a entrega, DEC-105) | V | P |
 | `termo_entrega` | A data do termo de entrega, assinado pelo gov.br, com a lista dos aparelhos, das cenas de entrega e das automações; começa a garantia e o prazo de quem comprou (DEC-112) | AVX | Pessoa | V, A | V | — |
 | `ultimo_contato` | A data do último contato, para o prazo de guarda | AVX | Sistema | V, A | Sis | — |
+| `contato_origem` | De onde veio o contato: só o caminho da página do site e só o domínio do site que mandou a pessoa (DEC-192) | AVX | Site | V, A | Sis | — |
+| `contato_campanha` | A campanha do endereço (`utm_source`, `utm_medium` e `utm_campaign`), quando houver (DEC-192) | AVX | Site | V, A | Sis | — |
+| `aceite_mensagem` | A caixa "Aceito que a AVX fale comigo por mensagem no celular, inclusive pela assistente virtual dela", desmarcada e nunca obrigatória, com a versão do texto e a hora (DEC-192) | AVX | Pessoa | V, A | Sis | — |
+| `aviso_maria` | O aviso do contato à Maria, a assistente que atende pela AVX (ADR 0014): o nome, o telefone, o e-mail, a cidade, o assunto, a mensagem, a origem e o aceite; fica na fila até a Maria receber (no máximo 7 dias) e sai dela em seguida; desligado até o Jean ligar (DEC-192) | AVX, até a Maria receber | Sistema | — | Sis | P |
 
 **Prazo de guarda (DEC-031):** quem não comprou, até 2 anos depois do `ultimo_contato`; quem comprou, enquanto houver
-contrato e garantia, mais o prazo fiscal. A venda cuida das propostas e do cadastro (DEC-029); o administrador também lê (DEC-034). Depois da venda, a incorporadora e o arquiteto não
+contrato e garantia, mais o prazo fiscal. A origem, a campanha e o aceite saem junto com o contato. A venda cuida das propostas e do cadastro (DEC-029); o administrador também lê (DEC-034). Depois da venda, a incorporadora e o arquiteto não
 veem nada da casa (DEC-025).
 
 ## 3. Pessoas da casa (fica na Central)

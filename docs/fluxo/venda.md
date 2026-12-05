@@ -84,22 +84,35 @@ sequenceDiagram
   actor V as Visitante
   participant F as Formulário do site
   participant W as Workflow 10 (n8n da AVX)
+  participant B as Cadastro (banco avx)
   participant E as sac@ (Resend)
-  V->>F: nome, e-mail, telefone (opcional), tipo de projeto, estado, cidade, mensagem (com o resumo do simulador)
-  F->>W: o envio, com o cabeçalho do site
+  participant M as Maria (workflow 11)
+  V->>F: nome, e-mail, telefone (opcional), tipo de projeto, estado, cidade, mensagem (com o resumo do simulador) e a caixa do aceite (opcional)
+  F->>W: o envio, com o cabeçalho do site, a página, o site de onde veio e a campanha
   W->>W: confere os campos, o campo escondido e o limite de 30 por hora (DEC-074)
+  W->>B: grava primeiro o contato, a origem e o aceite (DEC-192)
+  B->>B: põe o aviso à Maria na fila, se ligado
   W->>E: o e-mail ao sac@, com o e-mail da pessoa no "responder para"
   W-->>F: ok
   F-->>V: o agradecimento
+  B-->>M: a cada minuto, o workflow 11 manda o aviso à Maria (formulario.enviado)
 ```
 
 - Do simulador ao envio: **o formulário mais 1 toque** (enviar), com a mensagem já preenchida.
-- O contato vira o e-mail ao `sac@`, que fica 30 dias no Resend (DEC-065, DEC-074), e, depois que o e-mail sai, é
-  **gravado no cadastro de clientes** (DEC-119).
+- O contato é **gravado primeiro no cadastro de clientes** (DEC-119, DEC-192) e depois vira o e-mail ao `sac@`, que fica
+  30 dias no Resend (DEC-065, DEC-074). Se o e-mail não sair, o contato já está guardado; se a gravação falhar, o
+  e-mail sai mesmo assim; a pessoa só vê o erro quando nenhum dos dois deu certo, e o 01 avisa o `sac@` em todos os
+  casos de falha.
+- **A caixa do aceite** ("Aceito que a AVX fale comigo por mensagem no celular, inclusive pela assistente virtual
+  dela") é desmarcada e nunca obrigatória; vai gravada com a versão do texto (DEC-192).
+- **A Maria** (a assistente que atende pela AVX, ADR 0014): com o aviso ligado, recebe o contato e segue o fluxo de
+  concierge da seção 7.8 do plano dela (`docs/planos/maria-funcionaria.md` do `marialuisa-sistema`): avisa o Jean e,
+  se houver telefone, chama a pessoa por mensagem no celular para marcar a reunião com o Jean. Sem telefone, fica com
+  o Jean, pelo e-mail. O aviso nasce desligado (DEC-192).
 - O telefone é **opcional** (DEC-161): a AVX responde pelo e-mail.
 - O tipo de projeto é **só residencial**: Projeto Residencial, Estudo de Viabilidade, Incorporadora, Parceria
   Arquiteto e Outro (DEC-005, DEC-102).
-- O workflow 10 grava no banco do projeto `avx` (`avx.gravar_contato`): um cliente por e-mail, e cada envio; a limpeza
+- O workflow 10 grava no banco do projeto `avx` (`avx.receber_contato`): um cliente por e-mail, e cada envio; a limpeza
   diária tira o que passou do prazo (DEC-118, DEC-119; [plano](../planos/cadastro-clientes.md)).
 
 ## 3. O cadastro de clientes
