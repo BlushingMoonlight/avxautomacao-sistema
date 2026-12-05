@@ -135,8 +135,9 @@ a pessoa entra de novo com um código.
 
 **Q-208** (integracao.md). Quantas tentativas erradas do código antes de esperar. Sugestão: 5 tentativas erradas
 seguidas no mesmo celular, ou 20 na Central inteira; depois, 15 minutos de espera, e a resposta é sempre a mesma, sem
-dizer se o celular está na casa. A conta da Central inteira impede que alguém, errando o código de propósito com o
-celular de outra pessoa, só trave aquela pessoa.
+dizer se o celular está na casa. A conta por celular segura quem tenta adivinhar um código; a da Central inteira segura
+quem tenta muitos celulares com poucas tentativas em cada um. O custo: quem errar 20 vezes de propósito trava a entrada
+de celular novo da casa inteira por 15 minutos (quem já entrou não é afetado).
 
 **Q-209** (integracao.md). Como quem trocou de celular, ou apagou o App AVX, pega um código novo. Sugestão: para um
 morador, o titular gera em Ajustes › Pessoas › a pessoa (J1a), que chega pelo compartilhar do celular dele, como o
