@@ -6,9 +6,10 @@ Home Assistant (nucleo/casa.py) ou ao que ela guarda (nucleo/armazem.py) e respo
 
 Os pedidos que chegam do servidor da AVX pelo túnel (a mensalidade, os códigos do administrador, o fim do acesso do
 instalador, o entregar a casa e o papel que o portão pergunta) são métodos à parte, que a camada da porta só chama
-para o servidor (PR seguinte).
+para o servidor (porta.py).
 """
 
+import asyncio
 import inspect
 import logging
 import math
@@ -88,8 +89,22 @@ class Integracao:
         }
 
     # A entrada e o pedido
-    async def entrar(self, celular, codigo):
-        return await self.entradas.entrar(celular, codigo)
+    async def entrar(self, celular, codigo, via="casa"):
+        """A entrada do celular. Pelo portão (via "fora"), só com a mensalidade e só para os adultos (DEC-032)."""
+        if via != "fora":
+            return await self.entradas.entrar(celular, codigo)
+        if not self.mensalidade:
+            return _nao("O acesso de fora precisa da mensalidade. Entre de dentro de casa.")
+
+        def aceitar(pessoa):
+            if pessoa.get("papel") not in PODE_DE_FORA:
+                return "Esta entrada é feita dentro de casa, na rede da casa."
+            return None
+        return await self.entradas.entrar(celular, codigo, aceitar)
+
+    def pode_ouvir(self, papel, via):
+        """Quem ouve a casa pela porta continua podendo? De fora, só os adultos, com a mensalidade."""
+        return bool(papel) and (via != "fora" or (papel in PODE_DE_FORA and self.mensalidade))
 
     async def pedido(self, chave, metodo, args=(), via="casa"):
         """Um pedido do contrato. via: "casa" (direto, pela rede da casa) ou "fora" (pelo portão)."""
@@ -154,6 +169,25 @@ class Integracao:
         for fn in list(self._ouvintes):
             fn()
 
+    def nova_fila(self):
+        """Uma fila para quem ouve a casa pela porta: guarda no máximo um "mudou" pendente."""
+        fila = asyncio.Queue(maxsize=1)
+
+        def avisar():
+            if fila.empty():
+                fila.put_nowait(True)
+        fila.avisar = avisar
+        self._ouvintes.append(avisar)
+        return fila
+
+    def largar_fila(self, fila):
+        if fila.avisar in self._ouvintes:
+            self._ouvintes.remove(fila.avisar)
+
+    @staticmethod
+    def pode_de_fora(papel):
+        return papel in PODE_DE_FORA
+
     # O que a pessoa vê
     async def _todas_as_cenas(self):
         entrega = [{**c, "origem": "entrega"} for c in await self.casa.cenas_entrega()]
@@ -177,7 +211,7 @@ class Integracao:
             for x in a["aparelhos"]:
                 tudo[x["id"]] = {**x, "ambiente": a["id"]}
             if a.get("clima"):
-                tudo[a["clima"]["id"]] = {**a["clima"], "nome": "Clima", "tipo": "clima", "responde": True,
+                tudo[a["clima"]["id"]] = {"responde": True, **a["clima"], "nome": "Clima", "tipo": "clima",
                                           "ambiente": a["id"]}
         return tudo
 
@@ -323,7 +357,9 @@ class Integracao:
             if not isinstance(e, dict) or not isinstance(e.get("id"), str) or e["id"] not in aparelhos:
                 return _nao("Um dos aparelhos da cena não está mais aqui.")
             comando = {k: v for k, v in e.items() if k in COMANDOS}
-            if comando and not _comando_valido(comando):
+            if not comando:
+                return _nao("Escolha o que cada aparelho faz na cena.")
+            if not _comando_valido(comando):
                 return _nao(INCOMPLETO)
             estados.append({"id": e["id"], **comando})
         if not estados:
@@ -344,7 +380,8 @@ class Integracao:
                 id_, n = f"{base}-{n}", n + 1
         nova = {"id": id_, "nome": nome, "estados": estados}
         if origem == "entrega":
-            await self.casa.salvar_cena_entrega(nova)
+            if await self.casa.salvar_cena_entrega(nova) is False:
+                return _nao("A cena não pôde ser guardada. Confira o que cada aparelho faz na cena e tente de novo.")
         else:
             nova["origem"] = origem
             nova["dono"] = existente.get("dono") if existente else sessao.pessoa.get("nome", "")
@@ -362,7 +399,8 @@ class Integracao:
         if not cena or not pode_mudar_cena(sessao.papel, cena["origem"]):
             return _nao("Essa cena não pode ser apagada por você.")
         if cena["origem"] == "entrega":
-            await self.casa.apagar_cena_entrega(id_)
+            if await self.casa.apagar_cena_entrega(id_) is False:
+                return _nao("A cena não pôde ser apagada agora. Tente de novo.")
         else:
             await self.armazem.apagar_cena(id_)
         self.mudou()

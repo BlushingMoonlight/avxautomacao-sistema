@@ -3,12 +3,15 @@ segurança, o acesso de fora e os ajustes."""
 
 import unittest
 
-from testes.base import entrar, montar
+from testes.base import cena_guardada, entrar, montar
 
 
 class TestePedidos(unittest.IsolatedAsyncioTestCase):
+    async def novo_armazem(self):
+        return None   # o armazém na memória; o test_banco.py dá o do Postgres
+
     async def asyncSetUp(self):
-        self.integ, self.casa, self.arm, self.rel = montar()
+        self.integ, self.casa, self.arm, self.rel = montar(await self.novo_armazem())
         self.marina = await entrar(self.integ, "entrega", "4899990001", "Marina", "titular")
         self.rafael = await entrar(self.integ, "convite", "4899990002", "Rafael", "morador")
         self.theo = await entrar(self.integ, "convite", "4899990003", "Theo", "limites",
@@ -120,7 +123,7 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         r = await self.integ.pedido(self.rafael, "salvarCena", [{"nome": "Café da manhã",
                                                                  "estados": [{"id": "luz-cozinha", "ligado": True}]}])
         self.assertEqual(r, {"ok": True, "id": "cafe-da-manha"})
-        cena = self.arm.cenas["cafe-da-manha"]
+        cena = await cena_guardada(self.arm, "cafe-da-manha")
         self.assertEqual((cena["origem"], cena["dono"]), ("familia", "Rafael"))
         self.assertFalse((await self.integ.pedido(self.theo, "salvarCena", [{"nome": "X", "estados": []}]))["ok"])
         self.assertTrue((await self.integ.pedido(self.marina, "apagarCena", ["cafe-da-manha"]))["ok"])
@@ -131,7 +134,7 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
                                                           "estados": [{"id": "luz-teto", "ligado": True}]}])
         self.assertTrue(r["ok"], r)
         self.assertIn("chegar", [c["id"] for c in self.casa.entrega])
-        self.assertNotIn("chegar", self.arm.cenas)
+        self.assertIsNone(await cena_guardada(self.arm, "chegar"))
 
     async def test_ate_4_favoritas(self):
         for nome in ("A", "B", "C"):
@@ -155,7 +158,7 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
                                     "sozinha": {"sim": False, "dias": "todo dia", "hora": "21:00"}})
         self.assertFalse((await self.integ.pedido(self.rafael, "sozinha", ["leitura", True]))["ok"])
         self.assertTrue((await self.integ.pedido(self.marina, "sozinha", ["leitura", True]))["ok"])
-        self.assertTrue(self.arm.cenas["leitura"]["sozinha"]["sim"])
+        self.assertTrue((await cena_guardada(self.arm, "leitura"))["sozinha"]["sim"])
 
     # A segurança
     async def test_a_porta_e_dos_adultos(self):
@@ -184,6 +187,24 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         self.assertFalse((await self.integ.pedido(self.theo, "estado", via="fora"))["ok"])
         self.assertEqual(await self.integ.papel_da_chave(self.theo), "limites")
         self.assertIsNone(await self.integ.papel_da_chave("inventada"))
+
+    async def test_a_primeira_entrada_pelo_portao(self):
+        r = await self.integ.pedido(self.marina, "ajustar", ["convidar", {"celular": "4899990006",
+                                                                          "papel": "limites"}])
+        r2 = await self.integ.pedido(self.marina, "ajustar", ["convidar", {"celular": "4899990007"}])
+        self.assertFalse((await self.integ.entrar("4899990007", r2["codigo"], via="fora"))["ok"])  # sem mensalidade
+        self.integ.mensalidade = True
+        self.assertFalse((await self.integ.entrar("4899990006", r["codigo"], via="fora"))["ok"])   # a criança
+        self.assertTrue((await self.integ.entrar("4899990006", r["codigo"]))["ok"])   # o código continua valendo
+        self.assertTrue((await self.integ.entrar("4899990007", r2["codigo"], via="fora"))["ok"])
+
+    def test_quem_ouve_de_fora(self):
+        self.assertFalse(self.integ.pode_ouvir("titular", "fora"))       # sem mensalidade
+        self.integ.mensalidade = True
+        self.assertTrue(self.integ.pode_ouvir("titular", "fora"))
+        self.assertFalse(self.integ.pode_ouvir("limites", "fora"))
+        self.assertTrue(self.integ.pode_ouvir("limites", "casa"))
+        self.assertFalse(self.integ.pode_ouvir(None, "casa"))
 
     # Os ajustes e o que ainda não está ligado
     async def test_convidar_no_formato_do_app(self):
@@ -233,6 +254,7 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
             (self.marina, "salvarCena", [{"nome": "X", "porta": "sim",
                                           "estados": [{"id": "luz-teto", "ligado": True}]}]),
             (self.marina, "salvarCena", [{"nome": "X", "estados": [{"id": ["luz-teto"]}]}]),
+            (self.marina, "salvarCena", [{"nome": "X", "estados": [{"id": "luz-teto"}]}]),     # só o id
             (self.marina, "salvarCena", [{"id": ["x"], "nome": "X", "estados": [{"id": "luz-teto"}]}]),
             (self.marina, "salvarCena", [{"nome": "X" * 61, "estados": [{"id": "luz-teto", "ligado": True}]}]),
             (self.marina, "renomear", ["living", {"nome": "Sala"}]),

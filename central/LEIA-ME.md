@@ -22,8 +22,9 @@ seção.
 A **integração da AVX** (a peça do Home Assistant que atende o App AVX e fala com o servidor pelo túnel, DEC-121) fica
 em [`central/integracao/`](integracao/LEIA-ME.md), ao lado desta configuração, porque roda na Central; o fluxo dela
 está no [`integracao.md`](../docs/fluxo/integracao.md). O núcleo (a entrada do celular, os papéis e o caminho de cada
-pedido) está no código; a ligação ao Home Assistant, a porta própria e o banco local vêm em seguida, e o mordomo no
-PR 17. O App
+pedido), a porta própria (a 8124), a ligação ao Home Assistant e o banco local (as tabelas do esquema `avx`, que ela
+mesma cria ao subir, DEC-194) estão no código; o mordomo vem no PR 17. O bloco `avx:` do [`configuration.yaml`](homeassistant/configuration.yaml) fica desligado até a
+integração ser copiada para a Central. O App
 AVX, que fala com ela, fica na pasta própria dele, `app/` (DEC-120).
 
 ```mermaid

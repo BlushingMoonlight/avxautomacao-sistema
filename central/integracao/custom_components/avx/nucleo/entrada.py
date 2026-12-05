@@ -100,12 +100,16 @@ class Entradas:
             lista = []
         await self.armazem.gravar_tentativas(quem, lista)
 
-    async def entrar(self, celular: str, codigo: str) -> dict:
-        """O celular e o código → { ok: True, chave } ou { ok: False, motivo }, sempre o mesmo motivo no erro."""
-        async with self._trava:
-            return await self._entrar(so_digitos(celular), str(codigo or ""))
+    async def entrar(self, celular: str, codigo: str, aceitar=None) -> dict:
+        """O celular e o código → { ok: True, chave } ou { ok: False, motivo }, sempre o mesmo motivo no erro.
 
-    async def _entrar(self, celular, codigo):
+        aceitar(pessoa) → None ou um motivo: a última conferência antes de gastar o código (a primeira entrada de fora,
+        pelo portão, só para os adultos, DEC-032). Recusado assim, o código continua valendo.
+        """
+        async with self._trava:
+            return await self._entrar(so_digitos(celular), str(codigo or ""), aceitar)
+
+    async def _entrar(self, celular, codigo, aceitar=None):
         agora = self.relogio.agora()
         if await self._esperando("*", agora) or await self._esperando(celular, agora):
             return {"ok": False, "motivo": regras.MOTIVO_ESPERA}
@@ -119,6 +123,9 @@ class Entradas:
             await self._errou(celular, regras.TENTATIVAS_CELULAR, agora)
             await self._errou("*", regras.TENTATIVAS_CENTRAL, agora)
             return {"ok": False, "motivo": regras.MOTIVO_CODIGO}
+        motivo = aceitar(achado["pessoa"]) if aceitar else None
+        if motivo:
+            return {"ok": False, "motivo": motivo}
         await self.armazem.apagar_codigo(achado["resumo"])
         await self.armazem.gravar_tentativas(celular, [])
         if achado["tipo"] == "entrega":

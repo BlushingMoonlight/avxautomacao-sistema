@@ -1,7 +1,103 @@
 """A integração da AVX no Home Assistant (DEC-121), para as sessões do Claude e para quem confere os PRs.
 
-Esta pasta vira o componente `avx` do Home Assistant da Central. Por enquanto, só o núcleo (`nucleo/`) está no
-código: a entrada do celular, os papéis e o caminho de cada pedido, em Python puro, sem o Home Assistant, testado com
-uma casa falsa e um relógio fixo. A ligação ao Home Assistant, a porta própria da integração e o banco local entram
-nos PRs seguintes (central/integracao/LEIA-ME.md). O fluxo é o docs/fluxo/integracao.md.
+O componente `avx` do Home Assistant da Central. Ele liga o núcleo (nucleo/, Python puro e testado) à casa de verdade
+(ha.py) e abre a porta própria da integração (porta.py), separada da tela de administração do Home Assistant
+(ADR 0013). O fluxo é o docs/fluxo/integracao.md; o que só a casa de teste confere está no LEIA-ME desta pasta.
+
+No configuration.yaml da Central (os valores vêm do secrets.yaml, nunca do repositório):
+
+    avx:
+      chave_servidor: !secret avx_chave_servidor
+      nome_casa: !secret avx_nome_casa
+      banco: !secret avx_banco_url
+      porta: 8124
+      certificado: /ssl/fullchain.pem
+      chave_certificado: /ssl/privkey.pem
+
+O Home Assistant só lê este arquivo quando o componente é carregado: os imports dele ficam dentro das funções, para o
+núcleo e os testes rodarem sem o Home Assistant instalado.
 """
+
+DOMINIO = "avx"
+PORTA = 8124
+
+
+async def async_setup(hass, config):
+    import logging
+    import ssl
+
+    import voluptuous as vol
+    from aiohttp import web
+    from homeassistant.const import EVENT_HOMEASSISTANT_STOP, EVENT_STATE_CHANGED
+    from homeassistant.core import callback
+    from homeassistant.helpers import config_validation as cv
+
+    from .ha import DOMINIOS_DA_CASA, CasaHomeAssistant
+    from . import banco
+    from .nucleo.armazem import ArmazemMemoria
+    from .nucleo.integracao import Integracao
+    from .nucleo.relogio import Relogio
+    from .porta import criar_app
+
+    log = logging.getLogger(__name__)
+    esquema = vol.Schema({
+        vol.Required("chave_servidor"): cv.string,
+        vol.Optional("nome_casa", default=""): cv.string,
+        vol.Optional("banco"): cv.string,
+        vol.Optional("porta", default=PORTA): cv.port,
+        vol.Optional("certificado"): cv.string,
+        vol.Optional("chave_certificado"): cv.string,
+    })
+    if DOMINIO not in config:
+        return True
+    conf = esquema(config[DOMINIO])
+    if len(conf["chave_servidor"]) < 32 or conf["chave_servidor"] == "TROCAR":
+        log.error("A chave do servidor da AVX está curta ou é a do modelo: a integração da AVX não sobe.")
+        return False
+
+    # O banco local (o esquema avx do Postgres da Central), com as tabelas em dia ao subir. Sem ele, só na bancada, o
+    # armazém é na memória: reiniciar apaga as entradas e as cenas da família.
+    if conf.get("banco"):
+        # O que lê o disco (os arquivos de sql/ e o próprio asyncpg) roda fora do loop do Home Assistant
+        import importlib
+        await hass.async_add_executor_job(importlib.import_module, "asyncpg")
+        textos = await hass.async_add_executor_job(banco.ler_sql)
+        pool = await banco.abrir(conf["banco"], textos)
+        armazem = banco.ArmazemPostgres(pool)
+    else:
+        pool = None
+        armazem = ArmazemMemoria()
+        log.warning("A integração da AVX está sem o banco local: só para a bancada, nunca numa casa.")
+    integracao = Integracao(CasaHomeAssistant(hass), armazem, Relogio(), nome_casa=conf["nome_casa"])
+    hass.data[DOMINIO] = integracao
+
+    @callback
+    def mudou(evento):
+        # No loop do Home Assistant (o @callback), nunca numa thread à parte: as filas do ouvir são do loop
+        entidade = evento.data.get("entity_id", "")
+        if entidade.split(".", 1)[0] in DOMINIOS_DA_CASA:
+            integracao.mudou()
+    hass.bus.async_listen(EVENT_STATE_CHANGED, mudou)
+
+    contexto = None
+    if conf.get("certificado") and conf.get("chave_certificado"):
+        def carregar():
+            ctx = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+            ctx.load_cert_chain(conf["certificado"], conf["chave_certificado"])
+            return ctx
+        contexto = await hass.async_add_executor_job(carregar)
+    else:
+        log.warning("A porta da AVX está sem o certificado: só a rede da casa, só para a bancada.")
+
+    # O certificado é lido ao subir: quando o servidor manda o renovado, a Central reinicia (central/integracao/LEIA-ME).
+    runner = web.AppRunner(criar_app(integracao, conf["chave_servidor"], com_tls=contexto is not None),
+                           shutdown_timeout=2)
+    await runner.setup()
+    await web.TCPSite(runner, port=conf["porta"], ssl_context=contexto).start()
+
+    async def parar(_evento):
+        await runner.cleanup()
+        if pool:
+            await pool.close()
+    hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, parar)
+    return True

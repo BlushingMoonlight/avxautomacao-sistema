@@ -57,10 +57,22 @@ recorder:
 # O certificado comum debaixo de casa.avxautomacao.com.br (DEC-137), que o servidor renova e manda pelo túnel.
 # Fica desligado até o certificado estar em /ssl: sem os dois arquivos, o Home Assistant sobe sem a tela (modo de
 # recuperação). Quando o certificado chegar, tirar o "#" das três linhas e reiniciar (central/LEIA-ME.md, passo 6).
-# O resto do http (o que o portão e o servidor alcançam pelo túnel) vem com a integração da AVX (PR 15 e PR 17).
+# O portão e o servidor não chegam a esta porta (a 8123, da tela de administração): eles chegam só à porta da
+# integração da AVX, logo abaixo (ADR 0013).
 # http:
 #   ssl_certificate: /ssl/fullchain.pem
 #   ssl_key: /ssl/privkey.pem
+
+# A integração da AVX (central/integracao/): a porta própria, a 8124, separada da tela de administração (ADR 0013).
+# Fica desligada até a integração estar copiada em /config/custom_components/avx e o certificado em /ssl; então,
+# tirar o "#" das linhas e reiniciar (central/integracao/LEIA-ME.md). Sem o certificado, ela só serve para a bancada.
+# avx:
+#   chave_servidor: !secret avx_chave_servidor
+#   nome_casa: !secret avx_nome_casa
+#   banco: !secret avx_banco_url
+#   porta: 8124
+#   certificado: /ssl/fullchain.pem
+#   chave_certificado: /ssl/privkey.pem
 
 logger:
   default: warning

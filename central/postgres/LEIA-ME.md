@@ -10,7 +10,7 @@ casa fica só nele e não tem cópia fora da casa (DEC-017; ADR 0012, item 6).
 | --- | --- | --- |
 | Banco `casa` | O banco da casa | `ha_historico` |
 | Esquema `public` | O histórico do Home Assistant (o `recorder`), que cria as tabelas dele | `ha_historico` |
-| Esquema `avx` | A integração da AVX: as pessoas, as regras, os avisos, a conversa, o mordomo e o gêmeo. As tabelas entram com o App AVX (PR 15) e o mordomo (PR 17) | `avx_integracao` |
+| Esquema `avx` | A integração da AVX: as pessoas, as entradas dos celulares, as cenas da família e as favoritas; depois, as regras, os avisos, a conversa, o mordomo e o gêmeo. A própria integração cria e atualiza as tabelas ao subir (DEC-194), com os arquivos do [`sql/` dela](../integracao/custom_components/avx/sql/001_entrada.sql) | `avx_integracao` |
 
 A integração da AVX lê o histórico (o mordomo responde sobre a casa), mas não grava nele.
 
