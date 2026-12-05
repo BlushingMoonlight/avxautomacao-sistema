@@ -109,10 +109,12 @@ Os passos 1, 2 e 4 são serviços do mesmo Compose isolado (passo 4); estão sep
    - o cliente do Tailscale, apontado para o Headscale do projeto `avx`, com uma chave própria (ADR 0010), **no modo
      do kernel** (`TS_USERSPACE=false`, o `/dev/net/tun` e o `NET_ADMIN`): no outro modo, o padrão da imagem, cada
      pedido do túnel chegaria de dentro do próprio container e pareceria a rede da casa (seção 3); e com
-     `--accept-routes`, se houver a ponte da seção 1.3;
+     `--accept-routes`, se houver a ponte da seção 1.3; e um volume para o estado dele (`TS_STATE_DIR`), para não
+     entrar de novo no Headscale a cada atualização do Compose;
    - o Postgres do passo 1 e o broker do passo 2, no mesmo Compose, em vez de serviços à parte.
 
-   **Sem "Domains" e sem "Ports" para o Home Assistant:** a tela de administração (a 8123) também só pelo túnel, com o
+   **Sem "Domains" e sem "Ports" para o Home Assistant nem para o cliente do Tailscale** (a 8123 e a 8124 moram na rede
+   do serviço do Tailscale): a tela de administração (a 8123) também só pelo túnel, com o
    aplicativo do Tailscale no iPad do Jean apontado para o Headscale. Assim a tela não passa pelo Traefik, e o
    `configuration.yaml` fica igual ao da Central. Depende do Headscale montado (o item 3 da seção 4 do
    [plano](../docs/planos/projeto-inteiro.md)).
