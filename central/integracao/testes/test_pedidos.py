@@ -203,10 +203,17 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
 
     # O acesso de fora (DEC-032)
     async def test_de_fora_so_com_a_mensalidade_e_so_os_adultos(self):
-        self.assertFalse((await self.integ.pedido(self.marina, "estado", via="fora"))["ok"])
+        r = await self.integ.pedido(self.marina, "estado", via="fora")
+        self.assertEqual(r["por"], "fora")                # o App AVX tenta por dentro, sem apagar a entrada (DEC-201)
+        self.assertNotIn("entrar", r)
+        e = r["estado"]                                   # só o porquê, nada da casa (DEC-011)
+        self.assertEqual((e["rede"], e["mensalidade"], e["ambientes"], e["cenas"]), ("fora", False, [], []))
+        r = await self.integ.pedido(self.marina, "porta", ["porta-entrada", True], via="fora")
+        self.assertEqual((r["ok"], r["por"]), (False, "fora"))
         self.integ.mensalidade = True
         self.assertEqual((await self.estado(self.marina, via="fora"))["rede"], "fora")
-        self.assertFalse((await self.integ.pedido(self.theo, "estado", via="fora"))["ok"])
+        r = await self.integ.pedido(self.theo, "estado", via="fora")
+        self.assertEqual((r["ok"], r["por"]), (False, "fora"))
         self.assertEqual(await self.integ.papel_da_chave(self.theo), "limites")
         self.assertIsNone(await self.integ.papel_da_chave("inventada"))
 

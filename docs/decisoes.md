@@ -40,10 +40,16 @@ está no [`integracao.md`](fluxo/integracao.md), seção 2, e o código no [`app
   (`convite`, `entrega` ou `instalador`) e o código da Central da DEC-132; a integração monta o link do convite quando
   sabe o código da Central dela (o `codigo_central` do bloco `avx:` do Home Assistant);
 - **dois caminhos com a mesma conversa:** direto, no nome da Central (DEC-137), e pelo portão
-  (`app.avxautomacao.com.br/portao/<código da Central>`), que repassa pelo túnel; o App AVX tenta primeiro o que
-  respondeu por último e, sem resposta em 4 segundos, o outro. O portão é servido no PR do servidor que o liga;
-- **no celular ficam só o código da Central e a chave**; quando a Central diz que a chave não vale mais, ela sai do
-  celular e volta a tela sem o link;
+  (`app.avxautomacao.com.br/portao/<código da Central>`), que repassa pelo túnel. O App AVX acha o caminho com a
+  pergunta leve (o estado): o que respondeu por último primeiro e, sem resposta em 4 segundos, o outro. **Um comando
+  vai só pelo caminho achado, espera até 15 segundos e nunca é mandado duas vezes**: sem resposta, a pessoa vê o erro
+  e tenta de novo. O portão é servido no PR do servidor que o liga;
+- **a recusa de fora não tira a entrada**: de fora, sem a mensalidade, o estado traz só o nome da casa e da pessoa
+  (a tela diz que o acesso de fora precisa da mensalidade), e o morador com limites recebe o porquê; as duas respostas
+  vêm marcadas (`por`: `fora`), e o App AVX continua tentando o caminho de dentro de casa;
+- **no celular ficam só o código da Central e a chave**; só quando a Central diz que a chave não vale mais (`entrar`)
+  ela sai do celular e volta a tela sem o link. O link novo manda: a entrada guardada nem liga enquanto a pessoa entra
+  por ele;
 - **cada recusa diz ao App AVX que tela mostrar**, no campo `por` (`codigo`, `espera`, `mensalidade` ou `dentro`); sem
   resposta, a tela "sem resposta";
 - **a tela C2 passa a mostrar o clima de cada ambiente**, para a cena de entrega guardá-lo, e a Central responde quais

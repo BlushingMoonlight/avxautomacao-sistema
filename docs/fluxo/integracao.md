@@ -59,8 +59,10 @@ chave, e o portão não guarda que celular é de que casa (DEC-195).
 **Como o App AVX chega à Central** (DEC-201): o link é `https://app.avxautomacao.com.br/#/entrar/<tipo>/<código da
 Central>/<código>`, com o tipo do código (`convite`, `entrega` ou `instalador`). O App AVX fala com a Central por dois
 caminhos, com a mesma conversa: direto, no nome dela (`<código>.casa.avxautomacao.com.br`, na porta da integração), e
-pelo portão (`app.avxautomacao.com.br/portao/<código da Central>`), que repassa pelo túnel. Ele tenta primeiro o
-caminho que respondeu por último e, sem resposta em poucos segundos, o outro. No celular ficam só o código da Central e
+pelo portão (`app.avxautomacao.com.br/portao/<código da Central>`), que repassa pelo túnel. Ele acha o caminho
+perguntando o estado: o que respondeu por último primeiro e, sem resposta em poucos segundos, o outro. Um comando vai
+só pelo caminho achado e nunca vai duas vezes. A recusa de fora (sem a mensalidade, o morador com limites) não tira a
+entrada do celular, e o caminho de dentro de casa continua sendo tentado. No celular ficam só o código da Central e
 a chave. Cada recusa diz ao App AVX qual tela mostrar (`por`: o código que não confere, a espera, a mensalidade ou a
 entrada de dentro de casa); quando a chave deixa de valer (a pessoa foi tirada, a casa foi entregue), ela sai do
 celular e volta a tela sem o link.

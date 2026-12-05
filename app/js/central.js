@@ -75,15 +75,18 @@ export class Central {
 //
 // A Central da casa atende na porta da integração (central/integracao/, a 8124), por dois caminhos, com a mesma
 // conversa: direto, dentro de casa, no nome da Central (<código>.casa.avxautomacao.com.br), e de fora pelo portão do
-// servidor da AVX (app.avxautomacao.com.br/portao/<código>), que repassa pelo túnel. O app tenta primeiro o caminho que
-// deu certo por último e, sem resposta em poucos segundos, o outro. No celular fica só o código da Central e a chave da
-// entrada (DEC-195): nunca dado da casa.
+// servidor da AVX (app.avxautomacao.com.br/portao/<código>), que repassa pelo túnel. O app acha o caminho com uma
+// pergunta leve (o estado), que pode ir pelos dois: sem resposta em poucos segundos, o outro. Um comando vai só pelo
+// caminho achado e nunca é mandado duas vezes: sem resposta, a pessoa vê o erro e tenta de novo. A recusa de fora (sem
+// a mensalidade, o morador com limites) não prende o app no portão: o caminho de dentro continua sendo tentado. No
+// celular fica só o código da Central e a chave da entrada (DEC-195): nunca dado da casa.
 
 const APP = 'https://app.avxautomacao.com.br';
 export const CODIGO_CENTRAL = /^AVX-\d{4,6}$/;          // o código da Central (DEC-132)
 const TIPOS = ['convite', 'entrega', 'instalador'];      // os códigos de entrada (integracao.md, seção 2)
 const GUARDADO = 'avx.entrada';
-const PRAZO = 4000;                                       // sem resposta nisso, o app tenta o outro caminho
+const PRAZO = 4000;                                       // a pergunta leve: sem resposta nisso, o outro caminho
+const PRAZO_COMANDO = 15000;                              // o comando: mais que os 10 s que a Central espera o aparelho
 export const SEM_RESPOSTA = 'A Central da casa não respondeu. Confira a internet do celular e tente de novo. Na casa, ligue-se à rede dela.';
 
 // O link da mensagem: #/entrar/<tipo>/<código da Central>/<código>, depois do "#", que não vai a servidor nenhum (DEC-198)
@@ -106,16 +109,26 @@ export const entradaGuardada = {
 };
 
 export class CentralReal extends Central {
-  constructor(central, chave = null, { buscar = (...a) => fetch(...a), prazo = PRAZO } = {}) {
+  constructor(central, chave = null, { buscar = (...a) => fetch(...a), prazo = PRAZO, prazoComando = PRAZO_COMANDO } = {}) {
     super();
     this.central = central;
     this.chave = chave;
     this.buscar = buscar;
     this.prazo = prazo;
+    this.prazoComando = prazoComando;
     this.caminhos = [`https://${central.toLowerCase()}.casa.avxautomacao.com.br:8124/avx/v1`, `${APP}/portao/${central}/avx/v1`];
     this.via = 0;              // o caminho que respondeu por último
+    this.achou = false;        // se o caminho já foi achado por uma pergunta leve
     this.ouvintes = [];
+    this.largada = false;      // a Central largada (a pessoa saiu, ou entrou de novo) não ouve nem avisa mais
+    this.escuta = null;        // a ligação aberta do ouvir, para largar
     this.saiu = () => {};      // a entrada deixou de valer (a pessoa foi tirada, a casa foi entregue)
+  }
+
+  largar() {
+    this.largada = true;
+    this.ouvintes = [];
+    this.escuta?.abort();
   }
 
   cabecalhos(json) {
@@ -124,27 +137,47 @@ export class CentralReal extends Central {
     return h;
   }
 
-  // Um pedido à Central: o caminho de antes primeiro, depois o outro. Sem resposta nos dois, lança o erro.
-  async chamar(rota, corpo) {
-    const ordem = [this.via, 1 - this.via];
-    for (const i of ordem) {
+  // Um pedido à Central: o caminho de antes primeiro, depois o outro. A pergunta leve (leve: true) pode ir pelos dois;
+  // o comando que ficou sem resposta não vai de novo pelo outro caminho, porque pode já ter chegado. Sem resposta, lança
+  // o erro. A recusa de fora (por: 'fora') não prende o caminho: só volta se o de dentro também não atender.
+  async chamar(rota, corpo, { leve = false } = {}) {
+    let deFora = null;
+    for (const i of [this.via, 1 - this.via]) {
       const parar = new AbortController();
-      const prazo = setTimeout(() => parar.abort(), this.prazo);
+      const prazo = setTimeout(() => parar.abort(), leve ? this.prazo : this.prazoComando);
+      let r;
       try {
-        const r = await this.buscar(this.caminhos[i] + rota, { method: 'POST', headers: this.cabecalhos(true), body: JSON.stringify(corpo), signal: parar.signal, cache: 'no-store' });
-        const dados = await r.json().catch(() => null);
-        // O caminho que não chega a esta Central (403 da porta, 404 do portão) conta como sem resposta
-        if (!dados || r.status === 403 || r.status === 404 || r.status >= 500) continue;
-        this.via = i;
-        return { status: r.status, dados };
-      } catch { /* sem resposta: o outro caminho */ } finally { clearTimeout(prazo); }
+        r = await this.buscar(this.caminhos[i] + rota, { method: 'POST', headers: this.cabecalhos(true), body: JSON.stringify(corpo), signal: parar.signal, cache: 'no-store' });
+      } catch {
+        clearTimeout(prazo);
+        // Sem ligação (o nome não chega, a rede recusa): o pedido não saiu, e o outro caminho pode ir. Passou do prazo
+        // com a ligação aberta: o comando pode ter chegado, e só a pergunta leve vai de novo.
+        if (parar.signal.aborted && !leve) throw new Error(SEM_RESPOSTA);
+        continue;
+      }
+      const dados = await r.json().catch(() => null);
+      clearTimeout(prazo);
+      // O caminho que não chega a esta Central (403 da porta, 404 do portão) conta como sem resposta
+      if (!dados || r.status === 403 || r.status === 404 || r.status >= 500) continue;
+      if (dados.por === 'fora') { deFora = deFora || { status: r.status, dados }; continue; }
+      this.via = i;
+      this.achou = true;
+      return { status: r.status, dados };
     }
+    if (deFora) return deFora;
     throw new Error(SEM_RESPOSTA);
+  }
+
+  // Achar o caminho antes de um comando, com a pergunta leve (o estado, que sem chave a Central só recusa)
+  async achar() {
+    if (this.achou) return;
+    try { await this.chamar('/pedido/estado', { args: [] }, { leve: true }); } catch { /* o comando tenta assim mesmo */ }
   }
 
   // A entrada: o celular e o código → { ok, chave } ou { ok: false, motivo, por } (DEC-201)
   async entrar(celular, codigo) {
     try {
+      await this.achar();
       const { dados } = await this.chamar('/entrar', { celular: String(celular || '').replace(/\D/g, ''), codigo: String(codigo || '').replace(/\D/g, '') });
       if (dados.ok && typeof dados.chave === 'string') { this.chave = dados.chave; return { ok: true }; }
       return { ok: false, motivo: dados.motivo || SEM_RESPOSTA, por: dados.por || 'codigo' };
@@ -152,15 +185,20 @@ export class CentralReal extends Central {
   }
 
   async pedido(nome, args) {
+    const leve = nome === 'estado';
     let r;
-    try { r = (await this.chamar(`/pedido/${nome}`, { args })).dados; } catch (e) { return { ok: false, motivo: e.message }; }
-    if (r.entrar) { this.chave = null; this.saiu(); }
+    try {
+      if (!leve) await this.achar();
+      r = (await this.chamar(`/pedido/${nome}`, { args }, { leve })).dados;
+    } catch (e) { return { ok: false, motivo: e.message }; }
+    // Só a chave que a Central não conhece mais tira a entrada do celular (a recusa de fora, não)
+    if (r.entrar === true) { this.chave = null; this.largar(); this.saiu(); }
     return r;
   }
 
   async estado() {
     const r = await this.pedido('estado', []);
-    if (!r.ok) throw Object.assign(new Error(r.motivo), { entrar: !!r.entrar });
+    if (!r.ok) throw Object.assign(new Error(r.motivo), { entrar: !!r.entrar, por: r.por });
     return r.estado;
   }
 
@@ -187,28 +225,43 @@ export class CentralReal extends Central {
   // Ouvir a casa: uma ligação aberta com a Central, que manda "mudou" a cada mudança. Caiu, o app pede o estado de novo
   // e liga outra vez, esperando cada vez mais (até 30 segundos).
   ouvir(fn) {
+    if (this.largada) return;
     this.ouvintes.push(fn);
     if (this.ouvintes.length === 1) this.escutar(1000);
   }
 
+  // A ligação vai pelo caminho de antes e, se ele não atender (ou recusar de fora), pelo outro. A Central manda um sinal
+  // de vida a cada 25 segundos: 60 segundos sem nada, a ligação conta como caída.
   async escutar(espera) {
-    if (!this.chave) return;
-    const avisar = () => this.ouvintes.forEach(f => f());
-    try {
-      const r = await this.buscar(this.caminhos[this.via] + '/ouvir', { headers: this.cabecalhos(false), cache: 'no-store' });
-      if (r.ok && r.body) {
-        espera = 1000;
-        const leitor = r.body.pipeThrough(new TextDecoderStream()).getReader();
-        let resto = '';
-        for (;;) {
-          const { value, done } = await leitor.read();
-          if (done) break;
-          const linhas = (resto + value).split('\n');
-          resto = linhas.pop();
-          if (linhas.includes('mudou')) avisar();
+    if (!this.chave || this.largada) return;
+    const avisar = () => { if (!this.largada) this.ouvintes.forEach(f => f()); };
+    for (const i of [this.via, 1 - this.via]) {
+      if (this.largada) return;
+      const parar = new AbortController();
+      this.escuta = parar;
+      let quieto = setTimeout(() => parar.abort(), this.prazo);
+      try {
+        const r = await this.buscar(this.caminhos[i] + '/ouvir', { headers: this.cabecalhos(false), cache: 'no-store', signal: parar.signal });
+        if (r.ok && r.body) {
+          espera = 1000;
+          const leitor = r.body.pipeThrough(new TextDecoderStream()).getReader();
+          let resto = '';
+          for (;;) {
+            clearTimeout(quieto);
+            quieto = setTimeout(() => parar.abort(), 60000);
+            const { value, done } = await leitor.read();
+            if (done) break;
+            const linhas = (resto + value).split('\n');
+            resto = linhas.pop();
+            if (linhas.includes('mudou')) avisar();
+          }
+          break;
         }
-      } else if (r.status === 401) { this.chave = null; this.saiu(); return; }
-    } catch { /* a ligação caiu */ }
+        const dados = await r.json().catch(() => null);
+        if (r.status === 401 && dados?.entrar === true) { this.chave = null; this.largar(); this.saiu(); return; }
+      } catch { /* a ligação caiu ou não chegou: o outro caminho */ } finally { clearTimeout(quieto); }
+    }
+    if (this.largada) return;
     avisar();
     setTimeout(() => this.escutar(Math.min(espera * 2, 30000)), espera);
   }

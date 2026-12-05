@@ -24,6 +24,8 @@ const link = lerLink(location.hash);
 if (link) history.replaceState(null, '', `${location.pathname}${location.search}#/`);
 let central = await abrirCentral(parametros);
 const real = !central || central instanceof CentralReal;
+// Com o link, a entrada nova manda: a guardada (que pode já não valer) nem liga, para não derrubar a tela do link
+if (real && link) central = null;
 // A entrada (null quando a pessoa já está na casa): com o link, o celular para escrever; sem entrada guardada, a orientação
 let ent = real && link ? { tela: 'link', link } : real && !central ? { tela: 'sem-link' } : null;
 
@@ -36,15 +38,19 @@ let rascunho = null;       // o que a pessoa escreveu num formulário que não p
 let fotos = {};            // a foto de agora de cada câmera, só enquanto a tela dela está aberta (DEC-070)
 let foraDaCena = null;     // a cena de entrega guardada sem um aparelho: { cena, ids }, para a C2 avisar (DEC-198)
 
-// A entrada deixou de valer (a pessoa foi tirada, a casa foi entregue): sai a chave, e volta a orientação
-function sairDaCasa() {
+// A entrada deixou de valer (a pessoa foi tirada, a casa foi entregue): sai a chave, e volta a orientação. Só vale o
+// aviso da Central que está em uso: uma Central largada não muda mais a tela.
+function sairDaCasa(c = central) {
+  if (c !== central) return;
+  central?.largar?.();
   entradaGuardada.apagar(); central = null; estado = null; ent = { tela: 'sem-link' }; desenhar();
 }
 
 function ligar(c) {
+  if (central && central !== c) central.largar?.();
   central = c;
-  if (c instanceof CentralReal) c.saiu = sairDaCasa;
-  c.ouvir(() => { if (!ent) carregar(); });
+  if (c instanceof CentralReal) c.saiu = () => sairDaCasa(c);
+  c.ouvir(() => { if (!ent && central === c) carregar(); });
 }
 
 // No iPhone, fora da Tela de Início, o lembrete de pôr o app lá (DEC-198)
@@ -82,7 +88,7 @@ async function carregar() {
   if (ent || !central) return desenhar();
   try { estado = await central.estado(); erro = null; ultimo = { casa: estado.casa, pessoa: estado.pessoa }; } catch (e) {
     estado = null; erro = e;
-    if (e.entrar) return sairDaCasa();
+    if (e.entrar) return;               // a CentralReal já avisou (saiu) e a tela já voltou à entrada
   }
   quemEntrou(estado?.pessoa.papel || ultimo?.pessoa.papel);
   desenhar();
@@ -98,7 +104,10 @@ function desenhar() {
   const [tela = '', id, passo] = partes;
   const ctx = { estado, erro, resultado, ultimo, fotos, rascunho, foraDaCena };
   let html;
-  if (tela === '' || tela === 'casa') html = casa.inicio(ctx);
+  // De fora, sem a mensalidade, a Central manda só o nome da casa e da pessoa (DEC-011, DEC-201): todas as telas mostram
+  // o início, que diz o porquê; só a mensalidade abre, para o titular
+  const semAcesso = estado?.rede === 'fora' && !estado.mensalidade && !(tela === 'ajustes' && id === 'mensalidade');
+  if (semAcesso || tela === '' || tela === 'casa') html = casa.inicio(ctx);
   else if (tela === 'aviso') html = casa.aviso(ctx, id, passo);
   else if (tela === 'agiu') html = casa.agiu(ctx);
   else if (tela === 'silencio') html = casa.silencio(ctx);

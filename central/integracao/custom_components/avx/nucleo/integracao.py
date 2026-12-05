@@ -126,9 +126,12 @@ class Integracao:
             return _nao("Esse pedido não existe.")
         if via == "fora":
             if sessao.papel not in PODE_DE_FORA:
-                return _nao("O acesso de fora é só dos adultos da casa.")
+                return _nao("O acesso de fora é só dos adultos da casa.", por="fora")
             if not self.mensalidade:
-                return _nao("O acesso de fora precisa da mensalidade.")
+                if metodo == "estado":
+                    return self._estado_de_fora(sessao)
+                return _nao("O acesso de fora precisa da mensalidade.", por="fora")
+            # "fora": a entrada continua valendo; o App AVX tenta o caminho de dentro de casa (DEC-201)
         if not pode(sessao.papel, metodo):
             return _nao("Isso não é liberado para você nesta casa.")
         fazer = self._pedidos.get(metodo)
@@ -268,6 +271,21 @@ class Integracao:
         else:
             situacao = "atende"
         return {"nome": self.nome_mordomo, "situacao": situacao, "conversa": []}
+
+    def _estado_de_fora(self, sessao):
+        """De fora, sem a mensalidade (DEC-011): só o nome da casa e da pessoa, para o App AVX dizer o porquê; nada da
+        casa. O "por" faz o App AVX tentar antes o caminho de dentro de casa (DEC-201)."""
+        return {"ok": True, "por": "fora", "estado": {
+            "casa": {"nome": self.nome_casa},
+            "pessoa": {"nome": sessao.pessoa.get("nome", ""), "papel": sessao.papel},
+            "rede": "fora", "mensalidade": False,
+            "avisos": [], "silencio": [], "agiu": [], "favoritas": [], "favoritasDaCasa": True, "favoritasDaPessoa": [],
+            "ambientes": [], "cenas": [],
+            "seguranca": {"portas": [], "alarme": None, "cameras": [], "sensores": [], "sirene": None,
+                          "fotoAutorizada": False},
+            "ajustes": {"eu": sessao.id, "mensalidade": "sem"},
+            "mordomo": None,
+        }}
 
     async def _estado(self, sessao, via="casa"):
         todos = deepcopy(await self.casa.ambientes())
