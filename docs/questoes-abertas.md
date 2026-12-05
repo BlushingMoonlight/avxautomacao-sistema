@@ -10,20 +10,22 @@ Como funciona:
 - quando o Jean responde, a resposta vira uma decisão (`DEC-NNN` em [decisoes.md](decisoes.md)) e a questão sai
   daqui, no mesmo PR.
 
-Próximo número livre: **Q-210**. As respondidas ficam na seção "Respondidas", no fim, e o número
+Próximo número livre: **Q-212**. As respondidas ficam na seção "Respondidas", no fim, e o número
 nunca é reusado.
 
 Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-206 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-193). Em aberto, as Q-207 a Q-209, da entrada do
-celular na Central ([integracao.md](fluxo/integracao.md)); o código usa a sugestão de cada uma como valor que se muda num
-lugar só, até a resposta:
+As Q-001 a Q-206 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-193). Em aberto, as Q-207 a Q-211, da entrada do
+celular na Central ([integracao.md](fluxo/integracao.md)). Até a resposta, cada valor fica num lugar só do código, para
+mudar sem mexer no resto:
 
 - **Q-207** (integracao.md). Por quanto tempo vale a entrada de um celular na Central. Sugestão: enquanto a pessoa estiver na casa; ela sai quando a pessoa é tirada, na entrega da casa, ou depois de 1 ano sem nenhum uso naquele celular.
-- **Q-208** (integracao.md). Quantas tentativas erradas do código antes de esperar. Sugestão: 5 tentativas erradas seguidas no mesmo celular; depois, 15 minutos de espera, com a mesma resposta sempre, sem dizer se o celular está na casa.
-- **Q-209** (integracao.md). Como quem trocou de celular, ou apagou o App AVX, pega um código novo. Sugestão: o titular gera um código novo para a pessoa em Ajustes › Pessoas › a pessoa (J1a), que chega pelo compartilhar do celular dele, como o convite (DEC-092).
+- **Q-208** (integracao.md). Quantas tentativas erradas do código antes de esperar. Sugestão: 5 tentativas erradas seguidas no mesmo celular, ou 20 na Central inteira; depois, 15 minutos de espera, com a mesma resposta sempre, sem dizer se o celular está na casa.
+- **Q-209** (integracao.md). Como quem trocou de celular, ou apagou o App AVX, pega um código novo. Sugestão: para um morador, o titular gera em J1a, pelo compartilhar, como o convite (DEC-092); o morador adulto não gera (DEC-033); para o titular, outro titular, ou, se ele é o único, o administrador pelo painel, como o código de entrega (DEC-111).
+- **Q-210** (integracao.md). Como o App AVX acha a casa na primeira entrada (DEC-137). Sugestão: o convite e o código de entrega vão num link que leva também o código da Central; o portão não guarda que celular é de que casa.
+- **Q-211** (integracao.md). Como o instalador entra na Central da casa que instala. Sugestão: o servidor manda à Central, pelo túnel, um código para o celular do instalador quando o administrador passa a casa (P4) ou reabre para uma visita (P4a), e o administrador o manda pelo compartilhar, como o código de entrega (DEC-111).
 
 As próximas
 nascem no fluxograma (`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no
