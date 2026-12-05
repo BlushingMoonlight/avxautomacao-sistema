@@ -93,7 +93,7 @@ que o site guarda de onde a pessoa veio (a página e a campanha), a caixa do ace
 da seção 11.3 do plano da Maria (a assistente virtual, que é uma IA, os fornecedores dela e o "pare"), sem a palavra
 WhatsApp. A **2026-12-v7** (avxautomacao, 05/12/2026) diz por quanto tempo a Maria guarda a cópia do contato que
 recebe da AVX: até 6 meses depois da última conversa com ela ou do último contato pelo site, e então tudo sai de uma vez
-(a limpeza da missão permanente e o prazo do CRM dela, nas decisões 260 e 181 do `marialuisa-sistema`). Tem de estar no
+(a limpeza da missão permanente e o prazo do CRM dela, as decisões 260 e 181 do `marialuisa-sistema`; as cópias de segurança guardam o apagado até serem substituídas). Tem de estar no
 ar antes de ligar o aviso à Maria (DEC-192). O parágrafo da prospecção pelo número publicado no Google Maps (pedido numa
 decisão do `marialuisa-sistema`) ainda não entrou: espera a revisão jurídica do Jean dos testes de legítimo interesse.
 
