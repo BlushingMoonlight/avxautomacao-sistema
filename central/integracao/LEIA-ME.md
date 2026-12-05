@@ -113,6 +113,7 @@ que os testes daqui não alcançam, e o retorno vira PR. O que vale conferir, em
    Assistant. Um aparelho que a cena não sabe guardar (um clima sem modo) fica de fora, e o App AVX ainda não avisa.
 4. **A porta, o alarme e a sirene:** se o alarme pede uma senha para armar (a integração arma sem senha). A sirene
    desligada pela titular (DEC-154) ainda não fica guardada.
-5. **De fora:** um pedido à 8124 que não vem da rede da casa nem do túnel é recusado.
+5. **De fora:** um pedido à 8124 que não vem da rede da casa nem do túnel é recusado; no teste no Dokploy, um pedido
+   de um container fora do Compose do Home Assistant não chega à 8124 (`central/teste-no-dokploy.md`, seção 3).
 
 Os itens do [`integracao.md`](../../docs/fluxo/integracao.md), seção 5, completam a lista.

@@ -85,30 +85,41 @@ entra pelo endereço dela.
 Tudo no projeto `avx` do Dokploy, sem tocar nos serviços dos outros projetos. As senhas saem do gerenciador de senhas
 e nunca vão para o repositório nem para o chat.
 
-1. **O Postgres do teste:** no projeto `avx`, "Create Service" › "Database" › PostgreSQL 16, só para o teste, separado
-   do Postgres do n8n e do banco `avx` do servidor (o dado da casa não se mistura com o da AVX, DEC-017). Depois, no
-   terminal dele no Dokploy, rodar o [`postgres/001_casa.sql`](postgres/001_casa.sql), que cria o banco `casa`, os
+Os passos 1, 2 e 4 são serviços do mesmo Compose isolado (passo 4); estão separados aqui só para explicar cada um.
+
+1. **O Postgres do teste:** um PostgreSQL 16 só para o teste, separado do Postgres do n8n e do banco `avx` do servidor
+   (o dado da casa não se mistura com o da AVX, DEC-017). Depois, no terminal dele no Dokploy, rodar o [`postgres/001_casa.sql`](postgres/001_casa.sql), que cria o banco `casa`, os
    usuários do histórico e da integração e o esquema `avx`, e dar uma senha a cada usuário, como numa Central
    ([`postgres/LEIA-ME.md`](postgres/LEIA-ME.md)).
-2. **O broker MQTT:** "Create Service" › "Compose", com a imagem `eclipse-mosquitto:2`, um usuário e uma senha por
-   aparelho (o arquivo de senhas do Mosquitto) e a porta 1883 só dentro do projeto, para o Home Assistant.
+2. **O broker MQTT:** a imagem `eclipse-mosquitto:2`, um usuário e uma senha por aparelho (o arquivo de senhas do
+   Mosquitto) e a porta 1883 só dentro do Compose, para o Home Assistant.
 3. **A entrada do broker pela internet, com TLS:** os aparelhos chegam ao broker com TLS e o certificado do Let's
    Encrypt, de um destes jeitos:
    - pela porta 443 que o Dokploy já usa, com uma rota TCP do Traefik só para o nome do broker (o TLS termina no
-     Traefik, e o broker recebe na 1883);
+     Traefik, e o broker recebe na 1883); depende de o MQTT do Shelly e do Tasmota mandar o nome do servidor na
+     ligação (o SNI), a conferir;
    - ou numa porta própria da VPS (a 8883).
 
    **Os dois mexem no Traefik ou na VPS, que são de todos os projetos: esperam o ok do orquestrador** (ADR 0011). O
    Dokploy pede mais um ponto de entrada no Traefik para o MQTT (o modelo do EMQX dele diz isso).
-4. **O Home Assistant:** "Create Service" › "Compose", pelo modelo "Home Assistant" do Dokploy (a imagem estável), com
-   o volume `/config` e o fuso de São Paulo. Em "Domains", um endereço com HTTPS para a porta 8123 (a tela de
-   administração), e a entrada em dois passos ligada no primeiro acesso.
-5. **Os arquivos do `/config`,** pelas "File Mounts" do Dokploy (o texto colado no próprio painel):
-   - o [`configuration.yaml`](homeassistant/configuration.yaml) da Central, igual, com um bloco a mais só no teste: o
-     `http:` com `use_x_forwarded_for: true` e o `trusted_proxies` da rede do Traefik, porque a tela chega pelo
-     Traefik; sem ele, o Home Assistant recusa a tela;
-   - o `secrets.yaml`, a partir do [`secrets.exemplo.yaml`](homeassistant/secrets.exemplo.yaml), com o endereço do
-     Postgres do passo 1 e a chave do servidor gerada para o teste (nunca a de outra Central).
+4. **O Home Assistant e o túnel, num Compose só:** "Create Service" › "Compose", com "Isolated Deployment" ligado
+   (o Compose fica numa rede só dele, fora da rede que o Dokploy divide entre os projetos), e quatro serviços:
+   - o Home Assistant, pela imagem estável do modelo "Home Assistant" do Dokploy, com o volume `/config` e o fuso de
+     São Paulo, **dividindo a rede com o cliente do túnel** (`network_mode: service:tailscale`);
+   - o cliente do Tailscale, apontado para o Headscale do projeto `avx`, com uma chave própria (ADR 0010), **no modo
+     do kernel** (`TS_USERSPACE=false`, o `/dev/net/tun` e o `NET_ADMIN`): no outro modo, o padrão da imagem, cada
+     pedido do túnel chegaria de dentro do próprio container e pareceria a rede da casa (seção 3); e com
+     `--accept-routes`, se houver a ponte da seção 1.3;
+   - o Postgres do passo 1 e o broker do passo 2, no mesmo Compose, em vez de serviços à parte.
+
+   **Sem "Domains" e sem "Ports" para o Home Assistant:** a tela de administração (a 8123) também só pelo túnel, com o
+   aplicativo do Tailscale no iPad do Jean apontado para o Headscale. Assim a tela não passa pelo Traefik, e o
+   `configuration.yaml` fica igual ao da Central. Depende do Headscale montado (o item 3 da seção 4 do
+   [plano](../docs/planos/projeto-inteiro.md)).
+5. **Os arquivos do `/config`,** pelas "File Mounts" do Dokploy (o texto colado no próprio painel): o
+   [`configuration.yaml`](homeassistant/configuration.yaml) da Central, igual, e o `secrets.yaml`, a partir do
+   [`secrets.exemplo.yaml`](homeassistant/secrets.exemplo.yaml), com o endereço do Postgres do Compose e a chave do
+   servidor gerada para o teste (nunca a de outra Central).
 6. **Os aparelhos:** no Home Assistant, a integração MQTT apontada para o broker; nos Shelly e no Tasmota, o broker
    pela internet, como na seção 1.
 7. **A integração da AVX**, quando o relatório disser "pode testar" (seção 3): a pasta
@@ -125,12 +136,18 @@ para o teste**:
    num container. Nada no código pergunta isso.
 2. **Um Postgres com o `001_casa.sql`:** o banco `casa`, o usuário `avx_integracao` e o esquema `avx`. As tabelas, a
    integração cria sozinha ao subir (DEC-194).
-3. **A porta da integração (a 8124) nunca passa pelo Traefik nem ganha um domínio no Dokploy.** A porta decide se o
-   pedido é de dentro de casa pelo endereço de quem pede: atrás do Traefik, todo pedido da internet chegaria com o
-   endereço interno do Traefik, e a internet inteira pareceria a rede da casa. No teste, a 8124 só é alcançada pelo
-   túnel, como numa Central de cliente: um cliente do Tailscale ao lado do Home Assistant (no mesmo Compose,
-   dividindo a rede com ele), com uma chave própria no Headscale (ADR 0010). Pelo túnel, todo pedido é "de fora", o
-   mesmo caminho de um morador longe de casa.
+3. **A porta da integração (a 8124) só pelo túnel.** A porta decide se o pedido é de dentro de casa pelo endereço de
+   quem pede, e todo endereço de uma rede de containers é privado, como o da rede da casa. Por isso, no teste:
+   - **a 8124 nunca entra em "Domains" nem em "Ports" do Dokploy.** Atrás do Traefik, ou publicada na VPS, todo pedido
+     da internet chegaria com um endereço interno, e a internet inteira pareceria a rede da casa;
+   - **o Compose fica isolado** (passo 4), fora da rede que o Dokploy divide entre os projetos: senão, qualquer
+     container dela (o n8n, o Traefik, os serviços dos outros projetos) seria tratado como "de casa";
+   - **o cliente do Tailscale fica no modo do kernel** (passo 4), para o pedido chegar com o endereço do túnel.
+
+   Assim, pelo túnel, todo pedido é "de fora", o mesmo caminho de um morador longe de casa. **O limite, com franqueza:**
+   um pedido de outro serviço do mesmo Compose (o broker, o Postgres) ainda conta como "de casa"; ele continua
+   precisando de um código ou de uma chave, como qualquer pedido. Se o Dokploy ligar o Traefik à rede isolada (para a
+   rota do broker), o Traefik também conta, e por isso nenhuma rota dele pode levar à 8124.
 4. **O que só a Central mostra:** "dentro de casa" (o App AVX direto na Central, pela rede da casa) e a casa sem
    internet só se conferem numa Central na casa (a primeira instalação de cliente). No teste, tudo é "de fora".
 5. **O App AVX ligado de verdade** espera as partes do servidor: o portão do App AVX e o túnel (PR 14 do plano), o
@@ -150,7 +167,6 @@ Consultadas em 05/12/2026. Fato é o que a fonte diz; leitura é o que a sessão
 | A descoberta dos Shelly pelo MQTT | Um script da comunidade anuncia os Gen2 a Gen4 ao Home Assistant pelo MQTT | Fato (o projeto diz); se serve aos Gen4 do teste, a conferir | [ha-shellies-discovery-gen2](https://github.com/bieniu/ha-shellies-discovery-gen2) |
 | O Home Assistant no Dokploy | O Dokploy tem um modelo pronto do Home Assistant, um Compose com a imagem estável | Fato | [Dokploy, modelo do Home Assistant](https://docs.dokploy.com/docs/templates/homeassistant) |
 | Um broker MQTT no Dokploy | O modelo do EMQX pede um ponto de entrada a mais no Traefik para o MQTT com TLS na 8883 | Fato | [Dokploy, modelo do EMQX](https://docs.dokploy.com/docs/templates/emqx) |
-| O Home Assistant atrás de um proxy | O bloco `http:` com `use_x_forwarded_for` e `trusted_proxies` | Fato (vários relatos e a documentação do `http`) | [Fórum do Home Assistant](https://community.home-assistant.io/t/home-assistant-400-bad-request-docker-proxy-solution/322163) |
 
 ## Questões abertas para o Jean
 

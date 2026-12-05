@@ -19,9 +19,12 @@ o Postgres local, e funciona sem internet (DEC-004, DEC-006). O como está em
   fica fora do teste;
 - **quem monta é o Jean, dentro do projeto `avx`**, com o passo a passo do documento e do orquestrador; a entrada do
   broker pela internet mexe no Traefik ou na VPS, de todos os projetos, e espera o ok do orquestrador (ADR 0011);
-- **a integração da AVX roda igual nos dois, sem caminho especial:** a mesma pasta, o mesmo bloco `avx:` e um
-  Postgres com o `001_casa.sql`; a porta dela (a 8124) nunca passa pelo Traefik, e no teste é alcançada só pelo
-  túnel, como numa Central. "Dentro de casa" e a casa sem internet só se conferem numa Central na casa.
+- **a integração da AVX roda igual nos dois, sem caminho especial:** a mesma pasta, o mesmo `configuration.yaml`, o
+  mesmo bloco `avx:` e um Postgres com o `001_casa.sql`. No teste, o Home Assistant fica num Compose isolado, fora da
+  rede que o Dokploy divide entre os projetos, com o cliente do túnel no modo do kernel, e a porta da integração (a
+  8124) e a tela (a 8123) só pelo túnel, nunca pelo Traefik nem publicadas na VPS: senão, pedidos da internet ou de
+  outros containers pareceriam a rede da casa. "Dentro de casa" e a casa sem internet só se conferem numa Central na
+  casa.
 
 O Postgres do teste é um serviço só dele no projeto `avx`, separado do Postgres do n8n e do banco `avx` do servidor
 (leitura da sessão, que o Jean pode mudar): o dado da casa não se mistura com o da AVX (DEC-017).
