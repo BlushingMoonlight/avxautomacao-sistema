@@ -65,6 +65,7 @@ DEC-053, o ADR 0011) e na
 | [instalacao.md](instalacao.md) | Da casa vendida à casa entregue: o projeto, a instalação, o gêmeo e a primeira conta |
 | [frota.md](frota.md) | Como a AVX acompanha, atualiza e dá suporte às centrais sem ver a vida da casa, e o "entregar a casa" |
 | [arquitetura.md](arquitetura.md) | O que roda na casa e o que roda na nuvem, o banco local, o projeto guardado pela AVX (DEC-017) e o acesso remoto (ADR 0010) |
+| [integracao.md](integracao.md) | A integração da AVX na Central: quem fala com ela, a entrada do celular com o código e o caminho de cada pedido do App AVX até o Home Assistant |
 | [material.md](material.md) | O material de vendas (para arquitetos, para quem vai morar na casa e a ficha técnica): o que cada página responde, para quem e a chamada única (DEC-177 a DEC-180) |
 | [funcionalidades.md](funcionalidades.md) | A lista única de tudo o que o produto faz, quem usa, onde fica, a peça do plano que o constrói e o estado de cada item |
 

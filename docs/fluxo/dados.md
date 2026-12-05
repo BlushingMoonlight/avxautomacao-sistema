@@ -91,6 +91,7 @@ veem nada da casa (DEC-025).
 | `pessoa_limites` | Se o morador é "com limites" (DEC-026). Todo morador sem limites conta como adulto (DEC-034) | Central | Pessoa | T, Mo | T (DEC-034) | P |
 | `ambientes_liberados` | Os ambientes que o morador com limites comanda (DEC-026) | Central | Pessoa | T, L, Mo | T | — |
 | `pessoa_celular` | O celular da entrada com código e do WhatsApp (DEC-018, DEC-024) | Central | Pessoa | T, Mo | a própria pessoa | P |
+| `entrada_celular` | A entrada de cada celular na Central: a pessoa, o resumo da chave (que não deixa refazer a chave), quando entrou e quando usou pela última vez; sai quando a pessoa é tirada e na entrega da casa ([integracao.md](integracao.md)) | Central | Sistema | Sis | Sis | — |
 | `convidado_por` | Quem convidou o morador: o titular ou um morador adulto (DEC-024, DEC-033) | Central | Sistema | T | Sis | — |
 | `convite` | O convite pendente: o celular, o papel, quem convidou e o código de entrada; vale 7 dias, quem convidou reenvia e o titular cancela (DEC-096). Chega à pessoa pelo compartilhar do celular de quem convida, sem sair da casa pela AVX (DEC-092) | Central | Pessoa | T, quem convidou | quem convidou; T cancela | P |
 | `nome_mordomo` | O nome que os moradores deram ao mordomo, se deram (DEC-008) | Central | Pessoa | T, M, L, Mo | T, M, L | — |
