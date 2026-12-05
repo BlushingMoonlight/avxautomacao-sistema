@@ -3,7 +3,9 @@ name: Conferir
 # A conferência leve, em todo PR, sem paths (ADR 0016, item 2): os documentos (scripts/verificar.mjs: títulos, links, o
 # bloco do saas-standards, a numeração das DECs e das questões, nada de visual em docs/fluxo/ e nada parecido com senha
 # ou token) e o padrão dos workflows do n8n e dos SQL (scripts/conferir_n8n.mjs, que antes era a Action "Conferir n8n",
-# à parte). Os dois são só Node, sem dependência nem segredo: juntos no mesmo job, custam o minuto de um.
+# à parte) e o conhecimento da Maria (scripts/maria_conhecimento.mjs: o modelo do saas-standards, os claims da AVX, as
+# perguntas; DEC-192). Os três são só Node, sem dependência nem segredo: juntos no mesmo job, custam o minuto de um. O
+# histórico inteiro vem no checkout para a conferência da Maria comparar o modelo de alto risco com a main.
 on:
   pull_request:
   workflow_dispatch:
@@ -24,8 +26,10 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
       - run: node scripts/verificar.mjs
       - run: node scripts/conferir_n8n.mjs
+      - run: node scripts/maria_conhecimento.mjs

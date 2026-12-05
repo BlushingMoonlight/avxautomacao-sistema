@@ -10,12 +10,12 @@
       "typeVersion": 1,
       "position": [
         -40,
-        -260
+        -420
       ],
       "parameters": {
         "width": 620,
-        "height": 220,
-        "content": "## 10 - Site - Formulário de contato\n\nO formulário do site da AVX (avxautomacao.com.br) chega aqui (DEC-053). Confere os campos, barra robô e o excesso de envios (30 por hora) e manda o contato por e-mail ao sac@avxautomacao.com.br, pelo domínio da AVX no Resend (DEC-055, DEC-063). Depois que o e-mail sai, grava o contato no cadastro de clientes (avx.gravar_contato, DEC-118, DEC-119). A execução não fica guardada. Se o e-mail não sair, a pessoa vê o erro para tentar de novo, e a falha vai ao 01. Se só a gravação falhar, a pessoa vê o ok (o e-mail saiu) e a falha vai ao 01."
+        "height": 330,
+        "content": "## 10 - Site - Formulário de contato\n\nO formulário do site da AVX (avxautomacao.com.br) chega aqui (DEC-053). Confere os campos, barra robô e o excesso de envios (30 por hora), **grava primeiro** o contato no cadastro de clientes, com a origem, a campanha e o aceite da caixa \"por mensagem no celular\" (avx.receber_contato, sql/003, DEC-192), e depois manda o contato por e-mail ao sac@avxautomacao.com.br, pelo domínio da AVX no Resend (DEC-055, DEC-063). Ao gravar, o banco põe o aviso à Maria na fila, se ligado (o workflow 11 manda). A execução não fica guardada.\n\n- Gravou e o e-mail saiu: ok.\n- Gravou e o e-mail não saiu: a pessoa vê o ok (o contato está guardado) e a falha vai ao 01.\n- Não gravou: o e-mail sai mesmo assim; a pessoa vê o ok e a falha vai ao 01.\n- Nem gravou nem o e-mail saiu: a pessoa vê o erro para tentar de novo, e a falha vai ao 01."
       }
     },
     {
@@ -47,7 +47,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "// Formulário de contato do site da AVX (DEC-053, DEC-055, DEC-063). Confere os campos, monta o e-mail ao sac@ e separa\n// o que vai ao cadastro de clientes (DEC-098, DEC-118), que só é gravado depois que o e-mail sai.\nconst origem = $json.headers?.['x-avx-origem'] || '';\nconst b = $json.body || {};\nconst t = (v, max) => String(v == null ? '' : v).replace(/\\s+/g, ' ').trim().slice(0, max);\nconst recusar = mensagem => [{ json: { caminho: 'recusar', mensagem } }];\nif (origem !== 'avx-site-2026') return recusar('Requisição não reconhecida.');\n// Campo escondido: só robô preenche. Responde ok e não manda nada, para o robô não saber que foi barrado.\nif (t(b.website, 200)) return [{ json: { caminho: 'robo' } }];\nconst nome = t(b.name, 120), email = t(b.email, 160).toLowerCase();\n// Telefone opcional: vazio passa; preenchido, de 10 a 13 dígitos (com DDD, com ou sem o 55). Só dígitos.\nconst telefone = String(b.phone == null ? '' : b.phone).replace(/\\D/g, '').slice(0, 20);\nconst UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];\nconst uf = t(b.state, 2).toUpperCase(), cidade = t(b.city, 80);\n// Só residencial (DEC-005, DEC-102). Código que não está aqui vira \"Outro\".\nconst ASSUNTOS = { 'projeto-residencial': 'Projeto Residencial', 'estudo-viabilidade': 'Estudo de Viabilidade (a partir da planta)',\n  'incorporadora': 'Incorporadora / Multiunidades', 'parceria-arquiteto': 'Parceria Arquiteto / Designer', 'outro': 'Outro' };\nconst codigo = ASSUNTOS[t(b.subject, 40)] ? t(b.subject, 40) : 'outro';\nconst assunto = ASSUNTOS[codigo];\n// Mensagem: mantém as linhas (o resumo do catálogo vem em linhas) e corta em 3.000 letras.\nlet mensagem = String(b.message == null ? '' : b.message).replace(/\\r\\n?/g, '\\n').replace(/[\\u0000-\\u0008\\u000B-\\u001F\\u007F]/g, '')\n  .replace(/\\n{3,}/g, '\\n\\n').trim();\nif (mensagem.length > 3000) mensagem = mensagem.slice(0, 3000) + '… (cortado)';\nif (!nome) return recusar('Informe seu nome.');\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return recusar('Confira o e-mail.');\nif (telefone && (telefone.length < 10 || telefone.length > 13)) return recusar('Confira o telefone (com DDD).');\nif (!mensagem) return recusar('Escreva uma mensagem sobre o seu projeto.');\n// Limite de envios: até 30 contatos por hora (DEC-074). A conta fica nos dados do próprio workflow (só os horários dos\n// envios, nenhum dado da pessoa).\nconst memo = $getWorkflowStaticData('global');\nconst agora = Date.now();\nmemo.envios = (Array.isArray(memo.envios) ? memo.envios : []).filter(h => agora - h < 3600000);\nif (memo.envios.length >= 30) return [{ json: { caminho: 'limite', mensagem: 'Recebemos muitos contatos agora. Tente de novo em alguns minutos.' } }];\nmemo.envios.push(agora);\nconst local = [cidade, UFS.includes(uf) ? uf : ''].filter(Boolean).join('/') || 'não informado';\nconst texto = 'Novo contato pelo site da AVX\\n\\n' +\n  `Nome: ${nome}\\n` +\n  `E-mail: ${email}\\n` +\n  `Telefone: ${telefone || 'não informado'}\\n` +\n  `Cidade/UF: ${local}\\n` +\n  `Assunto: ${assunto}\\n\\n` +\n  `Mensagem:\\n${mensagem}\\n\\n` +\n  'Para responder, use \"Responder\": a resposta vai ao e-mail da pessoa.';\nreturn [{ json: { caminho: 'avisar',\n  // O que vai ao cadastro (avx.gravar_contato), na ordem dos parâmetros da função.\n  cadastro: [nome, email, telefone, codigo, UFS.includes(uf) ? uf : '', cidade, mensagem],\n  email: {\n  from: 'Site da AVX <site@avxautomacao.com.br>',\n  to: ['sac@avxautomacao.com.br'],\n  reply_to: email,\n  subject: `Contato pelo site: ${assunto} · ${nome}`.slice(0, 180),\n  text: texto,\n} } }];"
+        "jsCode": "// Formulário de contato do site da AVX (DEC-053, DEC-055, DEC-063). Confere os campos, separa o que vai ao cadastro de\n// clientes (DEC-098, DEC-118), que é gravado primeiro, com a origem, a campanha e o aceite (sql/003, DEC-192), e monta\n// o e-mail ao sac@, que sai depois.\nconst origem = $json.headers?.['x-avx-origem'] || '';\nconst b = $json.body || {};\nconst t = (v, max) => String(v == null ? '' : v).replace(/\\s+/g, ' ').trim().slice(0, max);\nconst recusar = mensagem => [{ json: { caminho: 'recusar', mensagem } }];\nif (origem !== 'avx-site-2026') return recusar('Requisição não reconhecida.');\n// Campo escondido: só robô preenche. Responde ok e não manda nada, para o robô não saber que foi barrado.\nif (t(b.website, 200)) return [{ json: { caminho: 'robo' } }];\nconst nome = t(b.name, 120), email = t(b.email, 160).toLowerCase();\n// Telefone opcional: vazio passa; preenchido, de 10 a 13 dígitos (com DDD, com ou sem o 55). Só dígitos.\nconst telefone = String(b.phone == null ? '' : b.phone).replace(/\\D/g, '').slice(0, 20);\nconst UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];\nconst uf = t(b.state, 2).toUpperCase(), cidade = t(b.city, 80);\n// Só residencial (DEC-005, DEC-102). Código que não está aqui vira \"Outro\".\nconst ASSUNTOS = { 'projeto-residencial': 'Projeto Residencial', 'estudo-viabilidade': 'Estudo de Viabilidade (a partir da planta)',\n  'incorporadora': 'Incorporadora / Multiunidades', 'parceria-arquiteto': 'Parceria Arquiteto / Designer', 'outro': 'Outro' };\nconst codigo = ASSUNTOS[t(b.subject, 40)] ? t(b.subject, 40) : 'outro';\nconst assunto = ASSUNTOS[codigo];\n// Mensagem: mantém as linhas (o resumo do catálogo vem em linhas) e corta em 3.000 letras.\nlet mensagem = String(b.message == null ? '' : b.message).replace(/\\r\\n?/g, '\\n').replace(/[\\u0000-\\u0008\\u000B-\\u001F\\u007F]/g, '')\n  .replace(/\\n{3,}/g, '\\n\\n').trim();\nif (mensagem.length > 3000) mensagem = mensagem.slice(0, 3000) + '… (cortado)';\nif (!nome) return recusar('Informe seu nome.');\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return recusar('Confira o e-mail.');\nif (telefone && (telefone.length < 10 || telefone.length > 13)) return recusar('Confira o telefone (com DDD).');\nif (!mensagem) return recusar('Escreva uma mensagem sobre o seu projeto.');\n// Limite de envios: até 30 contatos por hora (DEC-074). A conta fica nos dados do próprio workflow (só os horários dos\n// envios, nenhum dado da pessoa).\nconst memo = $getWorkflowStaticData('global');\nconst agora = Date.now();\nmemo.envios = (Array.isArray(memo.envios) ? memo.envios : []).filter(h => agora - h < 3600000);\nif (memo.envios.length >= 30) return [{ json: { caminho: 'limite', mensagem: 'Recebemos muitos contatos agora. Tente de novo em alguns minutos.' } }];\nmemo.envios.push(agora);\n// De onde veio (sql/003): só o caminho da página, só o domínio de quem mandou a pessoa e a campanha do endereço.\nconst o = (b.origem && typeof b.origem === 'object' && !Array.isArray(b.origem)) ? b.origem : {};\nconst pagina = (s => /^\\/[A-Za-z0-9\\-._~\\/]*$/.test(s) ? s : '')(t(o.pagina, 200).split(/[?#]/)[0]);\nconst referrer = (s => { try { return s ? new URL(s).hostname.slice(0, 200) : ''; } catch (e) { return ''; } })(t(o.referrer, 500));\nconst utm = k => t(o[k], 100).replace(/[^\\p{L}\\p{N}\\-._~ +%]/gu, '');\nconst veio = { pagina, referrer, utm_source: utm('utm_source'), utm_medium: utm('utm_medium'), utm_campaign: utm('utm_campaign') };\n// O aceite da caixa \"por mensagem no celular\" (seção 11.4 do plano da Maria): desmarcada por padrão, nunca obrigatória,\n// e só vale com a versão do texto que a pessoa viu.\nconst versao = t(b.aceite_versao, 12);\nconst aceite = (b.aceite === true || b.aceite === 'sim') && /^\\d{4}-\\d{2}-v\\d{1,3}$/.test(versao);\nconst local = [cidade, UFS.includes(uf) ? uf : ''].filter(Boolean).join('/') || 'não informado';\nconst texto = 'Novo contato pelo site da AVX\\n\\n' +\n  `Nome: ${nome}\\n` +\n  `E-mail: ${email}\\n` +\n  `Telefone: ${telefone || 'não informado'}\\n` +\n  `Cidade/UF: ${local}\\n` +\n  `Assunto: ${assunto}\\n` +\n  `Aceita mensagem no celular: ${aceite ? 'sim' : 'não'}\\n` +\n  `Veio de: ${[veio.pagina, veio.referrer, veio.utm_source, veio.utm_campaign].filter(Boolean).join(' · ') || 'não informado'}\\n\\n` +\n  `Mensagem:\\n${mensagem}\\n\\n` +\n  'Para responder, use \"Responder\": a resposta vai ao e-mail da pessoa.';\nreturn [{ json: { caminho: 'avisar',\n  // O que vai ao cadastro (avx.receber_contato), na ordem dos parâmetros da função.\n  cadastro: [nome, email, telefone, codigo, UFS.includes(uf) ? uf : '', cidade, mensagem, JSON.stringify(veio), aceite ? 'true' : 'false', aceite ? versao : ''],\n  email: {\n  from: 'Site da AVX <site@avxautomacao.com.br>',\n  to: ['sac@avxautomacao.com.br'],\n  reply_to: email,\n  subject: `Contato pelo site: ${assunto} · ${nome}`.slice(0, 180),\n  text: texto,\n} } }];"
       }
     },
     {
@@ -174,7 +174,7 @@
       "waitBetweenTries": 2000,
       "onError": "continueErrorOutput",
       "position": [
-        672,
+        896,
         -160
       ],
       "parameters": {
@@ -184,7 +184,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify($json.email) }}",
+        "jsonBody": "={{ JSON.stringify($('Conferir o contato').first().json.email) }}",
         "options": {
           "timeout": 15000
         }
@@ -202,8 +202,8 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        896,
-        -160
+        1120,
+        -320
       ],
       "parameters": {
         "respondWith": "json",
@@ -217,8 +217,8 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        896,
-        0
+        1120,
+        320
       ],
       "parameters": {
         "respondWith": "json",
@@ -234,11 +234,11 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1120,
-        0
+        1344,
+        -160
       ],
       "parameters": {
-        "errorMessage": "O e-mail do formulário de contato não saiu (Resend)."
+        "errorMessage": "O contato do formulário foi gravado no cadastro, mas o e-mail ao sac@ não saiu (Resend)."
       }
     },
     {
@@ -248,7 +248,7 @@
       "typeVersion": 1.5,
       "position": [
         672,
-        160
+        480
       ],
       "parameters": {
         "respondWith": "json",
@@ -265,7 +265,7 @@
       "typeVersion": 1.5,
       "position": [
         672,
-        320
+        640
       ],
       "parameters": {
         "respondWith": "json",
@@ -285,12 +285,12 @@
       "waitBetweenTries": 2000,
       "onError": "continueErrorOutput",
       "position": [
-        952,
-        -400
+        672,
+        -160
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- Grava o contato no cadastro de clientes (DEC-118): um cliente por e-mail, e o envio. Os valores vão como parâmetros.\nSELECT avx.gravar_contato($1, $2, $3, $4, $5, $6, $7) AS cliente;",
+        "query": "-- Grava primeiro o contato no cadastro de clientes (sql/003, DEC-192): um cliente por e-mail, o envio, a origem e o aceite; o banco põe o aviso à Maria na fila, se ligado. Os valores vão como parâmetros.\nSELECT avx.receber_contato($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9::boolean, $10) AS cliente;",
         "options": {
           "queryReplacement": "={{ $('Conferir o contato').first().json.cadastro }}"
         }
@@ -308,8 +308,8 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        1152,
-        -120
+        1120,
+        160
       ],
       "parameters": {
         "respondWith": "json",
@@ -323,11 +323,72 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1392,
-        -120
+        1344,
+        160
       ],
       "parameters": {
-        "errorMessage": "O contato do formulário saiu por e-mail, mas não foi gravado no cadastro de clientes."
+        "errorMessage": "O contato do formulário não foi gravado no cadastro de clientes, mas saiu por e-mail."
+      }
+    },
+    {
+      "id": "82d8c289-86d2-441e-8191-ecd54851fca3",
+      "name": "Enviar e-mail ao sac@ (sem cadastro)",
+      "notes": "API HTTP do Resend, com a chave só de envio da AVX na credencial \"Resend (envio AVX)\" (Header Auth: Authorization = Bearer + a chave).",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput",
+      "position": [
+        896,
+        160
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Conferir o contato').first().json.email) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "chbKDFJhhj9C4YTZ",
+          "name": "Resend (envio AVX)"
+        }
+      }
+    },
+    {
+      "id": "078a05ad-3750-4382-887c-65690a427394",
+      "name": "Responder (recebido, sem e-mail)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1120,
+        -160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "ef917806-43da-4421-a615-17b033c961be",
+      "name": "Parar com alerta (cadastro e e-mail)",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        320
+      ],
+      "parameters": {
+        "errorMessage": "O contato do formulário não foi gravado no cadastro e o e-mail ao sac@ não saiu (Resend)."
       }
     }
   ],
@@ -358,7 +419,7 @@
       "main": [
         [
           {
-            "node": "Enviar e-mail ao sac@",
+            "node": "Gravar no cadastro",
             "type": "main",
             "index": 0
           }
@@ -390,7 +451,65 @@
       "main": [
         [
           {
-            "node": "Gravar no cadastro",
+            "node": "Responder (recebido)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder (recebido, sem e-mail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar no cadastro": {
+      "main": [
+        [
+          {
+            "node": "Enviar e-mail ao sac@",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enviar e-mail ao sac@ (sem cadastro)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder (recebido, sem cadastro)": {
+      "main": [
+        [
+          {
+            "node": "Parar com alerta (cadastro)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder (recebido, sem e-mail)": {
+      "main": [
+        [
+          {
+            "node": "Parar com alerta (e-mail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar e-mail ao sac@ (sem cadastro)": {
+      "main": [
+        [
+          {
+            "node": "Responder (recebido, sem cadastro)",
             "type": "main",
             "index": 0
           }
@@ -408,36 +527,7 @@
       "main": [
         [
           {
-            "node": "Parar com alerta (e-mail)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Gravar no cadastro": {
-      "main": [
-        [
-          {
-            "node": "Responder (recebido)",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Responder (recebido, sem cadastro)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Responder (recebido, sem cadastro)": {
-      "main": [
-        [
-          {
-            "node": "Parar com alerta (cadastro)",
+            "node": "Parar com alerta (cadastro e e-mail)",
             "type": "main",
             "index": 0
           }

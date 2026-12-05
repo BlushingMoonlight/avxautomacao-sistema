@@ -33,12 +33,17 @@ quem mexe nos workflows (as sessões do Claude e o orquestrador). Regras da DEC-
 | 01 - Sistema - Falhas | Erro em qualquer workflow | Manda ao `sac@`, pelo Resend, só o workflow, o nó e o tipo do erro (e-mails e números mascarados) |
 | 02 - Sistema - Limpeza do cadastro | Todo dia às 3h37 | Chama a `avx.limpeza_cadastro`: apaga do cadastro o que passou do prazo (DEC-031, DEC-108, DEC-119) |
 | 03 - Sistema - Pedido do titular | Formulário do n8n (`/form/pedido-titular`), só para quem está logado no n8n da AVX | Ver, corrigir ou apagar o cadastro de uma pessoa, pelo e-mail (LGPD, art. 18; DEC-119); a resposta vai sempre ao e-mail do cadastro |
-| 10 - Site - Formulário de contato | Webhook `POST /formulario-avx`, só do site da AVX | Confere o contato, limita a 30 por hora, manda o aviso por e-mail ao `sac@` pelo Resend e, depois que ele sai, grava o contato no cadastro (`avx.gravar_contato`, DEC-119) |
+| 10 - Site - Formulário de contato | Webhook `POST /formulario-avx`, só do site da AVX | Confere o contato, limita a 30 por hora, **grava primeiro** o contato no cadastro, com a origem, a campanha e o aceite (`avx.receber_contato`, DEC-192), e depois manda o aviso por e-mail ao `sac@` pelo Resend; o banco põe o aviso à Maria na fila, se ligado |
+| 11 - Site - Avisar a Maria | Todo minuto | Manda à Maria (ADR 0014) os avisos da fila `avx.maria_saida` (o `formulario.enviado` e o `pessoa.esquecer`) e grava o resultado, com o reenvio da seção 8.6 do plano dela; recusado ou desistido vai ao 01. **Nasce desligado:** sem os tipos, o endereço e a chave na `avx.maria_config`, nada entra nem sai (sql/003, DEC-192) |
 
 ## Credenciais
 
 | Nome no n8n | Tipo | Quem usa | Quem cria |
 | --- | --- | --- | --- |
-| `Postgres (cadastro AVX)` | Postgres: o banco `avx`, o usuário `avx_n8n`, pelo nome interno do serviço, sem SSL | 00, 02, 03 e 10 | O Jean (DEC-106) |
+| `Postgres (cadastro AVX)` | Postgres: o banco `avx`, o usuário `avx_n8n`, pelo nome interno do serviço, sem SSL | 00, 02, 03, 10 e 11 | O Jean (DEC-106) |
 | `Token do deploy (GitHub)` | Header Auth: `X-Deploy-Token`, o mesmo valor do segredo `DEPLOY_TOKEN` | 00 | O Jean (DEC-118) |
 | `Resend (envio AVX)` | Header Auth: `Authorization`, valor `Bearer ` + a chave só de envio do domínio | 01 e 10 | O Jean (01/12/2026) |
+
+O endereço da Maria e a chave dos eventos da AVX **não** são credenciais do n8n: ficam na `avx.maria_config` do banco, e
+o Jean cola os dois no terminal do Postgres quando ligar o aviso (DEC-192). Assim, o 11 publica sem esperar uma
+credencial nova, e nada da chave passa pelo repositório.

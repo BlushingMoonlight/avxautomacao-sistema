@@ -40,7 +40,7 @@ flowchart LR
 
 ## 2. As tabelas
 
-O `sql/003_projeto_casa.sql` (o próximo número livre) segue o modelo do `sql/002`:
+O `sql/004_projeto_casa.sql` (o próximo número livre: o `sql/003` é o da Maria, DEC-192) segue o modelo do `sql/002`:
 
 - começa com o cabeçalho (o que é, quem usa, se roda de novo) e usa `IF NOT EXISTS`;
 - tem um comentário por coluna;
@@ -85,7 +85,7 @@ jeito, um gatilho (`AFTER DELETE`) anota aqui os nomes do gêmeo e da planta. O 
 (`contrato_arquivo`) quando a linha sai ou o arquivo é trocado (DEC-162). O mesmo gatilho roda quando uma versão nova troca o `arquivo_gemeo` ou o `arquivo_planta` (`AFTER UPDATE OF arquivo_gemeo, arquivo_planta`) e anota o nome antigo, se ele mudou; a anotação usa `ON CONFLICT DO NOTHING`. Sem isso, os nomes se perderiam no
 `DELETE` e os arquivos ficariam no volume. A limpeza diária (o workflow 02) lê esta lista depois de chamar a
 `avx.limpeza_cadastro`, apaga cada arquivo do volume e tira o nome da lista. O `sql/002` já foi aplicado e não é
-editado: a função de limpeza continua a mesma, e o gatilho fica no `sql/003`.
+editado: a função de limpeza continua a mesma, e o gatilho fica no `sql/004`.
 
 | Coluna | Tipo | O que guarda (o comentário no SQL) |
 | --- | --- | --- |
@@ -162,14 +162,14 @@ e não na Política do site. A linha nova diz:
 
 ```mermaid
 flowchart TD
-  A[Jean aprova este plano] --> P1[PR 1 · avxautomacao-sistema<br/>sql/003_projeto_casa.sql: as três tabelas, o gatilho,<br/>a coluna central_no e as funções]
+  A[Jean aprova este plano] --> P1[PR 1 · avxautomacao-sistema<br/>sql/004_projeto_casa.sql: as três tabelas, o gatilho,<br/>a coluna central_no e as funções]
   P1 --> P2[PR 2 · avxautomacao-sistema<br/>os workflows: receber pelo túnel na faixa 30<br/>e conferir o resumo na faixa 20]
   P2 --> T[Teste na casa de teste, só com dados inventados: a Central manda um projeto<br/>e uma lista de resumos de mentira; o reset apaga os resumos]
   T --> P3[PR 3 · avxautomacao<br/>a linha na Política do produto]
   P3 --> R[A gravação de verdade começa]
 ```
 
-1. **PR 1:** o `sql/003_projeto_casa.sql`, publicado pelo pipeline de SQL (o workflow 00, DEC-118). Pode entrar logo
+1. **PR 1:** o `sql/004_projeto_casa.sql`, publicado pelo pipeline de SQL (o workflow 00, DEC-118). Pode entrar logo
    depois da aprovação, porque as tabelas vazias não tratam dado.
 2. **PR 2:** os workflows, dentro do PR 14 do plano do projeto inteiro. Dependem do túnel (ADR 0013, o Headscale) e da
    coluna `central_no` (DEC-135). A limpeza diária (o workflow 02) passa a apagar também os arquivos do volume.
@@ -206,7 +206,7 @@ Aprovado em 03/12/2026, com todas as sugestões (DEC-162):
 - **a casa revendida:** no "entregar a casa", o projeto passa à casa vendida do novo dono, quando houver uma;
 - **a leitura da DEC-147:** o "sem saber de que casa" vale para o cálculo do resumo, e o n8n recebe do banco só o
   `central_no` das casas onde o resumo aparece (DEC-139);
-- **o gatilho do `sql/003`** também anota os PDFs da proposta e do contrato.
+- **o gatilho do `sql/004`** também anota os PDFs da proposta e do contrato.
 
 Falta, do Jean (o detalhe; a lista é a Issue "Tarefas do Jean", saas-standards#2, ADR 0015):
 
