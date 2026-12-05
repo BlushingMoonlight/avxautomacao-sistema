@@ -35,7 +35,7 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 | [`custom_components/avx/porta.py`](custom_components/avx/porta.py) | A porta própria: entrar, os pedidos com a chave, ouvir a casa e o caminho só do servidor, que chega pelo túnel com a chave dele |
 | [`custom_components/avx/ha_mapa.py`](custom_components/avx/ha_mapa.py) | A tradução, com testes: a entidade do Home Assistant vira o aparelho do contrato, o comando vira o serviço, e a cena do `scenes.yaml` vira a cena de entrega |
 | [`custom_components/avx/ha.py`](custom_components/avx/ha.py) | A casa de verdade: lê as áreas, as entidades e as cenas do Home Assistant e chama os serviços dele |
-| [`custom_components/avx/banco.py`](custom_components/avx/banco.py) e [`sql/`](custom_components/avx/sql/001_entrada.sql) | O banco local: as tabelas do esquema `avx`, que a integração aplica ao subir, cada arquivo uma vez (DEC-194), e o armazém no Postgres |
+| [`custom_components/avx/banco.py`](custom_components/avx/banco.py) e [`sql/`](custom_components/avx/sql/) (o `001_entrada.sql` e o `002_entrada_sem_prazo.sql`) | O banco local: as tabelas do esquema `avx`, que a integração aplica ao subir, cada arquivo uma vez (DEC-194), e o armazém no Postgres |
 | [`custom_components/avx/__init__.py`](custom_components/avx/__init__.py) e [`manifest.json`](custom_components/avx/manifest.json) | O componente `avx`: lê o bloco `avx:` do `configuration.yaml`, liga tudo e abre a porta com o certificado |
 | [`testes/`](testes/base.py) | A casa falsa e os testes |
 
