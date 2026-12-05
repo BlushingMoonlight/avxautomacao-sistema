@@ -69,7 +69,7 @@ o Headscale e o servidor no túnel, nada disso está no ar.
 - **A integração da AVX** no Home Assistant (DEC-121): atende o **App AVX** (um app web instalável, DEC-120; as telas vêm de
   `app.avxautomacao.com.br` e ficam no celular, DEC-137) com os dados e os comandos da casa, guarda as
   pessoas, as regras, os avisos e a conversa, e fala com o servidor da AVX pelo túnel. A configuração fica na pasta
-  `central/` deste repositório.
+  `central/` deste repositório; a entrada do celular e o caminho de cada pedido estão no [integracao.md](integracao.md).
 - **O cliente do túnel**, apontado para o Headscale da AVX, com a chave própria e a etiqueta `central` (DEC-023,
   ADR 0010). A Central só disca para fora; nada entra pelo roteador.
 - **A chave do mordomo**, só daquela casa, para falar direto com a OpenAI (DEC-136, DEC-146), e a do resumo

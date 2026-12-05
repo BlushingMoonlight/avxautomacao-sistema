@@ -71,7 +71,7 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 
 | # | Funcionalidade | Quem | Onde | Base | Peça | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-050 | Entrar pelo celular com um código | todos | a entrada | DEC-024 | 6 | desenhada |
+| F-050 | Entrar pelo celular com um código; a Central confere o código e guarda a entrada de cada celular ([integracao.md](integracao.md)) | todos | a entrada | DEC-024 | 6 | desenhada |
 | F-051 | Convidar (pelo compartilhar do celular; vale 7 dias) | T, M | J, JC, J1 | DEC-024, DEC-092, DEC-096, DEC-156 | 6 | desenhada |
 | F-052 | Tirar um morador; passar a titularidade | T | J1a | DEC-033, DEC-096 | 6 | desenhada |
 | F-053 | O morador com limites: os ambientes liberados e os consentimentos pelo responsável legal (o titular, se declarar que é; se não, o pai ou a mãe que mora na casa, que o titular marca entre os moradores adultos; sem pai nem mãe na casa, o mordomo não atende a criança; o pedido dela vai à OpenAI como o de "um morador") | T; o pai ou a mãe | J1a | DEC-026, DEC-034, DEC-072, DEC-167, DEC-173 | 6 | desenhada |
