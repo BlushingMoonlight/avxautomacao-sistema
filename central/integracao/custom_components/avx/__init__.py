@@ -9,6 +9,7 @@ No configuration.yaml da Central (os valores vêm do secrets.yaml, nunca do repo
     avx:
       chave_servidor: !secret avx_chave_servidor
       nome_casa: !secret avx_nome_casa
+      banco: !secret avx_banco_url
       porta: 8124
       certificado: /ssl/fullchain.pem
       chave_certificado: /ssl/privkey.pem
@@ -31,6 +32,7 @@ async def async_setup(hass, config):
     from homeassistant.helpers import config_validation as cv
 
     from .ha import DOMINIOS_DA_CASA, CasaHomeAssistant
+    from . import banco
     from .nucleo.armazem import ArmazemMemoria
     from .nucleo.integracao import Integracao
     from .nucleo.relogio import Relogio
@@ -40,6 +42,7 @@ async def async_setup(hass, config):
     esquema = vol.Schema({
         vol.Required("chave_servidor"): cv.string,
         vol.Optional("nome_casa", default=""): cv.string,
+        vol.Optional("banco"): cv.string,
         vol.Optional("porta", default=PORTA): cv.port,
         vol.Optional("certificado"): cv.string,
         vol.Optional("chave_certificado"): cv.string,
@@ -48,9 +51,16 @@ async def async_setup(hass, config):
         return True
     conf = esquema(config[DOMINIO])
 
-    # Até o banco local (o próximo PR), o armazém é na memória: reiniciar a Central apaga as entradas e as cenas da
-    # família. Só para a casa de teste.
-    integracao = Integracao(CasaHomeAssistant(hass), ArmazemMemoria(), Relogio(), nome_casa=conf["nome_casa"])
+    # O banco local (o esquema avx do Postgres da Central), com as tabelas em dia ao subir. Sem ele, só na bancada, o
+    # armazém é na memória: reiniciar apaga as entradas e as cenas da família.
+    if conf.get("banco"):
+        pool = await banco.abrir(conf["banco"])
+        armazem = banco.ArmazemPostgres(pool)
+    else:
+        pool = None
+        armazem = ArmazemMemoria()
+        log.warning("A integração da AVX está sem o banco local: só para a bancada, nunca numa casa.")
+    integracao = Integracao(CasaHomeAssistant(hass), armazem, Relogio(), nome_casa=conf["nome_casa"])
     hass.data[DOMINIO] = integracao
 
     def mudou(evento):
@@ -75,5 +85,7 @@ async def async_setup(hass, config):
 
     async def parar(_evento):
         await runner.cleanup()
+        if pool:
+            await pool.close()
     hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, parar)
     return True

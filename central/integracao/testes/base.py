@@ -112,12 +112,17 @@ class CasaFalsa(Casa):
         self.entrega = [c for c in self.entrega if c["id"] != id_]
 
 
-def montar():
-    """Uma integração nova, com a casa falsa, o armazém na memória e o relógio fixo."""
+def montar(armazem=None):
+    """Uma integração nova, com a casa falsa, o relógio fixo e o armazém na memória (ou o que o teste der)."""
     relogio = RelogioFixo(INICIO)
     casa = CasaFalsa()
-    armazem = ArmazemMemoria()
+    armazem = armazem or ArmazemMemoria()
     return Integracao(casa, armazem, relogio, nome_casa="Cobertura", nome_mordomo="Alma"), casa, armazem, relogio
+
+
+async def cena_guardada(armazem, id_):
+    """Uma cena da família ou do mordomo, como o armazém guarda (na memória ou no Postgres)."""
+    return next((c for c in await armazem.todas_as_cenas() if c["id"] == id_), None)
 
 
 async def entrar(integ, tipo, celular, nome, papel, **mais):

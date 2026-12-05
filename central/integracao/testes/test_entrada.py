@@ -10,17 +10,19 @@ from avx.nucleo.entrada import resumo
 
 
 class TesteEntrada(unittest.IsolatedAsyncioTestCase):
+    async def novo_armazem(self):
+        return None   # o armazém na memória; o test_banco.py dá o do Postgres
+
     async def asyncSetUp(self):
-        self.integ, self.casa, self.arm, self.rel = montar()
+        self.integ, self.casa, self.arm, self.rel = montar(await self.novo_armazem())
 
     async def test_codigo_certo_da_chave_e_guarda_so_o_resumo(self):
         codigo = await self.integ.entradas.gerar_codigo("entrega", "(48) 99999-0001",
                                                         {"id": "marina", "nome": "Marina", "papel": "titular"})
-        self.assertNotIn(codigo, str(self.arm.codigos))
+        self.assertNotIn(codigo, str(await self.arm.codigos_do_celular("48999990001")))
         r = await self.integ.entrar("48 99999 0001", codigo)
         self.assertTrue(r["ok"])
-        self.assertNotIn(r["chave"], str(self.arm.entradas))
-        self.assertIn(resumo(r["chave"]), self.arm.entradas)
+        self.assertEqual((await self.arm.entrada(resumo(r["chave"])))["celular"], "48999990001")
         sessao = await self.integ.entradas.conferir(r["chave"])
         self.assertEqual(sessao.papel, "titular")
 

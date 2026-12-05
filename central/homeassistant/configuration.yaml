@@ -69,6 +69,7 @@ recorder:
 # avx:
 #   chave_servidor: !secret avx_chave_servidor
 #   nome_casa: !secret avx_nome_casa
+#   banco: !secret avx_banco_url
 #   porta: 8124
 #   certificado: /ssl/fullchain.pem
 #   chave_certificado: /ssl/privkey.pem

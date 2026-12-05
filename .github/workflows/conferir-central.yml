@@ -1,15 +1,18 @@
 name: Conferir a integração da Central
 
 # Os testes da integração da AVX (central/integracao/): a entrada do celular, os papéis e o caminho de cada pedido, a
-# tradução do Home Assistant e a porta própria, com uma casa falsa e um relógio fixo, sem o Home Assistant e sem rede.
-# Primeiro o leve (o núcleo e a tradução, só com o Python da máquina); depois, só se ele passar, a porta, que precisa
-# do aiohttp (o mesmo servidor web do Home Assistant), instalado num ambiente à parte, com cache.
-# Quando roda (ADR 0016): só no PR que mexe em central/integracao/, neste arquivo ou no contrato do App AVX
-# (app/js/central.js, que o teste compara com os pedidos da integração); um push novo cancela o velho.
+# tradução do Home Assistant, a porta própria e o banco local, com uma casa falsa e um relógio fixo, sem o Home
+# Assistant e sem rede de fora.
+# Primeiro o leve (o núcleo e a tradução, só com o Python da máquina); depois, só se ele passar, o completo: a porta
+# (com o aiohttp, o mesmo servidor web do Home Assistant) e o banco local (com o asyncpg, num Postgres 16 de teste com
+# o central/postgres/001_casa.sql aplicado), num ambiente à parte, com cache.
+# Quando roda (ADR 0016): só no PR que mexe em central/integracao/, no 001_casa.sql, neste arquivo ou no contrato do
+# App AVX (app/js/central.js, que o teste compara com os pedidos da integração); um push novo cancela o velho.
 on:
   pull_request:
     paths:
       - 'central/integracao/**'
+      - 'central/postgres/001_casa.sql'
       - 'app/js/central.js'
       - '.github/workflows/conferir-central.yml'
   workflow_dispatch:
@@ -32,13 +35,25 @@ jobs:
       - run: python3 --version
       - run: python3 -m unittest discover -s central/integracao/testes -t central/integracao -v
 
-  porta:
+  completo:
     needs: leve
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: teste-so-da-action
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       AIOHTTP: '3.11.18'
+      ASYNCPG: '0.30.0'
       AVX_EXIGIR_AIOHTTP: '1'
+      AVX_EXIGIR_POSTGRES: '1'
+      PGPASSWORD: teste-so-da-action
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -46,6 +61,12 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.cache/pip
-          key: pip-aiohttp-${{ runner.os }}-${{ env.AIOHTTP }}
-      - run: python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet "aiohttp==${AIOHTTP}"
+          key: pip-integracao-${{ runner.os }}-${{ env.AIOHTTP }}-${{ env.ASYNCPG }}
+      - run: python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet "aiohttp==${AIOHTTP}" "asyncpg==${ASYNCPG}"
+      # O banco casa como na Central: o 001_casa.sql e uma senha só do teste para o avx_integracao.
+      - run: |
+          psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -q -f central/postgres/001_casa.sql
+          psql -h 127.0.0.1 -U postgres -q -c "ALTER ROLE avx_integracao PASSWORD 'teste-so-da-action'"
       - run: /tmp/venv/bin/python -m unittest discover -s central/integracao/testes -t central/integracao -v
+        env:
+          AVX_POSTGRES: postgresql://avx_integracao:teste-so-da-action@127.0.0.1:5432/casa
