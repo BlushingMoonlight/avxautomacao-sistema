@@ -17,21 +17,7 @@ Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-191 e as Q-198 a Q-204 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-190). Em aberto, as Q-192 a Q-197, da ficha
-técnica (cada campo fica "Na proposta" no material até a resposta; saem das peças na mão ou das especificações do
-fornecedor, DEC-188), com as respostas propostas na seção 4 da
-[lista de compras](planos/lista-de-compras.md), e as Q-205 e Q-206, da lista de compras:
-
-- **Q-192** (material.md, da ficha técnica). O AVX-Touchpad: a caixa na parede, a profundidade dela e se pede o neutro no ponto. A ficha mostra "Na proposta" nos três. Sugestão: caixa 4 × 2 comum, com o neutro no ponto e a profundidade que o modelo escolhido na lista de compras (DEC-122) pedir; o interruptor de vidro de mercado costuma pedir o neutro.
-- **Q-193** (material.md, da ficha técnica). O AVX-Socket: a caixa, a profundidade e o neutro (a corrente, de 10 A ou de 20 A, já está no site). Sugestão: na de 10 A, a caixa 4 × 2 funda, com o neutro, para o Shelly 1PM Gen4 (37 × 42 × 16 mm, pede o neutro) caber atrás da tomada; a profundidade exata sai da tomada da linha na mão (Q-206); na de 20 A, o que o módulo do Jean pedir (Q-205).
-- **Q-194** (material.md, da ficha técnica). O AVX-H&T e o AVX-MMWave: a alimentação (pilha ou fio) e, se for por fio, o ponto, a caixa e o neutro. Sugestão: o AVX-H&T (Shelly H&T Gen3) a pilha, sem ponto na obra; o AVX-MMWave (Shelly Presence Gen4) por USB-C, na parede ou num móvel a cerca de 2 m de altura, com uma tomada perto de onde ele fica em cada ambiente que tiver presença (o fabricante, DEC-185).
-- **Q-195** (material.md, da ficha técnica). O AVX-IP: o ponto elétrico, a rede (cabo ou sem fio) e onde ele fica. Sugestão: uma tomada e um ponto de rede por cabo junto do equipamento de som de cada ambiente.
-- **Q-196** (material.md, da ficha técnica). O AVX-Curtain: o ponto elétrico do motor, perto do trilho, e o que a obra deixa no forro ou na sanca. Sugestão: um ponto de 220 V com o neutro e o terra junto da ponta do trilho, e lugar para o Shelly 2PM Gen4 (37 × 42 × 16 mm, com o neutro) numa caixa 4 × 2 ali perto ou no forro, com acesso para manutenção (DEC-185).
-- **Q-197** (material.md, da ficha técnica). O AVX-Pro-Server (a Central): o lugar na casa e o ponto de rede (a alimentação, uma tomada com um nobreak pequeno, já está nas DEC-006 e DEC-122). Sugestão: um armário técnico ventilado, junto do roteador, com um ponto de rede por cabo ao roteador e a tomada da Central e do nobreak ali mesmo.
-- **Q-205** (lista-de-compras.md, da lista de compras da casa de teste). O módulo que corta 20 A, que o Jean já tem (DEC-186): o modelo e o fornecedor, para a ficha técnica (o tamanho e se pede o neutro). Sugestão: o Jean manda o modelo e o fornecedor, ou uma foto da etiqueta.
-- **Q-206** (lista-de-compras.md, da lista de compras da casa de teste). As medidas da linha de interruptores e de tomadas do fornecedor (DEC-188) que faltam na ficha: (1) a profundidade da peça, em mm; (2) se pede o neutro; (3) a caixa da peça de 3 e de 4 teclas (4 × 2 ou 4 × 4); (4) a corrente da tomada (10 A, 20 A ou as duas); (5) se a frente é de vidro. Sugestão: o Jean responde com a peça na mão ou com a especificação do fornecedor.
-
-As próximas
+As Q-001 a Q-206 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-193). Nenhuma em aberto agora. As próximas
 nascem no fluxograma (`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no
 fim de cada documento.
 
@@ -231,6 +217,12 @@ reusado.
 - Q-189 → DEC-178
 - Q-190 → DEC-180
 - Q-191 → DEC-179
+- Q-192 → DEC-193
+- Q-193 → DEC-193
+- Q-194 → DEC-193
+- Q-195 → DEC-193
+- Q-196 → DEC-193
+- Q-197 → DEC-193
 - Q-198 → DEC-181
 - Q-199 → DEC-185
 - Q-200 → DEC-183
@@ -238,3 +230,5 @@ reusado.
 - Q-202 → DEC-184
 - Q-203 → DEC-186
 - Q-204 → DEC-187
+- Q-205 → DEC-193
+- Q-206 → DEC-193

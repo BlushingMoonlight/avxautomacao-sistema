@@ -28,16 +28,15 @@ largura da página, para a mesma página caber na tela do celular e no PDF.
 | --- | --- | --- |
 | A página | O mesmo formato dos outros dois: 9:16, 1080 × 1920 px, só o escuro, a mesma Action | O Jean pediu o mesmo formato; o arquiteto recebe os dois juntos |
 | Quantas | 7: a capa, como ler, a parede, os sensores, o som e as cortinas, a Central e a chamada | Dois produtos por página, para a tabela caber na letra do material sem aproximar |
-| A tabela | Uma por produto, de duas colunas: o que a obra pede e a resposta; o nome do produto e o que ele é em cima | A tabela simples que o Jean pediu; no celular, duas colunas cabem em 320 px sem rolar para o lado |
-| "Na proposta" | Em letra mais apagada que a resposta, sempre em palavra | O arquiteto vê de relance o que já está fechado e o que ainda vem na proposta; o estado em palavra, além da cor (o sistema de design) |
+| A tabela | Uma por família, de duas colunas e quatro linhas (o que faz, o que a obra costuma pedir, a rede, o modelo e as medidas); o nome da família e o que ela é em cima (DEC-193) | A tabela simples que o Jean pediu; no celular, duas colunas cabem em 320 px sem rolar para o lado |
+| "No projeto, conforme o orçamento" | O modelo e as medidas, em letra mais apagada que a resposta, sempre em palavra (antes, o "Na proposta" campo por campo, que saiu pela DEC-193) | O arquiteto vê de relance que o modelo muda de projeto para projeto; o estado em palavra, além da cor (o sistema de design) |
 | As fotos | Só na capa | A ficha é para consultar; a foto fica para os outros dois materiais |
 
 **A pesquisa da ficha** foi nos repositórios, e não fora, porque o Jean pediu nada inventado: o catálogo do site (o
 nome técnico de cada produto, como "Interruptor N Teclas" e "Tomada inteligente 10A/20A"), o dicionário
 ([`dados.md`](../fluxo/dados.md)) e as DEC-004, DEC-006 e DEC-122 (a Central e o nobreak). A rede, antes "de preferência Zigbee e Matter",
-passou a ser a Wi-Fi da casa, sem gateway e sem a nuvem (DEC-181). Nenhum repositório diz a caixa, a profundidade, o neutro nem a alimentação de um produto, porque
-os modelos saem da lista de compras (DEC-122); por isso a maior parte das linhas fica "Na proposta" e vira as Q-192 a
-Q-198, no fim do [`material.md`](../fluxo/material.md) do fluxo.
+passou a ser a Wi-Fi da casa, sem gateway e sem a nuvem (DEC-181). Desde a DEC-193, cada nome AVX é uma família: a ficha diz o que a obra costuma pedir em termos gerais, e o modelo e
+as medidas são definidos em cada projeto, conforme o orçamento do cliente.
 
 ## 2. A técnica do PDF
 
@@ -78,5 +77,5 @@ As 23 páginas, tiradas do próprio PDF pelo `node scripts/material_pdf.mjs --ca
 
 ## Questões abertas para o Jean
 
-As Q-189 a Q-191 viraram as DEC-178 a DEC-180. As da ficha técnica (Q-192 a Q-198: o que cada produto pede da obra)
-estão no fim do [`docs/fluxo/material.md`](../fluxo/material.md).
+Nenhuma. As Q-189 a Q-191 viraram as DEC-178 a DEC-180; a Q-198, a DEC-181; e as Q-192 a Q-197, da ficha técnica, a
+DEC-193 (cada nome AVX é uma família).

@@ -87,34 +87,36 @@ pode conferir) e a chamada.
 
 ### AVX: ficha técnica (7 páginas)
 
-O que cada produto do dicionário ([dados.md](dados.md)) pede da obra, em uma lista simples por produto, com seis
-linhas: ponto elétrico, caixa, profundidade, neutro, rede e alimentação (a Central tem três: o lugar, a rede e a
-alimentação). Só o que está nos repositórios; o resto aparece como **"Na proposta"** até o Jean responder as Q-192 a
-Q-197, e cada resposta muda a linha dela e a Action gera o PDF de novo.
+O que cada família do dicionário ([dados.md](dados.md)) faz e o que a obra costuma pedir, em termos gerais. **Cada
+nome AVX é uma família, não um modelo** (DEC-193): o modelo e o fornecedor de cada peça são escolhidos em cada
+projeto, conforme o orçamento do cliente, e por isso a ficha não traz modelo de fornecedor, medida em milímetros nem
+corrente fixa como do produto. Cada família tem quatro linhas: o que faz, o que a obra costuma pedir, a rede e "o
+modelo e as medidas", que são definidos no projeto (a Central troca a rede por "sem internet").
 
 | Página | O que responde | O que diz | De onde vem |
 | --- | --- | --- | --- |
-| 1 | O que é isto? | "O que cada produto pede da obra.", junto com o material para arquitetos | DEC-180 |
-| 2 | Como eu leio? | "Na proposta" é o que ainda está sendo definido; os aparelhos são escolhidos e testados pela AVX e falam com a Central pela rede Wi-Fi da casa, sem gateway e sem a nuvem; a lista final de pontos sai na proposta | DEC-006, DEC-100, DEC-181 |
-| 3 | O que vai na parede? | O AVX-Touchpad e o AVX-Socket | O catálogo do site; Q-192, Q-193 |
-| 4 | E os sensores? | O AVX-H&T e o AVX-MMWave | O catálogo do site; Q-194 |
-| 5 | E o som e as cortinas? | O AVX-IP e o AVX-Curtain | O catálogo do site; Q-195, Q-196 |
-| 6 | E a Central? | O AVX-Pro-Server: o lugar, a rede e a alimentação; o claim do processamento local | DEC-004, DEC-006, DEC-122; Q-197 |
+| 1 | O que é isto? | "O que cada família pede da obra.", junto com o material para arquitetos | DEC-180, DEC-193 |
+| 2 | Como eu leio? | Cada nome AVX é uma família; o modelo e as medidas são definidos no projeto, conforme o orçamento; os aparelhos são escolhidos e testados pela AVX e falam com a Central pela rede Wi-Fi da casa, sem gateway e sem a nuvem; a lista final de pontos sai na proposta | DEC-006, DEC-100, DEC-181, DEC-193 |
+| 3 | O que vai na parede? | O AVX-Touchpad e o AVX-Socket | O catálogo do site; DEC-193 |
+| 4 | E os sensores? | O AVX-H&T e o AVX-MMWave | O catálogo do site; DEC-193 |
+| 5 | E o som e as cortinas? | O AVX-IP e o AVX-Curtain | O catálogo do site; DEC-193 |
+| 6 | E a Central? | O AVX-Pro-Server: o lugar, a rede e a alimentação; o claim do processamento local | DEC-004, DEC-006, DEC-122, DEC-193 |
 | 7 | O que eu faço agora? | Uma reunião com o Jean: leve a planta; a lista de pontos vem na proposta; pelo formulário do site | A chamada única, DEC-178; DEC-100 |
 
-O que a ficha já diz, e de onde:
+O que a obra costuma pedir, família por família:
 
-| Produto | O que está preenchido | De onde vem | Em aberto |
-| --- | --- | --- | --- |
-| AVX-Touchpad | Ponto elétrico: o do interruptor; rede: Wi-Fi da casa, sem gateway e sem a nuvem | O site ("Interruptor N Teclas"); DEC-181 | Q-192 |
-| AVX-Socket | Ponto elétrico: o da tomada, de 10 A ou de 20 A; rede: Wi-Fi da casa, sem gateway e sem a nuvem | O site ("Tomada inteligente 10A/20A"); DEC-181 | Q-193 |
-| AVX-H&T | Rede: Wi-Fi da casa, sem gateway e sem a nuvem | DEC-181 | Q-194 |
-| AVX-MMWave | Rede: Wi-Fi da casa, sem gateway e sem a nuvem | DEC-181 | Q-194 |
-| AVX-IP | Nada ainda | | Q-195 |
-| AVX-Curtain | Rede: Wi-Fi da casa, sem gateway e sem a nuvem | DEC-181 | Q-196 |
-| AVX-Pro-Server | O lugar: fora da vista; a alimentação: uma tomada (a fonte oficial), com um nobreak pequeno junto; sem internet, param só o mordomo e o acesso de fora | O material para arquitetos (DEC-177); DEC-004, DEC-006, DEC-009, DEC-122 | Q-197 |
+| Família | O que faz | O que a obra costuma pedir |
+| --- | --- | --- |
+| AVX-Touchpad | Acende as luzes e chama as cenas, no lugar do interruptor | O ponto do interruptor, com o neutro, numa caixa na parede |
+| AVX-Socket | Liga, desliga e mede a energia do que está na tomada | O ponto da tomada, com o neutro, numa caixa na parede; a corrente segue o circuito do projeto |
+| AVX-H&T | Mede a temperatura e a umidade, para o clima e as cenas | Em geral, nada na obra; conforme o modelo, uma tomada perto |
+| AVX-MMWave | Percebe a presença de pessoas no ambiente | Uma tomada perto, ou um ponto na parede ou no forro, conforme o modelo |
+| AVX-IP | Leva o som da casa a cada ambiente e ao home theater | Uma tomada perto do equipamento de som; conforme o projeto, um ponto de rede junto |
+| AVX-Curtain | Abre e fecha as cortinas, sozinho ou nas cenas | Um ponto com o neutro perto do trilho, com lugar no forro ou na sanca e acesso para manutenção |
+| AVX-Pro-Server | Comanda a casa inteira, na própria casa | Um lugar ventilado e fora da vista, com um ponto de rede e uma tomada para ela e o nobreak pequeno que vai junto; sem internet, param só o mordomo e o acesso de fora |
 
-A rede é a "Wi-Fi da casa, sem gateway e sem a nuvem" (DEC-181, que respondeu à Q-198).
+A rede é a "Wi-Fi da casa, sem gateway e sem a nuvem" (DEC-181, que respondeu à Q-198); nas tabelas da ficha, "Wi-Fi
+da casa, sem a nuvem", e o "sem gateway" fica na página 2.
 
 ## O que o material nunca diz
 
@@ -129,29 +131,9 @@ A rede é a "Wi-Fi da casa, sem gateway e sem a nuvem" (DEC-181, que respondeu �
 - **As fotos do banco de imagens** levam "Imagem ilustrativa"; nenhuma é de casa real.
 - **O nome do canal de mensagens** não aparece: o material fica no site, e o site nunca cita o canal (o padrão de
   marca). A chamada é só o formulário do site (DEC-178).
-- **Na ficha técnica, nenhum número que não esteja nos repositórios:** o que falta fica "Na proposta" (DEC-180).
+- **Na ficha técnica, nenhum modelo de fornecedor, medida em milímetros nem corrente fixa como do produto:** o modelo e as medidas são definidos no projeto (DEC-193).
 
 ## Questões abertas para o Jean
 
-As Q-189 a Q-191 viraram as DEC-178 a DEC-180, e a Q-198 (a rede), a DEC-181. As da ficha técnica, cada uma com o campo que fica "Na proposta" até a
-resposta. As respostas propostas, tiradas dos modelos recomendados, estão na seção 4 da
-[lista de compras](../planos/lista-de-compras.md), com os modelos da DEC-185; o que falta sai das peças na mão ou das
-especificações do fornecedor (DEC-188, Q-205 e Q-206):
-
-**Q-192** (material.md, da ficha técnica). O AVX-Touchpad: a caixa na parede, a profundidade dela e se pede o neutro no ponto. A ficha mostra "Na proposta" nos três.
-Sugestão: caixa 4 × 2 comum, com o neutro no ponto e a profundidade que o modelo escolhido na lista de compras (DEC-122) pedir; o interruptor de vidro de mercado costuma pedir o neutro.
-
-**Q-193** (material.md, da ficha técnica). O AVX-Socket: a caixa, a profundidade e o neutro (a corrente, de 10 A ou de 20 A, já está no site).
-Sugestão: na de 10 A, a caixa 4 × 2 funda, com o neutro, para o Shelly 1PM Gen4 (37 × 42 × 16 mm, pede o neutro) caber atrás da tomada; a profundidade exata sai da tomada da linha na mão (Q-206); na de 20 A, o que o módulo do Jean pedir (Q-205).
-
-**Q-194** (material.md, da ficha técnica). O AVX-H&T e o AVX-MMWave: a alimentação (pilha ou fio) e, se for por fio, o ponto, a caixa e o neutro.
-Sugestão: o AVX-H&T (Shelly H&T Gen3) a pilha, sem ponto na obra; o AVX-MMWave (Shelly Presence Gen4) por USB-C, na parede ou num móvel a cerca de 2 m de altura, com uma tomada perto de onde ele fica em cada ambiente que tiver presença (o fabricante, DEC-185).
-
-**Q-195** (material.md, da ficha técnica). O AVX-IP: o ponto elétrico, a rede (cabo ou sem fio) e onde ele fica.
-Sugestão: uma tomada e um ponto de rede por cabo junto do equipamento de som de cada ambiente.
-
-**Q-196** (material.md, da ficha técnica). O AVX-Curtain: o ponto elétrico do motor, perto do trilho, e o que a obra deixa no forro ou na sanca.
-Sugestão: um ponto de 220 V com o neutro e o terra junto da ponta do trilho, e lugar para o Shelly 2PM Gen4 (37 × 42 × 16 mm, com o neutro) numa caixa 4 × 2 ali perto ou no forro, com acesso para manutenção (DEC-185).
-
-**Q-197** (material.md, da ficha técnica). O AVX-Pro-Server (a Central): o lugar na casa e o ponto de rede (a alimentação, uma tomada com um nobreak pequeno, já está nas DEC-006 e DEC-122).
-Sugestão: um armário técnico ventilado, junto do roteador, com um ponto de rede por cabo ao roteador e a tomada da Central e do nobreak ali mesmo.
+Nenhuma. As Q-189 a Q-191 viraram as DEC-178 a DEC-180; a Q-198 (a rede), a DEC-181; e as da ficha técnica (Q-192 a
+Q-197), com as Q-205 e Q-206 da lista de compras, a DEC-193 (cada nome AVX é uma família).
