@@ -6,7 +6,7 @@
 // O que confere (sai com erro se algo falhar):
 //   1. Todo .md começa com um título "# ...".
 //   2. Links relativos dos .md apontam para arquivos que existem (e, com "#âncora", para um título que existe).
-//   3. O CLAUDE.md começa pelo bloco v10 do saas-standards (as marcas de início e de fim).
+//   3. O CLAUDE.md começa pelo bloco v11 do saas-standards (as marcas de início e de fim).
 //   4. docs/decisoes.md: DECs sem repetição, da mais nova para a mais antiga, e o "Próximo número livre" certo.
 //   5. docs/questoes-abertas.md: Q-NNN sem repetição, em ordem, e o "Próximo número livre" certo (contando as
 //      respondidas, que ficam na seção "Respondidas" como "- Q-NNN → DEC-NNN" e nunca têm o número reusado); toda
@@ -75,7 +75,7 @@ for (const arquivo of markdowns) {
   const nome = rel(arquivo);
   const texto = ler(arquivo);
   // No CLAUDE.md, o título vem logo depois do bloco do saas-standards.
-  const FIM = '<!-- bloco-saas-standards v10 — fim -->';
+  const FIM = '<!-- bloco-saas-standards v11 — fim -->';
   const corpo = nome === 'CLAUDE.md' && texto.includes(FIM) ? texto.slice(texto.indexOf(FIM) + FIM.length) : texto;
   const primeira = corpo.split('\n').find((l) => l.trim() !== '' && !l.startsWith('<!--'));
   const ehModelo = nome.startsWith('.github/');
@@ -98,7 +98,7 @@ for (const arquivo of markdowns) {
 }
 
 // 3: o bloco do saas-standards no topo do CLAUDE.md. Quando o saas-standards mudar o bloco, atualize esta lista.
-const BLOCO_V10 = [
+const BLOCO_V11 = [
   'Este repositório segue os padrões de `saas-standards` (fonte única da verdade).',
   '**Em conflito entre este bloco e o conteúdo local abaixo, o bloco vence** (ex.: fluxo, PR, revisão, merge).',
   '- **Fluxograma primeiro:** toda feature nova **ou mudança de comportamento** passa pelo fluxograma antes do design. Depois: pesquisa → protótipo em HTML → código. O fluxograma é fluxo/dados/conexões/toques, não visual.',
@@ -108,6 +108,7 @@ const BLOCO_V10 = [
   '- **Transversal é ADR; local é DEC; ADR vence DEC.**',
   '- **Banco:** mora no projeto de cada um no Dokploy, no Postgres do modelo "n8n with Postgres", num banco separado do banco do n8n (ADR 0012). **Sem Supabase.** Mudança de banco só por plano aprovado — não migre nem adapte por conta própria.',
   '- **Tarefas do Jean:** a lista única do que o Jean faz à mão é a Issue "Tarefas do Jean" do `saas-standards` (saas-standards#2, ADR 0015); só o orquestrador escreve nela. A sessão não mantém lista própria: termina cada resultado com "O que o Jean faz à mão", só o obrigatório, passo a passo.',
+  '- **GitHub Actions econômico (ADR 0016):** todo workflow de PR com `concurrency` e `cancel-in-progress` (a publicação e a cópia não cancelam), `timeout-minutes`, `paths` nos testes pesados (os de tela só quando mexe em tela; PR só de `docs/` roda só a conferência leve), o leve antes do pesado, cache, só `ubuntu-latest` e rotina agendada no mínimo necessário.',
   '- **Recurso compartilhado: pare e pergunte.** A VPS da Hostinger e o Dokploy são de todos os projetos (ADR 0011); dentro deles, cada projeto tem o seu n8n, banco e Evolution, sem nada dividido entre projetos. A "Central RXSync" é o painel admin do RXSync e **fica**.',
 ];
 {
@@ -115,10 +116,10 @@ const BLOCO_V10 = [
   if (!existsSync(c)) erro('CLAUDE.md', 'não existe');
   else {
     const t = ler(c);
-    if (!t.startsWith('<!-- bloco-saas-standards v10 — início')) erro('CLAUDE.md', 'não começa pelo bloco v10 do saas-standards');
-    if (!t.includes('<!-- bloco-saas-standards v10 — fim -->')) erro('CLAUDE.md', 'falta a marca de fim do bloco v10');
-    // As linhas do bloco v10 (variante privada), como no templates/CLAUDE.md do saas-standards.
-    for (const trecho of BLOCO_V10) if (!t.includes(trecho)) erro('CLAUDE.md', `o bloco v10 foi mudado: falta "${trecho.slice(0, 60)}…"`);
+    if (!t.startsWith('<!-- bloco-saas-standards v11 — início')) erro('CLAUDE.md', 'não começa pelo bloco v11 do saas-standards');
+    if (!t.includes('<!-- bloco-saas-standards v11 — fim -->')) erro('CLAUDE.md', 'falta a marca de fim do bloco v11');
+    // As linhas do bloco v11 (variante privada), como no templates/CLAUDE.md do saas-standards.
+    for (const trecho of BLOCO_V11) if (!t.includes(trecho)) erro('CLAUDE.md', `o bloco v11 foi mudado: falta "${trecho.slice(0, 60)}…"`);
   }
 }
 
