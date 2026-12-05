@@ -30,7 +30,7 @@ DEC-106).
 | 12 | **O gêmeo 3D** | A tela do gêmeo (G) no App AVX e a ferramenta com que a equipe da AVX monta o gêmeo pela planta (DEC-115) | O App AVX e o painel técnico | Aprovar o protótipo |
 | 13 | **A cobrança** | O sinal e o restante por Pix ou boleto (DEC-101) e a mensalidade (DEC-011, DEC-032), pelo Asaas (DEC-125) | O n8n da AVX e a conta do Asaas | Abrir a conta da AVX no Asaas (seção 4) |
 | 14 | **A assinatura pelo gov.br** | O contrato (DEC-100) e o termo de entrega (DEC-112) | Fora do sistema, no começo (DEC-126) | Nada: o cliente e a AVX assinam em cada venda |
-| 15 | **As atualizações** | A versão testada antes e liberada para todas de uma vez (DEC-010, DEC-133) | Servidor da AVX e as Centrais | Onde a versão roda primeiro (Q-212) |
+| 15 | **As atualizações** | A versão testada antes e liberada para todas de uma vez (DEC-010, DEC-133) | Servidor da AVX e as Centrais | Nada: a versão roda primeiro numa Central só de teste da AVX (DEC-200) |
 | 16 | **A Política e os Termos completos** | A [lista jurídica](../juridico/politica-e-termos.md) virando os textos do produto, antes do primeiro cliente | O `avxautomacao` | A revisão jurídica (tarefa do Jean) |
 
 ## 2. A ordem
@@ -94,7 +94,7 @@ dizem a ordem do Merge.
 | 18 | O site novo | site | 3 | PR 12 |
 | 19 | O gêmeo 3D: a tela no App AVX e a ferramenta da equipe | sistema | 12 | PRs 10, 11 e 13 |
 | 20 | A cobrança: o sinal, o restante e a mensalidade | sistema | 13 | PR 14 e a conta de teste do Asaas |
-| 21 | As atualizações: a versão, onde ela roda primeiro (Q-212), a liberação para todas e a volta sozinha | sistema | 15 | PRs 13 e 14 |
+| 21 | As atualizações: a versão, a Central de teste da AVX (DEC-200), a liberação para todas e a volta sozinha | sistema | 15 | PRs 13 e 14 |
 | 22 | A Política e os Termos do produto: o rascunho saiu em [`docs/juridico/`](../juridico/politica-de-privacidade-produto.md) (a [Política](../juridico/politica-de-privacidade-produto.md) e os [Termos](../juridico/termos-de-uso-produto.md)), as decisões de negócio dele foram tomadas (DEC-164), e a página no site espera a revisão jurídica | sistema, depois site | 16 | PRs 6 e 7, e a revisão jurídica |
 | 23 | ~~A instalação de teste~~: saiu (DEC-196); o retorno do teste do Jean vira PR quando ele trouxer | — | — | — |
 
@@ -168,6 +168,4 @@ cliente recebe.
 
 ## Questões abertas para o Jean
 
-- **Q-212.** Onde a versão nova da Central roda primeiro, já que a casa do Jean deixou de ser a casa de teste das
-  atualizações (DEC-196). Sugestão: até a primeira casa de cliente não há frota para atualizar; a partir dela, uma
-  Central só de teste na base da AVX, por pelo menos 7 dias, como a DEC-127 já previa "com mais clientes".
+Nenhuma. A Q-212 virou a DEC-200.

@@ -4,7 +4,25 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-199**.
+Próximo número livre: **DEC-201**.
+
+## DEC-200 — A versão nova da Central roda primeiro numa Central só de teste, na base da AVX
+
+Resposta do Jean de 05/12/2026, registrada em 05/12/2026. Responde à Q-212 (como sugerido). Até a primeira casa de
+cliente não há frota para atualizar. **A partir dela, toda versão nova da Central roda primeiro numa Central só de
+teste, na base da AVX, por pelo menos 7 dias**, e então vai para todas as Centrais de uma vez, como antes (DEC-010,
+DEC-133). A Central de teste é uma Central do produto, igual à dos clientes, sem dado de casa de verdade: nada de
+código feito só para ela (DEC-196). Completa a DEC-196 e fecha a parte da DEC-127 que ela substituiu.
+
+## DEC-199 — A prancheta da entrada aprovada, com a variante A na tela sem o link
+
+Resposta do Jean de 05/12/2026, registrada em 05/12/2026. A prancheta da entrada
+([`/prototipo/app/entrada/`](https://avxautomacao.com.br/prototipo/app/entrada/)) está **aprovada como está**, com a
+**variante A** na tela sem o link: o App AVX aberto direto, sem entrada guardada, **só orienta** a abrir o link da
+mensagem, ou a pedir um código novo a quem mandou (ao titular; o único titular, à AVX). **Nenhum campo:** a casa só se
+acha pelo link (DEC-195), e o código da Central nunca é escrito à mão. A variante B sai do fluxo e da prancheta. Com a
+aprovação, a entrada e o aviso da C2 (o aparelho que fica de fora da cena de entrega, DEC-198) entram no código com a
+`CentralReal` ([`app/`](../app/LEIA-ME.md)).
 
 ## DEC-198 — A entrada pelo link e o aparelho que fica de fora da cena de entrega
 
@@ -67,7 +85,7 @@ curto; ele usa e traz o retorno, e o retorno vira PR.
 Substitui a DEC-107 na parte da meta (o projeto inteiro anda até o produto pronto para a primeira casa de cliente, não
 até uma instalação de teste), a DEC-122 na parte da compra como etapa e a DEC-123 (o Jean instalador e titular da
 própria casa). Substitui em parte a DEC-127: a casa do Jean deixa de ser a casa de teste das atualizações, porque o
-teste dele não tem Central; onde a versão nova roda primeiro é a Q-212.
+teste dele não tem Central; onde a versão nova roda primeiro é a DEC-200 (a Q-212).
 
 ## DEC-195 — A entrada do celular na Central: as respostas às Q-207 a Q-211
 
@@ -978,7 +996,7 @@ o morador final, quando informado, só recebe o código de entrada (DEC-111). Co
 
 ## DEC-127 — A casa de teste das atualizações é a casa do Jean (as ondas, substituídas pela DEC-133)
 
-Em parte substituída pela DEC-196 (a casa do Jean deixa de ser a casa de teste das atualizações; onde a versão roda primeiro é a Q-212).
+Em parte substituída pela DEC-196 (a casa do Jean deixa de ser a casa de teste das atualizações) e pela DEC-200 (a versão nova roda primeiro numa Central só de teste, na base da AVX).
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-150 (como sugerido). Toda versão nova roda primeiro na **Central da casa do
 Jean**, por **pelo menos 7 dias**, antes de ir ~~em ondas~~ às outras (DEC-010; desde a DEC-133, para todas de uma vez); com mais clientes, entra uma Central só de

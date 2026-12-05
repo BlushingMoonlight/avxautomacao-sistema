@@ -17,11 +17,7 @@ Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-211 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-195). Em aberto:
-
-- **Q-212** (frota.md). Onde a versão nova da Central roda primeiro, já que a casa do Jean deixou de ser a casa de teste das atualizações (DEC-196). Sugestão: até a primeira casa de cliente não há frota para atualizar; a partir dela, uma Central só de teste na base da AVX, por pelo menos 7 dias, como a DEC-127 já previa "com mais clientes".
-
-As próximas
+As Q-001 a Q-212 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-200). Nenhuma em aberto. As próximas
 nascem no fluxograma (`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no
 fim de cada documento.
 
@@ -241,3 +237,4 @@ reusado.
 - Q-209 → DEC-195
 - Q-210 → DEC-195
 - Q-211 → DEC-195
+- Q-212 → DEC-200
