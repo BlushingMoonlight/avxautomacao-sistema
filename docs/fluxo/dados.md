@@ -77,6 +77,7 @@ no [venda.md](venda.md). Nada passa pelo RXSync (DEC-079).
 | `contato_campanha` | A campanha do endereço (`utm_source`, `utm_medium` e `utm_campaign`), quando houver (DEC-192) | AVX | Site | V, A | Sis | — |
 | `aceite_mensagem` | A caixa "Aceito que a AVX fale comigo por mensagem no celular, inclusive pela assistente virtual dela", desmarcada e nunca obrigatória, com a versão do texto e a hora (DEC-192) | AVX | Pessoa | V, A | Sis | — |
 | `aviso_maria` | O aviso do contato à Maria, a assistente que atende pela AVX (ADR 0014): o nome, o telefone, o e-mail, a cidade, o assunto, a mensagem, a origem e o aceite; fica na fila até a Maria receber (no máximo 7 dias) e sai dela em seguida; desligado até o Jean ligar (DEC-192) | AVX, até a Maria receber | Sistema | — | Sis | P |
+| `maria_saiu` | Que a pessoa saiu da Maria e quando: "pare" (ela pediu à Maria para parar) ou "esquecer" (o Jean mandou a Maria esquecê-la); daí em diante, nenhum aviso dela vai à Maria, e o cadastro fica (DEC-202); chega da Maria, pelo workflow 12 | AVX | Sistema | V, A | Sis | — |
 
 **Prazo de guarda (DEC-031):** quem não comprou, até 2 anos depois do `ultimo_contato`; quem comprou, enquanto houver
 contrato e garantia, mais o prazo fiscal. A origem, a campanha e o aceite saem junto com o contato. A venda cuida das propostas e do cadastro (DEC-029); o administrador também lê (DEC-034). Depois da venda, a incorporadora e o arquiteto não

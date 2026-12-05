@@ -4,7 +4,31 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-202**.
+Próximo número livre: **DEC-203**.
+
+## DEC-202 — A volta da Maria: quem saiu dela não recebe mais aviso, e o cadastro fica
+
+Pedido do Jean de 05/12/2026, registrado em 05/12/2026, que põe no código o caminho de volta do contrato da Maria
+(seção 3.16 do `docs/fluxo/negocios.md` do `marialuisa-sistema`; ADR 0014). O fluxo está no
+[`venda.md`](fluxo/venda.md), seção 2:
+
+- **o `pessoa.saiu` chega pelo workflow 12** (`POST /webhook/maria/saida`), com a chave da Maria para a AVX no
+  cabeçalho `x-ml-chave`; **a AVX guarda só o SHA-256 dela** na `avx.maria_config`, que o Jean cola no terminal do
+  Postgres quando ligar (nunca no repositório). Vazio = desligado: toda chamada recebe 401;
+- **o corpo tem exatamente os campos do contrato** (`versao`, `evento_id`, `tipo`, `ocorrido_em`, `ref_externa`,
+  `pessoa.telefone_hmac` e `dados.motivo`, `pare` ou `esquecer`), e as respostas são as dele: 202, 200 para o repetido
+  com o mesmo conteúdo, 409 para o mesmo `evento_id` com outro, 401, 403, 400 e 429 (60 por minuto). A regra fica no
+  banco (`avx.maria_receber_saida`, `sql/004`); o workflow só passa a chave e o corpo;
+- **a pessoa é achada pelo número do contato** (`ref_externa`, o que a AVX mandou no `formulario.enviado`). O
+  `telefone_hmac` é feito com a chave da Maria, que a AVX não tem: não acha ninguém e não é guardado. O contato que a
+  AVX não conhece (ou já apagado) recebe 202 e nada muda;
+- **a AVX anota `maria_saiu`** (a hora e o motivo; o "esquecer" fica, se vierem os dois), tira da fila o
+  `formulario.enviado` que ainda não foi e não põe mais o de um contato novo da mesma pessoa. **O cadastro fica:**
+  apagar é o pedido do titular (o workflow 03, DEC-119), que continua mandando o `pessoa.esquecer`;
+- **do recebido fica só o `evento_id` e o SHA-256 do corpo**, 30 dias, para reconhecer o repetido.
+
+Completa a DEC-192. O `sql/004` é este; o SQL do projeto da casa passa a ser o `sql/005`
+([plano](planos/projeto-da-casa.md)).
 
 ## DEC-201 — A CentralReal: o link, os dois caminhos e o que o celular guarda
 
