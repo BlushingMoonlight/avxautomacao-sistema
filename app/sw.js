@@ -1,11 +1,11 @@
 // O service worker do App AVX: guarda as telas (este casco) no celular, para o app abrir mesmo sem internet (DEC-015,
 // DEC-137). Nunca guarda dado da casa: o que vem da Central passa direto, sem cópia aqui. Ao mudar qualquer arquivo
 // da lista, suba a VERSAO, para o celular trocar as telas guardadas.
-const VERSAO = 'app-avx-7';
+const VERSAO = 'app-avx-8';
 const TELAS = [
   './', './index.html', './app.css', './manifest.webmanifest', './icone.svg',
   './design/tokens.css', './design/componentes.css', './design/fontes/fontes.css', './design/fontes/inter-variavel.woff2',
-  './js/app.js', './js/central.js', './js/central-simulada.js', './js/texto.js', './js/telas/casa.js', './js/telas/cenas.js', './js/telas/seguranca.js', './js/telas/ajustes.js', './js/telas/mordomo.js', './js/mordomo-simulado.js', './js/telas/moldura.js',
+  './js/app.js', './js/central.js', './js/central-simulada.js', './js/texto.js', './js/telas/casa.js', './js/telas/cenas.js', './js/telas/seguranca.js', './js/telas/ajustes.js', './js/telas/mordomo.js', './js/mordomo-simulado.js', './js/telas/moldura.js', './js/telas/entrada.js',
 ];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  // Só as telas deste endereço; os pedidos à Central (outro endereço) nunca passam pelo guardado
-  if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Só as telas deste endereço; os pedidos à Central (outro endereço, ou o portão neste) nunca passam pelo guardado
+  if (e.request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/portao/')) return;
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
 });

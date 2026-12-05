@@ -6,7 +6,8 @@
 //   ?papel=titular | morador | limites | instalador
 //   ?rede=casa | fora | fora-sem-mensalidade | sem-internet | central-fora
 //   ?cenario=normal | vazio | seguranca | casa-vazia | regra | lembrete | disparo | sirene-desligada
-//   ?falha=<id do aparelho, da porta ou da câmera que não responde>   (por exemplo, cortina-suite, porta-frente)
+//   ?falha=<id do aparelho, da porta ou da câmera que não responde>   (por exemplo, cortina-suite, porta-frente; um
+//      clima, como clima-suite, não diz o modo e fica de fora da cena de entrega, DEC-198)
 //   ?mensalidade=nao | parada   (dentro de casa, sem a mensalidade ou com o pagamento parado, DEC-011)
 //   ?lembra=vazio   (o mordomo ainda não guardou nada sobre a pessoa, J10)
 //   ?mordomo=vazia | sem-nome | openai | sem-consentimento   (a conversa com o mordomo, M: mordomo-simulado.js)
@@ -560,8 +561,13 @@ export class CentralSimulada extends Central {
   async salvarCena({ id, nome, estados, porta }) {
     if (this.papel === 'limites') return { ok: false, motivo: 'O morador com limites não muda as cenas.' };
     if (!String(nome || '').trim()) return { ok: false, motivo: 'Escreva um nome.' };
+    // O clima que não diz o modo fica de fora da cena de entrega, e a resposta diz qual (DEC-198)
+    const deFora = this.papel === 'instalador' || (id && this.casa.cenas.find(x => x.id === id)?.origem === 'entrega')
+      ? estados.filter(e => e.id === this.falha && this.casa.ambientes.some(a => a.clima?.id === e.id)).map(e => e.id) : [];
+    estados = estados.filter(e => !deFora.includes(e.id));
+    if (!estados.length) return { ok: false, motivo: 'A cena não pôde ser guardada. Confira o que cada aparelho faz na cena e tente de novo.' };
     const ondeDe = ests => {
-      const ambs = this.casa.ambientes.filter(a => ests.some(e => a.aparelhos.some(x => x.id === e.id)));
+      const ambs = this.casa.ambientes.filter(a => ests.some(e => a.clima?.id === e.id || a.aparelhos.some(x => x.id === e.id)));
       if (ambs.length >= 3 || !ambs.length) return [ambs, 'A casa toda'];
       return [ambs, ambs.map((a, i) => (i ? a.nome.toLowerCase() : a.nome)).join(' e ')];
     };
@@ -587,7 +593,7 @@ export class CentralSimulada extends Central {
       if (!tem) a.cenas = a.cenas.filter(x => x !== c.id);
     }
     this.mudou();
-    return { ok: true, id: c.id };
+    return deFora.length ? { ok: true, id: c.id, deFora } : { ok: true, id: c.id };
   }
 
   async apagarCena(id) {

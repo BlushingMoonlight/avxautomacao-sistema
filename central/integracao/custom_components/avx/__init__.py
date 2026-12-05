@@ -10,6 +10,7 @@ No configuration.yaml da Central (os valores vêm do secrets.yaml, nunca do repo
     avx:
       chave_servidor: !secret avx_chave_servidor
       nome_casa: !secret avx_nome_casa
+      codigo_central: AVX-0000          # o código desta Central (DEC-132), o do nome dela; vai no link da mensagem
       banco: !secret avx_banco_url
       porta: 8124
       certificado: /ssl/fullchain.pem
@@ -44,6 +45,7 @@ async def async_setup(hass, config):
     esquema = vol.Schema({
         vol.Required("chave_servidor"): cv.string,
         vol.Optional("nome_casa", default=""): cv.string,
+        vol.Optional("codigo_central", default=""): vol.Any("", vol.Match(r"^AVX-[0-9]{4,6}$")),
         vol.Optional("banco"): cv.string,
         vol.Optional("porta", default=PORTA): cv.port,
         vol.Optional("certificado"): cv.string,
@@ -69,7 +71,8 @@ async def async_setup(hass, config):
         pool = None
         armazem = ArmazemMemoria()
         log.warning("A integração da AVX está sem o banco local: só para a bancada, nunca numa casa.")
-    integracao = Integracao(CasaHomeAssistant(hass), armazem, Relogio(), nome_casa=conf["nome_casa"])
+    integracao = Integracao(CasaHomeAssistant(hass), armazem, Relogio(), nome_casa=conf["nome_casa"],
+                            codigo_central=conf["codigo_central"])
     hass.data[DOMINIO] = integracao
 
     @callback

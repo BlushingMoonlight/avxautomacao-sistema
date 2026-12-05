@@ -54,6 +54,7 @@ class CasaFalsa(Casa):
                                 {"id": "cam-garagem", "nome": "Garagem", "ambiente": None}],
                     "sensores": [{"id": "s1", "tipo": "Abertura", "onde": "Janela", "estado": "fechada"}]}
         self.mudos = set()        # o que não responde
+        self.sem_modo = set()     # o clima que não diz o modo: fica de fora da cena de entrega (DEC-198)
         self.comandos = []        # o que foi mandado, para os testes conferirem
 
     async def ambientes(self):
@@ -106,7 +107,12 @@ class CasaFalsa(Casa):
         return False
 
     async def salvar_cena_entrega(self, cena):
-        self.entrega = [c for c in self.entrega if c["id"] != cena["id"]] + [deepcopy(cena)]
+        de_fora = [e["id"] for e in cena["estados"] if e["id"] in self.sem_modo]
+        estados = [e for e in cena["estados"] if e["id"] not in self.sem_modo]
+        if not estados:
+            return False
+        self.entrega = [c for c in self.entrega if c["id"] != cena["id"]] + [{**deepcopy(cena), "estados": estados}]
+        return de_fora
 
     async def apagar_cena_entrega(self, id_):
         self.entrega = [c for c in self.entrega if c["id"] != id_]
@@ -117,7 +123,8 @@ def montar(armazem=None):
     relogio = RelogioFixo(INICIO)
     casa = CasaFalsa()
     armazem = armazem or ArmazemMemoria()
-    return Integracao(casa, armazem, relogio, nome_casa="Cobertura", nome_mordomo="Alma"), casa, armazem, relogio
+    return (Integracao(casa, armazem, relogio, nome_casa="Cobertura", nome_mordomo="Alma", codigo_central="AVX-0142"),
+            casa, armazem, relogio)
 
 
 async def cena_guardada(armazem, id_):

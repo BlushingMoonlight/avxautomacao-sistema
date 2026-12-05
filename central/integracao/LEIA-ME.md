@@ -16,8 +16,9 @@ passos:
 2. **A porta, o Home Assistant e o banco local:** o componente `avx`, a porta só da integração (a 8124), separada da
    tela de administração (ADR 0013), a casa de verdade (as áreas, as entidades e as cenas) e as tabelas do esquema
    `avx` no Postgres da Central, que a integração aplica ao subir (DEC-194).
-3. **O App AVX na Central de verdade:** a `CentralReal` do `app/js/central.js`, que fala com a porta da integração, e
-   o que o estado da casa ainda não traz (abaixo).
+3. **O App AVX na Central de verdade:** a `CentralReal` do [`app/js/central.js`](../../app/js/central.js), que fala
+   com a porta da integração dentro de casa e pelo portão, com a entrada pelo link e o aviso da cena de entrega que fica
+   sem um aparelho, saiu (DEC-201). O que o estado da casa ainda não traz (abaixo) vem nos próximos PRs.
 
 O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 [plano](../../docs/planos/projeto-inteiro.md); até lá, esses pedidos respondem que o mordomo ainda não está ligado.
@@ -61,8 +62,13 @@ mordomo (PR 17).
 
 **O estado da casa ainda não está completo:** ele traz a pessoa, a rede, a mensalidade, os ambientes, as cenas, as
 favoritas, a segurança e a situação do mordomo, mas ainda não traz o que os Ajustes leem (a Central, os
-consentimentos, o que o mordomo lembra, as pessoas e os convites) nem os avisos e "A casa agiu". Eles chegam com o
-passo 3, junto com a `CentralReal`.
+consentimentos, o que o mordomo lembra, as pessoas e os convites) nem os avisos e "A casa agiu". Eles chegam nos
+próximos PRs, com as tabelas deles.
+
+**O link da mensagem** (DEC-198, DEC-201): com o `codigo_central` no bloco `avx:` (o código desta Central, "AVX-" e os
+algarismos, DEC-132), o convite volta com o link `https://app.avxautomacao.com.br/#/entrar/convite/<código da
+Central>/<código>`; sem ele (só na bancada), só o código. Cada recusa da entrada diz ao App AVX que tela mostrar pelo
+campo `por` (`codigo`, `espera`, `mensalidade` ou `dentro`).
 
 ## A porta
 

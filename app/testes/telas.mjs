@@ -16,7 +16,10 @@
 //     4...) e o que cada papel encontra em J a J11; o horário de silêncio a 3 e o pôr no lugar a 6, como a árvore (DEC-174);
 //   - a conversa com o mordomo (M): aberto a 1 toque de toda tela, o pedido do ambiente, o desfazer a 1 toque, a porta
 //     com o sim, apagar a conversa a 3, cada pessoa só com a dela, a foto que não fica e o instalador sem o mordomo;
-//   - os comandos: o estado muda na tela, e o aparelho que não responde mostra o erro com o tentar de novo.
+//   - os comandos: o estado muda na tela, e o aparelho que não responde mostra o erro com o tentar de novo;
+//   - a entrada pela Central de verdade, com uma Central falsa nos dois caminhos: o link, os 2 toques, o que fica no
+//     celular, cada recusa, a Central que não responde, a tela sem o link, o lembrete do iPhone e a entrada que caiu;
+//   - a cena de entrega guardada sem um aparelho (o clima que não diz o modo), com o aviso da C2.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -714,6 +717,189 @@ await toques('', '#/mordomo', ['#app a[href="#/mordomo/ouvindo"]', '#app [data-a
 {
   const p = await abrir('rede=sem-internet', '#/mordomo');
   if (await p.$('#app form[data-acao="pedir"]') || !/Liga a cena Jantar/.test(await textos(p))) falha('sem internet, a conversa antiga some ou a entrada continua');
+  await p.close();
+}
+
+// ---------- 4. A entrada pela Central de verdade (DEC-198, DEC-199, DEC-201) ----------
+// Uma Central falsa responde nos dois caminhos (o nome da Central, dentro de casa, e o portão), com o mesmo contrato
+// da porta da integração (central/integracao/custom_components/avx/porta.py). Nada sai para a rede.
+
+const CENTRAL_DIRETA = 'https://avx-0142.casa.avxautomacao.com.br:8124/avx/v1';
+const PORTAO = 'https://app.avxautomacao.com.br/portao/AVX-0142/avx/v1';
+const ESTADO_FALSO = {
+  casa: { nome: 'Cobertura' }, pessoa: { nome: 'Lúcia', papel: 'morador' }, rede: 'casa', mensalidade: true,
+  avisos: [], silencio: [], agiu: [], favoritas: [], favoritasDaCasa: true, favoritasDaPessoa: [], ambientes: [], cenas: [],
+  seguranca: { portas: [], alarme: { estado: 'desarmado' }, cameras: [], sensores: [], sirene: 'ligada', fotoAutorizada: false },
+  ajustes: { eu: 'lucia', mensalidade: 'ativa' }, mordomo: { nome: 'Alma', situacao: 'sem-consentimento', conversa: [] },
+};
+// Cada celular do teste dá uma resposta da Central (inventados)
+const RESPOSTAS = {
+  '48999990003': { ok: true, chave: 'chave-do-teste' },
+  '48999990030': { ok: false, motivo: 'O código não confere. Confira o celular e o código e tente de novo.', por: 'codigo' },
+  '48999990031': { ok: false, motivo: 'Foram muitas tentativas. Espere 15 minutos e tente de novo.', por: 'espera' },
+  '48999990032': { ok: false, motivo: 'O acesso de fora precisa da mensalidade. Entre de dentro de casa.', por: 'mensalidade' },
+  '48999990033': { ok: false, motivo: 'Esta entrada é feita dentro de casa, na rede da casa.', por: 'dentro' },
+};
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'Authorization, Content-Type', 'access-control-allow-methods': 'GET, POST' };
+
+async function abrirReal(rota, { largura = 390, tema = 'dark', iphone = false, semCentral = false, guardada = null } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: largura, height: 844 }, colorScheme: tema,
+    ...(iphone ? { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' } : {}) });
+  const p = await ctx.newPage();
+  p.erros = []; p.chamadas = [];
+  p.on('pageerror', e => p.erros.push(e.message));
+  const atender = async rt => {
+    const q = rt.request();
+    p.chamadas.push(q.url());
+    if (q.method() === 'OPTIONS') return rt.fulfill({ status: 204, headers: CORS });
+    if (semCentral) return rt.abort('connectionrefused');
+    const json = (status, corpo) => rt.fulfill({ status, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
+    const url = q.url();
+    if (url.endsWith('/entrar')) return json(200, RESPOSTAS[JSON.parse(q.postData()).celular] || RESPOSTAS['48999990030']);
+    if (url.endsWith('/ouvir')) return rt.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'text/plain' }, body: '.\n' });
+    if (q.headers().authorization !== 'Bearer chave-do-teste') return json(401, { ok: false, motivo: 'Entre de novo com o seu celular.', entrar: true });
+    return json(200, url.endsWith('/pedido/estado') ? { ok: true, estado: ESTADO_FALSO } : { ok: true });
+  };
+  await p.route(CENTRAL_DIRETA + '/**', atender);
+  await p.route(PORTAO + '/**', atender);
+  if (guardada) await p.addInitScript(g => localStorage.setItem('avx.entrada', JSON.stringify(g)), guardada);
+  await p.goto(`${BASE}?central=real${rota}`);
+  await p.waitForSelector('#app h1');
+  p.fechar = () => ctx.close();
+  return p;
+}
+const LINK = '#/entrar/convite/AVX-0142/482917';
+const ENTRAR = '#app form[data-acao="entrar"] button[type="submit"]';
+async function entrarCom(p, celular) {
+  await p.fill('#app [name="celular"]', celular); await p.click(ENTRAR);
+  await p.waitForFunction(() => !/Conferindo/.test(document.querySelector('#app').textContent));
+}
+async function conferirTela(nome, abrirA) {
+  for (const largura of [320, 390, 820]) for (const tema of ['dark', 'light']) {
+    const p = await abrirA({ largura, tema });
+    const r = [...await p.evaluate(CONFERIR), ...p.erros];
+    if (r.length) falha(`${nome} (${largura}, ${tema}): ${[...new Set(r)].join('; ')}`);
+    await p.fechar();
+  }
+}
+
+{
+  const p = await abrirReal(LINK);
+  const t = await textos(p);
+  const endereco = await p.evaluate(() => location.href);
+  if ((await p.textContent('#app h1')) !== 'Entrar na casa' || !/Pelo convite/.test(t) || (await p.inputValue('#app [name="codigo"]')) !== '482917') falha('o link não abre a entrada com o código preenchido');
+  else if (/482917|AVX-0142/.test(endereco)) falha('o código do link continua no endereço (DEC-198)');
+  else if (/Cobertura|Marina/.test(t)) falha('a entrada mostra a casa antes de a Central conferir');
+  else ok('o link abre a entrada com o código, e o endereço fica limpo');
+  // 2 toques depois do link: o celular e entrar (DEC-198)
+  await entrarCom(p, '(48) 99999-0003');
+  const guardado = await p.evaluate(() => localStorage.getItem('avx.entrada'));
+  if ((await p.textContent('#app h1')) === 'Entrar na casa' || !/Cobertura/.test(await textos(p))) falha('entrar com o celular certo não leva à casa');
+  else if (guardado !== JSON.stringify({ central: 'AVX-0142', chave: 'chave-do-teste' })) falha(`o celular guarda mais do que o código da Central e a chave: ${guardado}`);
+  else ok('entrar pelo link: 2 toques, e o celular guarda só o código da Central e a chave');
+  if (!p.chamadas.some(u => u.startsWith(CENTRAL_DIRETA))) falha('a entrada não tentou primeiro a Central dentro de casa');
+  if (p.erros.length) falha(`erro na entrada: ${p.erros.join('; ')}`);
+  await p.fechar();
+}
+for (const [celular, nome, espera] of [
+  ['48999990030', 'o código não confere', /O código não confere.*Confira o celular/],
+  ['48999990031', 'muitas tentativas', /Espere 15 minutos/],
+  ['48999990032', 'pelo portão sem a mensalidade', /O acesso de fora precisa da mensalidade/],
+  ['48999990033', 'o morador com limites pelo portão', /O seu código continua valendo/]]) {
+  const p = await abrirReal(LINK);
+  await entrarCom(p, celular);
+  const t = await textos(p);
+  if (!espera.test(t) || (await p.evaluate(() => localStorage.getItem('avx.entrada')))) falha(`a entrada não diz o que fazer quando ${nome}`);
+  else ok(`a entrada diz o que fazer quando ${nome}`);
+  if (celular !== '48999990030') {
+    await p.click('#app [data-acao="entrada-voltar"]');
+    if (!(await p.$('#app [name="celular"]'))) falha(`"Voltar à entrada" não volta ao celular (${nome})`);
+  }
+  await p.fechar();
+}
+{
+  const p = await abrirReal(LINK, { semCentral: true });
+  await entrarCom(p, '48999990003');
+  const t = await textos(p);
+  const tentou = [CENTRAL_DIRETA, PORTAO].every(c => p.chamadas.some(u => u.startsWith(c)));
+  if (!/A Central da casa não respondeu/.test(t) || !(await p.$('#app [data-acao="entrada-tentar"]'))) falha('sem a Central, a entrada não diz para tentar de novo');
+  else if (!tentou) falha('sem resposta dentro de casa, a entrada não tenta o portão');
+  else ok('sem a Central, a entrada tenta os dois caminhos e diz para tentar de novo');
+  await p.fechar();
+}
+{
+  const p = await abrirReal('#/');
+  const t = await textos(p);
+  if (!/Abra o link da mensagem/.test(t) || await p.$('#app input') || await p.$('#app .botao--principal')) falha('sem o link, a entrada não é só a orientação (DEC-199)');
+  else ok('sem o link, só a orientação, sem campo (a variante A, DEC-199)');
+  await p.fechar();
+}
+{
+  const p = await abrirReal(LINK, { iphone: true });
+  await entrarCom(p, '48999990003');
+  const t = await textos(p);
+  if (!/Boas-vindas, Lúcia/.test(t) || !/Adicionar à Tela de Início/.test(t)) falha('no iPhone, a entrada não lembra da Tela de Início');
+  else {
+    await p.click('#app [data-acao="entrada-casa"]'); await p.waitForTimeout(100);
+    if ((await p.textContent('#app h1')) === 'Boas-vindas, Lúcia') falha('"Ir para a casa" não leva à casa');
+    else ok('no iPhone, o lembrete da Tela de Início, e depois a casa');
+  }
+  await p.fechar();
+}
+{
+  const p = await abrirReal('#/', { guardada: { central: 'AVX-0142', chave: 'chave-velha' } });
+  if (!/Abra o link da mensagem/.test(await textos(p)) || await p.evaluate(() => localStorage.getItem('avx.entrada'))) falha('a entrada que deixou de valer não sai do celular');
+  else ok('a entrada que deixou de valer sai do celular e volta a orientação');
+  await p.fechar();
+}
+{
+  const p = await abrirReal('#/', { guardada: { central: 'AVX-0142', chave: 'chave-do-teste' } });
+  if (!/Cobertura/.test(await textos(p))) falha('com a entrada guardada, o app não abre direto na casa');
+  else ok('com a entrada guardada, o app abre direto na casa');
+  await p.fechar();
+}
+await conferirTela('Entrada · pelo convite', o => abrirReal(LINK, o));
+await conferirTela('Entrada · não confere', async o => { const p = await abrirReal(LINK, o); await entrarCom(p, '48999990030'); return p; });
+await conferirTela('Entrada · espera', async o => { const p = await abrirReal(LINK, o); await entrarCom(p, '48999990031'); return p; });
+await conferirTela('Entrada · sem a Central', async o => { const p = await abrirReal(LINK, { ...o, semCentral: true }); await entrarCom(p, '48999990003'); return p; });
+await conferirTela('Entrada · entrou no iPhone', async o => { const p = await abrirReal(LINK, { ...o, iphone: true }); await entrarCom(p, '48999990003'); return p; });
+await conferirTela('Entrada · sem o link', o => abrirReal('#/', o));
+if (capturas) {
+  for (const [nome, preparar] of [['entrada-convite', null], ['entrada-nao-confere', '48999990030'], ['entrada-sem-central', 'sem'], ['entrada-entrou-iphone', 'iphone'], ['entrada-sem-link', 'link']]) {
+    for (const [largura, tema] of [[390, 'dark'], [390, 'light'], [820, 'dark'], [820, 'light']]) {
+      const p = await abrirReal(preparar === 'link' ? '#/' : LINK, { largura, tema, semCentral: preparar === 'sem', iphone: preparar === 'iphone' });
+      if (preparar && preparar !== 'link') await entrarCom(p, preparar === '48999990030' ? preparar : '48999990003');
+      await p.screenshot({ path: path.join(capturas, `${nome}-${largura}-${tema === 'dark' ? 'escuro' : 'claro'}.jpg`), quality: 80, fullPage: true });
+      await p.fechar();
+    }
+  }
+}
+
+// ---------- 5. A cena de entrega guardada sem um aparelho (DEC-198) ----------
+{
+  const p = await abrir('papel=instalador&falha=clima-suite', '#/cenas/criar');
+  await p.fill('#app [name="nome"]', 'Chegar');
+  await p.click('#app form .botao--principal'); await p.waitForTimeout(150);
+  const t = await textos(p);
+  const estado = await p.textContent('#app [data-id="clima-suite"] .interruptor__estado');
+  if ((await p.textContent('#app h1')) !== 'Mudar a cena' || !/Guardada sem 1 aparelho/.test(t) || !/sem o clima da suíte: ele não disse em que modo está/.test(t)) falha('a C2 não avisa o aparelho que ficou de fora da cena de entrega');
+  else if (!/fora da cena/.test(estado) || (await p.textContent('#app form .botao--principal')).trim() !== 'Salvar de novo') falha('o aparelho de fora não diz em palavra que ficou fora da cena, ou falta o "Salvar de novo"');
+  else ok('a cena de entrega guardada sem o clima avisa qual ficou de fora e o que fazer');
+  const r = await p.evaluate(CONFERIR);
+  if (r.length) falha(`C2 · guardada sem um aparelho: ${r.join('; ')}`);
+  if (capturas) for (const [largura, tema] of [[390, 'dark'], [390, 'light']]) {
+    await p.setViewportSize({ width: largura, height: 844 }); await p.emulateMedia({ colorScheme: tema });
+    await p.screenshot({ path: path.join(capturas, `c2-de-fora-${largura}-${tema === 'dark' ? 'escuro' : 'claro'}.jpg`), quality: 80, fullPage: true });
+  }
+  await p.goto(`${BASE}?papel=instalador&falha=clima-suite#/cenas`); await p.waitForSelector('#app h1');
+  await p.close();
+}
+{
+  const p = await abrir('falha=clima-suite', '#/cenas/criar');
+  await p.fill('#app [name="nome"]', 'Calor');
+  await p.click('#app form .botao--principal'); await p.waitForTimeout(150);
+  if (/Guardada sem/.test(await textos(p))) falha('a cena da família avisa um aparelho de fora, mas ela guarda qualquer aparelho');
+  else ok('a cena da família guarda o clima sem aviso');
   await p.close();
 }
 

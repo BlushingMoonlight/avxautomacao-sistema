@@ -4,7 +4,26 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-201**.
+Próximo número livre: **DEC-202**.
+
+## DEC-201 — A CentralReal: o link, os dois caminhos e o que o celular guarda
+
+Decisão técnica da sessão, de 05/12/2026, que põe em código a entrada aprovada (DEC-199) e a DEC-198. O passo a passo
+está no [`integracao.md`](fluxo/integracao.md), seção 2, e o código no [`app/`](../app/LEIA-ME.md) e na
+[integração](../central/integracao/LEIA-ME.md):
+
+- **o link** é `https://app.avxautomacao.com.br/#/entrar/<tipo>/<código da Central>/<código>`, com o tipo do código
+  (`convite`, `entrega` ou `instalador`) e o código da Central da DEC-132; a integração monta o link do convite quando
+  sabe o código da Central dela (o `codigo_central` do bloco `avx:` do Home Assistant);
+- **dois caminhos com a mesma conversa:** direto, no nome da Central (DEC-137), e pelo portão
+  (`app.avxautomacao.com.br/portao/<código da Central>`), que repassa pelo túnel; o App AVX tenta primeiro o que
+  respondeu por último e, sem resposta em 4 segundos, o outro. O portão é servido no PR do servidor que o liga;
+- **no celular ficam só o código da Central e a chave**; quando a Central diz que a chave não vale mais, ela sai do
+  celular e volta a tela sem o link;
+- **cada recusa diz ao App AVX que tela mostrar**, no campo `por` (`codigo`, `espera`, `mensalidade` ou `dentro`); sem
+  resposta, a tela "sem resposta";
+- **a tela C2 passa a mostrar o clima de cada ambiente**, para a cena de entrega guardá-lo, e a Central responde quais
+  aparelhos ficaram de fora (`deFora`); a C2 diz qual e por quê, e o botão vira "Salvar de novo".
 
 ## DEC-200 — A versão nova da Central roda primeiro numa Central só de teste, na base da AVX
 

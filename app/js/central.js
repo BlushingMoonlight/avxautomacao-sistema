@@ -1,7 +1,7 @@
 // A Central: o único lugar de onde o App AVX tira os dados da casa e para onde manda os comandos (DEC-120, DEC-137).
 // Este arquivo é o **contrato**: o que o app pede, com os nomes do dicionário (docs/fluxo/dados.md). Quem atende é a
-// integração da AVX no Home Assistant (DEC-121), que entra num PR próprio; até lá, o app roda com a Central simulada
-// (central-simulada.js), a mesma casa inventada das pranchetas.
+// integração da AVX no Home Assistant (DEC-121, central/integracao/), pela CentralReal, no fim deste arquivo; nos testes
+// e fora do endereço do app, a Central simulada (central-simulada.js), a mesma casa inventada das pranchetas.
 //
 // O estado que a Central devolve (só o que a pessoa que entrou pode ver, DEC-034):
 //   casa:      { nome }                                   o nome da casa (o titular escolhe; nunca o endereço)
@@ -36,13 +36,14 @@
 //   responde: true | false, desde? }
 //
 // Os comandos devolvem { ok: true } ou { ok: false, motivo }, e uma cena que ligou em parte, { ok: false, parcial: true,
-// motivo }; quem desenha a resposta é a tela.
+// motivo }; quem desenha a resposta é a tela. A cena de entrega guardada sem um aparelho que a Central não sabe pôr numa
+// cena (o clima que não diz o modo) volta { ok: true, id, deFora: [id do aparelho] } (DEC-198).
 
 export class Central {
   async estado() { throw new Error('contrato'); }
   async ligarCena(_id, _opcoes) { throw new Error('contrato'); }   // { porta: true } tranca e arma, com o sim (DEC-094)
   async favorita(_id, _sim) { throw new Error('contrato'); }       // até 4 (DEC-150)
-  async salvarCena(_cena) { throw new Error('contrato'); }         // { id?, nome, estados, porta? } (DEC-151)
+  async salvarCena(_cena) { throw new Error('contrato'); }         // { id?, nome, estados, porta? } (DEC-151) → { ok, id, deFora? }
   async apagarCena(_id) { throw new Error('contrato'); }
   async sozinha(_id, _sim) { throw new Error('contrato'); }        // o sim da titular à cena do mordomo (DEC-019)
   async porta(_id, _trancar) { throw new Error('contrato'); }      // sempre depois da confirmação na tela (DEC-153)
@@ -70,13 +71,158 @@ export class Central {
   ouvir(_fn) {}                                                       // a Central avisa quando a casa muda
 }
 
-// A Central de verdade: o endereço da Central da casa (DEC-137, DEC-145) e o caminho da integração. Entra no PR da
-// integração da AVX; até lá, só a simulada existe.
-export class CentralReal extends Central {
-  constructor(endereco) { super(); this.endereco = endereco; }
+// ---------- A Central de verdade (DEC-137, DEC-145, DEC-201) ----------
+//
+// A Central da casa atende na porta da integração (central/integracao/, a 8124), por dois caminhos, com a mesma
+// conversa: direto, dentro de casa, no nome da Central (<código>.casa.avxautomacao.com.br), e de fora pelo portão do
+// servidor da AVX (app.avxautomacao.com.br/portao/<código>), que repassa pelo túnel. O app tenta primeiro o caminho que
+// deu certo por último e, sem resposta em poucos segundos, o outro. No celular fica só o código da Central e a chave da
+// entrada (DEC-195): nunca dado da casa.
+
+const APP = 'https://app.avxautomacao.com.br';
+export const CODIGO_CENTRAL = /^AVX-\d{4,6}$/;          // o código da Central (DEC-132)
+const TIPOS = ['convite', 'entrega', 'instalador'];      // os códigos de entrada (integracao.md, seção 2)
+const GUARDADO = 'avx.entrada';
+const PRAZO = 4000;                                       // sem resposta nisso, o app tenta o outro caminho
+export const SEM_RESPOSTA = 'A Central da casa não respondeu. Confira a internet do celular e tente de novo. Na casa, ligue-se à rede dela.';
+
+// O link da mensagem: #/entrar/<tipo>/<código da Central>/<código>, depois do "#", que não vai a servidor nenhum (DEC-198)
+export function lerLink(hash) {
+  const m = String(hash || '').match(/^#\/entrar\/([a-z]+)\/(AVX-\d{4,6})\/(\d{6})$/);
+  return m && TIPOS.includes(m[1]) ? { tipo: m[1], central: m[2], codigo: m[3] } : null;
 }
 
-export async function abrirCentral(parametros) {
-  const { CentralSimulada } = await import('./central-simulada.js');
-  return new CentralSimulada(parametros);
+// A entrada guardada neste celular: só o código da Central e a chave. Sem o armazenamento do navegador (a janela privada),
+// a entrada dura enquanto o app está aberto.
+export const entradaGuardada = {
+  ler() {
+    try {
+      const v = JSON.parse(localStorage.getItem(GUARDADO) || 'null');
+      return v && CODIGO_CENTRAL.test(v.central) && typeof v.chave === 'string' && v.chave ? v : null;
+    } catch { return null; }
+  },
+  guardar(central, chave) { try { localStorage.setItem(GUARDADO, JSON.stringify({ central, chave })); } catch { /* fica só na memória */ } },
+  apagar() { try { localStorage.removeItem(GUARDADO); } catch { /* nada guardado */ } },
+};
+
+export class CentralReal extends Central {
+  constructor(central, chave = null, { buscar = (...a) => fetch(...a), prazo = PRAZO } = {}) {
+    super();
+    this.central = central;
+    this.chave = chave;
+    this.buscar = buscar;
+    this.prazo = prazo;
+    this.caminhos = [`https://${central.toLowerCase()}.casa.avxautomacao.com.br:8124/avx/v1`, `${APP}/portao/${central}/avx/v1`];
+    this.via = 0;              // o caminho que respondeu por último
+    this.ouvintes = [];
+    this.saiu = () => {};      // a entrada deixou de valer (a pessoa foi tirada, a casa foi entregue)
+  }
+
+  cabecalhos(json) {
+    const h = json ? { 'Content-Type': 'application/json' } : {};
+    if (this.chave) h.Authorization = `Bearer ${this.chave}`;
+    return h;
+  }
+
+  // Um pedido à Central: o caminho de antes primeiro, depois o outro. Sem resposta nos dois, lança o erro.
+  async chamar(rota, corpo) {
+    const ordem = [this.via, 1 - this.via];
+    for (const i of ordem) {
+      const parar = new AbortController();
+      const prazo = setTimeout(() => parar.abort(), this.prazo);
+      try {
+        const r = await this.buscar(this.caminhos[i] + rota, { method: 'POST', headers: this.cabecalhos(true), body: JSON.stringify(corpo), signal: parar.signal, cache: 'no-store' });
+        const dados = await r.json().catch(() => null);
+        // O caminho que não chega a esta Central (403 da porta, 404 do portão) conta como sem resposta
+        if (!dados || r.status === 403 || r.status === 404 || r.status >= 500) continue;
+        this.via = i;
+        return { status: r.status, dados };
+      } catch { /* sem resposta: o outro caminho */ } finally { clearTimeout(prazo); }
+    }
+    throw new Error(SEM_RESPOSTA);
+  }
+
+  // A entrada: o celular e o código → { ok, chave } ou { ok: false, motivo, por } (DEC-201)
+  async entrar(celular, codigo) {
+    try {
+      const { dados } = await this.chamar('/entrar', { celular: String(celular || '').replace(/\D/g, ''), codigo: String(codigo || '').replace(/\D/g, '') });
+      if (dados.ok && typeof dados.chave === 'string') { this.chave = dados.chave; return { ok: true }; }
+      return { ok: false, motivo: dados.motivo || SEM_RESPOSTA, por: dados.por || 'codigo' };
+    } catch { return { ok: false, motivo: SEM_RESPOSTA, por: 'sem-central' }; }
+  }
+
+  async pedido(nome, args) {
+    let r;
+    try { r = (await this.chamar(`/pedido/${nome}`, { args })).dados; } catch (e) { return { ok: false, motivo: e.message }; }
+    if (r.entrar) { this.chave = null; this.saiu(); }
+    return r;
+  }
+
+  async estado() {
+    const r = await this.pedido('estado', []);
+    if (!r.ok) throw Object.assign(new Error(r.motivo), { entrar: !!r.entrar });
+    return r.estado;
+  }
+
+  async ligarCena(id, opcoes) { return this.pedido('ligarCena', [id, opcoes || {}]); }
+  async favorita(id, sim) { return this.pedido('favorita', [id, sim]); }
+  async salvarCena(cena) { return this.pedido('salvarCena', [cena]); }
+  async apagarCena(id) { return this.pedido('apagarCena', [id]); }
+  async sozinha(id, sim) { return this.pedido('sozinha', [id, sim]); }
+  async porta(id, trancar) { return this.pedido('porta', [id, trancar]); }
+  async alarme(armar) { return this.pedido('alarme', [armar]); }
+  async pedirFoto(id) { return this.pedido('pedirFoto', [id]); }
+  async sirene(ligar) { return this.pedido('sirene', [ligar]); }
+  async testar(id) { return this.pedido('testar', [id]); }
+  async ajustar(oque, dados) { return this.pedido('ajustar', [oque, dados]); }
+  async pedir(texto, contexto) { return this.pedido('pedir', [texto, contexto]); }
+  async responderMordomo(falaId, valor) { return this.pedido('responderMordomo', [falaId, valor]); }
+  async consentirMordomo() { return this.pedido('consentirMordomo', []); }
+  async apagarConversa() { return this.pedido('apagarConversa', []); }
+  async aparelho(id, comando) { return this.pedido('aparelho', [id, comando]); }
+  async renomear(id, nome) { return this.pedido('renomear', [id, nome]); }
+  async desfazer(id) { return this.pedido('desfazer', [id]); }
+  async responderAviso(id, resposta) { return this.pedido('responderAviso', [id, resposta]); }
+
+  // Ouvir a casa: uma ligação aberta com a Central, que manda "mudou" a cada mudança. Caiu, o app pede o estado de novo
+  // e liga outra vez, esperando cada vez mais (até 30 segundos).
+  ouvir(fn) {
+    this.ouvintes.push(fn);
+    if (this.ouvintes.length === 1) this.escutar(1000);
+  }
+
+  async escutar(espera) {
+    if (!this.chave) return;
+    const avisar = () => this.ouvintes.forEach(f => f());
+    try {
+      const r = await this.buscar(this.caminhos[this.via] + '/ouvir', { headers: this.cabecalhos(false), cache: 'no-store' });
+      if (r.ok && r.body) {
+        espera = 1000;
+        const leitor = r.body.pipeThrough(new TextDecoderStream()).getReader();
+        let resto = '';
+        for (;;) {
+          const { value, done } = await leitor.read();
+          if (done) break;
+          const linhas = (resto + value).split('\n');
+          resto = linhas.pop();
+          if (linhas.includes('mudou')) avisar();
+        }
+      } else if (r.status === 401) { this.chave = null; this.saiu(); return; }
+    } catch { /* a ligação caiu */ }
+    avisar();
+    setTimeout(() => this.escutar(Math.min(espera * 2, 30000)), espera);
+  }
+}
+
+// Qual Central o app usa: a de verdade no endereço do App AVX (ou com ?central=real, para testar), com a entrada
+// guardada; null quando este celular ainda não entrou (a tela de entrada). Fora disso, a simulada das pranchetas.
+export async function abrirCentral(parametros, onde = globalThis.location) {
+  const pedida = parametros.get('central');
+  const real = pedida === 'real' || (pedida !== 'simulada' && onde?.hostname === new URL(APP).hostname);
+  if (!real) {
+    const { CentralSimulada } = await import('./central-simulada.js');
+    return new CentralSimulada(parametros);
+  }
+  const g = entradaGuardada.ler();
+  return g ? new CentralReal(g.central, g.chave) : null;
 }

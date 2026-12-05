@@ -4,8 +4,11 @@
 // #/ajustes[/<assunto>[/<item>[/<passo>]]], #/mordomo[/<ambiente>][/ouvindo|/apagar]), pede o
 // estado à Central e manda os comandos dela. As telas são funções que devolvem o HTML (js/telas/); os toques chegam
 // aqui por data-acao. Nada da casa fica guardado no celular: o estado vive só na memória, enquanto o app está aberto.
+// Com a Central de verdade, o celular que ainda não entrou vê a entrada (js/telas/entrada.js): o link da mensagem
+// (#/entrar/<tipo>/<código da Central>/<código>) é lido e tirado do endereço na hora (DEC-198, DEC-201).
 
-import { abrirCentral } from './central.js';
+import { abrirCentral, CentralReal, lerLink, entradaGuardada } from './central.js';
+import { entrada as telaEntrada } from './telas/entrada.js';
 import * as casa from './telas/casa.js';
 import * as cenas from './telas/cenas.js';
 import * as seg from './telas/seguranca.js';
@@ -16,7 +19,13 @@ import { quemEntrou } from './telas/moldura.js';
 const raiz = document.getElementById('app');
 const anuncio = document.getElementById('anuncio');
 const parametros = new URLSearchParams(location.search);
-const central = await abrirCentral(parametros);
+// O link: lido e tirado do endereço antes de tudo, para não ficar no histórico do navegador (DEC-198)
+const link = lerLink(location.hash);
+if (link) history.replaceState(null, '', `${location.pathname}${location.search}#/`);
+let central = await abrirCentral(parametros);
+const real = !central || central instanceof CentralReal;
+// A entrada (null quando a pessoa já está na casa): com o link, o celular para escrever; sem entrada guardada, a orientação
+let ent = real && link ? { tela: 'link', link } : real && !central ? { tela: 'sem-link' } : null;
 
 let estado = null;
 let ultimo = null;          // a casa e a pessoa da última resposta, para o topo do erro
@@ -25,17 +34,69 @@ let resultado = null;      // o último comando que não deu certo, para a tela 
 let repetir = null;        // o comando que o "Tentar de novo" repete
 let rascunho = null;       // o que a pessoa escreveu num formulário que não passou, para não perder
 let fotos = {};            // a foto de agora de cada câmera, só enquanto a tela dela está aberta (DEC-070)
+let foraDaCena = null;     // a cena de entrega guardada sem um aparelho: { cena, ids }, para a C2 avisar (DEC-198)
+
+// A entrada deixou de valer (a pessoa foi tirada, a casa foi entregue): sai a chave, e volta a orientação
+function sairDaCasa() {
+  entradaGuardada.apagar(); central = null; estado = null; ent = { tela: 'sem-link' }; desenhar();
+}
+
+function ligar(c) {
+  central = c;
+  if (c instanceof CentralReal) c.saiu = sairDaCasa;
+  c.ouvir(() => { if (!ent) carregar(); });
+}
+
+// No iPhone, fora da Tela de Início, o lembrete de pôr o app lá (DEC-198)
+const iphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const naTelaDeInicio = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+
+async function entrarNaCasa(celular, codigo) {
+  ent = { ...ent, tela: 'conferindo', celular, codigo, motivo: null };
+  desenhar();
+  const c = new CentralReal(ent.link.central);
+  const r = await c.entrar(celular, codigo);
+  if (!r.ok) {
+    const tela = ['espera', 'mensalidade', 'dentro', 'sem-central'].includes(r.por) ? r.por : 'link';
+    ent = { ...ent, tela, motivo: tela === 'link' ? r.motivo : null };
+    desenhar();
+    raiz.querySelector(tela === 'link' ? '[name="celular"]' : 'h1')?.focus();
+    return;
+  }
+  entradaGuardada.guardar(ent.link.central, c.chave);
+  ligar(c);
+  if (iphone() && !naTelaDeInicio()) {
+    let e = null;
+    try { e = await c.estado(); } catch { /* o nome vem depois */ }
+    ent = { tela: 'entrou', link: ent.link, nome: e?.pessoa?.nome, casa: e?.casa?.nome };
+    desenhar();
+    raiz.querySelector('h1')?.focus();
+    return;
+  }
+  ent = null;
+  await carregar();
+  raiz.querySelector('h1')?.focus();
+}
 
 async function carregar() {
-  try { estado = await central.estado(); erro = null; ultimo = { casa: estado.casa, pessoa: estado.pessoa }; } catch (e) { estado = null; erro = e; }
+  if (ent || !central) return desenhar();
+  try { estado = await central.estado(); erro = null; ultimo = { casa: estado.casa, pessoa: estado.pessoa }; } catch (e) {
+    estado = null; erro = e;
+    if (e.entrar) return sairDaCasa();
+  }
   quemEntrou(estado?.pessoa.papel || ultimo?.pessoa.papel);
   desenhar();
 }
 
 function desenhar() {
+  if (ent) {
+    raiz.innerHTML = telaEntrada(ent);
+    document.title = `${raiz.querySelector('h1')?.textContent || 'App AVX'} · App AVX`;
+    return;
+  }
   const partes = location.hash.replace(/^#\/?/, '').split('/');
   const [tela = '', id, passo] = partes;
-  const ctx = { estado, erro, resultado, ultimo, fotos, rascunho };
+  const ctx = { estado, erro, resultado, ultimo, fotos, rascunho, foraDaCena };
   let html;
   if (tela === '' || tela === 'casa') html = casa.inicio(ctx);
   else if (tela === 'aviso') html = casa.aviso(ctx, id, passo);
@@ -107,6 +168,10 @@ function valorAtual(id, campo) {
 
 raiz.addEventListener('click', e => {
   const b = e.target.closest('[data-acao]');
+  // A entrada: voltar ao celular, tentar de novo e ir para a casa
+  if (b?.dataset.acao === 'entrada-voltar') { ent = { ...ent, tela: 'link', motivo: null }; desenhar(); raiz.querySelector('[name="celular"]')?.focus(); return; }
+  if (b?.dataset.acao === 'entrada-tentar') return entrarNaCasa(ent.celular, ent.codigo);
+  if (b?.dataset.acao === 'entrada-casa') { ent = null; return carregar().then(() => raiz.querySelector('h1')?.focus()); }
   // Na C2, marcar um estado só muda o formulário; a cena vai à Central no "Salvar"
   // No convite, a titular escolhe o papel: muda só o formulário, que vai no "Enviar"
   if (b?.dataset.acao === 'escolher') {
@@ -187,6 +252,12 @@ raiz.addEventListener('click', e => {
 });
 
 raiz.addEventListener('submit', e => {
+  const en = e.target.closest('form[data-acao="entrar"]');
+  if (en) {
+    e.preventDefault();
+    const d = new FormData(en);
+    return entrarNaCasa(String(d.get('celular') || ''), String(d.get('codigo') || ''));
+  }
   const c = e.target.closest('form[data-acao="salvar-cena"]');
   if (c) {
     e.preventDefault();
@@ -207,7 +278,12 @@ raiz.addEventListener('submit', e => {
     const porta = Object.fromEntries([...c.querySelectorAll('[data-porta]')].map(x => [x.dataset.porta, x.getAttribute('aria-checked') === 'true']));
     const salvar = () => central.salvarCena({ id: c.dataset.id || undefined, nome, estados, porta });
     let novo = null;
-    comandar(async () => { const r = await salvar(); novo = r.id; return r; }, 'Cena salva.', async () => `#/cena/${novo}`);
+    // Guardada sem um aparelho (DEC-198): a C2 continua aberta, com o aviso do que ficou de fora
+    comandar(async () => {
+      const r = await salvar(); novo = r.id;
+      foraDaCena = r.ok && r.deFora?.length ? { cena: r.id, ids: r.deFora } : null;
+      return r;
+    }, 'Cena salva.', async () => (foraDaCena ? `#/cena/${novo}/mudar` : `#/cena/${novo}`));
     return;
   }
   const pedido = e.target.closest('form[data-acao="pedir"]');
@@ -253,8 +329,9 @@ raiz.addEventListener('submit', e => {
 window.addEventListener('hashchange', () => {
   // A foto não fica guardada: saiu da tela da câmera, ela some da memória
   if (!location.hash.startsWith('#/camera/') && !location.hash.startsWith('#/mordomo')) fotos = {};
+  if (foraDaCena && location.hash !== `#/cena/${foraDaCena.cena}/mudar`) foraDaCena = null;
   resultado = null; repetir = null; rascunho = null; desenhar(); window.scrollTo(0, 0); raiz.querySelector('h1')?.focus({ preventScroll: true }); });
-central.ouvir(() => carregar());
+if (central) ligar(central);
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 

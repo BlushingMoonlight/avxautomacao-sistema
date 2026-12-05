@@ -142,16 +142,21 @@ class CasaHomeAssistant(Casa):
         return modos
 
     async def salvar_cena_entrega(self, cena):
+        """False quando não guardou; senão, os aparelhos que ficaram de fora (DEC-198)."""
         modos = self._modos_do_clima(cena)
-        if not ha_mapa.cena_para_o_home_assistant(cena, modos)["entities"]:
+        entidades = ha_mapa.cena_para_o_home_assistant(cena, modos)["entities"]
+        if not entidades:
             return False
+        de_fora = [e["id"] for e in cena["estados"] if e["id"] not in entidades]
 
         def mudar(cenas):
             # A cena feita na tela do Home Assistant mantém o que a AVX não usa (o ícone, os metadados)
             velha = next((c for c in cenas if isinstance(c, dict) and c.get("id") == cena["id"]), {})
             nova = {**velha, **ha_mapa.cena_para_o_home_assistant(cena, modos)}
             return [c for c in cenas if c is not velha] + [nova]
-        return await self._mudar_cenas(mudar)
+        if not await self._mudar_cenas(mudar):
+            return False
+        return de_fora
 
     async def apagar_cena_entrega(self, id_):
         return await self._mudar_cenas(lambda cenas: [c for c in cenas

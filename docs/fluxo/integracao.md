@@ -56,6 +56,15 @@ chave, e o portão não guarda que celular é de que casa (DEC-195).
    novo.
 5. O primeiro uso segue: os consentimentos, um por vez, quando ela usar cada coisa (DEC-039).
 
+**Como o App AVX chega à Central** (DEC-201): o link é `https://app.avxautomacao.com.br/#/entrar/<tipo>/<código da
+Central>/<código>`, com o tipo do código (`convite`, `entrega` ou `instalador`). O App AVX fala com a Central por dois
+caminhos, com a mesma conversa: direto, no nome dela (`<código>.casa.avxautomacao.com.br`, na porta da integração), e
+pelo portão (`app.avxautomacao.com.br/portao/<código da Central>`), que repassa pelo túnel. Ele tenta primeiro o
+caminho que respondeu por último e, sem resposta em poucos segundos, o outro. No celular ficam só o código da Central e
+a chave. Cada recusa diz ao App AVX qual tela mostrar (`por`: o código que não confere, a espera, a mensalidade ou a
+entrada de dentro de casa); quando a chave deixa de valer (a pessoa foi tirada, a casa foi entregue), ela sai do
+celular e volta a tela sem o link.
+
 O que a entrada diz quando não dá:
 
 - **o código não confere** (errado, vencido ou já usado, sempre a mesma resposta, DEC-195): confira o celular e o
