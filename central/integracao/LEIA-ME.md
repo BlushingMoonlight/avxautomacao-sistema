@@ -54,7 +54,7 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
   sim, criar, mudar e apagar por origem, as favoritas e o sim do titular à cena do mordomo), a porta, o alarme, a
   sirene, o teste do instalador (que volta a porta e o alarme como estavam), renomear, e convidar e tirar no formato
   que o App AVX manda. Um pedido com dados estranhos volta recusado, sem derrubar a integração.
-- **O acesso de fora:** só os adultos, com a mensalidade, e o papel que o portão pergunta.
+- **O acesso de fora:** só os adultos, com a mensalidade; quem confere é a Central, e o portão só repassa (DEC-204).
 
 O que ainda responde "ainda não está ligado nesta Central": desfazer o que a casa fez, responder a um aviso e os
 outros ajustes (as regras, os avisos, os consentimentos, o que o mordomo lembra), que ganham tabelas no passo 3, e o
@@ -81,7 +81,7 @@ campo `por` (`codigo`, `espera`, `mensalidade` ou `dentro`).
   confere de novo se quem ouve ainda pode (quem saiu, ou perdeu o acesso de fora, para de ouvir); até 4 ligações por
   celular e 50 no total.
 - **O caminho do servidor** (a mensalidade, a internet, os códigos do administrador e do instalador, o fim do
-  instalador, o entregar a casa e o papel que o portão pergunta) só aceita quem chega pelo túnel com a chave do
+  instalador, o entregar a casa e o papel de uma chave, que fica para o servidor e hoje não tem quem chame, DEC-204) só aceita quem chega pelo túnel com a chave do
   servidor, que fica só no `secrets.yaml` da Central (`avx_chave_servidor`).
 - **O App AVX** chega de `app.avxautomacao.com.br` (DEC-137): a porta só aceita essa origem no navegador.
 - **Sem o certificado**, só na bancada, a porta atende só a rede da casa: o caminho de fora e o do servidor ficam

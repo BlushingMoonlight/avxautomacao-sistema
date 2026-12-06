@@ -54,7 +54,8 @@ Quem faz é o administrador (DEC-110), com o passo a passo do orquestrador. Este
 5. Instalar o complemento do Tailscale, colar as opções do [`tailscale.yaml`](tunel/tailscale.yaml) e registrar a
    Central no Headscale da AVX (no endereço automático do Dokploy, DEC-163), só dela. Ainda não se sabe se o complemento aceita uma chave de registro nas opções; se não
    aceitar, o registro é pelo link da tela do complemento e o `headscale nodes register` no servidor. Ela aparece com
-   a etiqueta `central`, e o nó não pode expirar no Headscale.
+   a etiqueta `central`, com o código dela em minúsculas como nome do nó (`avx-1234`, DEC-204, pelo
+   [`servidor/headscale/LEIA-ME.md`](../servidor/headscale/LEIA-ME.md)), e o nó não pode expirar no Headscale.
 6. Quando o certificado chegar em `/ssl` pelo servidor (DEC-137), ligar o HTTPS: tirar o `#` do bloco `http:` do
    `configuration.yaml` e reiniciar.
 7. Conferir que a Central aparece no painel da AVX (DEC-110), quando o painel existir (PR 16).
@@ -93,8 +94,8 @@ Nada disto foi testado: depende do Raspberry e do SSD comprados (DEC-122) e do H
 6. **As opções do complemento do Tailscale** (os nomes podem mudar com a versão), o `login_server` apontado para o
    Headscale, a etiqueta `central`, o registro (com chave nas opções ou pelo link), o nó que não expira, o
    `userspace_networking` desligado (a Central alcança o servidor pelo túnel) e nenhuma rota da casa anunciada.
-7. **As regras do túnel (ADR 0013),** que ficam num arquivo deste repositório quando o Jean montar o Headscale
-   (DEC-163): o servidor alcança a Central só na porta da integração, e uma Central não alcança
+7. **As regras do túnel (ADR 0013),** no [`servidor/headscale/acl.hujson`](../servidor/headscale/acl.hujson)
+   (DEC-163, DEC-204): o servidor alcança a Central só na porta da integração, e uma Central não alcança
    outra. Isso se testa com duas Centrais, ou uma Central e um aparelho de teste com outra etiqueta.
 8. **A casa sem internet** (DEC-015): o Home Assistant, o histórico e os aparelhos seguem funcionando com o cabo da
    internet tirado.

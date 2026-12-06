@@ -1,0 +1,46 @@
+# O servidor da AVX no túnel e o portão do App AVX (ADR 0013, itens 1, 2 e 4; DEC-141, DEC-137, DEC-204), para quem
+# monta o projeto avx no Dokploy (o Jean, com o passo a passo do orquestrador). Um Compose do Dokploy que lê este
+# repositório. Nenhuma chave aqui: a chave de registro no Headscale entra como variável do Compose, no painel do Dokploy
+# (TS_AUTHKEY), e é usada uma vez só.
+#
+# - tunel: o cliente do túnel; a etiqueta servidor vem da chave de registro, que só o administrador do Headscale cria. O nginx do portão usa a rede dele (network_mode), então o
+#   portão alcança as Centrais pelo túnel e pergunta o nome delas ao DNS do túnel (100.100.100.100).
+# - portao: o nginx (servidor/portao/), que serve as telas do App AVX e repassa /portao/<código>/avx/v1/... à Central.
+#
+# O domínio app.avxautomacao.com.br vai no serviço "tunel", na porta 8080 (é ele que tem a rede; o nginx escuta nela).
+# No Dokploy, a opção de isolar a rede do Compose fica desligada: ela põe uma rede em cada serviço, o que não combina
+# com o network_mode do portão.
+services:
+  tunel:
+    image: tailscale/tailscale:v1.84.0
+    hostname: servidor
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_HOSTNAME=servidor
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+      - TS_ACCEPT_DNS=true
+      - TS_EXTRA_ARGS=--login-server=${HEADSCALE_URL}
+    volumes:
+      - tunel-estado:/var/lib/tailscale
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    restart: unless-stopped
+
+  portao:
+    build:
+      context: ..
+      dockerfile: servidor/portao/Dockerfile
+    network_mode: service:tunel
+    depends_on:
+      - tunel
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    restart: unless-stopped
+
+volumes:
+  tunel-estado:

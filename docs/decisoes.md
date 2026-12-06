@@ -4,7 +4,34 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-204**.
+Próximo número livre: **DEC-205**.
+
+## DEC-204 — O portão do App AVX: um nginx que só repassa, e a Central que confere
+
+Decisão técnica da sessão, de 06/12/2026, que põe em código o item 4 do ADR 0013 (o portão, DEC-137) e o caminho de
+fora da DEC-201, com o item 4 mudado pela [proposta](propostas/adr-0013-portao.md) que o orquestrador aplicou no
+`saas-standards` antes do Merge (o portão repassa e a Central confere; muda em parte a DEC-137). O código está em [`servidor/`](../servidor/LEIA-ME.md), com o teste `scripts/portao_teste.mjs` (a
+Action "Conferir o servidor"):
+
+- **o portão é um nginx** no projeto `avx` do Dokploy, que serve as telas do App AVX (a pasta `app/`) em
+  `app.avxautomacao.com.br` e repassa `/portao/<código da Central>/avx/v1/...` pelo túnel à porta da integração da
+  Central (a 8124). Só passam os três caminhos do App AVX (`entrar`, `pedido/<pedido>` e `ouvir`), com a chave da
+  entrada e o tipo do corpo; o caminho do servidor (`/avx/v1/servidor/...`) nunca passa. Sem registro de acesso, sem
+  cache e sem cookie, e o endereço de quem pediu não vai à Central (DEC-042);
+- **quem confere a mensalidade e o papel é a Central** (o item 4 do ADR 0013 mudado), que já recusa o pedido de fora sem a mensalidade e o do morador
+  com limites, com o porquê (DEC-032, DEC-201). Muda o "o portão confere" do [`arquitetura.md`](fluxo/arquitetura.md) e
+  do [`integracao.md`](fluxo/integracao.md): o portão não sabe de que casa é cada celular nem se ela paga, e a regra
+  fica num lugar só. A mensalidade chega à Central pelo servidor, no PR da assinatura;
+- **o portão está no túnel** pelo cliente do túnel ao lado dele, com a etiqueta `servidor` (DEC-141), e acha cada
+  Central pelo DNS do túnel: o nó da Central se chama com o código dela em minúsculas (`avx-1234`), debaixo de
+  **`tunel.avx.internal`** (o `.internal` é reservado para redes privadas), e o portão só fala com quem mostra o
+  certificado das Centrais (o comum de `casa.avxautomacao.com.br`, DEC-137). O certificado prova que é uma Central da
+  AVX; qual Central responde vem do nome do nó no Headscale, que só o administrador muda;
+- **as regras do túnel** (ADR 0013, item 2) ficam no [`servidor/headscale/acl.hujson`](../servidor/headscale/acl.hujson).
+
+Nada disto fica no ar antes de o Jean montar o Headscale, o DNS e o Compose do servidor (ADR 0013, item 9), com o
+passo a passo do orquestrador.
+
 
 ## DEC-203 — GEO no site da AVX, no mesmo padrão do site do RXSync
 
@@ -992,7 +1019,7 @@ túnel, e o servidor **só repassa** ao serviço da Apple ou do Google, sem guar
 leem o texto. A chave do push (VAPID) fica no servidor, como credencial do n8n. Pelo **WhatsApp**, os avisos vão pela
 Evolution, onde ficam como conversa (DEC-040, DEC-043).
 
-## DEC-137 — Um endereço só para o App AVX, e um nome que não diz nada para cada Central
+## DEC-137 — Um endereço só para o App AVX, e um nome que não diz nada para cada Central (muda em parte pela DEC-204)
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-160, **não como sugerido** em parte. O App AVX tem **um endereço só, `app.avxautomacao.com.br`, para
 todas as casas**; o **login diz qual é a casa**. Por baixo, cada Central tem um nome feito **do código dela, que não
