@@ -88,6 +88,9 @@ const TIPOS = ['convite', 'entrega', 'instalador'];      // os códigos de entra
 const GUARDADO = 'avx.entrada';
 const PRAZO = 4000;                                       // a pergunta leve: sem resposta nisso, o outro caminho
 const PRAZO_COMANDO = 15000;                              // o comando: mais que os 10 s que a Central espera o aparelho
+// Os pedidos que passam pela OpenAI esperam mais
+const DO_MORDOMO = new Set(['pedir', 'pedirFoto']);
+const PRAZO_MORDOMO = 110000;                             // o mordomo: a voz, a conversa e a foto, abaixo dos 2 min do portão (DEC-217)
 export const SEM_RESPOSTA = 'A Central da casa não respondeu. Confira a internet do celular e tente de novo. Na casa, ligue-se à rede dela.';
 
 // O link da mensagem: #/entrar/<tipo>/<código da Central>/<código>, depois do "#", que não vai a servidor nenhum (DEC-198)
@@ -141,11 +144,11 @@ export class CentralReal extends Central {
   // Um pedido à Central: o caminho de antes primeiro, depois o outro. A pergunta leve (leve: true) pode ir pelos dois;
   // o comando que ficou sem resposta não vai de novo pelo outro caminho, porque pode já ter chegado. Sem resposta, lança
   // o erro. A recusa de fora (por: 'fora') não prende o caminho: só volta se o de dentro também não atender.
-  async chamar(rota, corpo, { leve = false } = {}) {
+  async chamar(rota, corpo, { leve = false, longo = false } = {}) {
     let deFora = null;
     for (const i of [this.via, 1 - this.via]) {
       const parar = new AbortController();
-      const prazo = setTimeout(() => parar.abort(), leve ? this.prazo : this.prazoComando);
+      const prazo = setTimeout(() => parar.abort(), leve ? this.prazo : longo ? PRAZO_MORDOMO : this.prazoComando);
       let r;
       try {
         r = await this.buscar(this.caminhos[i] + rota, { method: 'POST', headers: this.cabecalhos(true), body: JSON.stringify(corpo), signal: parar.signal, cache: 'no-store' });
@@ -193,7 +196,7 @@ export class CentralReal extends Central {
     let r;
     try {
       if (!leve) await this.achar();
-      r = (await this.chamar(`/pedido/${nome}`, { args }, { leve })).dados;
+      r = (await this.chamar(`/pedido/${nome}`, { args }, { leve, longo: DO_MORDOMO.has(nome) })).dados;
     } catch (e) { return { ok: false, motivo: e.message }; }
     // Só a chave que a Central não conhece mais tira a entrada do celular (a recusa de fora, não)
     if (r.entrar === true) { this.chave = null; this.largar(); this.saiu(); }

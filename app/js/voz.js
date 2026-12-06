@@ -31,8 +31,10 @@ export async function comecar() {
     g.fluxo = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch { if (gravando === g) gravando = null; return false; }
   if (gravando !== g) { for (const t of g.fluxo.getTracks()) t.stop(); return false; }   // cancelado enquanto pedia
-  g.gravador = new MediaRecorder(g.fluxo, tipo ? { mimeType: tipo } : undefined);
-  g.pronto = new Promise(r => { g.gravador.onstop = r; });
+  // 64 kbps bastam para a fala e deixam 60 segundos bem abaixo dos 2 MB do pedido (DEC-217)
+  g.gravador = new MediaRecorder(g.fluxo, { audioBitsPerSecond: 64000, ...(tipo ? { mimeType: tipo } : {}) });
+  // Parou (no Enviar ou nos 60 segundos): o microfone fecha na hora, mesmo que a pessoa ainda não tenha enviado
+  g.pronto = new Promise(r => { g.gravador.onstop = () => { fechar(g); r(); }; });
   g.gravador.ondataavailable = e => { if (e.data?.size) g.partes.push(e.data); };
   g.gravador.start();
   g.prazo = setTimeout(() => { if (g.gravador.state === 'recording') g.gravador.stop(); }, SEGUNDOS * 1000);
@@ -64,3 +66,6 @@ export function cancelar() {
 }
 
 export const gravandoAgora = () => gravando !== null;
+
+// O app foi para o fundo (outro app, a tela apagou): a gravação é jogada fora e o microfone fecha
+document.addEventListener('visibilitychange', () => { if (document.hidden) cancelar(); });
