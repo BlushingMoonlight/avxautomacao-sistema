@@ -43,3 +43,12 @@ class Casa:
 
     async def apagar_cena_entrega(self, id_: str) -> bool:
         raise NotImplementedError
+
+    async def regras(self) -> list[dict]:
+        """As regras da instalação, que são as automações do Home Assistant que o instalador monta (J2, DEC-046):
+        [{id, nome, origem: 'instalacao', ligada, quando, se, faca}]."""
+        raise NotImplementedError
+
+    async def ligar_regra(self, id_: str, ligar: bool) -> bool:
+        """Liga ou desliga uma regra; False quando ela não existe ou o Home Assistant não aceitou."""
+        raise NotImplementedError

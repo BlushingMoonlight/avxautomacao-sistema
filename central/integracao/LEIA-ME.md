@@ -57,7 +57,7 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 - **O acesso de fora:** só os adultos, com a mensalidade; quem confere é a Central, e o portão só repassa (DEC-204).
 
 O que ainda responde "ainda não está ligado nesta Central": desfazer o que a casa fez, responder a um aviso e os
-outros ajustes (o responsável pela criança, o código novo de quem trocou de celular, as regras, os avisos, os
+outros ajustes (o responsável pela criança, o código novo de quem trocou de celular, montar uma regra, os avisos, os
 consentimentos, o que o mordomo lembra), que ganham tabelas no passo 3, e o
 mordomo (PR 17).
 
@@ -68,7 +68,22 @@ ambientes liberados) e passa a titularidade; quem convidou reenvia, com um códi
 código, só o resumo dele), que sai pelo compartilhar do celular como o convite. O convite vencido continua na lista, com "venceu" e o reenviar,
 até a limpeza dos códigos vencidos, que corre na próxima tentativa de entrada nesta Central.
 
-**O estado da casa ainda não está completo:** os Ajustes chegam no formato inteiro, mas as regras, os avisos de cada
+**As regras da instalação (J2, DEC-208):** são as automações do `automations.yaml` do Home Assistant, que o
+instalador monta. O titular liga e desliga (pela própria automação), o morador lê, e o instalador vê as que montou. O
+App AVX mostra cada uma em três partes, que o instalador escreve na descrição da automação, uma por linha:
+
+```yaml
+- id: "luz-sol"
+  alias: A luz que segue o sol
+  description: |
+    Quando: o sol se põe
+    Se: alguém está em casa
+    Faça: acender a luz da varanda
+```
+
+Uma descrição sem as partes aparece inteira no "quando". As regras que a própria família monta (J2a) chegam depois.
+
+**O estado da casa ainda não está completo:** os Ajustes chegam no formato inteiro, mas os avisos de cada
 pessoa, os consentimentos e o que o mordomo lembra vêm vazios (o horário de silêncio, o de começo, das 22h às 7h), e
 os avisos e "A casa agiu" ainda não vêm. Eles chegam nos próximos PRs, com as tabelas deles.
 

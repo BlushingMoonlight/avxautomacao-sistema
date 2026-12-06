@@ -335,6 +335,10 @@ class Integracao:
 
     async def _ajustes(self, sessao):
         aj = self._ajustes_vazios(sessao, "ativa" if self.mensalidade else "sem")
+        if sessao.papel in (TITULAR, MORADOR, INSTALADOR):
+            # J2: as regras da instalação, que o titular liga e desliga e o morador lê (DEC-046); o instalador vê as
+            # que monta, no Home Assistant
+            aj["regras"] = await self.casa.regras()
         if sessao.papel not in (TITULAR, MORADOR):
             return aj
         # J1: as pessoas (sem o instalador, que é da instalação) e os convites pendentes, cada um com o prazo; o
@@ -639,6 +643,17 @@ class Integracao:
             else:
                 return _nao(INCOMPLETO)
             await self.armazem.gravar_pessoa(alvo)
+            self.mudou()
+            return _sim()
+        if oque == "regra":
+            # { id, ligada }: só o titular liga e desliga (J2, DEC-046)
+            id_, ligada = dados.get("id"), dados.get("ligada")
+            if not isinstance(id_, str) or not isinstance(ligada, bool):
+                return _nao(INCOMPLETO)
+            if not any(r["id"] == id_ for r in await self.casa.regras()):
+                return _nao("Essa regra não está aqui.")
+            if not await self.casa.ligar_regra(id_, ligada):
+                return _nao("A regra não respondeu. Tente de novo daqui a pouco.")
             self.mudou()
             return _sim()
         if oque == "titularidade":

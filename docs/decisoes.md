@@ -4,7 +4,23 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-208**.
+Próximo número livre: **DEC-209**.
+
+## DEC-208 — As regras da instalação são as automações do Home Assistant
+
+Decisão técnica da sessão, de 06/12/2026, que liga a tela J2 da [árvore](fluxo/arvore.md) à Central de verdade, sem
+mudar o fluxo e sem tabela nova:
+
+- **as regras da instalação** (DEC-046) são as automações que o instalador monta no Home Assistant da Central (o
+  `automations.yaml`); a integração da AVX as lê e mostra, e o ligar e desligar do titular liga e desliga a própria
+  automação. Assim a regra roda no Home Assistant, sem internet, e não existe uma segunda cópia dela no Postgres local;
+- **as três partes que o App AVX mostra** ("quando", "se" e "faça") vêm da descrição da automação, uma por linha, que o
+  instalador escreve ([`central/integracao/LEIA-ME.md`](../central/integracao/LEIA-ME.md)); uma descrição sem as partes
+  aparece inteira no "quando";
+- quem pode, como na árvore: o titular liga e desliga, o morador lê, o morador com limites não vê, e o instalador vê
+  as que monta.
+
+As regras que a família monta pelo App AVX (J2a, DEC-045) chegam num PR próprio, com o fluxo de montar.
 
 ## DEC-207 — A entrada do broker do teste: primeiro pela 443; sem o SNI, numa porta em que o broker termina o TLS
 

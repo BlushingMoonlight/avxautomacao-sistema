@@ -40,6 +40,7 @@ PODE_AJUSTE = {
     "reenviar-convite": {TITULAR, MORADOR},                 # J1: só quem convidou reenvia (DEC-096)
     "pessoa": {TITULAR},                                    # J1a: o papel, "com limites" e os ambientes (DEC-026)
     "titularidade": {TITULAR},                              # J1a: passar a titularidade (DEC-033)
+    "regra": {TITULAR},                                     # J2: ligar e desligar (DEC-046)
 }
 
 # Fora de casa, pelo portão: só os adultos (DEC-032). O instalador trabalha na casa (DEC-030).

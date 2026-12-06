@@ -77,3 +77,18 @@ class TesteMapa(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TesteRegra(unittest.TestCase):
+    def test_a_descricao_em_tres_partes(self):
+        r = ha_mapa.regra({"id": "1700", "alias": "A luz que segue o sol",
+                           "description": "Quando: o sol se põe\nSe: alguém está em casa\nFaça: acender a varanda"}, "on")
+        self.assertEqual(r, {"id": "1700", "nome": "A luz que segue o sol", "origem": "instalacao", "ligada": True,
+                             "responde": True, "quando": "o sol se põe", "se": "alguém está em casa",
+                             "faca": "acender a varanda"})
+
+    def test_a_descricao_solta_e_a_regra_sem_entidade(self):
+        r = ha_mapa.regra({"id": 42, "description": "Fecha as cortinas\nao meio-dia"}, None)
+        self.assertEqual((r["id"], r["nome"], r["quando"], r["ligada"], r["responde"]),
+                         ("42", "42", "Fecha as cortinas ao meio-dia", False, False))
+        self.assertFalse(ha_mapa.regra({"id": "x"}, "off")["ligada"])

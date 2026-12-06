@@ -336,6 +336,20 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         self.assertTrue((await self.ajustar(self.marina, "titularidade", {"id": "rafael"}))["ok"])
         self.assertFalse((await self.ajustar(self.marina, "reenviar-convite", {"id": id_}))["ok"])
 
+    # J2: as regras da instalação
+    async def test_as_regras(self):
+        for chave in (self.marina, self.rafael):
+            self.assertEqual([r["id"] for r in (await self.estado(chave))["ajustes"]["regras"]], ["luz-sol"])
+        self.assertNotIn("regras", (await self.estado(self.theo))["ajustes"])
+        self.assertFalse((await self.ajustar(self.rafael, "regra", {"id": "luz-sol", "ligada": False}))["ok"])
+        self.assertTrue((await self.ajustar(self.marina, "regra", {"id": "luz-sol", "ligada": False}))["ok"])
+        self.assertFalse((await self.estado(self.marina))["ajustes"]["regras"][0]["ligada"])
+        self.assertFalse((await self.ajustar(self.marina, "regra", {"id": "outra", "ligada": True}))["ok"])
+        self.assertFalse((await self.ajustar(self.marina, "regra", {"id": "luz-sol", "ligada": "sim"}))["ok"])
+        self.casa.mudos.add("luz-sol")
+        r = await self.ajustar(self.marina, "regra", {"id": "luz-sol", "ligada": True})
+        self.assertEqual(r["motivo"], "A regra não respondeu. Tente de novo daqui a pouco.")
+
     async def test_por_e_tirar_os_limites(self):
         self.assertFalse((await self.ajustar(self.rafael, "pessoa", {"id": "theo", "limites": False}))["ok"])
         r = await self.ajustar(self.marina, "pessoa", {"id": "rafael", "limites": True,
@@ -394,7 +408,7 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
     async def test_o_que_ainda_nao_esta_ligado_diz_isso(self):
         r = await self.integ.pedido(self.marina, "pedir", ["acende a luz", {}])
         self.assertEqual(r["motivo"], "O mordomo ainda não está ligado nesta Central.")
-        r = await self.integ.pedido(self.marina, "ajustar", ["regra", {}])
+        r = await self.integ.pedido(self.marina, "ajustar", ["cancelar-mensalidade", {}])
         self.assertEqual(r["motivo"], "Isso ainda não está ligado nesta Central.")
 
     async def test_todos_os_pedidos_do_contrato_tem_resposta(self):

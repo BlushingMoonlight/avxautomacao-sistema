@@ -162,6 +162,37 @@ class CasaHomeAssistant(Casa):
         return await self._mudar_cenas(lambda cenas: [c for c in cenas
                                                       if not (isinstance(c, dict) and c.get("id") == id_)])
 
+    # As regras da instalação: as automações do automations.yaml (J2, DEC-046)
+    def _ler_automacoes(self):
+        try:
+            return load_yaml(self.hass.config.path("automations.yaml")) or []
+        except FileNotFoundError:
+            return []
+
+    def _entidade_da_regra(self, id_):
+        return er.async_get(self.hass).async_get_entity_id("automation", "automation", str(id_))
+
+    async def regras(self):
+        try:
+            automacoes = await self.hass.async_add_executor_job(self._ler_automacoes)
+        except HomeAssistantError:
+            _LOGGER.warning("O automations.yaml não pôde ser lido; as regras ficam de fora por agora.")
+            return []
+        lista = []
+        for a in automacoes if isinstance(automacoes, list) else []:
+            if not isinstance(a, dict) or not a.get("id"):
+                continue
+            entidade = self._entidade_da_regra(a["id"])
+            estado = self.hass.states.get(entidade) if entidade else None
+            lista.append(ha_mapa.regra(a, estado.state if estado else None))
+        return lista
+
+    async def ligar_regra(self, id_, ligar):
+        entidade = self._entidade_da_regra(id_)
+        if not entidade:
+            return False
+        return await self._chamar([("automation", "turn_on" if ligar else "turn_off", {"entity_id": entidade})])
+
     async def seguranca(self):
         portas, cameras, sensores = [], [], []
         alarme, sirene = None, None
