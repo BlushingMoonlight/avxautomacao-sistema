@@ -65,7 +65,8 @@ mordomo (PR 17).
 celular e sem o instalador) e os convites pendentes, com o final do celular, o papel, quem convidou e o prazo (o
 titular vê todos; o morador, os dele). O titular cancela um convite, põe e tira os limites de um morador (com os
 ambientes liberados) e passa a titularidade; quem convidou reenvia, com um código novo (a Central não guarda o
-código, só o resumo dele), que sai pelo compartilhar do celular como o convite.
+código, só o resumo dele), que sai pelo compartilhar do celular como o convite. O convite vencido continua na lista, com "venceu" e o reenviar,
+até a limpeza dos códigos vencidos, que corre na próxima tentativa de entrada nesta Central.
 
 **O estado da casa ainda não está completo:** os Ajustes chegam no formato inteiro, mas as regras, os avisos de cada
 pessoa, os consentimentos e o que o mordomo lembra vêm vazios (o horário de silêncio, o de começo, das 22h às 7h), e

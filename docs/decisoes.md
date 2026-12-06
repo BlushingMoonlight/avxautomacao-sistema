@@ -15,9 +15,13 @@ integração da AVX ([`central/integracao/`](../central/integracao/LEIA-ME.md)),
   regras, os avisos de cada pessoa, os consentimentos e o que o mordomo lembra) vem vazio, com o horário de silêncio de
   começo (das 22h às 7h, DEC-083), e o App AVX mostra os assuntos sem quebrar;
 - **as pessoas vão sem o celular** (DEC-034) e sem o instalador; os convites pendentes, com o final do celular, o
-  papel, quem convidou e o prazo; o titular vê todos, e o morador, os que ele mandou (DEC-096);
-- **o reenviar gera um código novo**, com mais 7 dias, e o antigo deixa de valer: a Central guarda só o resumo do
+  papel, quem convidou e o prazo; o titular vê todos, e o morador, os que ele mandou (DEC-096); o vencido fica, com "venceu" e o reenviar, até a
+  limpeza dos códigos vencidos (na próxima tentativa de entrada);
+- **o reenviar é de quem convidou** (o titular também, nos convites que ele mandou), e o convite com limites só pelo
+  titular, mesmo para quem já passou a titularidade (DEC-034); **ele gera um código novo**, com mais 7 dias, e o antigo deixa de valer: a Central guarda só o resumo do
   código, nunca o código; o novo sai pelo compartilhar do celular, como o convite (DEC-092, DEC-156);
+- **os sinais técnicos da Central** (há quantos dias ligada, o espaço, a temperatura, a versão) vão vazios até o PR
+  deles, e o App AVX mostra "Sem a medida", sem inventar "Normal" ou "Em dia";
 - **pôr ou tirar os limites e passar a titularidade** valem no próximo pedido da pessoa, sem ela entrar de novo; os
   ambientes liberados são só os que existem na casa.
 

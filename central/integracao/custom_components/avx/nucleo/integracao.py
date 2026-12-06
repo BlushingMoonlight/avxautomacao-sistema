@@ -320,7 +320,10 @@ class Integracao:
         """O formato inteiro, com o que ainda não tem tabela vazio (as regras, os avisos, os consentimentos e o que o
         mordomo lembra chegam nos próximos PRs): o App AVX mostra os assuntos sem quebrar."""
         aj = {"eu": sessao.id, "mensalidade": mensalidade, "mordomo": self.nome_mordomo,
-              "central": {"codigo": self.codigo_central, "internet": self.internet},
+              # os sinais técnicos (há quantos dias ligada, o espaço, a temperatura, a versão) chegam com o PR deles:
+              # até lá, null, e o App AVX mostra "Sem a medida"
+              "central": {"codigo": self.codigo_central, "internet": self.internet, "ligadaHa": None,
+                          "espaco": None, "temperatura": None, "versao": None},
               "avisos": {"silencio": list(regras.SILENCIO)}, "consentimentos": {}, "lembra": []}
         if sessao.papel == LIMITES:
             aj["quemAutorizou"] = None
@@ -609,6 +612,8 @@ class Integracao:
             c = await self._convite(sessao, dados.get("id"))
             if not c or c["pessoa"].get("convidado_por") != sessao.id:
                 return _nao("Só quem convidou reenvia.")
+            if c["pessoa"].get("papel") == LIMITES and sessao.papel != TITULAR:
+                return _nao("Só o titular convida um morador com limites.")       # DEC-034, mesmo depois de passar
             codigo = await self.entradas.gerar_codigo("convite", c["celular"], c["pessoa"])
             self.mudou()
             return self._mensagem_de_convite(sessao, codigo)

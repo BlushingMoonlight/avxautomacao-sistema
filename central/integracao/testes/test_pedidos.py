@@ -281,7 +281,8 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
             for k in ("eu", "mensalidade", "mordomo", "central", "avisos", "consentimentos", "lembra"):
                 self.assertIn(k, aj)
             self.assertEqual(aj["avisos"]["silencio"], ["22:00", "07:00"])
-            self.assertEqual(aj["central"], {"codigo": "AVX-0142", "internet": True})
+            self.assertEqual(aj["central"]["codigo"], "AVX-0142")
+            self.assertIsNone(aj["central"]["versao"])
         aj = (await self.estado(self.theo))["ajustes"]
         self.assertNotIn("pessoas", aj)
         self.assertNotIn("convites", aj)
@@ -328,6 +329,12 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
             self.assertFalse((await self.integ.entrar("4899990061", antigo))["ok"])
         self.assertTrue((await self.integ.entrar("4899990061", r["codigo"]))["ok"])
         self.assertEqual((await self.estado(self.rafael))["ajustes"]["convites"], [])
+
+    async def test_quem_passou_a_titularidade_nao_reenvia_o_convite_com_limites(self):
+        await self.ajustar(self.marina, "convidar", {"celular": "4899990072", "papel": "limites"})
+        id_ = (await self.estado(self.marina))["ajustes"]["convites"][0]["id"]
+        self.assertTrue((await self.ajustar(self.marina, "titularidade", {"id": "rafael"}))["ok"])
+        self.assertFalse((await self.ajustar(self.marina, "reenviar-convite", {"id": id_}))["ok"])
 
     async def test_por_e_tirar_os_limites(self):
         self.assertFalse((await self.ajustar(self.rafael, "pessoa", {"id": "theo", "limites": False}))["ok"])
