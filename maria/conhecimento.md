@@ -89,7 +89,8 @@ resposta R-010.
 ### A casa funciona sem internet?
 - id: R-005
 - resposta: Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet,
-  param só o mordomo e o acesso de fora de casa; o interruptor da parede funciona sempre.
+  param só o mordomo e o acesso de fora de casa; o interruptor da parede funciona sempre. Os assistentes de voz de
+  terceiros dependem da internet deles.
 - site: sim
 - revisar em: 2027-06-04
 - origem: o claim do site, a DEC-015 (o que para sem internet), a DEC-007 e a decisão 133 da Maria (o interruptor),
