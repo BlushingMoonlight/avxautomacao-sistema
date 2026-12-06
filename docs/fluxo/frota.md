@@ -145,15 +145,16 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-  V[Versão nova] --> T[A casa de teste<br/>pelo menos 7 dias, Q-212]
+  V[Versão nova] --> T[A Central de teste da AVX<br/>pelo menos 7 dias]
   T -- passou --> L[O administrador libera]
   L --> TODAS[Todas as Centrais<br/>de madrugada, no horário de cada casa]
   TODAS -- não subiu certo --> VOLTA[Volta sozinha<br/>à versão anterior]
   T -- falhou --> X[Volta e corrige]
 ```
 
-- Toda versão nova roda primeiro numa **casa de teste**, **por pelo menos 7 dias** (DEC-010, DEC-127). Qual é ela é a
-  Q-212: a casa do Jean deixou de ser (DEC-196).
+- Toda versão nova roda primeiro numa **Central só de teste, na base da AVX**, **por pelo menos 7 dias** (DEC-010,
+  DEC-200), a partir da primeira casa de cliente (antes dela não há frota). A casa do Jean deixou de ser a casa de
+  teste (DEC-196).
 - Depois, o administrador libera em P2a, e a versão vai para **todas as Centrais de uma vez**, **sem ondas** (DEC-133).
 - Cada Central atualiza **de madrugada, no horário da casa**, guarda a versão anterior e **volta para ela sozinha** se
   não subir certo; o administrador também pode mandar voltar, em P1a (DEC-133).
@@ -219,8 +220,4 @@ DEC-117): são trabalho de vez em quando, com confirmação nas que não voltam 
 ## Questões abertas para o Jean
 
 As Q-153 a Q-158 viraram as DEC-130 a DEC-135, e a Q-178, da prancheta do painel (o que o credenciamento do
-instalador pede), a DEC-165.
-
-**Q-212** (frota.md). Onde a versão nova da Central roda primeiro, já que a casa do Jean deixou de ser a casa de teste
-das atualizações (DEC-196). Sugestão: até a primeira casa de cliente não há frota para atualizar; a partir dela, uma
-Central só de teste na base da AVX, por pelo menos 7 dias, como a DEC-127 já previa "com mais clientes".
+instalador pede), a DEC-165. A Q-212 virou a DEC-200. Nenhuma em aberto.

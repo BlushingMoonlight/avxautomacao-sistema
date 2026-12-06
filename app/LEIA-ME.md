@@ -19,7 +19,14 @@ por palavras, e responde como a prancheta (o que fez, com o desfazer; o sim da p
 do nome novo; o caminho do que não faz; só a casa); a voz vira uma frase fixa. A IA de verdade (a OpenAI pela Central,
 DEC-009, DEC-020) entra com a integração. Com ela, as quatro seções e a conversa estão no código. O app ainda não está no ar: o endereço
 `app.avxautomacao.com.br` espera o DNS e o servidor da AVX (plano, seção 4, e PR 14), e a Central de verdade espera a
-integração da AVX no Home Assistant (um PR próprio) e as compras.
+integração da AVX no Home Assistant, que saiu ([`central/integracao/`](../central/integracao/LEIA-ME.md)).
+
+**A Central de verdade** (DEC-201): a `CentralReal` ([`js/central.js`](js/central.js)) fala com a porta da integração
+dentro de casa, no nome da Central, e de fora pelo portão, e a **entrada** ([`js/telas/entrada.js`](js/telas/entrada.js),
+da prancheta aprovada, DEC-199) leva o celular para dentro da casa pelo link da mensagem: 2 toques depois do link, cada
+recusa dizendo o que fazer e, no iPhone, o lembrete da Tela de Início. Na C2, a cena de entrega guardada sem um
+aparelho (o clima que não diz o modo) diz qual ficou de fora (DEC-198). O app usa a Central de verdade no endereço
+`app.avxautomacao.com.br` (ou com `?central=real`); em qualquer outro endereço, a simulada.
 
 ## O que tem
 
@@ -41,7 +48,7 @@ flowchart LR
   T[js/telas<br/>a Casa, a moldura] --> A[js/app.js<br/>o endereço e os toques]
   A --> C{js/central.js<br/>o contrato}
   C --> S[Central simulada<br/>a casa inventada]
-  C -.-> R[A Central de verdade<br/>a integração da AVX, num PR próprio]
+  C --> R[CentralReal<br/>a integração da AVX, dentro de casa ou pelo portão]
 ```
 
 ## Como ver e testar
@@ -61,7 +68,11 @@ O endereço escolhe o que a Central simulada mostra, para ver cada estado da pra
 - `?mensalidade=nao`, dentro de casa sem a mensalidade (a foto das câmeras para);
 - `?falha=cortina-suite` faz um aparelho não responder (também `porta-frente`, a fechadura, e `cam-garagem`, a câmera) (com `cortina-living`, a cena Jantar liga em parte).
 
-Por exemplo, `http://localhost:8000/?papel=limites&cenario=seguranca`.
+Por exemplo, `http://localhost:8000/?papel=limites&cenario=seguranca`. Com `?falha=clima-suite`, o instalador vê a
+cena de entrega guardada sem o clima da suíte.
+
+Com `?central=real`, o app usa a `CentralReal`: sem uma Central de verdade, só a entrada aparece (`#/entrar/convite/AVX-0142/482917`
+abre a entrada pelo link; sem ele, a tela sem o link).
 
 Os testes, da raiz do repositório:
 

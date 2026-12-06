@@ -263,9 +263,9 @@ Quando a casa cai, a AVX avisa pelo WhatsApp quem escreve ao mordomo, com uma fr
 
 ## 13. Atualizações
 
-Toda versão nova da Central roda primeiro numa casa de teste da AVX (qual é ela é a Q-212) por pelo menos 7 dias, e então vai para todas as
+Toda versão nova da Central roda primeiro numa Central só de teste da AVX por pelo menos 7 dias, e então vai para todas as
 Centrais de uma vez, de madrugada, no horário de cada casa. Cada Central guarda a versão anterior e volta para ela
-sozinha se a nova não subir certo. `[Base: DEC-010, DEC-127, DEC-133]`
+sozinha se a nova não subir certo. `[Base: DEC-010, DEC-133, DEC-200]`
 
 > [!NOTE]
 > **Revisão jurídica:** a atualização é feita pela AVX, sem o titular escolher a hora. Conferir se estes Termos precisam

@@ -135,6 +135,28 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(r["ok"], r)
         self.assertIn("chegar", [c["id"] for c in self.casa.entrega])
         self.assertIsNone(await cena_guardada(self.arm, "chegar"))
+        self.assertNotIn("deFora", r)                                      # entrou tudo
+
+    async def test_o_clima_sem_modo_fica_de_fora_da_cena_de_entrega(self):
+        # DEC-198: o resto da cena fica guardado, e a resposta diz qual aparelho ficou de fora
+        caio = await entrar(self.integ, "instalador", "4899990009", "Caio", "instalador")
+        self.casa.sem_modo.add("clima-living")
+        estados = [{"id": "luz-teto", "ligado": True}, {"id": "clima-living", "ligado": True}]
+        r = await self.integ.pedido(caio, "salvarCena", [{"nome": "Chegar", "estados": estados}])
+        self.assertEqual(r, {"ok": True, "id": "chegar", "deFora": ["clima-living"]})
+        guardada = next(c for c in self.casa.entrega if c["id"] == "chegar")
+        self.assertEqual([e["id"] for e in guardada["estados"]], ["luz-teto"])
+        # Só o clima: nada a guardar, e a cena não nasce
+        r = await self.integ.pedido(caio, "salvarCena", [{"nome": "Só o ar", "estados": estados[1:]}])
+        self.assertFalse(r["ok"])
+        self.assertNotIn("so-o-ar", [c["id"] for c in self.casa.entrega])
+
+    async def test_a_cena_da_familia_guarda_o_clima(self):
+        self.casa.sem_modo.add("clima-living")
+        r = await self.integ.pedido(self.marina, "salvarCena", [{"nome": "Calor", "estados": [
+            {"id": "clima-living", "ligado": True}]}])
+        self.assertEqual(r, {"ok": True, "id": "calor"})
+        self.assertEqual((await cena_guardada(self.arm, "calor"))["estados"], [{"id": "clima-living", "ligado": True}])
 
     async def test_ate_4_favoritas(self):
         for nome in ("A", "B", "C"):
@@ -181,10 +203,17 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
 
     # O acesso de fora (DEC-032)
     async def test_de_fora_so_com_a_mensalidade_e_so_os_adultos(self):
-        self.assertFalse((await self.integ.pedido(self.marina, "estado", via="fora"))["ok"])
+        r = await self.integ.pedido(self.marina, "estado", via="fora")
+        self.assertEqual(r["por"], "fora")                # o App AVX tenta por dentro, sem apagar a entrada (DEC-201)
+        self.assertNotIn("entrar", r)
+        e = r["estado"]                                   # só o porquê, nada da casa (DEC-011)
+        self.assertEqual((e["rede"], e["mensalidade"], e["ambientes"], e["cenas"]), ("fora", False, [], []))
+        r = await self.integ.pedido(self.marina, "porta", ["porta-entrada", True], via="fora")
+        self.assertEqual((r["ok"], r["por"]), (False, "fora"))
         self.integ.mensalidade = True
         self.assertEqual((await self.estado(self.marina, via="fora"))["rede"], "fora")
-        self.assertFalse((await self.integ.pedido(self.theo, "estado", via="fora"))["ok"])
+        r = await self.integ.pedido(self.theo, "estado", via="fora")
+        self.assertEqual((r["ok"], r["por"]), (False, "fora"))
         self.assertEqual(await self.integ.papel_da_chave(self.theo), "limites")
         self.assertIsNone(await self.integ.papel_da_chave("inventada"))
 
@@ -192,9 +221,11 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         r = await self.integ.pedido(self.marina, "ajustar", ["convidar", {"celular": "4899990006",
                                                                           "papel": "limites"}])
         r2 = await self.integ.pedido(self.marina, "ajustar", ["convidar", {"celular": "4899990007"}])
-        self.assertFalse((await self.integ.entrar("4899990007", r2["codigo"], via="fora"))["ok"])  # sem mensalidade
+        sem = await self.integ.entrar("4899990007", r2["codigo"], via="fora")
+        self.assertEqual((sem["ok"], sem["por"]), (False, "mensalidade"))                   # sem mensalidade
         self.integ.mensalidade = True
-        self.assertFalse((await self.integ.entrar("4899990006", r["codigo"], via="fora"))["ok"])   # a criança
+        crianca = await self.integ.entrar("4899990006", r["codigo"], via="fora")
+        self.assertEqual((crianca["ok"], crianca["por"]), (False, "dentro"))                # a criança
         self.assertTrue((await self.integ.entrar("4899990006", r["codigo"]))["ok"])   # o código continua valendo
         self.assertTrue((await self.integ.entrar("4899990007", r2["codigo"], via="fora"))["ok"])
 
@@ -212,6 +243,9 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
                                                                           "papel": "morador"}])
         self.assertTrue(r["ok"], r)
         self.assertIn(r["codigo"], r["texto"])
+        # O link leva o tipo, o código da Central e o código depois do "#" (DEC-198, DEC-201)
+        self.assertEqual(r["link"], f"https://app.avxautomacao.com.br/#/entrar/convite/AVX-0142/{r['codigo']}")
+        self.assertIn(r["link"], r["texto"])
         chave = (await self.integ.entrar("(48) 99999-0005", r["codigo"]))["chave"]
         self.assertEqual((await self.integ.entradas.conferir(chave)).papel, "morador")
 
@@ -279,9 +313,15 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         import re
         from pathlib import Path
         contrato = Path(__file__).resolve().parents[3] / "app" / "js" / "central.js"
-        metodos = set(re.findall(r"^  (?:async )?(\w+)\(", contrato.read_text(encoding="utf-8"), re.M)) - {"constructor"}
+        texto = contrato.read_text(encoding="utf-8")
+
+        def da_classe(nome):          # os métodos de uma classe do central.js, até a classe fechar
+            corpo = texto.split(f"export class {nome} ", 1)[1].split("\n}\n", 1)[0]
+            return set(re.findall(r"^  (?:async )?(\w+)\(", corpo, re.M)) - {"constructor"}
+        metodos = da_classe("Central")
         from avx.nucleo.papeis import PODE
         self.assertEqual(metodos - {"ouvir"}, set(PODE))
+        self.assertLessEqual(metodos, da_classe("CentralReal"))   # a CentralReal fala todo o contrato (DEC-201)
 
 
 if __name__ == "__main__":

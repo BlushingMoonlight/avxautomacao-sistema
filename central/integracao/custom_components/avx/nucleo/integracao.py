@@ -29,6 +29,16 @@ INCOMPLETO = "O pedido veio incompleto."
 NOME_MAX = 60                     # um nome de cena, de ambiente ou de aparelho
 _LOGGER = logging.getLogger(__name__)
 MORDOMO_AINDA_NAO = "O mordomo ainda não está ligado nesta Central."
+APP = "https://app.avxautomacao.com.br"   # o endereço do App AVX (DEC-137)
+CODIGO_CENTRAL = re.compile(r"^AVX-[0-9]{4,6}$")   # o código da Central (DEC-132): "AVX-" e os algarismos
+
+
+def link_de_entrada(tipo, central, codigo):
+    """O link da mensagem (DEC-198, DEC-201): o tipo, o código da Central e o código de entrada depois do "#", que o
+    navegador não manda a nenhum servidor. Sem o código da Central (só na bancada), não há link."""
+    if not CODIGO_CENTRAL.match(central or ""):
+        return ""
+    return f"{APP}/#/entrar/{tipo}/{central}/{codigo}"
 
 
 def _nao(motivo, **mais):
@@ -71,8 +81,9 @@ def _id_de(nome):
 
 
 class Integracao:
-    def __init__(self, casa, armazem, relogio, nome_casa="", nome_mordomo=""):
+    def __init__(self, casa, armazem, relogio, nome_casa="", nome_mordomo="", codigo_central=""):
         self.casa = casa
+        self.codigo_central = codigo_central   # o código desta Central, para o link da mensagem (DEC-201)
         self.armazem = armazem
         self.relogio = relogio
         self.entradas = Entradas(armazem, relogio)
@@ -94,7 +105,7 @@ class Integracao:
         if via != "fora":
             return await self.entradas.entrar(celular, codigo)
         if not self.mensalidade:
-            return _nao("O acesso de fora precisa da mensalidade. Entre de dentro de casa.")
+            return _nao("O acesso de fora precisa da mensalidade. Entre de dentro de casa.", por="mensalidade")
 
         def aceitar(pessoa):
             if pessoa.get("papel") not in PODE_DE_FORA:
@@ -115,9 +126,12 @@ class Integracao:
             return _nao("Esse pedido não existe.")
         if via == "fora":
             if sessao.papel not in PODE_DE_FORA:
-                return _nao("O acesso de fora é só dos adultos da casa.")
+                return _nao("O acesso de fora é só dos adultos da casa.", por="fora")
             if not self.mensalidade:
-                return _nao("O acesso de fora precisa da mensalidade.")
+                if metodo == "estado":
+                    return self._estado_de_fora(sessao)
+                return _nao("O acesso de fora precisa da mensalidade.", por="fora")
+            # "fora": a entrada continua valendo; o App AVX tenta o caminho de dentro de casa (DEC-201)
         if not pode(sessao.papel, metodo):
             return _nao("Isso não é liberado para você nesta casa.")
         fazer = self._pedidos.get(metodo)
@@ -258,6 +272,21 @@ class Integracao:
             situacao = "atende"
         return {"nome": self.nome_mordomo, "situacao": situacao, "conversa": []}
 
+    def _estado_de_fora(self, sessao):
+        """De fora, sem a mensalidade (DEC-011): só o nome da casa e da pessoa, para o App AVX dizer o porquê; nada da
+        casa. O "por" faz o App AVX tentar antes o caminho de dentro de casa (DEC-201)."""
+        return {"ok": True, "por": "fora", "estado": {
+            "casa": {"nome": self.nome_casa},
+            "pessoa": {"nome": sessao.pessoa.get("nome", ""), "papel": sessao.papel},
+            "rede": "fora", "mensalidade": False,
+            "avisos": [], "silencio": [], "agiu": [], "favoritas": [], "favoritasDaCasa": True, "favoritasDaPessoa": [],
+            "ambientes": [], "cenas": [],
+            "seguranca": {"portas": [], "alarme": None, "cameras": [], "sensores": [], "sirene": None,
+                          "fotoAutorizada": False},
+            "ajustes": {"eu": sessao.id, "mensalidade": "sem"},
+            "mordomo": None,
+        }}
+
     async def _estado(self, sessao, via="casa"):
         todos = deepcopy(await self.casa.ambientes())
         liberados = sessao.ambientes()
@@ -379,9 +408,15 @@ class Integracao:
             while id_ in usados:
                 id_, n = f"{base}-{n}", n + 1
         nova = {"id": id_, "nome": nome, "estados": estados}
+        de_fora = []
         if origem == "entrega":
-            if await self.casa.salvar_cena_entrega(nova) is False:
+            guardou = await self.casa.salvar_cena_entrega(nova)
+            if guardou is False:
                 return _nao("A cena não pôde ser guardada. Confira o que cada aparelho faz na cena e tente de novo.")
+            # O aparelho que o Home Assistant não sabe guardar numa cena (o clima que não diz o modo) fica de fora, e a
+            # resposta diz qual, para a tela C2 avisar (DEC-198)
+            if isinstance(guardou, (list, tuple)):
+                de_fora = [i for i in guardou if isinstance(i, str)]
         else:
             nova["origem"] = origem
             nova["dono"] = existente.get("dono") if existente else sessao.pessoa.get("nome", "")
@@ -392,7 +427,7 @@ class Integracao:
                 nova["porta"] = {"trancar": bool(porta.get("trancar")), "armar": bool(porta.get("armar"))}
             await self.armazem.gravar_cena(nova)
         self.mudou()
-        return _sim(id=id_)
+        return _sim(id=id_, deFora=de_fora) if de_fora else _sim(id=id_)
 
     async def _apagar_cena(self, sessao, id_):
         cena = await self._achar_cena(id_)
@@ -495,8 +530,14 @@ class Integracao:
                 pessoa["ambientes"] = []        # o titular libera os ambientes em J1a (DEC-026)
             codigo = await self.entradas.gerar_codigo("convite", celular, pessoa)
             quem = sessao.pessoa.get("nome") or "Alguém da casa"
-            return _sim(codigo=codigo, texto=f"{quem} convidou você para a casa no App AVX. O código vale 7 dias: "
-                                             f"{codigo}")
+            link = link_de_entrada("convite", self.codigo_central, codigo)
+            if not link:
+                return _sim(codigo=codigo, texto=f"{quem} convidou você para a casa no App AVX. O código vale 7 dias: "
+                                                 f"{codigo}")
+            # O link leva a casa e o código; a pessoa só escreve o celular (DEC-198)
+            return _sim(codigo=codigo, link=link,
+                        texto=f"{quem} convidou você para a casa no App AVX. Abra o link e escreva o seu celular. O "
+                              f"código ({codigo}) vale 7 dias: {link}")
         if oque == "tirar":
             # { id }; o titular tira moradores e outro titular (DEC-033), e a casa fica com um titular (DEC-024)
             alvo = await self.armazem.pessoa(dados.get("id")) if isinstance(dados.get("id"), str) else None

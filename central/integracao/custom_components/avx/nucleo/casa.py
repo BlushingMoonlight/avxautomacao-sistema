@@ -36,7 +36,9 @@ class Casa:
     async def renomear(self, id_: str, nome: str) -> bool:
         raise NotImplementedError
 
-    async def salvar_cena_entrega(self, cena: dict) -> bool:
+    async def salvar_cena_entrega(self, cena: dict):
+        """False quando não guardou; senão, a lista dos aparelhos que ficaram de fora da cena (vazia quando entraram
+        todos): o Home Assistant não sabe guardar numa cena o clima que não diz o modo (DEC-198)."""
         raise NotImplementedError
 
     async def apagar_cena_entrega(self, id_: str) -> bool:

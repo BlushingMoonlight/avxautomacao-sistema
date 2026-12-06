@@ -153,7 +153,7 @@ para o teste**:
 4. **O que só a Central mostra:** "dentro de casa" (o App AVX direto na Central, pela rede da casa) e a casa sem
    internet só se conferem numa Central na casa (a primeira instalação de cliente). No teste, tudo é "de fora".
 5. **O App AVX ligado de verdade** espera as partes do servidor: o portão do App AVX e o túnel (PR 14 do plano), o
-   certificado do nome da Central (DEC-137) e a `CentralReal` do App AVX. Até lá, no teste dá para conferir que a
+   certificado do nome da Central (DEC-137); a `CentralReal` do App AVX já saiu (DEC-201). Até lá, no teste dá para conferir que a
    integração sobe, cria as tabelas e lê as áreas, os aparelhos e as cenas do Home Assistant (pelos registros do
    Home Assistant).
 

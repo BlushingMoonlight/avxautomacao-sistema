@@ -96,6 +96,7 @@ sequenceDiagram
   W-->>F: ok
   F-->>V: o agradecimento
   B-->>M: a cada minuto, o workflow 11 manda o aviso à Maria (formulario.enviado)
+  M-->>B: se a pessoa diz "pare" à Maria, ou o Jean manda a Maria esquecê-la, o pessoa.saiu volta pelo workflow 12
 ```
 
 - Do simulador ao envio: **o formulário mais 1 toque** (enviar), com a mensagem já preenchida.
@@ -109,6 +110,11 @@ sequenceDiagram
   concierge da seção 7.8 do plano dela (`docs/planos/maria-funcionaria.md` do `marialuisa-sistema`): avisa o Jean e,
   se houver telefone, chama a pessoa por mensagem no celular para marcar a reunião com o Jean. Sem telefone, fica com
   o Jean, pelo e-mail. O aviso nasce desligado (DEC-192).
+- **A volta da Maria** (DEC-202): quando a pessoa diz "pare" à Maria, ou o Jean manda a Maria esquecê-la, a Maria
+  avisa a AVX (o `pessoa.saiu`, pelo workflow 12). A AVX acha a pessoa pelo número do contato que mandou, anota
+  `maria_saiu` e não manda mais à Maria o aviso dela: nem o que estava na fila nem o de um contato novo. **O cadastro
+  fica**: apagar é o pedido do titular (o workflow 03), que ainda avisa a Maria para esquecer. Nenhuma mensagem do
+  Jean no caminho. Nasce desligado: sem a chave da Maria para a AVX, toda chamada é recusada.
 - O telefone é **opcional** (DEC-161): a AVX responde pelo e-mail.
 - O tipo de projeto é **só residencial**: Projeto Residencial, Estudo de Viabilidade, Incorporadora, Parceria
   Arquiteto e Outro (DEC-005, DEC-102).

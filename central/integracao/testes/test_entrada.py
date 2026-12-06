@@ -57,6 +57,7 @@ class TesteEntrada(unittest.IsolatedAsyncioTestCase):
         fora_da_casa = await self.integ.entrar("4811112222", errado)
         self.assertEqual(na_casa, fora_da_casa)
         self.assertEqual(na_casa["motivo"], regras.MOTIVO_CODIGO)
+        self.assertEqual(na_casa["por"], "codigo")                       # o App AVX escolhe a tela por ele (DEC-201)
 
     async def test_erros_seguidos_no_celular_pedem_espera(self):
         codigo = await self.integ.entradas.gerar_codigo("convite", "4899990002",
@@ -65,7 +66,7 @@ class TesteEntrada(unittest.IsolatedAsyncioTestCase):
         for _ in range(regras.TENTATIVAS_CELULAR):
             await self.integ.entrar("4899990002", errado)
         r = await self.integ.entrar("4899990002", codigo)
-        self.assertEqual(r["motivo"], regras.MOTIVO_ESPERA)
+        self.assertEqual((r["motivo"], r["por"]), (regras.MOTIVO_ESPERA, "espera"))
         self.rel.andar(regras.ESPERA + timedelta(seconds=1))
         self.assertTrue((await self.integ.entrar("4899990002", codigo))["ok"])
 

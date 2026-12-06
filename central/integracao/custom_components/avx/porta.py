@@ -118,8 +118,12 @@ def criar_app(integracao, chave_servidor: str, com_tls: bool = True, sinal_de_vi
         if not via:
             return _resposta(RECUSADO, 403)
         chave = _chave(request)
-        if not integracao.pode_ouvir(await integracao.papel_da_chave(chave), via):
+        papel = await integracao.papel_da_chave(chave)
+        if not papel:
             return _resposta({"ok": False, "motivo": "Entre de novo com o seu celular.", "entrar": True}, 401)
+        if not integracao.pode_ouvir(papel, via):
+            # A chave vale, mas não de fora (sem a mensalidade, o morador com limites): o App AVX tenta por dentro (DEC-201)
+            return _resposta({"ok": False, "motivo": "O acesso de fora não está liberado.", "por": "fora"}, 403)
         if ouvintes.get(chave, 0) >= OUVINTES_POR_CHAVE or sum(ouvintes.values()) >= OUVINTES_NO_TOTAL:
             return _resposta({"ok": False, "motivo": "A Central está ocupada. Tente de novo daqui a pouco."}, 429)
         ouvintes[chave] = ouvintes.get(chave, 0) + 1

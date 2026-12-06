@@ -30,7 +30,7 @@ DEC-106).
 | 12 | **O gêmeo 3D** | A tela do gêmeo (G) no App AVX e a ferramenta com que a equipe da AVX monta o gêmeo pela planta (DEC-115) | O App AVX e o painel técnico | Aprovar o protótipo |
 | 13 | **A cobrança** | O sinal e o restante por Pix ou boleto (DEC-101) e a mensalidade (DEC-011, DEC-032), pelo Asaas (DEC-125) | O n8n da AVX e a conta do Asaas | Abrir a conta da AVX no Asaas (seção 4) |
 | 14 | **A assinatura pelo gov.br** | O contrato (DEC-100) e o termo de entrega (DEC-112) | Fora do sistema, no começo (DEC-126) | Nada: o cliente e a AVX assinam em cada venda |
-| 15 | **As atualizações** | A versão testada antes e liberada para todas de uma vez (DEC-010, DEC-133) | Servidor da AVX e as Centrais | Onde a versão roda primeiro (Q-212) |
+| 15 | **As atualizações** | A versão testada antes e liberada para todas de uma vez (DEC-010, DEC-133) | Servidor da AVX e as Centrais | Nada: a versão roda primeiro numa Central só de teste da AVX (DEC-200) |
 | 16 | **A Política e os Termos completos** | A [lista jurídica](../juridico/politica-e-termos.md) virando os textos do produto, antes do primeiro cliente | O `avxautomacao` | A revisão jurídica (tarefa do Jean) |
 
 ## 2. A ordem
@@ -88,13 +88,13 @@ dizem a ordem do Merge.
 | 13 | A Central: a configuração do Home Assistant, o Postgres local e o túnel, na pasta [`central/`](../../central/LEIA-ME.md) (DEC-121, DEC-163); os arquivos estão prontos, e a montagem numa Central espera o Headscale | sistema | 5 | PR 6, o ADR 0013 (DEC-141) e o Headscale |
 | 14 | Os workflows do servidor: a frota, os avisos, a assinatura, o portão do App AVX | sistema | 4 | PRs 5 e 6, o ADR 0013 (DEC-141), o DNS (seção 4) e o PR 14a |
 | 14a | O plano das tabelas `projetos_casa` e `numeros_resumo`, com a linha nova na Política (DEC-140): [projeto-da-casa.md](projeto-da-casa.md), aprovado (DEC-162) | sistema | 4 | — |
-| 15 | O App AVX, uma seção por PR, a partir das pranchetas aprovadas, na pasta [`app/`](../../app/LEIA-ME.md) (DEC-120, DEC-171): a Casa, Cenas, Segurança, Ajustes e a conversa com o mordomo saíram, com a Central simulada e o mordomo simulado; vem a integração da AVX no Home Assistant, que liga o app à Central de verdade: o fluxo dela está no [`integracao.md`](../fluxo/integracao.md), e o código em [`central/integracao/`](../../central/integracao/LEIA-ME.md): o núcleo, a porta, a ligação ao Home Assistant e o banco local saíram (DEC-194); a `CentralReal` vem em seguida | sistema, numa pasta própria (DEC-120) | 6 | PRs 10 e 13 |
+| 15 | O App AVX, uma seção por PR, a partir das pranchetas aprovadas, na pasta [`app/`](../../app/LEIA-ME.md) (DEC-120, DEC-171): a Casa, Cenas, Segurança, Ajustes e a conversa com o mordomo saíram, com a Central simulada e o mordomo simulado; vem a integração da AVX no Home Assistant, que liga o app à Central de verdade: o fluxo dela está no [`integracao.md`](../fluxo/integracao.md), e o código em [`central/integracao/`](../../central/integracao/LEIA-ME.md): o núcleo, a porta, a ligação ao Home Assistant e o banco local saíram (DEC-194), e a `CentralReal`, com a entrada pelo link (DEC-201); vem o que o estado da casa ainda não traz (os Ajustes, os avisos e "A casa agiu") | sistema, numa pasta própria (DEC-120) | 6 | PRs 10 e 13 |
 | 16 | O painel técnico, a partir das pranchetas aprovadas | sistema e site | 7 | PRs 11 e 14 |
 | 17 | O mordomo: a Central, a chave de cada casa e os workflows 20 | sistema | 8 | PRs 6 e 13, a DEC-146, a OpenAI e a Evolution |
 | 18 | O site novo | site | 3 | PR 12 |
 | 19 | O gêmeo 3D: a tela no App AVX e a ferramenta da equipe | sistema | 12 | PRs 10, 11 e 13 |
 | 20 | A cobrança: o sinal, o restante e a mensalidade | sistema | 13 | PR 14 e a conta de teste do Asaas |
-| 21 | As atualizações: a versão, onde ela roda primeiro (Q-212), a liberação para todas e a volta sozinha | sistema | 15 | PRs 13 e 14 |
+| 21 | As atualizações: a versão, a Central de teste da AVX (DEC-200), a liberação para todas e a volta sozinha | sistema | 15 | PRs 13 e 14 |
 | 22 | A Política e os Termos do produto: o rascunho saiu em [`docs/juridico/`](../juridico/politica-de-privacidade-produto.md) (a [Política](../juridico/politica-de-privacidade-produto.md) e os [Termos](../juridico/termos-de-uso-produto.md)), as decisões de negócio dele foram tomadas (DEC-164), e a página no site espera a revisão jurídica | sistema, depois site | 16 | PRs 6 e 7, e a revisão jurídica |
 | 23 | ~~A instalação de teste~~: saiu (DEC-196); o retorno do teste do Jean vira PR quando ele trouxer | — | — | — |
 
@@ -168,6 +168,4 @@ cliente recebe.
 
 ## Questões abertas para o Jean
 
-- **Q-212.** Onde a versão nova da Central roda primeiro, já que a casa do Jean deixou de ser a casa de teste das
-  atualizações (DEC-196). Sugestão: até a primeira casa de cliente não há frota para atualizar; a partir dela, uma
-  Central só de teste na base da AVX, por pelo menos 7 dias, como a DEC-127 já previa "com mais clientes".
+Nenhuma. A Q-212 virou a DEC-200.

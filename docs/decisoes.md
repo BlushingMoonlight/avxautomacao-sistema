@@ -4,7 +4,74 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-199**.
+Próximo número livre: **DEC-203**.
+
+## DEC-202 — A volta da Maria: quem saiu dela não recebe mais aviso, e o cadastro fica
+
+Pedido do Jean de 05/12/2026, registrado em 05/12/2026, que põe no código o caminho de volta do contrato da Maria
+(seção 3.16 do `docs/fluxo/negocios.md` do `marialuisa-sistema`; ADR 0014). O fluxo está no
+[`venda.md`](fluxo/venda.md), seção 2:
+
+- **o `pessoa.saiu` chega pelo workflow 12** (`POST /webhook/maria/saida`), com a chave da Maria para a AVX no
+  cabeçalho `x-ml-chave`; **a AVX guarda só o SHA-256 dela** na `avx.maria_config`, que o Jean cola no terminal do
+  Postgres quando ligar (nunca no repositório). Vazio = desligado: toda chamada recebe 401;
+- **o corpo tem exatamente os campos do contrato** (`versao`, `evento_id`, `tipo`, `ocorrido_em`, `ref_externa`,
+  `pessoa.telefone_hmac` e `dados.motivo`, `pare` ou `esquecer`), e as respostas são as dele: 202, 200 para o repetido
+  com o mesmo conteúdo, 409 para o mesmo `evento_id` com outro, 401, 403, 400 e 429 (60 por minuto). A regra fica no
+  banco (`avx.maria_receber_saida`, `sql/004`); o workflow só passa a chave e o corpo;
+- **a pessoa é achada pelo número do contato** (`ref_externa`, o que a AVX mandou no `formulario.enviado`). O
+  `telefone_hmac` é feito com a chave da Maria, que a AVX não tem: não acha ninguém e não é guardado. O contato que a
+  AVX não conhece (ou já apagado) recebe 202 e nada muda;
+- **a AVX anota `maria_saiu`** (a hora e o motivo; o "esquecer" fica, se vierem os dois), tira da fila o
+  `formulario.enviado` que ainda não foi e não põe mais o de um contato novo da mesma pessoa. **O cadastro fica:**
+  apagar é o pedido do titular (o workflow 03, DEC-119), que continua mandando o `pessoa.esquecer`;
+- **do recebido fica só o `evento_id` e o SHA-256 do corpo**, 30 dias, para reconhecer o repetido.
+
+Completa a DEC-192. O `sql/004` é este; o SQL do projeto da casa passa a ser o `sql/005`
+([plano](planos/projeto-da-casa.md)).
+
+## DEC-201 — A CentralReal: o link, os dois caminhos e o que o celular guarda
+
+Decisão técnica da sessão, de 05/12/2026, que põe em código a entrada aprovada (DEC-199) e a DEC-198. O passo a passo
+está no [`integracao.md`](fluxo/integracao.md), seção 2, e o código no [`app/`](../app/LEIA-ME.md) e na
+[integração](../central/integracao/LEIA-ME.md):
+
+- **o link** é `https://app.avxautomacao.com.br/#/entrar/<tipo>/<código da Central>/<código>`, com o tipo do código
+  (`convite`, `entrega` ou `instalador`) e o código da Central da DEC-132; a integração monta o link do convite quando
+  sabe o código da Central dela (o `codigo_central` do bloco `avx:` do Home Assistant);
+- **dois caminhos com a mesma conversa:** direto, no nome da Central (DEC-137), e pelo portão
+  (`app.avxautomacao.com.br/portao/<código da Central>`), que repassa pelo túnel. O App AVX acha o caminho com a
+  pergunta leve (o estado): o que respondeu por último primeiro e, sem resposta em 4 segundos, o outro. **Um comando
+  vai só pelo caminho achado, espera até 15 segundos e nunca é mandado duas vezes**: sem resposta, a pessoa vê o erro
+  e tenta de novo. O portão é servido no PR do servidor que o liga;
+- **a recusa de fora não tira a entrada**: de fora, sem a mensalidade, o estado traz só o nome da casa e da pessoa
+  (a tela diz que o acesso de fora precisa da mensalidade), e o morador com limites recebe o porquê; as duas respostas
+  vêm marcadas (`por`: `fora`), e o App AVX continua tentando o caminho de dentro de casa;
+- **no celular ficam só o código da Central e a chave**; só quando a Central diz que a chave não vale mais (`entrar`)
+  ela sai do celular e volta a tela sem o link. O link novo manda: a entrada guardada nem liga enquanto a pessoa entra
+  por ele;
+- **cada recusa diz ao App AVX que tela mostrar**, no campo `por` (`codigo`, `espera`, `mensalidade` ou `dentro`); sem
+  resposta, a tela "sem resposta";
+- **a tela C2 passa a mostrar o clima de cada ambiente**, para a cena de entrega guardá-lo, e a Central responde quais
+  aparelhos ficaram de fora (`deFora`); a C2 diz qual e por quê, e o botão vira "Salvar de novo".
+
+## DEC-200 — A versão nova da Central roda primeiro numa Central só de teste, na base da AVX
+
+Resposta do Jean de 05/12/2026, registrada em 05/12/2026. Responde à Q-212 (como sugerido). Até a primeira casa de
+cliente não há frota para atualizar. **A partir dela, toda versão nova da Central roda primeiro numa Central só de
+teste, na base da AVX, por pelo menos 7 dias**, e então vai para todas as Centrais de uma vez, como antes (DEC-010,
+DEC-133). A Central de teste é uma Central do produto, igual à dos clientes, sem dado de casa de verdade: nada de
+código feito só para ela (DEC-196). Completa a DEC-196 e fecha a parte da DEC-127 que ela substituiu.
+
+## DEC-199 — A prancheta da entrada aprovada, com a variante A na tela sem o link
+
+Resposta do Jean de 05/12/2026, registrada em 05/12/2026. A prancheta da entrada
+([`/prototipo/app/entrada/`](https://avxautomacao.com.br/prototipo/app/entrada/)) está **aprovada como está**, com a
+**variante A** na tela sem o link: o App AVX aberto direto, sem entrada guardada, **só orienta** a abrir o link da
+mensagem, ou a pedir um código novo a quem mandou (ao titular; o único titular, à AVX). **Nenhum campo:** a casa só se
+acha pelo link (DEC-195), e o código da Central nunca é escrito à mão. A variante B sai do fluxo e da prancheta. Com a
+aprovação, a entrada e o aviso da C2 (o aparelho que fica de fora da cena de entrega, DEC-198) entram no código com a
+`CentralReal` ([`app/`](../app/LEIA-ME.md)).
 
 ## DEC-198 — A entrada pelo link e o aparelho que fica de fora da cena de entrega
 
@@ -67,7 +134,7 @@ curto; ele usa e traz o retorno, e o retorno vira PR.
 Substitui a DEC-107 na parte da meta (o projeto inteiro anda até o produto pronto para a primeira casa de cliente, não
 até uma instalação de teste), a DEC-122 na parte da compra como etapa e a DEC-123 (o Jean instalador e titular da
 própria casa). Substitui em parte a DEC-127: a casa do Jean deixa de ser a casa de teste das atualizações, porque o
-teste dele não tem Central; onde a versão nova roda primeiro é a Q-212.
+teste dele não tem Central; onde a versão nova roda primeiro é a DEC-200 (a Q-212).
 
 ## DEC-195 — A entrada do celular na Central: as respostas às Q-207 a Q-211
 
@@ -978,7 +1045,7 @@ o morador final, quando informado, só recebe o código de entrada (DEC-111). Co
 
 ## DEC-127 — A casa de teste das atualizações é a casa do Jean (as ondas, substituídas pela DEC-133)
 
-Em parte substituída pela DEC-196 (a casa do Jean deixa de ser a casa de teste das atualizações; onde a versão roda primeiro é a Q-212).
+Em parte substituída pela DEC-196 (a casa do Jean deixa de ser a casa de teste das atualizações) e pela DEC-200 (a versão nova roda primeiro numa Central só de teste, na base da AVX).
 
 Resposta do Jean de 03/12/2026, registrada em 03/12/2026. Responde à Q-150 (como sugerido). Toda versão nova roda primeiro na **Central da casa do
 Jean**, por **pelo menos 7 dias**, antes de ir ~~em ondas~~ às outras (DEC-010; desde a DEC-133, para todas de uma vez); com mais clientes, entra uma Central só de

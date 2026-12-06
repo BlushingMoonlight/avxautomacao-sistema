@@ -198,7 +198,26 @@ export function cena(ctx, id, passo) {
 // ---------- C2 · Criar ou mudar uma cena ----------
 
 const marcado = (x, e) => (x.tipo === 'cortina' ? !!(e ? e.aberta : x.aberta) : !!(e ? e.ligado : x.ligado));
-const palavra = (x, sim) => (x.tipo === 'cortina' ? (sim ? 'Aberta' : 'Fechada') : x.tipo === 'tv' ? (sim ? 'Ligados' : 'Desligados') : (sim ? 'Acesa' : 'Apagada'));
+const palavra = (x, sim) => (x.tipo === 'cortina' ? (sim ? 'Aberta' : 'Fechada') : x.tipo === 'tv' ? (sim ? 'Ligados' : 'Desligados') : x.tipo === 'clima' ? (sim ? 'Ligado' : 'Desligado') : (sim ? 'Acesa' : 'Apagada'));
+
+// O aviso da cena de entrega guardada sem um aparelho (DEC-198): qual ficou de fora, por quê e o que fazer
+function avisoDeFora(estado, c, ids) {
+  const achados = ids.map(id => {
+    for (const a of estado.ambientes) {
+      const x = a.clima?.id === id ? { nome: 'Clima', artigo: 'o' } : a.aparelhos.find(y => y.id === id);
+      if (x) return [`${x.artigo || 'o'} ${x.nome.toLowerCase()}`, `${a.genero === 'f' ? 'da' : 'do'} ${a.nome.toLowerCase()}`];
+    }
+    return ['um aparelho', ''];
+  }).map(([oque, onde]) => [oque, `${oque} ${onde}`.trim()]);
+  const um = achados.length === 1;
+  const nomes = achados.map(x => x[1]);
+  const lista = um ? nomes[0] : `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}`;
+  const texto = um
+    ? `A cena "${c.nome}" foi guardada sem ${lista}: ele não disse em que modo está. Ligue ${achados[0][0]} uma vez, confira se ele responde e salve a cena de novo.`
+    : `A cena "${c.nome}" foi guardada sem ${lista}: eles não disseram em que modo estão. Ligue cada um uma vez, confira se eles respondem e salve a cena de novo.`;
+  return `<div class="aviso aviso--alerta" role="alert"><span class="selo selo--alerta">Guardada sem ${achados.length} ${um ? 'aparelho' : 'aparelhos'}</span>
+    <p class="aviso__texto" id="c2-fora">${esc(texto)}</p></div>`;
+}
 
 export function criar(ctx, c = null) {
   const { estado, resultado } = ctx;
@@ -208,14 +227,18 @@ export function criar(ctx, c = null) {
   const entrega = papel === 'instalador';
   const titulo = c ? 'Mudar a cena' : entrega ? 'Criar cena de entrega' : 'Criar cena';
   const erro = resultado && !resultado.ok;
+  // O que ficou de fora da cena de entrega que acabou de ser guardada (DEC-198)
+  const fora = c && ctx.foraDaCena?.cena === c.id ? ctx.foraDaCena.ids : [];
   const grupos = estado.ambientes.map(a => {
-    const aps = a.aparelhos.filter(x => x.tipo !== 'clima');
+    // O clima do ambiente também entra na cena (ligado ou desligado), com o nome do dicionário
+    const aps = [...a.aparelhos.filter(x => x.tipo !== 'clima'), ...(a.clima ? [{ ...a.clima, nome: 'Clima', tipo: 'clima' }] : [])];
     if (!aps.length) return '';
     return `<div class="grupo" role="group" aria-labelledby="c2-${esc(a.id)}"><p class="rotulo" id="c2-${esc(a.id)}">${esc(a.nome)}</p>${aps.map(x => {
       const e = c?.estados.find(y => y.id === x.id);
       const sim = marcado(x, e);
-      return `<button class="interruptor" type="button" role="switch" aria-checked="${sim}" data-acao="marcar" data-id="${esc(x.id)}" data-tipo="${esc(x.tipo)}" data-sim="${palavra(x, true)}" data-nao="${palavra(x, false)}">
-        <span class="interruptor__nome">${esc(x.nome)}</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">${palavra(x, sim)}</span></button>`;
+      const deFora = fora.includes(x.id);
+      return `<button class="interruptor" type="button" role="switch" aria-checked="${sim}" data-acao="marcar" data-id="${esc(x.id)}" data-tipo="${esc(x.tipo)}" data-sim="${palavra(x, true)}" data-nao="${palavra(x, false)}"${deFora ? ' aria-describedby="c2-fora"' : ''}>
+        <span class="interruptor__nome">${esc(x.nome)}</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">${palavra(x, sim)}${deFora ? ', fora da cena' : ''}</span></button>`;
     }).join('')}</div>`;
   }).join('');
   // "Porta e alarme": só a titular e o morador adulto; a cena de entrega não tranca nem arma (DEC-094)
@@ -227,12 +250,12 @@ export function criar(ctx, c = null) {
     }).join('')}<p class="texto-3">Ao ligar a cena, essa parte pede o seu sim.</p></div>`;
   const voltar = c ? [`#/cena/${c.id}`, c.nome] : ['#/cenas', 'Cenas'];
   return moldura({ nome: titulo, apoio: entrega ? 'Em instalação' : esc(estado.casa.nome), secao: 'cenas', voltar, corpo: `
-    <form class="grupo" data-acao="salvar-cena" data-id="${esc(c?.id || '')}" novalidate>
+    ${fora.length ? avisoDeFora(estado, c, fora) : ''}<form class="grupo" data-acao="salvar-cena" data-id="${esc(c?.id || '')}" novalidate>
       <label class="campo${erro ? ' campo--erro' : ''}"><span class="rotulo">Nome da cena</span>
         <input class="campo__entrada" name="nome" type="text" value="${esc(c?.nome || '')}" maxlength="40" autocomplete="off" aria-describedby="c2-ajuda"${erro ? ' aria-invalid="true"' : ''}>
         <span class="campo__ajuda" id="c2-ajuda">${erro ? esc(resultado.motivo) : entrega ? 'Fica na casa desde a entrega.' : 'É o nome que aparece na lista.'}</span></label>
       ${grupos}${porta}
-      <button class="botao botao--principal botao--largo" type="submit">Salvar</button>
+      <button class="botao botao--principal botao--largo" type="submit">${fora.length ? 'Salvar de novo' : 'Salvar'}</button>
     </form>` });
 }
 

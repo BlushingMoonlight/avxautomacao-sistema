@@ -1,0 +1,187 @@
+{
+  "name": "12 - Site - Quem saiu da Maria",
+  "active": true,
+  "nodes": [
+    {
+      "id": "ddb07a5c-a6ee-49ce-bc89-787dcf63c94e",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -420
+      ],
+      "parameters": {
+        "width": 640,
+        "height": 340,
+        "content": "## 12 - Site - Quem saiu da Maria\n\nA Maria (a assistente que atende pela AVX, ADR 0014) avisa aqui quando uma pessoa diz \"pare\" a ela ou o Jean manda esquecê-la: o `pessoa.saiu` (seção 3.16 do contrato dela; DEC-202). O banco confere a chave (só o SHA-256 dela fica na `avx.maria_config`), confere o corpo campo a campo, ignora o repetido e anota na pessoa, pelo número do contato, que ela saiu: a fila não manda mais o `formulario.enviado` dela. **O cadastro fica.**\n\nRespostas: 202 recebido; 200 repetido; 409 o mesmo evento com outro conteúdo; 401 a chave; 403 outro tipo; 400 um campo; 429 o limite; 503 o banco fora (a Maria tenta de novo).\n\nCorpo que não é JSON: o próprio webhook do n8n recusa (4xx), antes da chave; para a Maria, é erro do mesmo jeito.\n\n**Nasce desligado:** sem o SHA-256 da chave na `avx.maria_config` (sql/004), toda chamada recebe 401. Nenhuma execução é guardada (a chave passa por aqui)."
+      }
+    },
+    {
+      "id": "0b724b44-93db-4d9d-9689-29fd70d9d855",
+      "name": "Webhook (saída da Maria)",
+      "webhookId": "7a0af831-604a-45ea-b751-f49923ac497e",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "maria/saida",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "ca28425e-8e9c-4e72-831e-072cabea582f",
+      "name": "Separar a chave e o corpo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// O pessoa.saiu da Maria (sql/004, DEC-202): separa a chave do cabeçalho x-ml-chave e o corpo, como texto, para o banco\n// conferir tudo. Nada é conferido aqui: a regra fica na avx.maria_receber_saida. As execuções não são guardadas.\nconst chave = String($json.headers?.['x-ml-chave'] ?? '');\nconst b = $json.body;\nconst corpo = typeof b === 'string' ? b : JSON.stringify(b ?? null);\nreturn [{ json: { parametros: [chave, corpo] } }];"
+      }
+    },
+    {
+      "id": "56fede3b-03a1-4767-8691-6867827b4007",
+      "name": "Receber no banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput",
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- sql/004: confere a chave e o corpo, ignora o repetido e anota que a pessoa saiu da Maria. Devolve o código HTTP e a resposta.\nSELECT codigo, corpo FROM avx.maria_receber_saida($1::text, $2::text);",
+        "options": {
+          "queryReplacement": "={{ $json.parametros }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "1zQ41bv6iNleGkWh",
+          "name": "Postgres (cadastro AVX)"
+        }
+      }
+    },
+    {
+      "id": "1b5ce355-57bb-427c-b056-992dbddd2a34",
+      "name": "Responder",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        -96
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.corpo) }}",
+        "options": {
+          "responseCode": "={{ Number($json.codigo) }}"
+        }
+      }
+    },
+    {
+      "id": "932d4776-ad33-49e5-b9da-80be716a30e5",
+      "name": "Responder (banco fora)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        96
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ erro: 'indisponivel' }) }}",
+        "options": {
+          "responseCode": 503
+        }
+      }
+    },
+    {
+      "id": "e42e9ef1-95e2-4ac6-8cbb-cda4e161befa",
+      "name": "Parar com alerta (banco)",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        896,
+        96
+      ],
+      "parameters": {
+        "errorMessage": "Um pessoa.saiu da Maria não chegou ao banco (respondeu 503): a Maria tenta de novo, com a espera dobrada, por até 7 dias."
+      }
+    }
+  ],
+  "connections": {
+    "Webhook (saída da Maria)": {
+      "main": [
+        [
+          {
+            "node": "Separar a chave e o corpo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separar a chave e o corpo": {
+      "main": [
+        [
+          {
+            "node": "Receber no banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber no banco": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder (banco fora)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder (banco fora)": {
+      "main": [
+        [
+          {
+            "node": "Parar com alerta (banco)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "availableInMCP": false
+  }
+}
