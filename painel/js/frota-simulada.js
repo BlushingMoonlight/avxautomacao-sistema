@@ -21,7 +21,8 @@ function central(codigo, versao, uso, temp, extra = {}) {
 export class FrotaSimulada {
   constructor(parametros = new URLSearchParams()) {
     this.papel = parametros.get('papel') === 'suporte' ? 'suporte' : 'administrador';
-    this.pessoa = { nome: 'Jean', papel: this.papel };
+    // O Jean é o administrador (DEC-029); o suporte, uma pessoa inventada
+    this.pessoa = { nome: this.papel === 'suporte' ? 'Lia' : 'Jean', papel: this.papel };
     this.centrais = [
       central('AVX-0007', '2026.12', 38, 51, { historia: [{ quando: antes(96), texto: 'Atualizou para a 2026.12' }, { quando: antes(400), texto: 'Ficou 40 minutos sem internet' }] }),
       central('AVX-0019', '2026.12', 22, 47), central('AVX-0023', '2026.11', 41, 53), central('AVX-0031', '2026.12', 35, 49),

@@ -14,7 +14,10 @@ let resultado = null;
 const ROTAS = { '': inicio, secoes: ctx => secoes(ctx.pessoa), centrais: (ctx, resto) => resto.length ? umaCentral(ctx, resto) : centrais(ctx) };
 
 function mostrar() {
-  const [secao = '', ...resto] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  // Um endereço malformado cai no início, sem quebrar
+  let partes = [];
+  try { partes = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent); } catch { partes = []; }
+  const [secao = '', ...resto] = partes;
   const permitida = secao === '' || secao === 'secoes' || secoesDo(frota.papel).some(s => s[0] === secao);
   const tela = permitida && ROTAS[secao] ? ROTAS[secao] : inicio;
   raiz.innerHTML = tela({ frota, pessoa: frota.pessoa, resultado }, resto);

@@ -129,6 +129,8 @@ for (const [nome, q, rota] of TELAS) {
   await p.fill('[data-acao="achar"]', '7');
   const vistas = await p.evaluate(() => [...document.querySelectorAll('#lista-centrais [data-codigo]:not([hidden])')].map(x => x.dataset.codigo));
   if (vistas.join() !== 'AVX-0007,AVX-0071') falha(`o achar pelo "7" mostrou ${vistas.join(', ')}`);
+  await p.fill('[data-acao="achar"]', 'xyz');
+  if (await p.isHidden('#nenhuma')) falha('o achar por um texto sem algarismo não diz que não achou');
   await p.fill('[data-acao="achar"]', 'AVX-0142');
   await p.click('#lista-centrais a[href="#/centrais/AVX-0142"]');
   if ((await h1(p, 'AVX-0142')) !== 'AVX-0142') falha('o achar pelo código não leva à Central');

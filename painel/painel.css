@@ -36,7 +36,7 @@ body { margin: 0; background: var(--fundo); color: var(--texto); }
 .pn-perigo { display: grid; gap: var(--espaco-2); justify-items: start; padding-top: var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); }
 .pn-perigo > p { margin: 0; }
 
-/* As seções no celular */
+/* As seções no celular. O .pn-nav__fim e o .pn-folha__fim são do "Entregar a casa" (P6), que chega com a seção dele */
 .pn-folha { display: grid; }
 .pn-folha a { display: flex; align-items: center; min-height: var(--alvo-confortavel); border-bottom: var(--espessura-linha) solid var(--linha-suave); color: var(--texto); text-decoration: none; }
 .pn-folha__fim { margin-top: var(--espaco-5); }

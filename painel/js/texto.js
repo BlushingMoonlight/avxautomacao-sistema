@@ -10,6 +10,9 @@ const BR = { timeZone: 'America/Sao_Paulo' };
 export const hora = iso => new Date(iso).toLocaleTimeString('pt-BR', { ...BR, hour: '2-digit', minute: '2-digit' });
 export const dia = iso => new Date(iso).toLocaleDateString('pt-BR', { ...BR, day: '2-digit', month: '2-digit' });
 
+// O dia de ontem, em Brasília
+export const ontem = (agora = Date.now()) => dia(new Date(agora - 86400000).toISOString());
+
 // Há quantas horas, arredondado para baixo, a partir de agora
 export const horasDesde = (iso, agora = Date.now()) => Math.floor((agora - new Date(iso)) / 3600000);
 

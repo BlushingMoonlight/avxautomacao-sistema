@@ -2,7 +2,7 @@
 // o que pede ação é a Central sem sinal há 24 horas (DEC-131); o pedido de entregar a casa e a versão esperando
 // liberar entram com as seções deles (P6 e P2).
 
-import { esc, num, hora, dia, horasDesde } from '../texto.js';
+import { esc, num, hora, dia, horasDesde, ontem } from '../texto.js';
 import { moldura } from './moldura.js';
 
 export function inicio({ frota, pessoa }) {
@@ -10,8 +10,8 @@ export function inicio({ frota, pessoa }) {
   let pede = `<div class="estado"><p class="estado__titulo"><span class="selo selo--ok">Tudo em dia</span> Nada pede ação agora.</p><p class="estado__texto">Todas as Centrais mandaram sinal nas últimas 24 horas.</p></div>`;
   if (sem.length) {
     const c = sem[0];
-    const ontem = horasDesde(c.ultimoSinal) < 48 ? 'desde ontem' : `desde ${num(dia(c.ultimoSinal))}`;
-    pede = `<div class="aviso aviso--alerta"><span class="selo selo--alerta">Sem sinal há ${num(horasDesde(c.ultimoSinal))} horas</span><p class="aviso__texto">A Central ${esc(c.codigo)} não manda sinal ${ontem}, ${num(hora(c.ultimoSinal))}. A casa segue funcionando.</p><div class="pn-acoes"><a class="botao botao--principal" href="#/centrais/${esc(c.codigo)}">Abrir a Central</a><span class="texto-3">${num(1)} de ${num(sem.length)}</span></div></div>`;
+    const desde = dia(c.ultimoSinal) === ontem() ? 'desde ontem' : `desde ${num(dia(c.ultimoSinal))}`;
+    pede = `<div class="aviso aviso--alerta"><span class="selo selo--alerta">Sem sinal há ${num(horasDesde(c.ultimoSinal))} horas</span><p class="aviso__texto">A Central ${esc(c.codigo)} não manda sinal ${desde}, ${num(hora(c.ultimoSinal))}. A casa segue funcionando.</p><div class="pn-acoes"><a class="botao botao--principal" href="#/centrais/${esc(c.codigo)}">Abrir a Central</a><span class="texto-3">${num(1)} de ${num(sem.length)}</span></div></div>`;
   }
   const versoes = {};
   for (const c of frota.centrais) versoes[c.versao] = (versoes[c.versao] || 0) + 1;

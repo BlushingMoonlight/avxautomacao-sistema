@@ -16,21 +16,23 @@ export function centrais({ frota, pessoa }) {
   const lista = [...frota.centrais].sort((a, b) => (frota.semSinal(b) - frota.semSinal(a)) || a.codigo.localeCompare(b.codigo));
   const itens = lista.map(c => `<li class="lista__linha" data-codigo="${esc(c.codigo)}"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#/centrais/${esc(c.codigo)}">${esc(c.codigo)}</a><span class="lista__detalhe">Versão ${esc(c.versao)}</span></div>${frota.semSinal(c) ? alerta('Sem sinal') : ok('Ligada')}</li>`).join('');
   return moldura({ pessoa, secao: 'centrais', eyebrow: 'Centrais', titulo: 'As Centrais', corpo: `
-    <label class="campo"><span class="rotulo">Achar pelo código</span><input class="campo__entrada" type="text" inputmode="numeric" autocomplete="off" placeholder="Por exemplo, AVX-0142" data-acao="achar"></label>
-    <div class="grupo"><p class="rotulo">${num(lista.length)} Centrais</p><ul class="lista" id="lista-centrais">${itens}</ul>
+    <label class="campo"><span class="rotulo">Achar pelo código</span><input class="campo__entrada" type="text" autocomplete="off" placeholder="Por exemplo, AVX-0142" data-acao="achar"></label>
+    <div class="grupo"><p class="rotulo" id="quantas">${num(lista.length)} Centrais</p><ul class="lista" id="lista-centrais">${itens}</ul>
     <p class="texto-2" id="nenhuma" hidden>Nenhuma Central com esse código.</p></div>` });
 }
 
 // O campo de achar: os algarismos do que foi escrito batem com os do código (AVX-0142, 0142 ou 142)
 export function achar(texto) {
   const digitos = texto.replace(/\D/g, '');
+  const vazio = !texto.replace(/^\s*AVX-?\s*/i, '').trim();
   let vistas = 0;
   for (const li of document.querySelectorAll('#lista-centrais [data-codigo]')) {
-    const ver = !digitos || li.dataset.codigo.replace(/\D/g, '').includes(digitos);
+    const ver = vazio || (!!digitos && li.dataset.codigo.replace(/\D/g, '').includes(digitos));
     li.hidden = !ver;
     vistas += ver;
   }
   document.getElementById('nenhuma').hidden = vistas > 0;
+  document.getElementById('quantas').innerHTML = `${num(vistas)} ${vistas === 1 ? 'Central' : 'Centrais'}`;
 }
 
 export function umaCentral({ frota, pessoa, resultado }, [codigo, passo]) {

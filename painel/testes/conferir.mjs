@@ -42,7 +42,7 @@ for (const f of ['painel.css', ...todos('js', ['.js'])]) {
   // A condição de um @container ou @media não aceita var(--...): a largura dela fica de fora da conferência
   let t = semComentarios(ler(f)).replace(/@(container|media)[^{]*/g, '');
   if (f.endsWith('.js')) t = t.replace(/href="#[^"]*"|'#\/[^']*'|`#\/[^`]*`|"#\/[^"]*"|#\/\$\{[^}]*\}/g, '');
-  const achados = (t.match(soltos) || []).filter(v => !/^#\/|^\d+s$/.test(v) || /px|rem|ms|rgb/.test(v));
+  const achados = (t.match(soltos) || []).filter(v => !/^#\//.test(v));
   if (f.endsWith('.js')) {
     const estilos = t.match(/style=|\.style\./g);
     if (estilos) falha(`${f}: estilo escrito no JavaScript (use as classes dos componentes)`);
