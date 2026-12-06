@@ -4,7 +4,21 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-207**.
+Próximo número livre: **DEC-208**.
+
+## DEC-207 — A entrada do broker do teste: primeiro pela 443; sem o SNI, numa porta em que o broker termina o TLS
+
+Decisão técnica da sessão, de 06/12/2026, depois de o orquestrador deixar a entrada do broker MQTT para quando o Jean
+montar o Headscale, com o passo a passo dele (ADR 0011). **Substitui em parte a DEC-205** (a 8883 com a rota de
+qualquer nome e o TLS no Traefik): sem o nome do servidor na ligação, o Traefik entrega o certificado padrão dele, e o
+Shelly, que confere pela lista de fábrica, recusa. O que o passo precisa está na seção 4 do
+[`teste-no-dokploy.md`](../central/teste-no-dokploy.md):
+
+- **plano A, pela 443:** uma rota TCP só para o nome do broker, com o TLS no Traefik; não abre porta nem ponto de
+  entrada; o Jean confere com um Shelly se ele manda o nome (o SNI);
+- **plano B, se não mandar:** a 8883 só para o broker, com o TLS terminado no próprio broker, com o certificado do nome
+  dele renovado sozinho;
+- nos dois, o certificado é conferido pelo Shelly (`ca.pem`), nunca desligado, e um usuário e uma senha por aparelho.
 
 ## DEC-206 — As pessoas e os convites nos Ajustes, com a Central de verdade
 
@@ -28,7 +42,7 @@ integração da AVX ([`central/integracao/`](../central/integracao/LEIA-ME.md)),
 Ficam para os próximos PRs, com as tabelas deles: o responsável pela criança e os consentimentos (DEC-167, DEC-173), o
 código novo de quem trocou de celular (DEC-195), as regras, os avisos e o que o mordomo lembra.
 
-## DEC-205 — No teste do Jean, os Shelly pelo MQTT com TLS na 8883, e não pelo WebSocket de saída
+## DEC-205 — No teste do Jean, os Shelly pelo MQTT com TLS na 8883, e não pelo WebSocket de saída (substituída em parte pela DEC-207)
 
 Decisão técnica da sessão, de 06/12/2026, depois da pesquisa pedida pelo orquestrador; completa a DEC-197. O como está
 no [`teste-no-dokploy.md`](../central/teste-no-dokploy.md), com as fontes:
