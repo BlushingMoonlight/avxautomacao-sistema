@@ -656,8 +656,11 @@ class Integracao:
 
     async def _pessoa_do_whatsapp(self, celular):
         """O titular ou o morador adulto daquele número. O WhatsApp manda o número com o 55 e, nos números antigos, sem
-        o nono dígito: compara o DDD e os 8 últimos."""
-        alvo = _numero_whatsapp(celular)
+        o nono dígito: compara o DDD e os 8 últimos. Sem o 55, não é do Brasil (um +1 viraria um DDD de São Paulo)."""
+        d = so_digitos(celular)
+        if len(d) not in (12, 13) or not d.startswith("55"):                # só número do Brasil, com o 55
+            return None
+        alvo = _numero_whatsapp(d)
         if not alvo:
             return None
         achados = [p for p in await self.armazem.todas_as_pessoas()

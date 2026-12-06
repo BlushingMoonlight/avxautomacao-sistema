@@ -177,7 +177,8 @@ class WhatsApp:
         await self.ajustar(self.marina, "consentimento", {"qual": "mensagens", "dar": True})
 
     async def test_o_numero_desconhecido_e_quem_nao_consentiu_nao_recebem_nada_da_casa(self):
-        for numero in ("5548911112222", "", "abc", "554899990003"):                 # o último é o do Theo (criança)
+        for numero in ("5548911112222", "", "abc", "554899990003",                  # o 4º é o do Theo (criança)
+                       "14899990001", "4899990001"):                                  # sem o 55: um +1, ou sem país
             self.assertEqual(await self.zap(numero, "acende a luz"), {"ok": True, "conhecido": False})
         # A Marina deu o do mordomo, mas não o das mensagens
         self.assertEqual(await self.zap("554899990001", "acende a luz"), {"ok": True, "conhecido": False})
@@ -185,7 +186,7 @@ class WhatsApp:
 
     async def test_o_numero_com_55_e_com_ou_sem_o_nono_digito(self):
         await self.marina_no_zap()
-        for numero in ("554899990001", "5548999990001", "(48) 9999-0001"):
+        for numero in ("554899990001", "5548999990001", "+55 (48) 9 9999-0001"):
             r = await self.zap(numero, "acende a cozinha", [("aparelho", {"id": "luz-cozinha", "ligado": True})])
             self.assertTrue(r["conhecido"], (numero, r))
             self.assertEqual(r["texto"], "Pronto.")

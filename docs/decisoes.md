@@ -17,8 +17,10 @@ Decisão técnica da sessão, de 06/12/2026, o PR 6 do [plano do mordomo](planos
 - **só o titular e o morador adulto** com o consentimento das mensagens e o do mordomo (DEC-039, DEC-166) são
   atendidos; o número desconhecido, a criança e quem não consentiu voltam como "desconhecido", e o n8n manda a frase
   neutra, sem nada da casa (DEC-028). O número se compara pelo DDD e pelos 8 últimos dígitos (o WhatsApp manda com o
-  55 e, nos números antigos, sem o nono dígito); dois iguais na casa contam como desconhecido. O número não vai à
-  OpenAI;
+  55 e, nos números antigos, sem o nono dígito); dois iguais na casa contam como desconhecido, e
+  sem o 55 o número não é atendido (não é do Brasil). O número não vai à OpenAI. Quem a pessoa é, no WhatsApp, vem do
+  celular escrito no convite ou na entrega, que o link do código não confirma: basta porque só o dono daquele WhatsApp
+  manda mensagem dele, e os consentimentos são dados no App AVX;
 - **pelo WhatsApp**, as ferramentas são as do canal: nunca a porta, o alarme, o nome de um ambiente, o convite nem as
   regras (DEC-018, DEC-081, DEC-082). O sim de uma cena nova vem por texto ("sim", "pode", "não"), e só vale o sim
   perguntado pelo próprio WhatsApp; um "sim" sem nada esperando vai ao mordomo como pedido. Com a OpenAI fora do ar,
