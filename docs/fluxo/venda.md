@@ -210,7 +210,8 @@ perguntas de quem vai morar numa casa automatizada e de quem projeta essa casa, 
   pergunta abre e fecha com 1 toque. Do guia a outro guia, 1 toque ("Leia também").
 - **Uma chamada só:** o guia e as perguntas levam ao formulário do site, como todo o site; nada de WhatsApp.
 - **O que fica fora** da busca e da IA: a demonstração do App AVX (`app.html`), os protótipos e o material de vendas,
-  que vai por link (os três sem indexação).
+  que vai por link (os três sem indexação; o robots barra os protótipos e o material e libera a demonstração, para o
+  robô ler o noindex dela).
 - **O texto segue o padrão de marca** do `CLAUDE.md` do `avxautomacao`: os claims com a redação fechada, nada de
   preço, número, cliente, projeto ou certificação inventados, e marca de terceiro só como compatibilidade.
 - **Mudar uma pergunta frequente** é mudar a resposta no conhecimento da Maria, por PR aqui, e copiar a lista para o

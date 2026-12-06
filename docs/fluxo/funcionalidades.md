@@ -106,7 +106,8 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 | F-104 | O material de vendas para quem vai morar na casa: a página no site e o PDF, com a mesma chamada | morador comprador; o Jean e a Maria mandam | site (`material/cliente/`); a Action "Material de vendas" | DEC-177, DEC-178 | fora do plano | construída |
 | F-105 | A ficha técnica para o arquiteto: o que cada família faz e o que a obra costuma pedir, com o modelo e as medidas definidos no projeto, a página no site e o PDF | arquiteto; o Jean e a Maria mandam | site (`material/ficha/`); a Action "Material de vendas" | DEC-180, DEC-193 | fora do plano | construída |
 | F-107 | As perguntas frequentes do Início, com os dados estruturados, geradas do conhecimento da Maria ("site: sim" e "site: só") | visitante; a busca e a IA | site (Início, "Dúvidas"); `maria/conhecimento.md` | DEC-203 | fora do plano | construída |
-| F-108 | Os 13 guias do site, por tema (para a sua casa, para arquitetos, tecnologia), com fontes, e a página Guias; o robots com os robôs de IA nomeados e o sitemap com a data de cada página | visitante; a busca e a IA | site (`guias/`, `robots.txt`, `sitemap.xml`) | DEC-203 | fora do plano | construída |
+| F-108 | Os 13 guias do site, por tema (para a sua casa, para arquitetos, tecnologia), com fontes, e a página Guias (um PR por guia, em rascunho; o último publica todos) | visitante; a busca e a IA | site (`guias/`) | DEC-203 | fora do plano | desenhada |
+| F-109 | O robots com os robôs de IA nomeados e liberados (as páginas de uso fora) e o sitemap com a data de cada página | a busca e a IA | site (`robots.txt`, `sitemap.xml`) | DEC-203 | fora do plano | construída |
 
 ## 8. A instalação e a entrega
 
@@ -148,4 +149,4 @@ questão aberta decide como ela funciona ou por onde passa). As peças são as d
 Nenhuma. As Q-178 a Q-182 viraram as DEC-165 a DEC-169: a F-094 diz o que o credenciamento pede, a F-040 o contexto
 de quem consentiu, a F-053 o consentimento da criança, e entraram a F-026 (o lembrete de testar a sirene e os
 sensores) e a F-049 (apagar a própria conversa). O material de vendas (DEC-177) entrou como F-103 e F-104, construídas, e a
-ficha técnica (DEC-180) como F-105, por família desde a DEC-193 ([material.md](material.md)). O código novo de quem trocou de celular (DEC-195) entrou como F-106. As perguntas frequentes e os guias do site (DEC-203) entraram como F-107 e F-108.
+ficha técnica (DEC-180) como F-105, por família desde a DEC-193 ([material.md](material.md)). O código novo de quem trocou de celular (DEC-195) entrou como F-106. As perguntas frequentes e os guias do site (DEC-203) entraram como F-107 e F-108, e o robots e o sitemap, como F-109.

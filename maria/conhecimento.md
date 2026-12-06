@@ -106,9 +106,8 @@ resposta R-010.
 
 ### Como se comanda a casa?
 - id: R-007
-- resposta: A casa inteira fica num único App AVX, e também responde pela voz e por um toque no interruptor. As
-  marcas de voz e de som são citadas como compatibilidade: As marcas citadas pertencem aos seus donos. Compatibilidade,
-  sem vínculo oficial.
+- resposta: A casa inteira fica num único App AVX, e também responde pela voz e por um toque no interruptor. Os
+  assistentes de voz e os sistemas de som entram como compatibilidade, sem vínculo oficial com as marcas.
 - site: sim
 - revisar em: 2027-06-04
 - origem: o site (o slide de voz e a linha das marcas) e a DEC-007, 04/12/2026 (este PR)
@@ -233,8 +232,8 @@ resposta R-010.
 
 ### Como pedir uma proposta?
 - id: R-022
-- resposta: Pelo formulário do site, com o tipo do imóvel e a cidade. A AVX responde por e-mail e combina a conversa
-  sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF,
+- resposta: Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde e combina a conversa sobre o
+  projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF,
   com validade de 15 dias.
 - site: só
 - revisar em: 2027-06-04
@@ -242,10 +241,11 @@ resposta R-010.
 
 ### A AVX faz automação comercial?
 - id: R-023
-- resposta: Não. A AVX faz só automação residencial: casas e apartamentos, prontos, em obra ou na planta.
+- resposta: A AVX faz automação residencial: casas e apartamentos, prontos, em obra ou na planta. Para outro tipo de
+  projeto, escreva pelo formulário do site, na opção "Outro".
 - site: só
 - revisar em: 2027-06-04
-- origem: DEC-102 (o formulário é só residencial) e DEC-203, 06/12/2026 (este PR)
+- origem: DEC-102 (o formulário, com a opção "Outro"), a R-014 e a DEC-203, 06/12/2026 (este PR)
 
 ## O que ela nunca diz
 

@@ -11,12 +11,13 @@ Próximo número livre: **DEC-204**.
 Pedido do Jean de 06/12/2026, registrado em 06/12/2026. Os clientes do RXSync chegaram pelo ChatGPT; o site da AVX
 passa a ser escrito para ser lido e citado pela busca e pelos assistentes de IA, **no mesmo padrão do site do RXSync**
 (que não muda). A pesquisa, com as fontes, está em [`design/pesquisa-geo.md`](design/pesquisa-geo.md); o fluxo, na
-seção 7 do [`venda.md`](fluxo/venda.md); as funcionalidades são a F-107 e a F-108.
+seção 7 do [`venda.md`](fluxo/venda.md); as funcionalidades são a F-107, a F-108 (os guias, que saem um PR por guia, em rascunho, e o último publica todos) e a F-109.
 
 - **O `robots.txt`** nomeia e libera os buscadores e os robôs de IA (OAI-SearchBot, ChatGPT-User, GPTBot,
   PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, ClaudeBot, Google-Extended, Applebot-Extended,
-  Bingbot, Applebot, CCBot, Meta-ExternalAgent), barra o Bytespider e deixa fora as páginas de uso e de trabalho: a
-  demonstração do App AVX (`app.html`, que ganha o noindex e sai do sitemap), os protótipos e o material de vendas;
+  Bingbot, Applebot, CCBot, Meta-ExternalAgent), barra o Bytespider e deixa fora os protótipos e o material de vendas; a
+  demonstração do App AVX (`app.html`) ganha o noindex e sai do sitemap, mas continua liberada no robots, para o robô
+  voltar a ela e ler o noindex (com a página barrada, o endereço já indexado podia ficar na busca sem conteúdo);
 - **as perguntas frequentes do Início** (com o FAQPage nos dados estruturados, ao lado da Organization e do
   Service/Offer que já existiam, sem preço) saem do conhecimento da Maria, como no RXSync (a decisão 258 do `rxsync-sistema`): as
   respostas com "site: sim" (a Maria e o site dizem o mesmo) e as com "site: só" (só o site; a Maria não as recebe).
