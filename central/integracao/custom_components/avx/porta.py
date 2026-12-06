@@ -9,7 +9,7 @@ AVX, pelo túnel. Por ela:
                                   { "args": [...] }, na ordem dos argumentos do contrato
 - GET  /avx/v1/ouvir              avisa quando a casa muda: uma linha "mudou" a cada mudança, enquanto a ligação dura
 - POST /avx/v1/servidor/<o quê>   o que só o servidor da AVX pede (a mensalidade, os códigos do administrador, o fim
-                                  do instalador, o entregar a casa e o papel que o portão pergunta), com a chave do
+                                  do instalador, o entregar a casa e o papel de uma chave), com a chave do
                                   servidor, que fica só no secrets.yaml da Central
 
 Dentro de casa ou fora, pela lista do que é aceito: o pedido que chega pelo túnel (os endereços do Headscale,

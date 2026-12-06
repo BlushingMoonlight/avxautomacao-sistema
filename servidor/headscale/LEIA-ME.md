@@ -17,7 +17,8 @@ repositório.
   nome do cliente; o servidor entra como `servidor`. Se o nó de uma Central aparecer com outro nome, o administrador o
   troca no Headscale.
 - **As etiquetas** vêm na chave de registro que o administrador cria, uma por aparelho (`tag:central` ou
-  `tag:servidor`), e o nó não expira.
+  `tag:servidor`), e o nó não expira. O aparelho não pede etiqueta (sem `--advertise-tags`): a lista de donos das
+  etiquetas fica vazia.
 
 Os nomes exatos das opções mudam com a versão do Headscale: conferir na versão montada.
 
@@ -26,3 +27,7 @@ Os nomes exatos das opções mudam com a versão do Headscale: conferir na vers�
 1. Do servidor, a Central de teste responde na 8124 (`avx-<código>.tunel.avx.internal`), e em nenhuma outra porta.
 2. Da Central, só a 5678 do servidor responde.
 3. Uma Central não alcança outra (com duas Centrais, ou uma Central e um aparelho de teste com outra etiqueta).
+4. Uma Central não troca o próprio nome no túnel: na Central de teste, `tailscale set --hostname=avx-9999` e conferir
+   que o nome no DNS do túnel continua `avx-<código>`. É o nome que diz ao portão qual Central recebe o pedido (o
+   certificado é o mesmo em todas); se a versão montada deixar o nó trocar, o administrador fixa o nome pelo
+   Headscale e isso vira um passo da montagem de cada Central.

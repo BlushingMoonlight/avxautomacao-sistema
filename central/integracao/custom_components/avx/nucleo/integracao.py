@@ -5,7 +5,7 @@ Home Assistant (nucleo/casa.py) ou ao que ela guarda (nucleo/armazem.py) e respo
 { ok: False, motivo }, como o contrato. Os motivos são frases que o App AVX mostra à pessoa.
 
 Os pedidos que chegam do servidor da AVX pelo túnel (a mensalidade, os códigos do administrador, o fim do acesso do
-instalador, o entregar a casa e o papel que o portão pergunta) são métodos à parte, que a camada da porta só chama
+instalador, o entregar a casa e o papel de uma chave) são métodos à parte, que a camada da porta só chama
 para o servidor (porta.py).
 """
 
@@ -155,7 +155,7 @@ class Integracao:
 
     # O que vem do servidor pelo túnel
     async def papel_da_chave(self, chave):
-        """O portão pergunta o papel de uma chave antes de repassar um pedido de fora (DEC-137), sem guardar nada."""
+        """O papel de uma chave, para o servidor, sem guardar nada. O portão não pergunta: ele só repassa, e a Central confere (DEC-204)."""
         sessao = await self.entradas.conferir(chave)
         return sessao.papel if sessao else None
 

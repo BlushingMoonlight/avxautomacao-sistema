@@ -28,8 +28,11 @@ flowchart LR
 - **Quem confere é a Central** (`central/integracao/`, a `porta.py`): o pedido chega pelo túnel e é tratado como "de
   fora"; sem a mensalidade, ou para o morador com limites, ela recusa com o porquê (DEC-032, DEC-201). A mensalidade
   chega à Central pelo servidor (`/avx/v1/servidor/mensalidade`), que o portão nunca repassa.
-- **O certificado:** o portão só fala com a Central que mostra o certificado do nome dela
-  (`avx-1234.casa.avxautomacao.com.br`, DEC-137).
+- **O certificado e o nome:** o portão só fala com quem mostra o certificado das Centrais (o comum de
+  `casa.avxautomacao.com.br`, DEC-137), que prova que é uma Central da AVX. Qual Central responde vem do nome do nó no
+  Headscale (`avx-1234`), que só o administrador muda ([`headscale/LEIA-ME.md`](headscale/LEIA-ME.md)).
+- **O n8n ainda não está no túnel:** o único nó `servidor` é o cliente do túnel ao lado do portão. A regra da Central
+  para a 5678 do servidor fica sem efeito até o n8n entrar no túnel, no PR dos avisos.
 
 ## O teste
 
@@ -43,7 +46,8 @@ servidor montado está no fim.
    ([`headscale/LEIA-ME.md`](headscale/LEIA-ME.md)).
 2. No Headscale, uma chave de registro com a etiqueta `tag:servidor`, de uso único.
 3. No Dokploy, um Compose novo no projeto `avx`, lendo este repositório e o `servidor/compose.yaml`, com as variáveis
-   `TS_AUTHKEY` (a chave do passo 2) e `HEADSCALE_URL` (o endereço do Headscale).
+   `TS_AUTHKEY` (a chave do passo 2) e `HEADSCALE_URL` (o endereço do Headscale), com a opção de isolar a rede do
+   Compose **desligada** (ela põe uma rede em cada serviço e o portão, que usa a rede do `tunel`, não sobe).
 4. O domínio `app.avxautomacao.com.br` no serviço `tunel`, na porta 8080, com HTTPS (o DNS do plano do projeto
    inteiro, seção 4, item 11).
 5. Conferir: `https://app.avxautomacao.com.br` abre o App AVX; com uma Central no túnel, o App AVX entra de fora pelo
@@ -55,3 +59,5 @@ servidor montado está no fim.
 - O Traefik do Dokploy entregando `app.avxautomacao.com.br` ao serviço `tunel` na 8080, e o `ouvir` passando pelo
   Traefik sem ser cortado (uma ligação longa).
 - A Central de verdade atrás do portão, com o certificado comum.
+- O Compose subindo no Dokploy com o portão na rede do `tunel` (a opção de isolar a rede desligada).
+- O nó `servidor` registrado só com a etiqueta da chave de registro.

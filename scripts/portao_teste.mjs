@@ -6,9 +6,10 @@
 // Confere: as telas servidas; os três caminhos do App AVX repassados à Central certa, só com a chave e o tipo do corpo
 // (sem cookie, sem o endereço de quem pediu); o ouvir chegando linha a linha; o caminho do servidor, o código fora do
 // padrão e outro caminho com 404, sem chegar à Central; o corpo grande recusado; a Central que não existe e o
-// certificado de outro nome recusados; e nenhum registro de acesso.
+// certificado que não é de Central da AVX recusados; o caminho cru (../, %2F, %2e%2e, //) sem chegar à Central; e
+// nenhum registro de acesso.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import https from 'node:https';
-import dgram from 'node:dgram'; import { spawn, execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+import dgram from 'node:dgram'; import net from 'node:net'; import { spawn, execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portao-'));
@@ -111,7 +112,6 @@ try {
     ['/portao/avx-1234/avx/v1/entrar', { method: 'POST' }],
     ['/portao/AVX-12/avx/v1/entrar', { method: 'POST' }],
     ['/portao/AVX-1234/avx/v1/pedido/um-dois', { method: 'POST' }],
-    ['/portao/AVX-1234/avx/v1/pedido/estado/../../servidor/papel', { method: 'POST' }],
     ['/portao/AVX-1234/outra/coisa', {}],
     ['/portao/', {}],
   ]) { const r = await pedir(url, op); ok(r.status === 404, `${url}: 404`); }
@@ -124,7 +124,19 @@ try {
   ok(naoExiste.status === 502, `a Central que não existe no túnel: 502 (${naoExiste.status})`);
   const antesNome = quantos();
   const outroNome = await pedir('/portao/AVX-5678/avx/v1/pedido/estado', { method: 'POST' });
-  ok(outroNome.status === 502 && quantos() === antesNome, 'a Central com o certificado de outro nome é recusada');
+  ok(outroNome.status === 502 && quantos() === antesNome, 'quem mostra um certificado que não é o das Centrais é recusado');
+
+  // O caminho cru, sem o fetch resolver o ../ antes (como um curl --path-as-is)
+  const cru = (alvo) => new Promise((res) => {
+    const s = net.connect(18080, '127.0.0.1', () => s.write(`POST ${alvo} HTTP/1.1\r\nHost: x\r\nContent-Length: 0\r\nConnection: close\r\n\r\n`));
+    let d = ''; s.on('data', c => d += c); s.on('end', () => res(Number((d.match(/^HTTP\/1\.1 (\d+)/) || [])[1]))); s.on('error', () => res(0));
+  });
+  const antesCru = quantos();
+  for (const alvo of ['/portao/AVX-1234/avx/v1/pedido/estado/../../servidor/papel', '/portao/AVX-1234/avx/v1/pedido%2F..%2F..%2Fservidor%2Fpapel',
+    '/portao/AVX-1234/avx/v1/pedido/%2e%2e/servidor/papel', '/portao/AVX-1234/avx/v1//servidor/papel', '/portao/AVX-1234/avx/v1/entrar/../servidor/mensalidade']) {
+    const st = await cru(alvo); ok(st === 404 || st === 400, `${alvo} (cru): ${st}`);
+  }
+  ok(quantos() === antesCru, 'nenhum caminho cru chegou à Central');
 
   // Nenhum registro de acesso
   const registros = fs.readdirSync(tmp).filter(f => /\.log$/.test(f)).concat(fs.existsSync(path.join(tmp, 'logs')) ? fs.readdirSync(path.join(tmp, 'logs')) : []);

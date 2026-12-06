@@ -3,11 +3,13 @@
 # repositório. Nenhuma chave aqui: a chave de registro no Headscale entra como variável do Compose, no painel do Dokploy
 # (TS_AUTHKEY), e é usada uma vez só.
 #
-# - tunel: o cliente do túnel, com a etiqueta servidor. O nginx do portão usa a rede dele (network_mode), então o
+# - tunel: o cliente do túnel; a etiqueta servidor vem da chave de registro, que só o administrador do Headscale cria. O nginx do portão usa a rede dele (network_mode), então o
 #   portão alcança as Centrais pelo túnel e pergunta o nome delas ao DNS do túnel (100.100.100.100).
 # - portao: o nginx (servidor/portao/), que serve as telas do App AVX e repassa /portao/<código>/avx/v1/... à Central.
 #
 # O domínio app.avxautomacao.com.br vai no serviço "tunel", na porta 8080 (é ele que tem a rede; o nginx escuta nela).
+# No Dokploy, a opção de isolar a rede do Compose fica desligada: ela põe uma rede em cada serviço, o que não combina
+# com o network_mode do portão.
 services:
   tunel:
     image: tailscale/tailscale:v1.84.0
@@ -18,7 +20,7 @@ services:
       - TS_STATE_DIR=/var/lib/tailscale
       - TS_USERSPACE=false
       - TS_ACCEPT_DNS=true
-      - TS_EXTRA_ARGS=--login-server=${HEADSCALE_URL} --advertise-tags=tag:servidor
+      - TS_EXTRA_ARGS=--login-server=${HEADSCALE_URL}
     volumes:
       - tunel-estado:/var/lib/tailscale
     devices:
