@@ -5,7 +5,8 @@ Jean (ADR 0014 do `saas-standards`, papel 3 do plano `docs/planos/maria-funciona
 o Jean, que é quem muda, e para o revisor. Segue o modelo `templates/maria-conhecimento.md` do `saas-standards`.
 
 Versão do modelo: 1. Quem muda: só o Jean, por PR (ou o PR automático da resposta dele). Só entra aqui o que pode ser
-dito ao cliente; nada de cliente, obra ou número que não esteja no site.
+dito ao cliente; nada de cliente, obra ou número que não esteja no site. As respostas com "site: sim" são também as
+perguntas frequentes do site (o assunto é a pergunta); as com "site: só" vão só ao site e não chegam à Maria (DEC-203).
 
 ## A marca
 
@@ -52,7 +53,7 @@ resposta R-010.
 
 ## As respostas
 
-### O que é a AVX
+### O que é a AVX?
 - id: R-001
 - resposta: A AVX faz automação residencial Bespoke: um sistema desenhado para a planta e o jeito de viver de cada
   casa, que une iluminação, cortinas e persianas, climatização, multimídia e segurança, num único App AVX. A
@@ -61,7 +62,7 @@ resposta R-010.
 - revisar em: 2027-06-04
 - origem: o site (o princípio e as categorias), copiado em 04/12/2026 (este PR)
 
-### Onde a AVX atende
+### Onde a AVX atende?
 - id: R-002
 - resposta: A AVX é sediada em Florianópolis (SC) e está presente na maioria das cidades do Sul do Brasil. Para uma
   cidade mais longe, o Jean explica na reunião como a equipe chega até lá.
@@ -70,14 +71,14 @@ resposta R-010.
 - origem: o rodapé do site, que vale sobre o manual da Maria (DEC-190); o "fora de SC" é a decisão 133 da Maria (o
   Jean explica na reunião, sem prometer prazo), 04/12/2026
 
-### A instalação
+### A instalação precisa de obra?
 - id: R-003
 - resposta: Instalação sem obras, em média 7 dias úteis, feita por parceiros credenciados pela AVX.
-- site: não
+- site: sim
 - revisar em: 2027-06-04
 - origem: o claim do site e a DEC-011 (quem instala), 04/12/2026 (este PR)
 
-### A garantia
+### Qual é a garantia?
 - id: R-004
 - resposta: São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação
   e as atualizações testadas; o que fica fora vai escrito nos Termos.
@@ -85,16 +86,17 @@ resposta R-010.
 - revisar em: 2027-06-04
 - origem: o claim do site e a DEC-011, 04/12/2026 (este PR)
 
-### Sem internet
+### A casa funciona sem internet?
 - id: R-005
 - resposta: Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet,
-  param só o mordomo e o acesso de fora de casa; o interruptor da parede funciona sempre.
+  param só o mordomo e o acesso de fora de casa; o interruptor da parede funciona sempre. Os assistentes de voz de
+  terceiros dependem da internet deles.
 - site: sim
 - revisar em: 2027-06-04
 - origem: o claim do site, a DEC-015 (o que para sem internet), a DEC-007 e a decisão 133 da Maria (o interruptor),
   04/12/2026 (este PR)
 
-### Os dados da casa
+### Onde ficam os dados da casa?
 - id: R-006
 - resposta: Os dados da casa ficam na própria casa, na Central, sem cópia fora dela. Sai só o necessário para o
   mordomo e o acesso de fora de casa, e quem mora decide. As dúvidas de privacidade vão ao
@@ -103,11 +105,10 @@ resposta R-010.
 - revisar em: 2027-06-04
 - origem: DEC-009, DEC-015 e DEC-017, 04/12/2026 (este PR)
 
-### O app e a voz
+### Como se comanda a casa?
 - id: R-007
-- resposta: A casa inteira fica num único App AVX, e também responde pela voz e por um toque no interruptor. As
-  marcas de voz e de som são citadas como compatibilidade: As marcas citadas pertencem aos seus donos. Compatibilidade,
-  sem vínculo oficial.
+- resposta: A casa inteira fica num único App AVX, e também responde pela voz e por um toque no interruptor. Os
+  assistentes de voz e os sistemas de som entram como compatibilidade, sem vínculo oficial com as marcas.
 - site: sim
 - revisar em: 2027-06-04
 - origem: o site (o slide de voz e a linha das marcas) e a DEC-007, 04/12/2026 (este PR)
@@ -121,7 +122,7 @@ resposta R-010.
 - origem: o padrão de marca do site, escrito como gente na conversa (o manual `negocio_avx.md` da Maria), 04/12/2026
   (este PR)
 
-### O melhor momento para começar
+### Qual é o melhor momento para começar?
 - id: R-009
 - resposta: O melhor momento é o projeto executivo, com o elétrico e o luminotécnico, antes do forro e da marcenaria.
   Com a casa pronta também é possível: por isso há uma visita técnica antes da proposta.
@@ -134,15 +135,15 @@ resposta R-010.
 - resposta: Cada projeto é desenhado para a casa, por isso o valor vem numa proposta, depois de uma visita técnica (na
   casa pronta) ou do estudo da planta (na obra). O Jean conversa sobre isso pessoalmente, numa reunião. Na conversa,
   a Maria oferece em seguida dois horários (o jeito, item 6).
-- site: sim
+- site: não
 - revisar em: 2027-06-04
 - origem: DEC-099 e DEC-100; o caminho da seção 3.1 do plano da Maria, 04/12/2026 (este PR)
 
-### A mensalidade
+### Tem mensalidade?
 - id: R-011
 - resposta: O projeto e a instalação são pagos uma vez. Há uma mensalidade opcional, para o mordomo e o acesso de fora
   de casa; o valor vem na proposta, e a casa funciona sem ela.
-- site: não
+- site: sim
 - revisar em: 2027-06-04
 - origem: DEC-011 e DEC-032, 04/12/2026 (este PR)
 
@@ -173,15 +174,15 @@ resposta R-010.
 - revisar em: 2027-06-04
 - origem: DEC-102 (o formulário é só residencial), 04/12/2026 (este PR)
 
-### Incorporadora
+### A AVX atende incorporadoras?
 - id: R-015
 - resposta: Na incorporadora, a AVX faz uma proposta por empreendimento, e cada unidade é uma casa, entregue ao
   morador final. O Jean trata do empreendimento na reunião.
-- site: não
+- site: sim
 - revisar em: 2027-06-04
 - origem: DEC-103 e DEC-025, 04/12/2026 (este PR)
 
-### Certificações e normas
+### Quais são as certificações da AVX?
 - id: R-016
 - resposta: A AVX tem as certificações ISO 9001 e ISO 27001. NR-10, NR-12, NBR 5410, LGPD, o método PMI, os projetos
   compatíveis com LEED e o Padrão AVX, o selo de qualidade próprio, são normas e métodos que a AVX segue, não
@@ -205,6 +206,47 @@ resposta R-010.
 - site: não
 - revisar em: 2027-06-04
 - origem: Jean, 04/12/2026 e 05/12/2026 (DEC-189, DEC-191)
+
+### Quanto custa a automação da AVX?
+- id: R-019
+- resposta: Cada projeto é desenhado para a casa, por isso o valor vem numa proposta, depois de uma visita técnica (na
+  casa pronta) ou do estudo da planta (na obra). A conversa começa pelo formulário do site.
+- site: só
+- revisar em: 2027-06-04
+- origem: a R-010, sem o jeito da conversa (DEC-099, DEC-100 e DEC-203), 06/12/2026 (este PR)
+
+### A AVX trabalha com o meu arquiteto?
+- id: R-020
+- resposta: Sim. A AVX trabalha junto do arquiteto ou do decorador desde o projeto executivo, com um ponto único de
+  contato e as mudanças por escrito.
+- site: só
+- revisar em: 2027-06-04
+- origem: a primeira frase da R-012 (DEC-099 e DEC-203), 06/12/2026 (este PR)
+
+### O que a automação da AVX controla?
+- id: R-021
+- resposta: Iluminação, Cortinas & Persianas, Climatização, Multimídia, AI Security e Elétrica & Acabamentos, ligados
+  à Central de Controle e comandados por um único App AVX.
+- site: só
+- revisar em: 2027-06-04
+- origem: as categorias do padrão de marca do site (DEC-203), 06/12/2026 (este PR)
+
+### Como pedir uma proposta?
+- id: R-022
+- resposta: Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde e combina a conversa sobre o
+  projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF,
+  com validade de 15 dias.
+- site: só
+- revisar em: 2027-06-04
+- origem: o caminho do docs/fluxo/venda.md (DEC-099, DEC-100 e DEC-203), 06/12/2026 (este PR)
+
+### A AVX faz automação comercial?
+- id: R-023
+- resposta: A AVX faz automação residencial: casas e apartamentos, prontos, em obra ou na planta. Para outro tipo de
+  projeto, escreva pelo formulário do site, na opção "Outro".
+- site: só
+- revisar em: 2027-06-04
+- origem: DEC-102 (o formulário, com a opção "Outro"), a R-014 e a DEC-203, 06/12/2026 (este PR)
 
 ## O que ela nunca diz
 

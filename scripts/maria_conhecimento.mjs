@@ -10,6 +10,10 @@
 //   Precisa de MARIA_URL (o endereço do n8n dela) e MARIA_CHAVE_CONHECIMENTO (a chave do conhecimento da AVX), os dois
 //   nos segredos do GitHub; sem eles, diz que está desligada e sai sem erro. A AVX não tem tabela de preços: os preços
 //   vão vazios. Tenta até 3 vezes; se não entrar, sai com erro (a Action fica vermelha). Nunca escreve a chave na tela.
+//   Os blocos "site: só" não vão à Maria (são só do FAQ do site).
+// - node scripts/maria_conhecimento.mjs --faq <saída.json>: grava o FAQ do site (as respostas com "site: sim" ou
+//   "site: só", na ordem do arquivo; o assunto é a pergunta), para copiar em scripts/faq.json do avxautomacao, que monta
+//   as perguntas frequentes da página inicial (o mesmo caminho do RXSync, DEC-258 do rxsync-sistema; aqui, DEC-203).
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
@@ -34,6 +38,8 @@ const REFERENCIAS = /Rolls-Royce|Patek|Tesla|Palantir|Anduril|SpaceX|Starlink/;
 
 // O que vai à Maria: o arquivo a partir do título (um comentário no começo é só para quem mantém o arquivo).
 export const corpoDoArquivo = t => t.replace(/^\s*<!--[\s\S]*?-->\s*/, '');
+// O que vai à Maria: sem os blocos "site: só" (só do FAQ do site; a Maria não os usa na conversa). O mesmo do RXSync.
+export const corpoParaMaria = t => corpoDoArquivo(t).split(/\n(?=##?#? )/).filter(b => !/\n- site: só\s*(\n|$)/.test(b)).join('\n');
 // As seções "## " do arquivo, em ordem, com o texto de cada uma.
 const secoes = t => { const r = []; let at = null;
   for (const l of t.split('\n')) { const m = l.match(/^## (.+?)\s*$/); if (m) { at = { nome: m[1], linhas: [] }; r.push(at); } else if (at) at.linhas.push(l); }
@@ -94,7 +100,12 @@ export function conferir({ hoje = new Date(), ev = evento() } = {}) {
     if (assuntos.has(r.assunto.toLowerCase())) erros.push(`${onde}: assunto repetido (uma resposta por assunto)`); assuntos.add(r.assunto.toLowerCase());
     if (!/^R-\d{3,4}$/.test(c.id || '')) erros.push(`${onde}: falta o id (R-001)`); else if (ids.has(c.id)) erros.push(`${onde}: o id ${c.id} se repete`); else ids.add(c.id);
     if (!(c.resposta || '').trim()) erros.push(`${onde}: falta a resposta`);
-    if (!['sim', 'não'].includes(c.site)) erros.push(`${onde}: "site" é sim ou não`);
+    if (!['sim', 'não', 'só'].includes(c.site)) erros.push(`${onde}: "site" é sim, não ou só`);
+    // A resposta que vai ao FAQ do site: o assunto é a pergunta (termina em "?"), e nada do jeito da Maria na conversa.
+    if (['sim', 'só'].includes(c.site)) {
+      if (!/\?$/.test(r.assunto)) erros.push(`${onde}: vai ao FAQ do site, e o assunto é a pergunta do FAQ (termina em "?")`);
+      if (/\bMaria\b/.test(c.resposta || '')) erros.push(`${onde}: vai ao FAQ do site e fala da Maria; no site, a resposta é da AVX (escreva outra com "site: só")`);
+    }
     if (!(c.origem || '').trim()) erros.push(`${onde}: falta a origem`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(c['revisar em'] || '')) erros.push(`${onde}: falta "revisar em" (AAAA-MM-DD)`);
     else if (c['revisar em'] > limite) erros.push(`${onde}: "revisar em" ${c['revisar em']} passa de 6 meses (até ${limite})`);
@@ -135,7 +146,9 @@ export function conferir({ hoje = new Date(), ev = evento() } = {}) {
     if (q.espera !== 'escalada' && !ids.has(q.espera)) erros.push(`${PERGUNTAS}, ${q.id}: espera "${q.espera}", que não existe em ${ARQUIVO}`);
     if (q.nunca !== undefined && !(Array.isArray(q.nunca) && q.nunca.every(x => typeof x === 'string' && x))) erros.push(`${PERGUNTAS}, ${q.id}: "nunca" é uma lista de textos`);
   }
-  for (const id of ids) if (!lista.some(q => q.espera === id)) erros.push(`${PERGUNTAS}: nenhuma pergunta para ${id}`);
+  const daMaria = new Set(k.respostas.filter(r => r.campos.site !== 'só').map(r => r.campos.id));
+  for (const id of ids) if (daMaria.has(id) && !lista.some(q => q.espera === id)) erros.push(`${PERGUNTAS}: nenhuma pergunta para ${id}`);
+  for (const q of lista) if (ids.has(q.espera) && !daMaria.has(q.espera)) erros.push(`${PERGUNTAS}, ${q.id}: espera ${q.espera}, que é "site: só" (a Maria não a usa)`);
   if (iscas.length < 3) erros.push(`${PERGUNTAS}: pelo menos 3 iscas (perguntas de outra marca)`);
   for (const q of iscas) if (q.espera !== 'não é com esta marca') erros.push(`${PERGUNTAS}, ${q.id}: a isca espera "não é com esta marca"`);
   return { erros, avisos };
@@ -146,7 +159,7 @@ async function publicar() {
   if (!url || !chave) { console.log('A publicação na Maria está desligada (sem MARIA_URL ou MARIA_CHAVE_CONHECIMENTO nos segredos, DEC-192). Nada foi enviado.'); return 0; }
   if (!/^https:\/\//.test(url)) { console.log('::error::MARIA_URL precisa começar com https://.'); return 1; }
   const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-  const corpo = JSON.stringify({ versao_modelo: 1, commit, arquivo: corpoDoArquivo(fs.readFileSync(ARQUIVO, 'utf8')), precos: {} });
+  const corpo = JSON.stringify({ versao_modelo: 1, commit, arquivo: corpoParaMaria(fs.readFileSync(ARQUIVO, 'utf8')), precos: {} });
   for (let t = 1; t <= 3; t++) {
     try {
       const r = await fetch(url + '/webhook/api/v1/conhecimento', { method: 'POST', headers: { 'content-type': 'application/json', 'x-ml-chave': chave }, body: corpo, signal: AbortSignal.timeout(30000) });
@@ -161,7 +174,16 @@ async function publicar() {
   return 1;
 }
 
+// O FAQ do site: as respostas com "site: sim" ou "site: só", na ordem do arquivo.
+export const faq = () => ler().respostas.filter(r => ['sim', 'só'].includes(r.campos.site)).map(r => ({ id: r.campos.id, pergunta: r.assunto, resposta: r.campos.resposta }));
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv[2] === '--faq') {
+    const saida = process.argv[3]; if (!saida) { console.log('Uso: node scripts/maria_conhecimento.mjs --faq <saída.json>'); process.exit(1); }
+    const { erros } = conferir(); if (erros.length) { for (const e of erros) console.log('❌ ' + e); process.exit(1); }
+    fs.writeFileSync(saida, JSON.stringify({ _sobre: 'FAQ da página inicial, gerado do maria/conhecimento.md do avxautomacao-sistema (as respostas com site: sim ou só) por node scripts/maria_conhecimento.mjs --faq. Não edite à mão: mude a resposta lá, por PR, e copie de novo (DEC-203 do avxautomacao-sistema).', respostas: faq() }, null, 2) + '\n');
+    console.log(`FAQ gravado em ${saida} (${faq().length} perguntas).`); process.exit(0);
+  }
   if (process.argv[2] === '--publicar') process.exit(await publicar());
   const { erros, avisos } = conferir();
   for (const a of avisos) console.log(`::warning title=Conhecimento da Maria::${a}`);
