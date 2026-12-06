@@ -373,6 +373,7 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         for chave, oque, dados in [
             (self.rafael, "aviso", {"tipo": "cena", "canal": "app", "sim": False}),       # a cena é do titular
             (self.marina, "aviso", {"tipo": "seguranca", "canal": "app", "sim": False}),  # não se desliga (DEC-051)
+            (self.marina, "silencio", {"horario": "22:00-22:00"}),                       # começo igual ao fim
             (self.marina, "aviso", {"tipo": "agiu", "canal": "sms", "sim": True}),
             (self.marina, "aviso", {"tipo": "agiu", "canal": "app", "sim": "nao"}),
             (self.theo, "aviso", {"tipo": "agiu", "canal": "app", "sim": False}),
