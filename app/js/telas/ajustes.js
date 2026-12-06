@@ -212,6 +212,10 @@ function regras(ctx, [id]) {
   const origem = r => (r.origem === 'instalacao' ? 'Da instalação' : `${/a$/.test(r.dono) ? 'Da' : 'Do'} ${esc(r.dono)}`);
   // A regra de chegar e sair para sem a mensalidade, com o motivo escrito (DEC-060)
   const parada = r => r.chegarSair && aj.mensalidade !== 'ativa';
+  // A regra que a Central não acha agora (desativada ou com erro no Home Assistant) não se liga nem desliga (DEC-214)
+  const muda = r => r.responde === false;
+  // A regra sem descrição diz isso, em vez de uma linha vazia (DEC-214)
+  const parte = t => (t ? esc(t) : 'Sem descrição: o instalador escreve na Central');
   if (id === 'montar' && papel === 'instalador') {
     return tela(estado, 'Montar uma regra', `<div class="estado"><p class="estado__titulo">Esta parte ainda não está no código</p>
       <p class="estado__texto">Montar uma regra chega com a integração da AVX no Home Assistant, que liga o app à Central de verdade.</p></div>`, ['#/ajustes/regras', 'Regras']);
@@ -219,9 +223,10 @@ function regras(ctx, [id]) {
   if (id) {
     const r = aj.regras.find(x => x.id === id);
     if (!r || !titular) return naoEsta(estado, 'Regras');
-    const partes = [grupo('quando', 'Quando', `<ul class="lista">${linhaLer(esc(r.quando), r.comoQuando ? esc(r.comoQuando) : '')}</ul>`)];
+    const partes = muda(r) ? [`<div class="aviso aviso--alerta" role="status"><span class="selo selo--alerta">Sem resposta</span><p class="aviso__texto">A Central não acha esta regra agora. Ela volta a ligar e desligar quando responder.</p></div>`] : [];
+    partes.push(grupo('quando', 'Quando', `<ul class="lista">${linhaLer(parte(r.quando), r.comoQuando ? esc(r.comoQuando) : '')}</ul>`));
     if (r.se) partes.push(grupo('se', 'Se', `<ul class="lista">${linhaLer(esc(r.se).replace(/(\d\d:\d\d)/g, '<span class="numero">$1</span>'))}</ul>`));
-    partes.push(grupo('faca', 'Faça', `<ul class="lista">${linhaLer(esc(r.faca))}</ul>`));
+    if (r.faca) partes.push(grupo('faca', 'Faça', `<ul class="lista">${linhaLer(esc(r.faca))}</ul>`));
     if (r.chegarSair) {
       // Na de chegar e sair, o consentimento de cada pessoa e a mensalidade (DEC-059, DEC-060, DEC-064)
       const adultos = aj.pessoas.filter(x => x.papel !== 'limites');
@@ -229,13 +234,13 @@ function regras(ctx, [id]) {
         (x.id === aj.eu ? aj.consentimentos.localizacao : x.localizacao) ? '<span class="selo selo--ok">Consentiu</span>' : '<span class="selo">Ainda não</span>')).join('')}</ul>`));
       partes.push(grupo('mens', 'Mensalidade', `<ul class="lista">${linhaLer(aj.mensalidade === 'ativa' ? 'Ativa' : aj.mensalidade === 'parada' ? 'Parada' : 'Sem mensalidade', 'A regra de chegar e sair precisa dela')}</ul>`));
     }
-    partes.push(`<button class="botao botao--principal botao--largo" type="button" data-acao="ajuste" data-oque="regra" data-id="${esc(r.id)}" data-ligada="${r.ligada}" data-depois="#/ajustes/regras">Salvar</button>`);
+    if (!muda(r)) partes.push(`<button class="botao botao--principal botao--largo" type="button" data-acao="ajuste" data-oque="regra" data-id="${esc(r.id)}" data-ligada="${r.ligada}" data-depois="#/ajustes/regras">Salvar</button>`);
     return tela(estado, r.nome, partes.join(''), ['#/ajustes/regras', 'Regras']);
   }
   const voltar = AJUSTES;
   const linhas = aj.regras.map(r => {
     const detalhe = parada(r) ? 'Parada: precisa da mensalidade' : origem(r);
-    const fim = parada(r) ? (titular ? '<a class="botao" href="#/ajustes/mensalidade">Assinar</a>' : '<span class="selo">Parada</span>')
+    const fim = muda(r) ? '<span class="selo selo--alerta">Sem resposta</span>' : parada(r) ? (titular ? '<a class="botao" href="#/ajustes/mensalidade">Assinar</a>' : '<span class="selo">Parada</span>')
       : titular ? interruptor('Ligada', r.ligada, `data-acao="ajuste" data-oque="regra" data-id="${esc(r.id)}" data-ligada="${!r.ligada}" aria-label="${esc(r.nome)}: ligada"`)
         : r.ligada ? '<span class="selo selo--ok">Ligada</span>' : '<span class="selo">Desligada</span>';
     return titular ? linhaAbrir(`#/ajustes/regras/${esc(r.id)}`, esc(r.nome), detalhe, fim) : linhaLer(esc(r.nome), detalhe, fim);

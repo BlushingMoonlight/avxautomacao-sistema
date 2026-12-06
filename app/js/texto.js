@@ -21,3 +21,10 @@ export function saudacao(nome, papel, agora = new Date()) {
 
 // "1 luz acesa", "3 luzes acesas": o plural das frases do estado de um ambiente
 export const conta = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+
+// A foto de agora de uma câmera (DEC-070, DEC-217): só uma imagem em base64 que a própria Central montou; qualquer
+// outra coisa (um endereço, um script) não vira imagem e a tela mostra o lugar da foto
+export function imagemDaFoto(imagem, nome) {
+  if (typeof imagem !== 'string' || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(imagem)) return '';
+  return `<img class="foto__imagem" src="${esc(imagem)}" alt="${esc(nome)}">`;
+}

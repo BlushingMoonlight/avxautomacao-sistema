@@ -260,9 +260,54 @@ class ArmazemPostgres:
         else:
             await self.pool.execute("DELETE FROM avx.lembrancas WHERE pessoa = $1 AND id = $2", pessoa, id_)
 
+    # A conversa com o mordomo (M; sql/006)
+    async def falas_de(self, pessoa, limite=None):
+        if limite:
+            linhas = await self.pool.fetch(
+                "SELECT id, pessoa, quem, quando, texto, canal, extra FROM (SELECT id, pessoa, quem, quando, texto, canal, extra, ordem FROM avx.falas WHERE pessoa = $1 "
+                "ORDER BY quando DESC, ordem DESC LIMIT $2) x ORDER BY quando, ordem", pessoa, limite)
+        else:
+            linhas = await self.pool.fetch("SELECT id, pessoa, quem, quando, texto, canal, extra FROM avx.falas "
+                                           "WHERE pessoa = $1 ORDER BY quando, ordem", pessoa)
+        return [dict(r) for r in linhas]
+
+    async def gravar_fala(self, fala):
+        await self.pool.execute(
+            "INSERT INTO avx.falas (id, pessoa, quem, quando, texto, canal, extra) VALUES ($1, $2, $3, $4, $5, $6, $7)",
+            fala["id"], fala["pessoa"], fala["quem"], fala["quando"], fala["texto"], fala["canal"],
+            fala.get("extra") or {})
+
+    async def apagar_falas(self, pessoa):
+        await self.pool.execute("DELETE FROM avx.falas WHERE pessoa = $1", pessoa)
+
+    # "A casa agiu" (sql/006)
+    @staticmethod
+    def _agiu(r):
+        return dict(r)
+
+    async def agiu_recente(self, limite):
+        return [self._agiu(r) for r in await self.pool.fetch(
+            "SELECT id, quando, oque, porque, quem, pessoa, antes, desfeito FROM avx.agiu ORDER BY quando DESC LIMIT $1",
+            limite)]
+
+    async def um_agiu(self, id_):
+        r = await self.pool.fetchrow(
+            "SELECT id, quando, oque, porque, quem, pessoa, antes, desfeito FROM avx.agiu WHERE id = $1", id_)
+        return self._agiu(r) if r else None
+
+    async def gravar_agiu(self, item):
+        await self.pool.execute(
+            "INSERT INTO avx.agiu (id, quando, oque, porque, quem, pessoa, antes, desfeito) "
+            "VALUES ($1, $2, $3, $4, $5, $6, $7, $8)", item["id"], item["quando"], item["oque"], item["porque"],
+            item["quem"], item.get("pessoa"), item.get("antes"),
+            bool(item.get("desfeito")))
+
+    async def marcar_desfeito(self, id_):
+        await self.pool.execute("UPDATE avx.agiu SET desfeito = true WHERE id = $1", id_)
+
     # Entregar a casa (J8): todas as tabelas do esquema, menos avx.versoes (o test_banco.py confere a lista)
     TABELAS = ("pessoas", "codigos", "entradas", "tentativas", "esperas", "cenas", "favoritas", "preferencias_avisos",
-               "consentimentos", "lembrancas")
+               "consentimentos", "lembrancas", "falas", "agiu")
 
     async def apagar_tudo(self):
         await self.pool.execute("TRUNCATE " + ", ".join(f"avx.{t}" for t in self.TABELAS))

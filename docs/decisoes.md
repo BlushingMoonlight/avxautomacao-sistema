@@ -4,7 +4,120 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-214**.
+Próximo número livre: **DEC-220**.
+
+## DEC-219 — O mordomo pelo WhatsApp na Central: o número conhecido, os dois consentimentos e o sim por texto
+
+Decisão técnica da sessão, de 06/12/2026, o PR 6 do [plano do mordomo](planos/mordomo.md), com o
+[`mordomo.md`](fluxo/mordomo.md) (seções 2 e 8) e a [`arquitetura.md`](fluxo/arquitetura.md):
+
+- **a Central atende o WhatsApp** pelo caminho do servidor (`POST /avx/v1/servidor/whatsapp`, só pelo túnel e com a
+  chave do servidor): o n8n repassa o número, o texto ou a voz (até 2 MB, como no App AVX) e devolve à Evolution a
+  resposta em texto e, quando a pessoa pediu, a foto, que pelo WhatsApp fica na conversa (DEC-052);
+- **só o titular e o morador adulto** com o consentimento das mensagens e o do mordomo (DEC-039, DEC-166) são
+  atendidos; o número desconhecido, a criança e quem não consentiu voltam como "desconhecido", e o n8n manda a frase
+  neutra, sem nada da casa (DEC-028). O número se compara pelo DDD e pelos 8 últimos dígitos (o WhatsApp manda com o
+  55 e, nos números antigos, sem o nono dígito); dois iguais na casa contam como desconhecido, e
+  sem o 55 o número não é atendido (não é do Brasil). O número não vai à OpenAI. Quem a pessoa é, no WhatsApp, vem do
+  celular escrito no convite ou na entrega, que o link do código não confirma: basta porque só o dono daquele WhatsApp
+  manda mensagem dele, e os consentimentos são dados no App AVX;
+- **pelo WhatsApp**, as ferramentas são as do canal: nunca a porta, o alarme, o nome de um ambiente, o convite nem as
+  regras (DEC-018, DEC-081, DEC-082). O sim de uma cena nova vem por texto ("sim", "pode", "não"), e só vale o sim
+  perguntado pelo próprio WhatsApp; um "sim" sem nada esperando vai ao mordomo como pedido. Com a OpenAI fora do ar,
+  ele responde a frase pronta da DEC-088;
+- **o que falta, no n8n**, entra quando o n8n estiver no túnel: o workflow que recebe da Evolution, o resumo de cada
+  número para as frases prontas da casa que caiu (DEC-091), o aviso ao titular da tentativa de um número desconhecido
+  (com os avisos) e o apagar da conversa na Evolution, que espera a Q-213.
+
+## DEC-218 — A chave do mordomo chega à Central pelo caminho do servidor e fica no `.storage`
+
+Decisão técnica da sessão, de 06/12/2026, o PR 5 do [plano do mordomo](planos/mordomo.md), com a DEC-146:
+
+- **a Central recebe a chave** pelo caminho do servidor (`POST /avx/v1/servidor/chave-mordomo`, só pelo túnel e com a
+  chave do servidor, como a mensalidade): `{"chave": "..."}` liga ou troca o mordomo na hora, e `{"chave": null}` apaga
+  e desliga. A resposta diz só se ele ficou ligado; a chave nunca volta, nunca vai a log e só passa se tiver o formato
+  de uma chave da OpenAI;
+- **a chave fica no `.storage` do Home Assistant** (`avx_mordomo`, só legível pelo próprio Home Assistant), fora do
+  banco da casa, do App AVX e de qualquer tela, e volta sozinha quando a Central reinicia; o apagar também fica
+  guardado, e a Central reiniciada segue desligada. A do `secrets.yaml` (`chave_mordomo`) vale só na bancada, quando o
+  servidor nunca mandou nada;
+- **quem manda é o n8n**, que cria a conta de serviço do projeto do mordomo com o nome feito do código da Central
+  (`central-AVX-1234`, nunca o do cliente) e apaga quando a mensalidade para, a casa é entregue ou a Central é roubada.
+  Esse workflow (da faixa 20) entra quando o n8n estiver no túnel e a credencial da API de administração existir no n8n:
+  sem a credencial, a Action "Publicar no banco e no n8n" pararia sem publicar nada.
+
+## DEC-217 — A voz e a foto do mordomo: 60 segundos, nada guardado e ninguém reconhecido
+
+Decisão técnica da sessão, de 06/12/2026, o PR 4 do [plano do mordomo](planos/mordomo.md), com as escolhas da DEC-215:
+
+- **a voz** é gravada no celular só depois do toque em "Falar" (o iPhone só abre o microfone num toque), no formato que
+  ele sabe (MP4 no iPhone, WebM no Android), a 64 kbps, até 60 segundos; vai à Central no "Enviar", em base64, e de lá
+  ao `gpt-transcribe`, com um pedido de português. O áudio vive só na memória: o "Cancelar" e o sair da tela jogam fora
+  e fecham o microfone, e nem o App AVX nem a Central guardam. Na conversa fica só o texto (DEC-020);
+- **o tamanho:** a Central aceita até 2 MB no pedido ao mordomo (60 segundos passam longe disso) e 64 KB nos outros; o
+  portão segue a mesma conta, só nesse caminho, e espera a resposta até 2 minutos (a voz, a conversa e a foto num pedido
+  só); o que passa disso volta recusado antes de chegar à OpenAI;
+- **a foto** sai da câmera pelo Home Assistant só quando a pessoa pede (em Segurança ou na conversa), só das câmeras que
+  ela vê, com o consentimento do mordomo e a mensalidade; vai à OpenAI com `detail: low` e volta ao App AVX só na
+  resposta, em JPEG, PNG ou WebP, até 3 MB. Nem a Central nem o App AVX guardam: ao sair da tela, ela some (DEC-070);
+- **ninguém é reconhecido:** a instrução da foto manda dizer só "uma pessoa", nunca quem é, e não inventar o que não dá
+  para ver (DEC-012, DEC-014);
+- **o App AVX só mostra imagem** quando a Central manda uma imagem em base64; qualquer outra coisa vira o lugar vazio da
+  foto. Sem o microfone (sem permissão ou sem HTTPS), o "Enviar" responde que o microfone não gravou nada, e o pedido
+  escrito segue funcionando.
+
+## DEC-216 — O mordomo por texto na Central: o contexto, as ferramentas, o sim, a conversa e "A casa agiu"
+
+Decisão técnica da sessão, de 06/12/2026, o PR 3 do [plano do mordomo](planos/mordomo.md), com as escolhas da DEC-215:
+
+- **o que vai à OpenAI** é montado pela Central, só com o que a pessoa que pede vê e só com o da lista fechada (o
+  [`dados.md`](fluxo/dados.md), seção 9): os ambientes, os aparelhos e as cenas; para os adultos, as portas, o alarme,
+  as regras, as últimas 10 linhas de "A casa agiu" (sem quem pediu), as pessoas, a lista do que o mordomo lembra de
+  quem pede e as últimas 20 falas dela. Quem não deu o consentimento do mordomo e a criança vão como "um morador",
+  também dentro do nome de um ambiente (DEC-166, DEC-176); o pedido da criança vai sem nome, sem lista e sem histórico,
+  e ela vê só os ambientes liberados (DEC-173). O celular de ninguém vai;
+- **as ferramentas** são só as do papel e do canal: ligar uma cena, mexer num aparelho, lembrar e mostrar o caminho
+  (todos); desfazer e criar uma cena (titular e morador); a porta e o alarme (titular e morador, só no App AVX);
+  renomear um ambiente (o titular, só no App AVX). Cada uma passa pela mesma trava de um toque no App AVX;
+- **o sim** (a porta, o alarme, o nome de um ambiente e a cena nova) é perguntado com a frase escrita pela Central, e
+  o botão faz o que a Central guardou, nunca o que o texto do modelo disse; vale 5 minutos e uma vez; um pedido por vez
+  espera o sim;
+- **a conversa** fica no `avx.falas` (o `006_conversa.sql`), de cada pessoa, até ela apagar, sair da casa ou o
+  entregar a casa; **"A casa agiu"** fica no `avx.agiu`, com como os aparelhos estavam, para desfazer em 1 toque. A
+  porta, o alarme e o nome de um ambiente não se desfazem em 1 toque: o desfazer é o mesmo pedido de novo, com o sim;
+- **a OpenAI fora do ar** (ou a chave apagada) vira a frase pronta e as 3 cenas mais próximas, a 1 toque; sem a chave
+  da casa, o mordomo diz que ainda não está ligado nesta Central;
+- **por enquanto**, convidar alguém e mexer nas regras pela conversa mostram o caminho no App AVX: o convite precisa
+  mandar o código sem deixá-lo na conversa guardada, e a regra montada pela família chega com "Montar uma regra";
+- a chave da casa entra no bloco `avx:` (`chave_mordomo`, do `secrets.yaml`) até o PR da chave trazê-la pelo túnel.
+
+## DEC-215 — O mordomo de ponta a ponta: a pesquisa e as escolhas técnicas
+
+Decisão técnica da sessão, de 06/12/2026, que abre a linha 17 do [plano](planos/projeto-inteiro.md), com a pesquisa
+e as fontes em [`planos/mordomo.md`](planos/mordomo.md) (ADR 0004):
+
+- a Central fala com a OpenAI pela Responses API, com `store: false` (nada guardado lá além dos registros de abuso de
+  até 30 dias), e manda só as últimas 20 falas da própria pessoa;
+- o modelo é um ajuste da Central, começando pelo `gpt-6-luna`; a voz vira texto no `gpt-transcribe`, em português, com
+  até 60 segundos gravados no celular; a foto vai com `detail: low`, só quando a pessoa pede;
+- as ferramentas do mordomo são só as do papel e do canal de quem pede, a Central confere a permissão como num toque, e
+  a pergunta do sim é escrita pela Central (OWASP LLM01 e LLM06 de 2025);
+- os dados continuam nos EUA (o Brasil não é uma região da OpenAI), como o consentimento já diz;
+- a chave de cada casa segue a DEC-146, e o teto de gasto do projeto é ligado no painel da OpenAI;
+- o WhatsApp passa pela Evolution da AVX e pelo n8n, e o PR dele desenha como apagar a conversa de quem sai, que a
+  Evolution não tem rota para apagar.
+
+## DEC-214 — A regra sem resposta e a regra sem descrição
+
+Decisão técnica da sessão, de 06/12/2026, com as duas sugestões do revisor que ficaram do PR das regras (#91):
+
+- a regra que a Central não acha agora (a automação desativada ou com erro no Home Assistant, o `responde` falso)
+  aparece em J2 com "Sem resposta", no lugar do interruptor, e em J2a com o aviso e sem "Salvar"; a Central recusa
+  ligar ou desligar essa regra com "A Central não acha esta regra agora. Tente de novo daqui a pouco.";
+- a regra sem descrição mostra "Sem descrição: o instalador escreve na Central" no "Quando", em vez de uma linha
+  vazia; o "Faça" vazio não aparece.
+
+Não muda a árvore nem os toques: J2 e J2a continuam no mesmo lugar, com 2 toques de Ajustes até a regra.
 
 ## DEC-213 — O painel técnico em código, uma seção por PR, começando pelo Início e pelas Centrais
 

@@ -199,6 +199,15 @@ class CasaHomeAssistant(Casa):
             _LOGGER.exception("Os sinais técnicos não foram lidos")
             return {}
 
+    async def foto(self, camera):
+        from homeassistant.components.camera import async_get_image
+        try:
+            imagem = await async_get_image(self.hass, camera, timeout=10)
+        except HomeAssistantError:
+            _LOGGER.warning("Uma câmera não respondeu à foto.")
+            return None
+        return (imagem.content, imagem.content_type) if imagem and imagem.content else None
+
     async def ligar_regra(self, id_, ligar):
         entidade = self._entidade_da_regra(id_)
         if not entidade:

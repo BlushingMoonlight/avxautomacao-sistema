@@ -190,6 +190,9 @@ const TELAS = [
   ['J2 · instalador', 'papel=instalador', '#/ajustes/regras'],
   ['J2a · chegar e sair', '', '#/ajustes/regras/chegar'],
   ['J2a · da instalação', '', '#/ajustes/regras/luz-sol'],
+  ['J2 · regra sem resposta', 'falha=cortinas-sol', '#/ajustes/regras'],
+  ['J2a · sem resposta', 'falha=cortinas-sol', '#/ajustes/regras/cortinas-sol'],
+  ['J2a · sem descrição', 'regras=sem-descricao', '#/ajustes/regras/cortinas-sol'],
   ['J3 · titular', '', '#/ajustes/avisos'],
   ['J3 · morador', 'papel=morador', '#/ajustes/avisos'],
   ['J3 · morador com limites', 'papel=limites', '#/ajustes/avisos'],
@@ -593,6 +596,13 @@ await toques('papel=instalador', '#/', [AJ, '#app a[href="#/ajustes/montar"]', '
   if (await p.$('#app [data-valor="limites"]')) falha('o morador convida um morador com limites, que é da titular (DEC-156)');
   await p.goto(`${BASE}?papel=morador#/ajustes/regras`); await p.waitForSelector('#app h1');
   if (await p.$('#app [data-oque="regra"]')) falha('o morador liga ou desliga uma regra, que é só ler para ele');
+  // A regra sem resposta não se liga nem se salva, e a sem descrição diz isso (DEC-214)
+  await p.goto(`${BASE}?falha=cortinas-sol#/ajustes/regras`); await p.waitForSelector('#app h1');
+  if (await p.$('#app [data-oque="regra"][data-id="cortinas-sol"]') || !/Sem resposta/.test(await textos(p))) falha('a regra sem resposta ainda liga e desliga');
+  await p.goto(`${BASE}?falha=cortinas-sol#/ajustes/regras/cortinas-sol`); await p.waitForSelector('#app h1');
+  if (await p.$('#app [data-oque="regra"]')) falha('a regra sem resposta ainda tem Salvar');
+  await p.goto(`${BASE}?regras=sem-descricao#/ajustes/regras/cortinas-sol`); await p.waitForSelector('#app h1');
+  if (!/Sem descrição/.test(await textos(p))) falha('a regra sem descrição mostra o quando vazio');
   await p.goto(`${BASE}?papel=morador#/ajustes/pessoas/theo`); await p.waitForSelector('#app h1');
   if (!/não está aqui/.test(await textos(p))) falha('o morador abre a criança de quem não é o responsável (DEC-173)');
   await p.goto(`${BASE}?papel=morador#/ajustes/pessoas`); await p.waitForSelector('#app h1');

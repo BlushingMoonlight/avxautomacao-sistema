@@ -3,7 +3,7 @@
 Cada valor cita a decisão de onde vem; mudar um valor é mudar só aqui.
 """
 
-from datetime import timedelta
+from datetime import timedelta, timezone
 
 # Quanto tempo cada código vale antes de ser usado.
 VALIDADE_CODIGO = {
@@ -46,6 +46,9 @@ FINALIDADES = tuple(TEXTO_CONSENTIMENTO)
 
 # O que o mordomo lembra (J10): o tamanho de um item corrigido
 LEMBRA_LETRAS = 300
+
+# O horário de Brasília, que o mordomo diz (sem horário de verão desde 2019)
+BRASILIA = timezone(timedelta(hours=-3))
 
 # Os sinais técnicos da Central (J7, DEC-212). "Com folga": pelo menos 2 GB e 10% livres (abaixo de uns 2 GB, o Home
 # Assistant avisa e recusa atualizar). "Normal": abaixo de 80 °C, onde o Raspberry começa a reduzir a velocidade.

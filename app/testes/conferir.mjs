@@ -55,7 +55,14 @@ const precisa = [...todos('js', ['.js']), 'design/tokens.css', 'design/component
 const faltam = precisa.filter(f => !sw.includes(`'./${f.split(path.sep).join('/')}'`));
 if (faltam.length) falha(`o sw.js não guarda: ${faltam.join(', ')} (e suba a VERSAO)`); else ok('o service worker guarda todas as telas');
 
-// 4. Nada parecido com segredo
+// 4. A foto de agora só vira imagem quando é uma imagem em base64 (DEC-217): nunca um endereço de fora nem um script
+const { imagemDaFoto } = await import(path.join(app, 'js/texto.js'));
+const boas = ['data:image/jpeg;base64,/9j/4AAQ', 'data:image/png;base64,iVBORw0KGgo='];
+const ruins = ['https://exemplo.invalido/foto.jpg', 'data:image/svg+xml;base64,PHN2Zz4=', 'data:text/html;base64,PGI+', 'javascript:alert(1)', 'data:image/jpeg;base64,AA"onerror="x', '', null, 3];
+if (boas.every(i => imagemDaFoto(i, 'Foto').startsWith('<img')) && ruins.every(i => imagemDaFoto(i, 'Foto') === '')) ok('a foto só vira imagem quando é uma imagem em base64');
+else falha('o imagemDaFoto aceitou o que não é uma imagem em base64, ou recusou uma');
+
+// 5. Nada parecido com segredo
 const segredo = /(senha|password|token|api[_-]?key|secret)\s*[:=]\s*['"][^'"]{6,}/i;
 for (const f of [...todos('.', ['.js', '.html', '.css', '.json', '.webmanifest'])]) if (segredo.test(ler(f))) falha(`${f}: parece ter um segredo`);
 if (!falhas) ok('nada parecido com segredo');

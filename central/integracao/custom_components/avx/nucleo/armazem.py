@@ -23,6 +23,8 @@ class ArmazemMemoria:
         self.avisos: dict[str, dict] = {}         # pessoa -> as preferências de avisos (J3)
         self.consentimentos: dict[str, dict] = {} # pessoa -> finalidade -> o registro (J4)
         self.lembrancas: dict[str, dict] = {}     # id -> {id, pessoa, texto, quando} (J10)
+        self.falas: list[dict] = []               # a conversa com o mordomo: {id, pessoa, quem, quando, texto, canal, extra}
+        self.agiu: dict[str, dict] = {}           # "A casa agiu": id -> {id, quando, oque, porque, quem, pessoa, antes, desfeito}
 
     # As pessoas
     async def pessoa(self, id_):
@@ -43,6 +45,10 @@ class ArmazemMemoria:
         self.avisos.pop(id_, None)
         self.consentimentos.pop(id_, None)
         self.lembrancas = {k: v for k, v in self.lembrancas.items() if v["pessoa"] != id_}
+        self.falas = [f for f in self.falas if f["pessoa"] != id_]
+        for a in self.agiu.values():
+            if a.get("pessoa") == id_:
+                a["pessoa"] = None                    # como o ON DELETE SET NULL
 
     # Os códigos (só o resumo de cada um, nunca o código)
     async def gravar_codigo(self, codigo):
@@ -149,6 +155,31 @@ class ArmazemMemoria:
     async def apagar_lembrancas(self, pessoa, id_=None):
         self.lembrancas = {k: v for k, v in self.lembrancas.items()
                            if not (v["pessoa"] == pessoa and (id_ is None or k == id_))}
+
+    # A conversa com o mordomo (M): da mais antiga para a mais nova; as últimas, quando há limite
+    async def falas_de(self, pessoa, limite=None):
+        lista = sorted((deepcopy(f) for f in self.falas if f["pessoa"] == pessoa), key=lambda f: f["quando"])
+        return lista[-limite:] if limite else lista
+
+    async def gravar_fala(self, fala):
+        self.falas.append(deepcopy(fala))
+
+    async def apagar_falas(self, pessoa):
+        self.falas = [f for f in self.falas if f["pessoa"] != pessoa]
+
+    # "A casa agiu": da mais nova para a mais antiga
+    async def agiu_recente(self, limite):
+        return sorted((deepcopy(a) for a in self.agiu.values()), key=lambda a: a["quando"], reverse=True)[:limite]
+
+    async def um_agiu(self, id_):
+        return deepcopy(self.agiu.get(id_))
+
+    async def gravar_agiu(self, item):
+        self.agiu[item["id"]] = deepcopy(item)
+
+    async def marcar_desfeito(self, id_):
+        if id_ in self.agiu:
+            self.agiu[id_]["desfeito"] = True
 
     # Entregar a casa (J8): sai tudo o que é das pessoas
     async def apagar_tudo(self):

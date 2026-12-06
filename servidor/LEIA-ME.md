@@ -27,7 +27,8 @@ flowchart LR
 
 - **O portão não sabe nada da casa.** Ele só aceita os três caminhos do App AVX (`entrar`, `pedido/<pedido>` e
   `ouvir`) para um código de Central válido, repassa a chave da entrada e o corpo, e devolve a resposta. Não guarda
-  registro de acesso, não guarda cookie e não manda à Central o endereço de quem pediu.
+  registro de acesso, não guarda cookie e não manda à Central o endereço de quem pediu. O corpo vai até 64 KB; só o
+  pedido ao mordomo (`pedido/pedir`), que leva a voz, vai até 2 MB (DEC-217).
 - **Quem confere é a Central** (`central/integracao/`, a `porta.py`): o pedido chega pelo túnel e é tratado como "de
   fora"; sem a mensalidade, ou para o morador com limites, ela recusa com o porquê (DEC-032, DEC-201). A mensalidade
   chega à Central pelo servidor (`/avx/v1/servidor/mensalidade`), que o portão nunca repassa.

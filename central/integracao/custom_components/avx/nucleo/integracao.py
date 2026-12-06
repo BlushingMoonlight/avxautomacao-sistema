@@ -19,7 +19,8 @@ import unicodedata
 from copy import deepcopy
 
 from . import regras
-from .entrada import Entradas
+from .entrada import Entradas, Sessao, so_digitos
+from .mordomo import Mordomo
 from .papeis import (INSTALADOR, LIMITES, MORADOR, PODE, PODE_AJUSTE, PODE_DE_FORA, TITULAR, pode,
                      pode_mudar_cena)
 
@@ -28,7 +29,6 @@ AINDA_NAO = "Isso ainda não está ligado nesta Central."
 INCOMPLETO = "O pedido veio incompleto."
 NOME_MAX = 60                     # um nome de cena, de ambiente ou de aparelho
 _LOGGER = logging.getLogger(__name__)
-MORDOMO_AINDA_NAO = "O mordomo ainda não está ligado nesta Central."
 APP = "https://app.avxautomacao.com.br"   # o endereço do App AVX (DEC-137)
 CODIGO_CENTRAL = re.compile(r"^AVX-[0-9]{4,6}$")   # o código da Central (DEC-132): "AVX-" e os algarismos
 
@@ -111,7 +111,11 @@ class Integracao:
             "salvarCena": self._salvar_cena, "apagarCena": self._apagar_cena, "favorita": self._favorita,
             "sozinha": self._sozinha, "porta": self._porta, "alarme": self._alarme, "sirene": self._sirene,
             "testar": self._testar, "renomear": self._renomear, "ajustar": self._ajustar,
+            "desfazer": self._desfazer, "pedir": self._pedir, "responderMordomo": self._responder_mordomo,
+            "consentirMordomo": self._consentir_mordomo, "apagarConversa": self._apagar_conversa,
+            "pedirFoto": self._pedir_foto,
         }
+        self.mordomo = Mordomo(self)  # sem a chave da casa (DEC-146), o cérebro fica vazio e o mordomo não atende
 
     # A entrada e o pedido
     async def entrar(self, celular, codigo, via="casa"):
@@ -150,8 +154,7 @@ class Integracao:
             return _nao("Isso não é liberado para você nesta casa.")
         fazer = self._pedidos.get(metodo)
         if not fazer:
-            mordomo = metodo in ("pedir", "responderMordomo", "consentirMordomo", "apagarConversa", "pedirFoto")
-            return _nao(MORDOMO_AINDA_NAO if mordomo else AINDA_NAO)
+            return _nao(AINDA_NAO)
         if not isinstance(args, (list, tuple)):
             return _nao(INCOMPLETO)
         if metodo == "estado":
@@ -272,18 +275,17 @@ class Integracao:
                     "cameras": [], "sensores": [], "sirene": None}
         return {**seg, "fotoAutorizada": foto}
 
-    def _mordomo(self, sessao, consentiu):
+    async def _mordomo(self, sessao, consentiu):
         if sessao.papel == INSTALADOR:
             return None                                                    # DEC-034
-        if not self.internet:
-            situacao = "sem-internet"
-        elif not self.mensalidade:
-            situacao = "sem-mensalidade"                                   # DEC-011
-        elif not consentiu:
-            situacao = "sem-consentimento"                                 # DEC-166
-        else:
-            situacao = "atende"
-        return {"nome": self.nome_mordomo, "situacao": situacao, "conversa": []}
+        return await self.mordomo.para_app(sessao, consentiu)
+
+    async def _agiu(self, sessao):
+        """A casa agiu (DEC-044): o titular e o morador veem, sem quem pediu; o com limites e o instalador, não."""
+        if sessao.papel not in (TITULAR, MORADOR):
+            return []
+        return [{"id": a["id"], "quando": a["quando"].isoformat(), "oque": a["oque"], "porque": a["porque"],
+                 "quem": a["quem"], "desfeito": a["desfeito"]} for a in await self.armazem.agiu_recente(30)]
 
     def _estado_de_fora(self, sessao):
         """De fora, sem a mensalidade (DEC-011): só o nome da casa e da pessoa, para o App AVX dizer o porquê; nada da
@@ -323,12 +325,12 @@ class Integracao:
             "pessoa": pessoa,
             "rede": "fora" if via == "fora" else ("casa" if self.internet else "sem-internet"),
             "mensalidade": self.mensalidade,
-            "avisos": [], "silencio": [], "agiu": [],
+            "avisos": [], "silencio": [], "agiu": await self._agiu(sessao),
             "favoritas": favoritas, "favoritasDaCasa": da_casa, "favoritasDaPessoa": minhas,
             "ambientes": ambientes, "cenas": cenas,
             "seguranca": self._seguranca(sessao, await self.casa.seguranca(), consentiu),
             "ajustes": await self._ajustes(sessao),
-            "mordomo": self._mordomo(sessao, consentiu),
+            "mordomo": await self._mordomo(sessao, consentiu),
         })
 
     # Os ajustes que o estado leva (J a J11, o contrato em app/js/central.js)
@@ -607,6 +609,90 @@ class Integracao:
         self.mudou()
         return _sim()
 
+    # A conversa com o mordomo (M) e "A casa agiu": o núcleo do mordomo está em nucleo/mordomo.py
+    async def _pedir(self, sessao, texto, contexto=None):
+        return await self.mordomo.pedir(sessao, texto, contexto)
+
+    async def _responder_mordomo(self, sessao, fala_id, valor):
+        return await self.mordomo.responder(sessao, fala_id, valor)
+
+    async def _consentir_mordomo(self, sessao):
+        """O primeiro sim ao mordomo, da própria pessoa (DEC-166); o da criança é o responsável que dá (DEC-167)."""
+        if sessao.papel == LIMITES:
+            return _nao("Quem autoriza por você é o seu responsável.")
+        return await self._ajustar(sessao, "consentimento", {"qual": "mordomo", "dar": True})
+
+    async def whatsapp(self, celular, texto="", voz=None):
+        """Uma mensagem do WhatsApp, que o n8n recebe da Evolution da AVX e repassa pelo caminho do servidor (DEC-219).
+
+        Só atende o titular e o morador adulto que deram o consentimento das mensagens e o do mordomo (DEC-039, DEC-166);
+        o número desconhecido, a criança e quem não consentiu voltam como "conhecido: False", e o n8n responde a frase
+        neutra, sem nada da casa (DEC-028). Pelo WhatsApp, ele nunca mexe na porta nem no alarme (DEC-018): as
+        ferramentas do canal já deixam isso de fora. O "sim" e o "não" vêm por texto. O celular não vai à OpenAI."""
+        pessoa = await self._pessoa_do_whatsapp(celular)
+        if not pessoa:
+            return {"ok": True, "conhecido": False}
+        consentiu = await self._consentimentos(pessoa["id"])
+        if not (consentiu["mensagens"] and consentiu["mordomo"]):
+            return {"ok": True, "conhecido": False}
+        sessao = Sessao(pessoa, "whatsapp")
+        texto = str(texto or "").strip()
+        resposta = SIM_NAO.get(_sem_acento(texto).strip(" .!").lower())
+        pendente = self.mordomo._pendente(sessao.id)
+        if resposta and pendente and pendente.get("canal") == "whatsapp":
+            r = await self.mordomo.responder(sessao, pendente["fala"], resposta, canal="whatsapp")
+        else:
+            r = await self.mordomo.pedir(sessao, texto, {"voz": voz} if voz else {}, canal="whatsapp")
+        if not r.get("ok"):
+            return {"ok": True, "conhecido": True, "texto": r.get("motivo") or "Não deu certo. Tente de novo."}
+        falas = await self.armazem.falas_de(sessao.id, 1)
+        ultima = falas[-1]["texto"] if falas and falas[-1]["quem"] == "mordomo" else "Feito."
+        saida = {"ok": True, "conhecido": True, "texto": ultima}
+        if r.get("foto"):
+            # Pelo WhatsApp, a foto fica na conversa de lá (DEC-035, DEC-052); a Central não guarda
+            tipo, dados = r["foto"]["imagem"][5:].split(";base64,", 1)
+            saida["foto"] = {"tipo": tipo, "base64": dados}                     # o texto vai como a legenda
+        return saida
+
+    async def _pessoa_do_whatsapp(self, celular):
+        """O titular ou o morador adulto daquele número. O WhatsApp manda o número com o 55 e, nos números antigos, sem
+        o nono dígito: compara o DDD e os 8 últimos. Sem o 55, não é do Brasil (um +1 viraria um DDD de São Paulo)."""
+        d = so_digitos(celular)
+        if len(d) not in (12, 13) or not d.startswith("55"):                # só número do Brasil, com o 55
+            return None
+        alvo = _numero_whatsapp(d)
+        if not alvo:
+            return None
+        achados = [p for p in await self.armazem.todas_as_pessoas()
+                   if p.get("papel") in (TITULAR, MORADOR) and _numero_whatsapp(p.get("celular")) == alvo]
+        return achados[0] if len(achados) == 1 else None
+
+    async def _pedir_foto(self, sessao, id_):
+        """A foto de agora, por Segurança › Câmeras: vista pelo mordomo e devolvida só nesta resposta (DEC-070)."""
+        return await self.mordomo.foto(sessao, id_)
+
+    async def _apagar_conversa(self, sessao):
+        return await self.mordomo.apagar_conversa(sessao)
+
+    async def _desfazer(self, sessao, id_):
+        """Volta os aparelhos ao que eram (DEC-008). A porta, o alarme e o nome não se desfazem em 1 toque: o
+        desfazer deles é o mesmo pedido de novo, com o sim."""
+        if not pode(sessao.papel, "desfazer"):
+            return _nao("Isso não é liberado para você nesta casa.")
+        item = await self.armazem.um_agiu(id_) if isinstance(id_, str) else None
+        if not item:
+            return _nao("Isso não está mais em A casa agiu.")
+        if item["desfeito"]:
+            return _nao("Isso já foi desfeito.")
+        if item.get("antes") is None:
+            return _nao("Isso não se desfaz em 1 toque. Peça de novo, que eu confirmo com você.")
+        for x in item["antes"]:
+            if not await self.casa.comandar(x["id"], x["comando"]):
+                return _nao("Um aparelho não respondeu. Tente de novo.")
+        await self.armazem.marcar_desfeito(id_)
+        self.mudou()
+        return _sim()
+
     # A segurança
     async def _porta(self, sessao, id_, trancar):
         p = next((x for x in (await self.casa.seguranca()).get("portas", []) if x["id"] == id_), None)
@@ -724,8 +810,11 @@ class Integracao:
             id_, ligada = dados.get("id"), dados.get("ligada")
             if not isinstance(id_, str) or not isinstance(ligada, bool):
                 return _nao(INCOMPLETO)
-            if not any(r["id"] == id_ for r in await self.casa.regras()):
+            regra = next((r for r in await self.casa.regras() if r["id"] == id_), None)
+            if not regra:
                 return _nao("Essa regra não está aqui.")
+            if regra.get("responde") is False:
+                return _nao("A Central não acha esta regra agora. Tente de novo daqui a pouco.")
             if not await self.casa.ligar_regra(id_, ligada):
                 return _nao("A regra não respondeu. Tente de novo daqui a pouco.")
             self.mudou()
@@ -851,3 +940,21 @@ class Integracao:
             self.mudou()
             return _sim()
         return _nao(AINDA_NAO)
+
+
+# O "sim" e o "não" do WhatsApp, por texto, ao que espera o sim (DEC-219)
+SIM_NAO = {"sim": "sim", "s": "sim", "pode": "sim", "confirmo": "sim", "nao": "nao", "n": "nao", "cancela": "nao"}
+
+
+def _sem_acento(texto):
+    return "".join(c for c in unicodedata.normalize("NFD", texto) if unicodedata.category(c) != "Mn")
+
+
+def _numero_whatsapp(celular):
+    """O DDD e os 8 últimos dígitos: o mesmo número, com ou sem o 55 e com ou sem o nono dígito."""
+    d = so_digitos(celular)
+    if len(d) in (12, 13) and d.startswith("55"):
+        d = d[2:]
+    if len(d) not in (10, 11):
+        return None
+    return d[:2] + d[-8:]

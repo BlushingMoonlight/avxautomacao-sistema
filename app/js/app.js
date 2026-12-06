@@ -15,6 +15,7 @@ import * as seg from './telas/seguranca.js';
 import { ajustes, AVISO_HOSPEDES } from './telas/ajustes.js';
 import { mordomo } from './telas/mordomo.js';
 import { quemEntrou } from './telas/moldura.js';
+import * as voz from './voz.js';
 
 const raiz = document.getElementById('app');
 const anuncio = document.getElementById('anuncio');
@@ -176,6 +177,8 @@ function valorAtual(id, campo) {
 }
 
 raiz.addEventListener('click', e => {
+  // O "Falar" abre o microfone no próprio toque, que o iPhone exige; a Central simulada não grava nada
+  if (e.target.closest('a[href$="/ouvindo"]') && central instanceof CentralReal) voz.comecar();
   const b = e.target.closest('[data-acao]');
   // A entrada: voltar ao celular, tentar de novo e ir para a casa
   if (b?.dataset.acao === 'entrada-voltar') { ent = { ...ent, tela: 'link', motivo: null }; desenhar(); raiz.querySelector('[name="celular"]')?.focus(); return; }
@@ -234,7 +237,9 @@ raiz.addEventListener('click', e => {
   }
   // A conversa com o mordomo: o toque num botão de uma fala, a voz, o primeiro consentimento e apagar a conversa
   if (acao === 'mordomo') return comandar(() => central.responderMordomo(id, valor), valor === 'desfazer' ? 'Desfeito.' : null).then(() => setTimeout(irAoFim, 50));
-  if (acao === 'voz') return comandar(() => pedirAoMordomo('', { onde: id, voz: true }), null, id ? `#/mordomo/${id}` : '#/mordomo').then(() => setTimeout(irAoFim, 50));
+  // A voz: o que o celular gravou desde o "Falar"; sem gravação (a Central simulada, ou o microfone fechado), vai só o
+  // aviso de voz, e a Central de verdade responde que o microfone não gravou nada
+  if (acao === 'voz') return comandar(async () => pedirAoMordomo('', { onde: id, voz: (await voz.parar()) || true }), null, id ? `#/mordomo/${id}` : '#/mordomo').then(() => setTimeout(irAoFim, 50));
   if (acao === 'consentir-mordomo') return comandar(() => central.consentirMordomo(), 'Autorizado.');
   if (acao === 'apagar-conversa') return comandar(() => central.apagarConversa(), 'Conversa apagada.', depois);
   if (acao === 'compartilhar') {
@@ -342,6 +347,8 @@ raiz.addEventListener('submit', e => {
 });
 
 window.addEventListener('hashchange', () => {
+  // Saiu do "Ouvindo" sem enviar: o áudio é jogado fora e o microfone fecha (DEC-020)
+  if (!location.hash.endsWith('/ouvindo')) voz.cancelar();
   // A foto não fica guardada: saiu da tela da câmera, ela some da memória
   if (!location.hash.startsWith('#/camera/') && !location.hash.startsWith('#/mordomo')) fotos = {};
   if (foraDaCena && location.hash !== `#/cena/${foraDaCena.cena}/mudar`) foraDaCena = null;

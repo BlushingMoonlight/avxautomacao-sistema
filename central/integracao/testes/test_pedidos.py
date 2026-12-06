@@ -349,6 +349,9 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         self.casa.mudos.add("luz-sol")
         r = await self.ajustar(self.marina, "regra", {"id": "luz-sol", "ligada": True})
         self.assertEqual(r["motivo"], "A regra não respondeu. Tente de novo daqui a pouco.")
+        self.casa.automacoes[0]["responde"] = False
+        r = await self.ajustar(self.marina, "regra", {"id": "luz-sol", "ligada": True})
+        self.assertEqual(r["motivo"], "A Central não acha esta regra agora. Tente de novo daqui a pouco.")
 
     # J3: os avisos de cada pessoa
     async def test_os_avisos_de_comeco(self):
@@ -603,8 +606,6 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(r["ok"], (metodo, args))
 
     async def test_o_que_ainda_nao_esta_ligado_diz_isso(self):
-        r = await self.integ.pedido(self.marina, "pedir", ["acende a luz", {}])
-        self.assertEqual(r["motivo"], "O mordomo ainda não está ligado nesta Central.")
         r = await self.integ.pedido(self.marina, "ajustar", ["cancelar-mensalidade", {}])
         self.assertEqual(r["motivo"], "Isso ainda não está ligado nesta Central.")
 

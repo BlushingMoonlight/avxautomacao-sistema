@@ -20,8 +20,8 @@ passos:
    com a porta da integração dentro de casa e pelo portão, com a entrada pelo link e o aviso da cena de entrega que fica
    sem um aparelho, saiu (DEC-201). O que o estado da casa ainda não traz (abaixo) vem nos próximos PRs.
 
-O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
-[plano](../../docs/planos/projeto-inteiro.md); até lá, esses pedidos respondem que o mordomo ainda não está ligado.
+O mordomo (a conversa por texto e por voz e a foto de agora) entra pelo [plano do mordomo](../../docs/planos/mordomo.md),
+a linha 17 do [plano](../../docs/planos/projeto-inteiro.md); sem a chave da casa, ele diz que ainda não está ligado.
 
 ## O que tem
 
@@ -33,6 +33,8 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 | [`custom_components/avx/nucleo/integracao.py`](custom_components/avx/nucleo/integracao.py) | O caminho de cada pedido do contrato e o que vem do servidor pelo túnel |
 | [`custom_components/avx/nucleo/casa.py`](custom_components/avx/nucleo/casa.py) | O que o núcleo pede ao Home Assistant (a casa de verdade vem no PR 2 acima) |
 | [`custom_components/avx/nucleo/armazem.py`](custom_components/avx/nucleo/armazem.py) | O armazém na memória, que diz o que o do Postgres local vai fazer |
+| [`custom_components/avx/nucleo/mordomo.py`](custom_components/avx/nucleo/mordomo.py) | O mordomo: o contexto pela lista fechada, as ferramentas de cada papel e canal, o sim, a conversa e "A casa agiu" (DEC-216) |
+| [`custom_components/avx/cerebro_openai.py`](custom_components/avx/cerebro_openai.py) | O cérebro de verdade: a Responses API da OpenAI, com `store: false` e a chave da casa (DEC-215) |
 | [`custom_components/avx/nucleo/relogio.py`](custom_components/avx/nucleo/relogio.py) | O relógio de verdade e o fixo, dos testes |
 | [`custom_components/avx/porta.py`](custom_components/avx/porta.py) | A porta própria: entrar, os pedidos com a chave, ouvir a casa e o caminho só do servidor, que chega pelo túnel com a chave dele |
 | [`custom_components/avx/ha_mapa.py`](custom_components/avx/ha_mapa.py) | A tradução, com testes: a entidade do Home Assistant vira o aparelho do contrato, o comando vira o serviço, e a cena do `scenes.yaml` vira a cena de entrega |
@@ -56,9 +58,25 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
   que o App AVX manda. Um pedido com dados estranhos volta recusado, sem derrubar a integração.
 - **O acesso de fora:** só os adultos, com a mensalidade; quem confere é a Central, e o portão só repassa (DEC-204).
 
-O que ainda responde "ainda não está ligado nesta Central": desfazer o que a casa fez, responder a um aviso e os
-outros ajustes (o código novo de quem trocou de celular, montar uma regra), que ganham tabelas no passo 3, e o
-mordomo (PR 17).
+O que ainda responde "ainda não está ligado nesta Central": responder a um aviso e os outros ajustes (o código novo de quem trocou de celular, montar uma regra).
+
+**O mordomo (M, DEC-216):** com a chave da casa, que o servidor manda pelo caminho do servidor
+(`servidor/chave-mordomo`) e fica no `.storage` do Home Assistant (DEC-218; na bancada, no bloco `avx:`, em
+`chave_mordomo: !secret avx_chave_mordomo`; o modelo, opcional, em `modelo_mordomo`), a Central entende o pedido escrito pela OpenAI e age pelas mesmas travas do
+App AVX. O que vai lá é só o da lista fechada (quem não consentiu e a criança vão como "um morador"); a porta, o
+alarme, o nome de um ambiente e a cena nova esperam o sim, com a pergunta escrita pela Central; a conversa de cada um
+fica no `avx.falas`, e o que a casa fez, no `avx.agiu` (o `006_conversa.sql`), com o desfazer em 1 toque. Sem a chave,
+o mordomo diz que ainda não está ligado; com a OpenAI fora do ar, oferece as cenas mais próximas.
+
+**O WhatsApp (DEC-219):** o n8n repassa a mensagem pelo caminho do servidor (`servidor/whatsapp`, com o número e o
+texto ou a voz); a Central só atende o titular e o morador adulto com os consentimentos das mensagens e do mordomo, e
+devolve o texto e, se pedida, a foto. Pelo WhatsApp, nada de porta, alarme, nome de ambiente, convite nem regra; o sim
+vem por texto.
+
+**A voz e a foto (DEC-217):** a voz chega no pedido (`voz: {audio, tipo}`, até 2 MB, o único caminho que aceita mais
+que 64 KB), vira texto no `gpt-transcribe` e não fica guardada. A foto (`pedirFoto`, ou a ferramenta `foto` da
+conversa) sai pelo `camera.async_get_image` do Home Assistant, só das câmeras que a pessoa vê, vai à OpenAI com
+`detail: low` e volta ao App AVX só na resposta; ninguém é reconhecido, e nada fica guardado.
 
 **As pessoas e os convites (J1 e J1a, DEC-206):** o estado traz, ao titular e ao morador adulto, as pessoas (sem o
 celular e sem o instalador) e os convites pendentes, com o final do celular, o papel, quem convidou e o prazo (o
@@ -94,15 +112,16 @@ mantém o registro do último "dar". Os da criança, só quem o titular marcou c
 guardado quem declarou; caem quando o responsável sai ou é trocado, e os de quem troca de papel também. A foto da câmera e a situação do mordomo já leem o consentimento do mordomo.
 
 **O que o mordomo lembra (J10 e, da criança, J1a; DEC-211):** no `avx.lembrancas` (o `005_lembrancas.sql`), cada
-item com a data. A pessoa corrige e apaga a dela; a da criança, o titular. Quem escreve é o mordomo (PR 17): até lá, a
-lista vem vazia.
+item com a data. A pessoa corrige e apaga a dela; a da criança, o titular. Quem escreve é o mordomo, quando a pessoa
+conta algo de si (DEC-216).
 
 **Os sinais técnicos (J7, DEC-212):** o `sinais.py` lê há quantos dias a máquina está ligada, o espaço livre, a
 temperatura do processador e a versão, só de arquivos do sistema; o que a máquina não tem volta sem a medida. Os
 limites do alerta (2 GB e 10% livres; 80 °C) ficam no `nucleo/regras.py`. O "sem internet desde" vem do aviso do
 servidor, pelo túnel; a Central perceber a queda sozinha chega com o Headscale.
 
-**O estado da casa ainda não está completo:** os avisos e "A casa agiu" ainda não vêm. Eles chegam nos próximos PRs, com as tabelas deles.
+**O estado da casa ainda não está completo:** os avisos ainda não vêm; "A casa agiu" traz, por enquanto, o que o
+mordomo fez (as regras gravam lá quando a Central mandar os avisos).
 
 **O link da mensagem** (DEC-198, DEC-201): com o `codigo_central` no bloco `avx:` (o código desta Central, "AVX-" e os
 algarismos, DEC-132), o convite volta com o link `https://app.avxautomacao.com.br/#/entrar/convite/<código da
@@ -120,7 +139,7 @@ campo `por` (`codigo`, `espera`, `mensalidade` ou `dentro`).
   confere de novo se quem ouve ainda pode (quem saiu, ou perdeu o acesso de fora, para de ouvir); até 4 ligações por
   celular e 50 no total.
 - **O caminho do servidor** (a mensalidade, a internet, os códigos do administrador e do instalador, o fim do
-  instalador, o entregar a casa e o papel de uma chave, que fica para o servidor e hoje não tem quem chame, DEC-204) só aceita quem chega pelo túnel com a chave do
+  instalador, o entregar a casa, o papel de uma chave, a chave do mordomo e o WhatsApp, que fica para o servidor e hoje não tem quem chame, DEC-204) só aceita quem chega pelo túnel com a chave do
   servidor, que fica só no `secrets.yaml` da Central (`avx_chave_servidor`).
 - **O App AVX** chega de `app.avxautomacao.com.br` (DEC-137): a porta só aceita essa origem no navegador.
 - **Sem o certificado**, só na bancada, a porta atende só a rede da casa: o caminho de fora e o do servidor ficam

@@ -119,6 +119,14 @@ try {
 
   const grande = await pedir('/portao/AVX-1234/avx/v1/pedido/estado', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: 'x'.repeat(70 * 1024) });
   ok(grande.status === 413, `o corpo maior que 64 KB é recusado (${grande.status})`);
+  // A voz do mordomo (DEC-217): só o pedir passa de 64 KB, até 2 MB
+  const antesVoz = quantos();
+  const voz = await pedir('/portao/AVX-1234/avx/v1/pedido/pedir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ args: ['', { voz: { audio: 'x'.repeat(1024 * 1024) } }] }) });
+  ok(voz.status === 200 && quantos() === antesVoz + 1, `a voz de 1 MB chega à Central pelo pedir (${voz.status})`);
+  const vozGrande = await pedir('/portao/AVX-1234/avx/v1/pedido/pedir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: 'x'.repeat(3 * 1024 * 1024) });
+  ok(vozGrande.status === 413, `a voz maior que 2 MB é recusada (${vozGrande.status})`);
+  const vozSemCentral = await pedir('/portao/AVX-12/avx/v1/pedido/pedir', { method: 'POST' });
+  ok(vozSemCentral.status === 404, `o pedir com o código fora do padrão: 404 (${vozSemCentral.status})`);
 
   const naoExiste = await pedir('/portao/AVX-9999/avx/v1/pedido/estado', { method: 'POST' });
   ok(naoExiste.status === 502, `a Central que não existe no túnel: 502 (${naoExiste.status})`);

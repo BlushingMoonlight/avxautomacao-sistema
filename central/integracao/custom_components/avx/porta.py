@@ -9,7 +9,7 @@ AVX, pelo túnel. Por ela:
                                   { "args": [...] }, na ordem dos argumentos do contrato
 - GET  /avx/v1/ouvir              avisa quando a casa muda: uma linha "mudou" a cada mudança, enquanto a ligação dura
 - POST /avx/v1/servidor/<o quê>   o que só o servidor da AVX pede (a mensalidade, os códigos do administrador, o fim
-                                  do instalador, o entregar a casa e o papel de uma chave), com a chave do
+                                  do instalador, o entregar a casa, o papel de uma chave, a chave do mordomo e o WhatsApp), com a chave do
                                   servidor, que fica só no secrets.yaml da Central
 
 Dentro de casa ou fora, pela lista do que é aceito: o pedido que chega pelo túnel (os endereços do Headscale,
@@ -33,8 +33,12 @@ SINAL_DE_VIDA = 25          # segundos entre as linhas de sinal de vida do ouvir
 OUVINTES_POR_CHAVE = 4
 OUVINTES_NO_TOTAL = 50
 ORIGEM_DO_APP = "https://app.avxautomacao.com.br"   # as telas vêm daqui (DEC-137)
-TAMANHO_MAXIMO = 64 * 1024                           # um pedido do App AVX é pequeno; a voz vem com o mordomo (PR 17)
-SERVIDOR = ("mensalidade", "internet", "codigo", "fechar-instalador", "entregar-casa", "papel")
+TAMANHO_MAXIMO = 64 * 1024                           # um pedido do App AVX é pequeno
+VOZ_MAXIMA = 2 * 1024 * 1024                         # o pedido ao mordomo leva a voz, até 60 segundos (DEC-217)
+CAMINHO_DA_VOZ = "/avx/v1/pedido/pedir"
+CAMINHO_DO_WHATSAPP = "/avx/v1/servidor/whatsapp"   # a mensagem de voz do WhatsApp, pelo n8n (DEC-219)
+SERVIDOR = ("mensalidade", "internet", "codigo", "fechar-instalador", "entregar-casa", "papel", "chave-mordomo",
+            "whatsapp")
 
 
 def _via(request):
@@ -67,8 +71,22 @@ def _cors():
 RECUSADO = {"ok": False, "motivo": "Este caminho não chega a esta Central."}
 
 
+def _limite(request):
+    return VOZ_MAXIMA if request.path in (CAMINHO_DA_VOZ, CAMINHO_DO_WHATSAPP) else TAMANHO_MAXIMO
+
+
+@web.middleware
+async def _tamanho(request, handler):
+    """Só o pedido ao mordomo passa de 64 KB (a voz); os outros caminhos continuam pequenos."""
+    if request.content_length is not None and request.content_length > _limite(request):
+        return web.json_response({"ok": False, "motivo": "O pedido é grande demais."}, status=413)
+    return await handler(request)
+
+
 async def _json(request):
     try:
+        if len(await request.read()) > _limite(request):           # o corpo sem tamanho declarado
+            return None
         dados = await request.json()
     except (json.JSONDecodeError, UnicodeDecodeError, ValueError):
         return None
@@ -83,7 +101,7 @@ def _chave(request):
 def criar_app(integracao, chave_servidor: str, com_tls: bool = True, sinal_de_vida=SINAL_DE_VIDA) -> web.Application:
     """O aplicativo da porta. chave_servidor vem do secrets.yaml; sem ela, o caminho do servidor fica fechado. Sem o
     certificado (com_tls falso, só na bancada), o caminho de fora e o do servidor ficam fechados."""
-    app = web.Application(client_max_size=TAMANHO_MAXIMO)
+    app = web.Application(client_max_size=VOZ_MAXIMA, middlewares=[_tamanho])
     ouvintes = {}   # resumo da chave -> quantas ligações abertas
 
     def caminho(request):
@@ -176,6 +194,20 @@ def criar_app(integracao, chave_servidor: str, com_tls: bool = True, sinal_de_vi
         if oque == "entregar-casa":
             await integracao.entregar_casa()
             return _resposta({"ok": True})
+        if oque == "chave-mordomo":
+            # A chave da casa no projeto do mordomo (DEC-146, DEC-218): { "chave": "..." } liga, { "chave": null } apaga.
+            # A resposta diz só se o mordomo ficou ligado; a chave nunca volta nem vai a log.
+            try:
+                ligado = await integracao.mordomo.trocar_chave(dados.get("chave"))
+            except ValueError as erro:
+                return _resposta({"ok": False, "motivo": str(erro)}, 400)
+            integracao.mudou()
+            return _resposta({"ok": True, "ligado": ligado})
+        if oque == "whatsapp":
+            # { celular, texto } ou { celular, voz: { audio, tipo } } → { conhecido, texto, foto? } (DEC-219)
+            voz = dados.get("voz") if isinstance(dados.get("voz"), dict) else None
+            return _resposta(await integracao.whatsapp(str(dados.get("celular") or ""),
+                                                       str(dados.get("texto") or "")[:2000], voz))
         if oque == "papel":
             return _resposta({"ok": True, "papel": await integracao.papel_da_chave(str(dados.get("chave", "")))})
         return _resposta({"ok": False, "motivo": "Esse pedido não existe."}, 404)

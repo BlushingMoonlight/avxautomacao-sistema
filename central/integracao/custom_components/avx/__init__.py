@@ -15,6 +15,9 @@ No configuration.yaml da Central (os valores vêm do secrets.yaml, nunca do repo
       porta: 8124
       certificado: /ssl/fullchain.pem
       chave_certificado: /ssl/privkey.pem
+      chave_mordomo: !secret avx_chave_mordomo   # opcional, só na bancada: numa casa, a chave do mordomo (DEC-146)
+                                                 # vem do servidor, pelo túnel, e fica no .storage (DEC-218)
+      modelo_mordomo: gpt-6-luna                  # opcional (DEC-215)
 
 O Home Assistant só lê este arquivo quando o componente é carregado: os imports dele ficam dentro das funções, para o
 núcleo e os testes rodarem sem o Home Assistant instalado.
@@ -50,6 +53,8 @@ async def async_setup(hass, config):
         vol.Optional("porta", default=PORTA): cv.port,
         vol.Optional("certificado"): cv.string,
         vol.Optional("chave_certificado"): cv.string,
+        vol.Optional("chave_mordomo"): cv.string,
+        vol.Optional("modelo_mordomo"): cv.string,
     })
     if DOMINIO not in config:
         return True
@@ -74,6 +79,29 @@ async def async_setup(hass, config):
     integracao = Integracao(CasaHomeAssistant(hass), armazem, Relogio(), nome_casa=conf["nome_casa"],
                             codigo_central=conf["codigo_central"])
     hass.data[DOMINIO] = integracao
+    # O mordomo fala direto com a OpenAI, com a chave desta casa (DEC-136, DEC-146), nunca no log. A chave vem do
+    # servidor, pelo túnel, e fica no .storage do Home Assistant, só legível pelo próprio Home Assistant (DEC-218); a do
+    # secrets.yaml (chave_mordomo) vale só na bancada, quando o servidor nunca mandou nenhuma.
+    from homeassistant.helpers.aiohttp_client import async_get_clientsession
+    from homeassistant.helpers.storage import Store
+
+    from .cerebro_openai import MODELO, CerebroOpenAI
+    sessao_http = async_get_clientsession(hass)
+    modelo = conf.get("modelo_mordomo") or MODELO
+    guardada = Store(hass, 1, "avx_mordomo", private=True)
+
+    class Chaveiro:
+        async def ler(self):
+            # None: o servidor nunca mandou; {"chave": None}: o servidor apagou, e o secrets.yaml não religa
+            dados = await guardada.async_load()
+            return dados if isinstance(dados, dict) else None
+
+        async def guardar(self, chave):
+            await guardada.async_save({"chave": chave})
+
+    integracao.mordomo.chaveiro = Chaveiro()
+    integracao.mordomo.fazer_cerebro = lambda chave: CerebroOpenAI(sessao_http, chave, modelo)
+    await integracao.mordomo.carregar_chave(conf.get("chave_mordomo"))
 
     @callback
     def mudou(evento):
