@@ -11,6 +11,7 @@
 //   ?mensalidade=nao | parada   (dentro de casa, sem a mensalidade ou com o pagamento parado, DEC-011)
 //   ?lembra=vazio   (o mordomo ainda não guardou nada sobre a pessoa, J10)
 //   ?mordomo=vazia | sem-nome | openai | sem-consentimento   (a conversa com o mordomo, M: mordomo-simulado.js)
+//   ?regras=sem-descricao   (a regra das cortinas sem "quando" nem "faça", J2a; ?falha=cortinas-sol: ela não responde)
 //   ?central=atencao   (a Central com pouco espaço e quente, J7)
 //   ?responsavel=rafael | nenhum   (o Rafael, e não a Marina, é o responsável pelo Theo, DEC-173; ou ninguém marcado)
 
@@ -208,6 +209,10 @@ export class CentralSimulada extends Central {
     for (const a of this.casa.ambientes) for (const ap of a.aparelhos) if (ap.id === this.falha) { ap.responde = false; ap.desde = hoje(16, 20); }
     this.ouvintes = [];
     this.aj = ajustesInventados();
+    for (const r of this.aj.regras) {
+      r.responde = r.id !== this.falha;
+      if (r.id === 'cortinas-sol' && parametros.get('regras') === 'sem-descricao') { r.quando = ''; r.faca = ''; }
+    }
     if (parametros.get('mordomo') === 'sem-consentimento') {
       const eu = { titular: 'marina', morador: 'rafael', limites: 'theo' }[this.papel];
       if (eu) this.aj.consentimentos[eu].mordomo = false;

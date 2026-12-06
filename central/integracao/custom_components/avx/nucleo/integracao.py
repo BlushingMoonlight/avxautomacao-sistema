@@ -724,8 +724,11 @@ class Integracao:
             id_, ligada = dados.get("id"), dados.get("ligada")
             if not isinstance(id_, str) or not isinstance(ligada, bool):
                 return _nao(INCOMPLETO)
-            if not any(r["id"] == id_ for r in await self.casa.regras()):
+            regra = next((r for r in await self.casa.regras() if r["id"] == id_), None)
+            if not regra:
                 return _nao("Essa regra não está aqui.")
+            if regra.get("responde") is False:
+                return _nao("A Central não acha esta regra agora. Tente de novo daqui a pouco.")
             if not await self.casa.ligar_regra(id_, ligada):
                 return _nao("A regra não respondeu. Tente de novo daqui a pouco.")
             self.mudou()

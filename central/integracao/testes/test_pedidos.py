@@ -349,6 +349,9 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         self.casa.mudos.add("luz-sol")
         r = await self.ajustar(self.marina, "regra", {"id": "luz-sol", "ligada": True})
         self.assertEqual(r["motivo"], "A regra não respondeu. Tente de novo daqui a pouco.")
+        self.casa.automacoes[0]["responde"] = False
+        r = await self.ajustar(self.marina, "regra", {"id": "luz-sol", "ligada": True})
+        self.assertEqual(r["motivo"], "A Central não acha esta regra agora. Tente de novo daqui a pouco.")
 
     # J3: os avisos de cada pessoa
     async def test_os_avisos_de_comeco(self):

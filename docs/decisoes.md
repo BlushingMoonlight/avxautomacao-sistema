@@ -4,7 +4,19 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-214**.
+Próximo número livre: **DEC-215**.
+
+## DEC-214 — A regra sem resposta e a regra sem descrição
+
+Decisão técnica da sessão, de 06/12/2026, com as duas sugestões do revisor que ficaram do PR das regras (#91):
+
+- a regra que a Central não acha agora (a automação desativada ou com erro no Home Assistant, o `responde` falso)
+  aparece em J2 com "Sem resposta", no lugar do interruptor, e em J2a com o aviso e sem "Salvar"; a Central recusa
+  ligar ou desligar essa regra com "A Central não acha esta regra agora. Tente de novo daqui a pouco.";
+- a regra sem descrição mostra "Sem descrição: o instalador escreve na Central" no "Quando", em vez de uma linha
+  vazia; o "Faça" vazio não aparece.
+
+Não muda a árvore nem os toques: J2 e J2a continuam no mesmo lugar, com 2 toques de Ajustes até a regra.
 
 ## DEC-213 — O painel técnico em código, uma seção por PR, começando pelo Início e pelas Centrais
 
