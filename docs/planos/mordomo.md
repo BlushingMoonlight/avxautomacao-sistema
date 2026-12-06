@@ -52,8 +52,8 @@ que sai da casa, nem os papéis, os consentimentos e o "um morador" (DEC-166, DE
 | --- | --- | --- | --- |
 | 1 | As regras sem resposta (DEC-214) | As sugestões que ficaram do #91 | Não precisa de teste |
 | 2 | Este plano (DEC-215) | A pesquisa e as escolhas | — |
-| 3 | A conversa por texto | A Central entende o pedido escrito, age pelas mesmas travas do App AVX, guarda a conversa e "A casa agiu" e desfaz | Sim, com uma chave de teste da OpenAI no Home Assistant do Dokploy |
-| 4 | A voz e a foto | O App AVX grava a voz, a Central transcreve; a foto de uma câmera pela conversa e por Segurança | Sim, do mesmo jeito |
+| 3 | A conversa por texto | A Central entende o pedido escrito, age pelas mesmas travas do App AVX, guarda a conversa e "A casa agiu" e desfaz | Não: no teste do Dokploy, o App AVX chega à integração só pelo portão e pelo túnel |
+| 4 | A voz e a foto | O App AVX grava a voz, a Central transcreve; a foto de uma câmera pela conversa e por Segurança | Não, pelo mesmo motivo |
 | 5 | A chave de cada casa | O n8n cria e apaga a chave pela API de administração, e a Central recebe pelo túnel; nasce desligado | Não: a chave chega pelo túnel |
 | 6 | O WhatsApp | O n8n recebe da Evolution, confere o número e repassa à Central pelo túnel; as frases prontas e o número desconhecido; nasce desligado | Não: precisa do túnel e da Evolution |
 
@@ -86,4 +86,4 @@ Todas acessadas em 06/12/2026.
 
 ## Questões abertas para o Jean
 
-Nenhuma. O que o Jean faz à mão (o teto de gasto no painel da OpenAI e a chave de teste) vai na descrição de cada PR.
+Nenhuma. O que o Jean faz à mão (o teto de gasto no painel da OpenAI) vai na descrição do PR da chave. Nenhuma parte do mordomo se testa antes do Headscale: no teste do Dokploy, o App AVX só chega à integração pelo portão e pelo túnel ([`teste-no-dokploy.md`](../../central/teste-no-dokploy.md), seção 3).
