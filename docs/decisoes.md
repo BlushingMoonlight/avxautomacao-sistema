@@ -23,7 +23,8 @@ biblioteca nova ([`sinais.py`](../central/integracao/custom_components/avx/sinai
 - **"em dia" só quando a Central sabe:** comparar a versão com a liberada chega com as atualizações (PR 21 do
   [plano](planos/projeto-inteiro.md)); até lá, a versão do titular fica "Sem a medida";
 - **sem internet desde quando:** a Central guarda a hora em que o servidor avisou que ela ficou sem, e o titular vê
-  há quantas horas;
+  há quantas horas. Limite conhecido: o aviso vem pelo túnel, que cai junto com a internet; a Central perceber a
+  queda sozinha (o túnel caído ou o servidor mudo por alguns minutos) chega com o túnel de verdade (o Headscale);
 - só o titular (o resumo) e o instalador (os números, até a entrega) veem J7 (DEC-034). Mandar os sinais ao painel
   técnico, pelo túnel, chega com o painel, sem o "há quantos dias ligada" (DEC-160).
 

@@ -99,7 +99,8 @@ lista vem vazia.
 
 **Os sinais técnicos (J7, DEC-212):** o `sinais.py` lê há quantos dias a máquina está ligada, o espaço livre, a
 temperatura do processador e a versão, só de arquivos do sistema; o que a máquina não tem volta sem a medida. Os
-limites do alerta (2 GB e 10% livres; 80 °C) ficam no `nucleo/regras.py`.
+limites do alerta (2 GB e 10% livres; 80 °C) ficam no `nucleo/regras.py`. O "sem internet desde" vem do aviso do
+servidor, pelo túnel; a Central perceber a queda sozinha chega com o Headscale.
 
 **O estado da casa ainda não está completo:** os avisos e "A casa agiu" ainda não vêm. Eles chegam nos próximos PRs, com as tabelas deles.
 

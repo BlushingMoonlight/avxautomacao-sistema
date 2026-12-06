@@ -401,7 +401,7 @@ function central(ctx) {
   const tempSelo = c.temperaturaNormal === false ? '<span class="selo selo--alerta">Quente</span>' : '<span class="selo selo--ok">Normal</span>';
   if (papel === 'instalador') {
     return tela(estado, 'A Central', `<ul class="lista">
-      ${linhaLer('Ligada', tem(c.ligadaHa) ? `Há ${num(c.ligadaHa)} ${c.ligadaHa === 1 ? 'dia' : 'dias'}` : '', '<span class="selo selo--ok">Sim</span>')}
+      ${linhaLer('Ligada', tem(c.ligadaHa) ? (c.ligadaHa ? `Há ${num(c.ligadaHa)} ${c.ligadaHa === 1 ? 'dia' : 'dias'}` : 'Desde hoje') : '', '<span class="selo selo--ok">Sim</span>')}
       ${linhaLer('Internet', 'Pelo cabo', c.internet ? '<span class="selo selo--ok">Conectada</span>' : '<span class="selo selo--alerta">Sem internet</span>')}
       ${linhaLer('Espaço', tem(c.espaco) ? `${num(`${c.espaco}%`)} livre` : SEM, tem(c.espaco) && c.espacoFolga === false ? espacoSelo : '')}
       ${linhaLer('Temperatura', tem(c.temperatura) ? num(`${c.temperatura} °C`) : SEM, tem(c.temperatura) && c.temperaturaNormal === false ? tempSelo : '')}
