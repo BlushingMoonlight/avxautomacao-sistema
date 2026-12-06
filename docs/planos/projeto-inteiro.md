@@ -8,9 +8,11 @@ retorno vira PR. Substitui a regra de a Fase 1 ser só
 documentos (DEC-003, na parte das fases) e junta o antigo plano da Fase 2 ([fase-2.md](fase-2.md), o design pelo
 ADR 0004), que continua valendo como o passo a passo do design.
 
-O que já existe: o fluxograma até o `instalacao.md` (`docs/fluxo/`), o n8n da AVX com os workflows 01 e 10, o Resend
-com o domínio da AVX e o plano do cadastro de clientes aprovado ([cadastro-clientes.md](cadastro-clientes.md),
-DEC-106).
+O que já existe (em 06/12/2026): o fluxograma inteiro (`docs/fluxo/`); o n8n da AVX com os workflows 00 a 03 e 10 a
+12 e o banco `avx` com o cadastro de clientes ([cadastro-clientes.md](cadastro-clientes.md), DEC-106, DEC-118); o
+Resend com o domínio da AVX; as pranchetas aprovadas; o App AVX em código; a Central (a configuração e a integração da
+AVX, com o mordomo); o portão do App AVX e as regras do túnel; o começo do painel técnico; e o rascunho da Política e
+dos Termos do produto. O que espera o Jean montar o Headscale e a Evolution está na seção 4.
 
 ## 1. As peças
 
@@ -90,7 +92,7 @@ dizem a ordem do Merge.
 | 14a | O plano das tabelas `projetos_casa` e `numeros_resumo`, com a linha nova na Política (DEC-140): [projeto-da-casa.md](projeto-da-casa.md), aprovado (DEC-162) | sistema | 4 | — |
 | 15 | O App AVX, uma seção por PR, a partir das pranchetas aprovadas, na pasta [`app/`](../../app/LEIA-ME.md) (DEC-120, DEC-171): a Casa, Cenas, Segurança, Ajustes e a conversa com o mordomo saíram, com a Central simulada e o mordomo simulado; vem a integração da AVX no Home Assistant, que liga o app à Central de verdade: o fluxo dela está no [`integracao.md`](../fluxo/integracao.md), e o código em [`central/integracao/`](../../central/integracao/LEIA-ME.md): o núcleo, a porta, a ligação ao Home Assistant e o banco local saíram (DEC-194), a `CentralReal`, com a entrada pelo link (DEC-201), e, dos Ajustes, as pessoas e os convites (DEC-206), as regras, os avisos, os consentimentos, o que o mordomo lembra e os sinais técnicos da Central (DEC-208 a DEC-212); vem o que o estado da casa ainda não traz (mandar os avisos e "A casa agiu") | sistema, numa pasta própria (DEC-120) | 6 | PRs 10 e 13 |
 | 16 | O painel técnico, a partir das pranchetas aprovadas, na pasta [`painel/`](../../painel/LEIA-ME.md), uma seção por PR (DEC-213): o Início e as Centrais saíram, com a frota simulada; vêm as outras seções, a entrada da equipe e a frota de verdade | sistema e site | 7 | PRs 11 e 14 |
-| 17 | O mordomo: a Central, a chave de cada casa e os workflows 20, pelo plano [`mordomo.md`](mordomo.md) (DEC-215): a conversa por texto (DEC-216), a voz e a foto (DEC-217), a chave recebida pela Central (DEC-218) e o WhatsApp na Central (DEC-219) saíram; os workflows da chave e do WhatsApp vêm quando o n8n estiver no túnel (seção 4 do plano) | sistema | 8 | PRs 6 e 13, a DEC-146, a OpenAI e a Evolution |
+| 17 | O mordomo: a Central, a chave de cada casa e os workflows 20, pelo plano [`mordomo.md`](mordomo.md) (DEC-215): a conversa por texto (DEC-216), a voz e a foto (DEC-217), a chave recebida pela Central (DEC-218), o WhatsApp na Central (DEC-219) e a Evolution sem gravar as conversas (DEC-220) saíram; os workflows da chave e do WhatsApp vêm quando o n8n estiver no túnel (seção 4 do plano) | sistema | 8 | PRs 6 e 13, a DEC-146, a OpenAI e a Evolution |
 | 18 | O site novo | site | 3 | PR 12 |
 | 19 | O gêmeo 3D: a tela no App AVX e a ferramenta da equipe | sistema | 12 | PRs 10, 11 e 13 |
 | 20 | A cobrança: o sinal, o restante e a mensalidade | sistema | 13 | PR 14 e a conta de teste do Asaas |
