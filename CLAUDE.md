@@ -129,6 +129,10 @@ de quem mora ali (LGPD). Voz, imagem e biometria são sensíveis (DEC-012, DEC-0
 - `app/` (DEC-120, DEC-171): o App AVX em código, uma seção por PR, a partir da prancheta aprovada; o design é a cópia fixa
   do `avxautomacao` (`app/design/ORIGEM.md`), e a Action "Conferir o App AVX" roda os testes das telas. Mais em
   [`app/LEIA-ME.md`](app/LEIA-ME.md).
+- `servidor/` (ADR 0013, DEC-204): o que não é workflow no servidor da AVX: o portão do App AVX (um nginx que serve as
+  telas e repassa pelo túnel à Central, sem guardar nada), o Compose do Dokploy com o cliente do túnel e as regras do
+  Headscale. O `scripts/portao_teste.mjs` confere na Action "Conferir o servidor". Mais em
+  [`servidor/LEIA-ME.md`](servidor/LEIA-ME.md).
 - `maria/` (ADR 0014, DEC-192): o que a Maria pode dizer pela AVX (`conhecimento.md`, no modelo
   `templates/maria-conhecimento.md` do `saas-standards`) e as perguntas (`perguntas.json`); o
   `scripts/maria_conhecimento.mjs` confere na "Conferir", e a Action "Publicar na Maria" manda no Merge. O aviso do

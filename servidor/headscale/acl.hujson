@@ -1,0 +1,18 @@
+// As regras do túnel da AVX (ADR 0013, item 2; DEC-141), para o Headscale do projeto avx no Dokploy. Para quem monta o
+// Headscale (o Jean, com o passo a passo do orquestrador) e para as sessões do Claude. Nenhuma chave aqui.
+// - o servidor alcança as Centrais só na porta da integração da AVX (8124);
+// - a Central alcança o servidor só na porta de entrada do n8n (5678; o caminho dos avisos chega no PR deles);
+// - Central com Central, nunca; nenhum outro nó (o que não está aqui é recusado);
+// - só o administrador do Headscale põe as etiquetas: a lista de donos fica vazia, e a etiqueta vem na chave de
+//   registro que ele cria (headscale preauthkeys create --tags tag:central, ou tag:servidor).
+// Os nomes das opções seguem a política do Headscale; conferir na versão montada (servidor/headscale/LEIA-ME.md).
+{
+  "tagOwners": {
+    "tag:central": [],
+    "tag:servidor": []
+  },
+  "acls": [
+    { "action": "accept", "src": ["tag:servidor"], "dst": ["tag:central:8124"] },
+    { "action": "accept", "src": ["tag:central"], "dst": ["tag:servidor:5678"] }
+  ]
+}

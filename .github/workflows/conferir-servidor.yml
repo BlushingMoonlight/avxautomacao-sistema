@@ -1,0 +1,33 @@
+name: Conferir o servidor
+
+# O teste do portão do App AVX (servidor/portao/nginx.conf; ADR 0013, DEC-204): o nginx de verdade, com a configuração
+# do repositório, contra uma Central e um DNS do túnel falsos, sem rede de fora (scripts/portao_teste.mjs).
+# Quando roda (ADR 0016): só no PR que mexe em servidor/, no teste ou neste arquivo; um push novo cancela o velho.
+on:
+  pull_request:
+    paths:
+      - 'servidor/**'
+      - 'scripts/portao_teste.mjs'
+      - '.github/workflows/conferir-servidor.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conferir-servidor-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - run: command -v nginx || (sudo apt-get update -q && sudo apt-get install -y -q nginx)
+      - run: node scripts/portao_teste.mjs
