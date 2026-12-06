@@ -135,8 +135,14 @@ FERRAMENTAS = {
 }
 
 
-def _sem_acento(t):
-    return unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower()
+_LIGACOES = {"da", "de", "do", "das", "dos", "e"}
+_VARIANTES = {"a": "aáàâãä", "e": "eéèêë", "i": "iíìîï", "o": "oóòôõö", "u": "uúùûü", "c": "cç", "n": "nñ"}
+
+
+def _sem_acento_padrao(nome):
+    """O nome como padrão que casa com ou sem acento: "Théo" casa "Theo", "THEO" e "Théo"."""
+    base = unicodedata.normalize("NFD", nome).encode("ascii", "ignore").decode().lower()
+    return "".join(f"[{_VARIANTES[ch]}]" if ch in _VARIANTES else re.escape(ch) for ch in base)
 
 
 def _comando(d):
@@ -229,11 +235,16 @@ class Mordomo:
     @staticmethod
     def _limpar(texto, nomes):
         """O nome de quem não consentiu vira "um morador", também dentro do nome de um ambiente: "Quarto do Theo" vai
-        como "Quarto de um morador" (DEC-176)."""
-        if not texto:
+        como "Quarto de um morador" (DEC-176). Vale o nome inteiro e cada parte dele ("Bia Souza": "Bia" e "Souza"),
+        com ou sem acento ("Théo" e "Theo")."""
+        if not texto or not isinstance(texto, str):
             return texto
-        for nome in sorted(nomes, key=len, reverse=True):
-            n = re.escape(nome)
+        partes = set()
+        for nome in nomes:
+            partes.add(nome.strip())
+            partes.update(p for p in re.split(r"[\s'-]+", nome) if len(p) >= 3 and p.lower() not in _LIGACOES)
+        for parte in sorted((p for p in partes if p), key=len, reverse=True):
+            n = _sem_acento_padrao(parte)
             texto = re.sub(rf"\b(?:d[oa]s?|de)\s+{n}\b", f"de {UM_MORADOR}", texto, flags=re.IGNORECASE)
             texto = re.sub(rf"\b{n}\b", UM_MORADOR, texto, flags=re.IGNORECASE)
         return texto
@@ -275,8 +286,9 @@ class Mordomo:
                               for r in estado["ajustes"].get("regras", [])]
             casa["agiu"] = [{"id": x["id"], "quando": x["quando"], "oque": L(x["oque"]), "porque": x["porque"],
                              "desfeito": x["desfeito"]} for x in estado["agiu"][:AGIU_NO_CONTEXTO]]
-            casa["pessoas"] = [{"nome": L(p["nome"]) or UM_MORADOR, "papel": p["papel"]}
-                               for p in estado["ajustes"].get("pessoas", [])]
+            # Quem vai como "um morador" vai sem o papel: nem que é uma criança (DEC-166, DEC-167)
+            casa["pessoas"] = [{"nome": p["nome"], "papel": p["papel"]} if L(p["nome"]) == p["nome"] and p["nome"]
+                               else {"nome": UM_MORADOR} for p in estado["ajustes"].get("pessoas", [])]
         # Quem pede: o adulto que consentiu, pelo nome e com a lista dele; a criança, como "um morador", sem a lista
         # e sem o histórico (DEC-173)
         if crianca:
@@ -284,10 +296,11 @@ class Mordomo:
             historico = []
         else:
             casa["quem_pede"] = sessao.pessoa.get("nome") or UM_MORADOR
-            casa["o_que_lembra"] = [x["texto"] for x in estado["ajustes"].get("lembra", [])]
-            historico = [{"quem": f["quem"], "texto": f["texto"]}
+            casa["o_que_lembra"] = [L(x["texto"]) for x in estado["ajustes"].get("lembra", [])]
+            # O histórico também passa pelo filtro: as perguntas e respostas guardadas têm os nomes da casa
+            historico = [{"quem": f["quem"], "texto": L(f["texto"])}
                          for f in await self.i.armazem.falas_de(sessao.id, HISTORICO)]
-        return casa, historico
+        return casa, historico, L
 
     def _ferramentas(self, sessao, canal):
         papel = sessao.papel
@@ -320,7 +333,7 @@ class Mordomo:
             return {"ok": False, "motivo": f"Escreva o pedido em até {PEDIDO_LETRAS} letras."}
         onde = contexto.get("onde") if isinstance(contexto.get("onde"), str) else ""
         self._pendentes.pop(sessao.id, None)                               # um pedido novo cala o sim antigo
-        casa, historico = await self._contexto(sessao, onde, canal)
+        casa, historico, limpar = await self._contexto(sessao, onde, canal)
         await self._falar(sessao, "pessoa", texto, canal)
         feito = {"desfazer": None, "link": None, "pendente": None, "chamadas": 0, "foto": None,
                  "pedido": texto}
@@ -339,9 +352,11 @@ class Mordomo:
         instrucoes = INSTRUCOES.format(nome=nome, canal=CANAL[canal])
         ferramentas = self._ferramentas(sessao, canal)
         try:
-            resposta = await self.cerebro.conversar(instrucoes, historico, self._pedido_com_casa(texto, casa),
-                                                    ferramentas, executar)
-        except CerebroForaDoAr:
+            resposta = await self.cerebro.conversar(instrucoes, historico,
+                                                    self._pedido_com_casa(limpar(texto), casa), ferramentas, executar)
+        except Exception as erro:  # noqa: BLE001  (qualquer falha do cérebro: a casa segue, e a pessoa tem resposta)
+            if not isinstance(erro, CerebroForaDoAr):
+                _LOGGER.warning("O cérebro do mordomo falhou (%s).", type(erro).__name__)
             fala = await self._falar(sessao, "mordomo", "Não consigo entender pedidos agora. Tente em alguns minutos. "
                                      "Estas cenas funcionam:", canal, {"acoes": await self._cenas_proximas(sessao)})
             self.i.mudou()
@@ -360,6 +375,7 @@ class Mordomo:
         if feito["pendente"]:
             p = feito["pendente"]
             self._pendentes[sessao.id] = {"fala": fala["id"], "quando": self.i.relogio.agora(), "oque": p["oque"],
+                                          "canal": canal,
                                           "dados": p["dados"], "acoes": [["sim", p["rotulo"], True], ["nao", "Não"]]}
         self.i.mudou()
         if feito["foto"]:
@@ -556,6 +572,8 @@ class Mordomo:
         if not fala:
             return {"ok": False, "motivo": "Essa fala não está mais aqui."}
         if valor == "desfazer":
+            if not pode(sessao.papel, "desfazer"):                         # o com limites não desfaz (DEC-044)
+                return {"ok": False, "motivo": NAO_CONSIGO}
             r = await self.i._desfazer(sessao, (fala.get("extra") or {}).get("desfazer"))
             if r.get("ok"):
                 await self._falar(sessao, "mordomo", "Desfeito: voltou como estava.", canal)
@@ -576,7 +594,7 @@ class Mordomo:
         if valor not in ("sim", "nao"):
             return {"ok": False, "motivo": "O pedido veio incompleto."}
         p = self._pendente(sessao.id)
-        if not p or p["fala"] != fala_id:
+        if not p or p["fala"] != fala_id or p.get("canal") != canal:
             return {"ok": False, "motivo": "Esse pedido já passou. Peça de novo."}
         self._pendentes.pop(sessao.id, None)
         if valor == "nao":

@@ -627,6 +627,8 @@ class Integracao:
     async def _desfazer(self, sessao, id_):
         """Volta os aparelhos ao que eram (DEC-008). A porta, o alarme e o nome não se desfazem em 1 toque: o
         desfazer deles é o mesmo pedido de novo, com o sim."""
+        if not pode(sessao.papel, "desfazer"):
+            return _nao("Isso não é liberado para você nesta casa.")
         item = await self.armazem.um_agiu(id_) if isinstance(id_, str) else None
         if not item:
             return _nao("Isso não está mais em A casa agiu.")

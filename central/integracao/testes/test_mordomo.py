@@ -96,6 +96,23 @@ class TesteMordomo(unittest.IsolatedAsyncioTestCase):
         self.assertEqual({p["nome"] for p in casa["pessoas"]}, {"Marina", "um morador"})
         self.assertIn("portas", casa)
 
+    async def test_o_nome_nao_volta_pelo_historico_nem_pela_lista(self):
+        # O que a Central guarda com o nome da casa (a pergunta do sim, a lembrança) passa pelo filtro (revisor)
+        await self.pedir(self.marina, "chama o quarto de suíte", [("renomear_ambiente", {"id": "quarto-theo",
+                                                                                         "nome": "Suíte"})])
+        await self.pedir(self.marina, "lembra disso", [("lembrar", {"texto": "O Théo dorme às 20h"})])
+        await self.pedir(self.marina, "e agora?")
+        self.assertNotIn("Theo", self.cerebro.tudo())
+        self.assertNotIn("Théo", self.cerebro.tudo())
+        casa = json.loads(self.cerebro.recebeu[-1]["pedido"].split("\n", 1)[1].split("\n\nO pedido:")[0])
+        self.assertNotIn("limites", json.dumps(casa["pessoas"]))                     # nem que é uma criança
+
+    async def test_o_nome_por_partes_e_sem_acento(self):
+        from avx.nucleo.mordomo import Mordomo
+        limpo = Mordomo._limpar("Quarto da Bia e o escritório do SOUZA; o Theo e o Téo", ["Bia Souza", "Theo"])
+        self.assertEqual(limpo, "Quarto de um morador e o escritório de um morador; o um morador e o Téo")
+        self.assertEqual(Mordomo._limpar("Luz do THÉO", ["Theo"]), "Luz de um morador")
+
     async def test_quem_consentiu_vai_pelo_nome(self):
         await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": True})
         await self.pedir(self.marina, "como está a casa?")
@@ -159,6 +176,22 @@ class TesteMordomo(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await self.integ.pedido(self.theo, "estado"))["estado"]["agiu"], [])
         self.assertTrue((await self.integ.pedido(self.rafael, "desfazer", [rafael[0]["id"]]))["ok"])
         self.assertFalse((await self.integ.pedido(self.theo, "desfazer", [rafael[0]["id"]]))["ok"])
+
+    async def test_a_crianca_nao_desfaz_nem_pela_conversa(self):
+        await self.theo_com_consentimento()
+        await self.pedir(self.theo, "apaga", [("aparelho", {"id": "luz-theo", "ligado": False})])
+        fala = (await self.m(self.theo))["conversa"][-1]
+        self.assertNotIn("desfazer", fala)
+        r = await self.integ.pedido(self.theo, "responderMordomo", [fala["id"], "desfazer"])
+        self.assertFalse(r["ok"])
+        self.assertEqual(self.casa.comandos[-1], ("luz-theo", {"ligado": False}))
+
+    async def test_o_cerebro_que_quebra_nao_deixa_sem_resposta(self):
+        async def quebra(*_):
+            raise AttributeError("x")
+        self.cerebro.conversar = quebra
+        self.assertTrue((await self.pedir(self.marina, "oi"))["ok"])
+        self.assertTrue((await self.m(self.marina))["conversa"][-1]["texto"].startswith("Não consigo entender"))
 
     async def test_a_crianca_nao_mexe_fora_do_que_foi_liberado(self):
         await self.theo_com_consentimento()
