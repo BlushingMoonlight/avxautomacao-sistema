@@ -79,7 +79,7 @@ class VozEFoto:
     async def test_a_foto_fora_do_formato_nao_vai(self):
         cerebro = CerebroFalso()
         self.integ.mordomo.cerebro = cerebro
-        for imagem in [(b"<svg/>", "image/svg+xml"), (b"", "image/jpeg"), (b"x" * (8 * 1024 * 1024 + 1), "image/jpeg")]:
+        for imagem in [(b"<svg/>", "image/svg+xml"), (b"", "image/jpeg"), (b"x" * (3 * 1024 * 1024 + 1), "image/jpeg")]:
             async def foto(_camera, im=imagem):
                 return im
             self.casa.foto = foto

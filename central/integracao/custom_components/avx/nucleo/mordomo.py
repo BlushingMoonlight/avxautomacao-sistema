@@ -30,11 +30,11 @@ AGIU_NO_CONTEXTO = 10
 SIM_VALE = timedelta(minutes=5)   # o sim espera 5 minutos; depois, o silêncio é um não (mordomo.md, seção 4)
 CHAMADAS_MAX = 6              # as ferramentas que um pedido usa, no máximo
 UM_MORADOR = "um morador"
-VOZ_BYTES = 1536 * 1024       # 60 segundos de voz, com folga (DEC-217); o portão e a porta deixam passar 2 MB em base64
+VOZ_BYTES = 1400 * 1024       # 60 segundos a 64 kbps dão uns 480 KB; em base64, cabe com folga nos 2 MB do pedido (DEC-217)
 VOZ_TIPOS = ("audio/mp4", "audio/webm", "audio/ogg", "audio/mpeg", "audio/wav", "audio/x-m4a", "audio/aac")
 CHAVE_VALIDA = re.compile(r"[A-Za-z0-9_-]{20,300}")   # o formato das chaves da OpenAI, sem espaço nem aspas
 FOTO_TIPOS = {"image/jpeg", "image/png", "image/webp"}   # o que a OpenAI vê e o App AVX mostra
-FOTO_BYTES = 8 * 1024 * 1024                              # uma foto de câmera passa longe disso
+FOTO_BYTES = 3 * 1024 * 1024                              # uma foto de câmera cabe; mais que isso pesa no túnel
 FOTO_INSTRUCOES = ("Você é o mordomo de uma casa. Responda em uma ou duas frases curtas, em português do Brasil, o que "
                    "a câmera mostra agora, respondendo à pergunta. Nunca diga quem é uma pessoa nem tente reconhecer "
                    "rostos: diga só \"uma pessoa\". Não invente o que não dá para ver.")
