@@ -88,7 +88,7 @@ Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, A
 | --- | --- | --- |
 | **n8n** | Os workflows, nas faixas da DEC-057: 00 Sistema (o SQL, as falhas, a limpeza, o pedido do titular), 10 Site e venda (o formulário), 20 Mordomo, 30 Casa e frota, 40 Avisos, 50 Assinatura | DEC-056, DEC-057, DEC-118, DEC-119 |
 | **Banco `avx`** | O cadastro de clientes e o que o servidor precisa guardar da frota, sem dado da casa; o projeto da casa e o resumo dos números, pelo [plano aprovado](../planos/projeto-da-casa.md) (DEC-162) | DEC-098, DEC-118, DEC-140, ADR 0012 |
-| **Evolution** | O WhatsApp do mordomo; guarda o texto e as fotos da conversa e os avisos mandados por lá (DEC-164), para sempre, até o entregar a casa ou a pessoa sair ou retirar o consentimento | DEC-018, DEC-043, DEC-052, DEC-053, DEC-061 |
+| **Evolution** | O WhatsApp do mordomo: só entrega; não grava as conversas, as fotos nem os avisos (DEC-220) | DEC-018, DEC-053, DEC-220 |
 | **Headscale** | O túnel da frota: as Centrais e o servidor da AVX (etiqueta `servidor`); diz ao n8n se cada Central está ligada; no endereço automático do Dokploy, como o n8n | DEC-023, DEC-139, DEC-141, DEC-163, ADR 0010 |
 | **Painel da AVX** | A frota, os clientes, as casas vendidas, as atualizações ([frota.md](frota.md)), num endereço com HTTPS (`painel.avxautomacao.com.br`), com o e-mail da AVX e a verificação em duas etapas | DEC-010, DEC-029, DEC-130 |
 | **O portão do App AVX** | `app.avxautomacao.com.br`: as telas do App AVX e, fora de casa, o repasse pelo túnel à Central daquela casa, sem guardar nada; quem confere a mensalidade e o papel é a Central (ADR 0013, item 4) | DEC-032, DEC-042, DEC-137, DEC-204 |
@@ -111,10 +111,10 @@ Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, A
 | **O App AVX dentro de casa** | Celular → `<código>.casa.avxautomacao.com.br`, a Central, pela rede da casa: o registro público e, onde o roteador deixar, a própria Central (DEC-145) | Não | DEC-015, DEC-120, DEC-137 |
 | **O App AVX fora de casa** | Celular → portão (`app.avxautomacao.com.br`) → túnel → Central | Não, só na hora do uso | DEC-032, DEC-042, DEC-137 |
 | **Um pedido ao mordomo** | Central → OpenAI, direto, com a chave da casa (DEC-136) | Não (a OpenAI guarda pelo prazo dela, na Política) | DEC-009, DEC-035 |
-| **O mordomo pelo WhatsApp** | WhatsApp → Evolution → n8n → túnel → Central → OpenAI, e a volta (DEC-141) | A conversa e as fotos, na Evolution | DEC-018, DEC-043, DEC-052 |
+| **O mordomo pelo WhatsApp** | WhatsApp → Evolution → n8n → túnel → Central → OpenAI, e a volta (DEC-141) | Não: a conversa fica na Central, e a Evolution não grava (DEC-220) | DEC-018, DEC-052, DEC-220 |
 | **As frases prontas** (a casa caiu) | WhatsApp → Evolution → n8n, que pergunta ao Headscale se a Central está ligada, confere o resumo do número e responde | O resumo de cada número | DEC-088, DEC-091, DEC-139 |
 | **Os avisos no celular** | Central (cifra) → túnel → servidor da AVX (só repassa) → Apple ou Google | Não | DEC-040, DEC-138 |
-| **Os avisos pelo WhatsApp** | Central → túnel → n8n → Evolution → WhatsApp (DEC-141) | Sim, na Evolution, como conversa | DEC-040, DEC-043 |
+| **Os avisos pelo WhatsApp** | Central → túnel → n8n → Evolution → WhatsApp (DEC-141) | Não: a Evolution não grava (DEC-220) | DEC-040, DEC-220 |
 | **A localização (chegar e sair)** | Celular → portão → túnel → Central (DEC-137) | Não | DEC-045, DEC-060 |
 | **Os sinais técnicos** | Central → túnel → servidor (DEC-141) | Sim, no servidor (nada da casa) | DEC-010 |
 | **Se a Central está ligada** | O n8n pergunta ao Headscale, sem sinal novo da Central | Não (o Headscale sabe a hora em que viu o nó) | DEC-088, DEC-131, DEC-139 |
@@ -129,8 +129,8 @@ Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, A
 ## O que o servidor nunca guarda
 
 - **Nada da vida da casa:** quem está, o histórico, as cenas da família, a conversa pelo App AVX, as câmeras. Isso fica
-  na Central (DEC-009, DEC-015, DEC-017). A exceção é o WhatsApp: as conversas e as fotos pedidas por ele ficam na
-  Evolution da AVX (DEC-043, DEC-052, DEC-061).
+  na Central (DEC-009, DEC-015, DEC-017). Nem pelo WhatsApp: a Evolution da AVX só entrega e não grava as conversas
+  (DEC-220).
 - **Nada do que o mordomo manda à OpenAI:** o pedido vai da Central direto (DEC-136).
 - **Nenhuma senha nem chave da casa.** As chaves de fora do servidor (Resend, Asaas, Headscale, a do push e a de
   administrador da OpenAI) ficam só como credenciais no n8n da AVX, nunca no GitHub. As únicas chaves de fora numa

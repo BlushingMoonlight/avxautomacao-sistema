@@ -288,7 +288,7 @@ O pagamento da mensalidade falhou, e ela parou.
 Alguém chega à porta da entrada, e o Rafael está fora.
 
 - **Pelo WhatsApp:** "quem está na porta?" → o mordomo tira uma **foto na hora** da câmera da entrada e a OpenAI
-  descreve: **1 mensagem**. Pelo WhatsApp, a foto **fica na conversa**, na Evolution da AVX (DEC-052).
+  descreve: **1 mensagem**. Pelo WhatsApp, a foto **fica na conversa** do celular de quem pediu; a Evolution da AVX não grava (DEC-052, DEC-220).
 - **Pelo App AVX:** Segurança › Câmeras › pedir a foto: **3 toques**, ou 1 frase ao mordomo; a foto **não é guardada**
   (DEC-035, DEC-070).
 - **Sem vídeo ao vivo** (DEC-035). Destrancar a porta para alguém é só no App AVX, com confirmação, nunca pelo WhatsApp
@@ -319,8 +319,8 @@ O Rafael quer saber o que o mordomo guardou sobre ele.
 A Ana se muda, e a Helena tira ela da casa.
 
 - Ajustes › Pessoas › a Ana › tirar › confirmar: **5 toques**. Só a titular tira (DEC-033).
-- As **conversas e as fotos da Ana na Evolution são apagadas**; o que já está no WhatsApp do celular dela fica com ela
-  (DEC-061).
+- As **conversas da Ana com o mordomo saem da Central**; a Evolution não grava nada (DEC-220), e o que já está no
+  WhatsApp do celular dela fica com ela (DEC-061).
 - A **lista do que ela contou ao mordomo** é apagada junto (DEC-090).
 
 **Esta conta passa da meta** (até 3 para o resto): é a **quarta exceção** aceita, porque não volta atrás e fica no fim

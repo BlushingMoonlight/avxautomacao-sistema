@@ -4,7 +4,38 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-220**.
+Próximo número livre: **DEC-221**.
+
+## DEC-220 — A Evolution da AVX não grava as conversas
+
+Resposta do Jean de 06/12/2026, registrada em 06/12/2026. Responde à Q-213. Em vez de apagar depois, a Evolution da AVX
+**não grava** as conversas do WhatsApp. Substitui em parte a DEC-043, a DEC-052, a DEC-061 e a DEC-164 no que elas
+dizem da Evolution guardar a conversa, as fotos e os avisos. Conferido no código da Evolution v2.3.8 em 06/12/2026 (a
+página de variáveis da documentação estava fora do ar nesse dia):
+
+- **as variáveis da Evolution da AVX** (no projeto `avx` do Dokploy): `DATABASE_SAVE_DATA_NEW_MESSAGE`,
+  `DATABASE_SAVE_MESSAGE_UPDATE`, `DATABASE_SAVE_DATA_CHATS`, `DATABASE_SAVE_DATA_CONTACTS`,
+  `DATABASE_SAVE_DATA_HISTORIC`, `DATABASE_SAVE_DATA_LABELS`, `DATABASE_SAVE_IS_ON_WHATSAPP` e `DATABASE_DELETE_MESSAGE`
+  em `false`; só `DATABASE_SAVE_DATA_INSTANCE` em `true`, porque sem ela a Evolution perde a ligação com o WhatsApp a
+  cada reinício. No código, a variável que não está escrita vale `false`, e o modelo da Evolution traz todas em `true`:
+  por isso todas ficam escritas;
+- **o que mais grava ou recebe o conteúdo** fica desligado: o Chatwoot, o S3, as integrações de robô da própria
+  Evolution (OpenAI, Typebot, Dify, n8n e EvoAI), a telemetria e o `LOG_LEVEL` só com `ERROR,WARN,INFO,LOG`. A Evolution
+  escreve cada mensagem recebida na saída do contêiner, qualquer que seja o `LOG_LEVEL`: por isso o contêiner dela fica
+  **sem registro** (o `logging` do Compose em `none`), e, para investigar uma falha, o Jean liga por um tempo e desliga
+  de novo;
+- **o áudio** chega no próprio aviso da mensagem (`base64: true` no webhook da instância), sem passar pelo banco da
+  Evolution, e o n8n não guarda as execuções (DEC-056). A resposta sai pelo `sendText` e pelo `sendMedia`, que funcionam
+  sem gravar;
+- **o que o mordomo perde:** nada do que ele usa. A conversa dele fica na Central (`avx.falas`, DEC-216), e a Evolution
+  só entrega. Saem as buscas da própria Evolution (mensagens, conversas e contatos antigos), o histórico de "entregue" e
+  "lido", as etiquetas e o cache de "este número tem WhatsApp", que nada da AVX usa;
+- **o que fica:** a conversa no WhatsApp do celular da pessoa, que é dela, e o que a Meta guarda para entregar as
+  mensagens. Pelo WhatsApp, a foto pedida fica na conversa do celular de quem pediu, não na Evolution;
+- **a rede de segurança:** o workflow que apaga no banco da Evolution o que tenha sido gravado antes das variáveis (o
+  "entregar a casa", quem sai, quem retira o consentimento e, uma vez por semana, a conferência) entra junto com o
+  workflow do WhatsApp, quando o n8n estiver no túnel. O passo do Jean está em
+  [`planos/projeto-proprio.md`](planos/projeto-proprio.md), seção 3.
 
 ## DEC-219 — O mordomo pelo WhatsApp na Central: o número conhecido, os dois consentimentos e o sim por texto
 
@@ -919,7 +950,7 @@ documento, o CNPJ, a validade da NR-10 e a data do contrato; a imagem do documen
 e o contrato fica com os outros contratos da AVX. Com a NR-10 vencida, o instalador não recebe casa nova nem visita até
 mandar a nova. Credenciar continua a 4 toques, mais os campos ([frota.md](fluxo/frota.md)). Completa a DEC-030.
 
-## DEC-164 — O rascunho da Política e dos Termos do produto, e as decisões de negócio dele
+## DEC-164 — O rascunho da Política e dos Termos do produto, e as decisões de negócio dele (substituída em parte pela DEC-220)
 
 Aprovação do Jean de 03/12/2026, registrada em 03/12/2026. O **rascunho** da
 [Política de Privacidade](juridico/politica-de-privacidade-produto.md) e dos [Termos de Uso](juridico/termos-de-uso-produto.md)
@@ -1973,7 +2004,7 @@ sensores de segurança (DEC-051). O **aviso** a todos os moradores adultos **con
 **Risco registrado:** com a sirene desligada, numa emergência (fumaça, gás, inundação) ninguém dentro da casa ouve o
 alerta, e o aviso no celular depende de internet. Entra nos Termos antes do primeiro cliente.
 
-## DEC-061 — Quem sai da casa leva as conversas embora
+## DEC-061 — Quem sai da casa leva as conversas embora (substituída em parte pela DEC-220)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-088. Quando um morador **sai da casa** (o titular
 o tira, DEC-033) ou **retira o consentimento do WhatsApp** (DEC-039), as **conversas e as fotos dele na Evolution são
@@ -2050,7 +2081,7 @@ do Dokploy** (`sslip.io`), como o do RXSync, **sem subdomínio nem mudança de D
 - contas de fora (OpenAI, e-mail, domínio): a AVX usa as suas quando existirem; onde ainda não existem, é pendência no
   `BACKLOG.md` do `saas-standards`.
 
-## DEC-052 — A foto da câmera: o morador com limites e o WhatsApp
+## DEC-052 — A foto da câmera: o morador com limites e o WhatsApp (substituída em parte pela DEC-220)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-080.
 
@@ -2126,7 +2157,7 @@ Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-072. O *
 casa agiu") e pode escolher **receber o aviso** (DEC-040), **sem mostrar quem pediu**. O morador com limites continua
 sem ver (o histórico, DEC-034).
 
-## DEC-043 — As conversas do mordomo na Evolution: só texto, para sempre (substituída em parte pela DEC-061)
+## DEC-043 — As conversas do mordomo na Evolution: só texto, para sempre (substituída em parte pela DEC-061 e pela DEC-220)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde às Q-070 e Q-071.
 

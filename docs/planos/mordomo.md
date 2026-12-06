@@ -20,7 +20,7 @@ Pesquisa feita em 06/12/2026; as fontes estão no fim, com a data de acesso.
 | A chave de cada casa | A API de administração cria e apaga a conta de serviço de um projeto; a chave volta **uma vez só**, na criação. Os limites por modelo do projeto mudam pela API; o teto de gasto liga-se só no painel; o uso sai separado por chave | [9], [10], [11], [12] |
 | A voz no celular | O Safari grava desde o iOS 14.3 (MP4 com AAC) e, desde o 18.4, também WebM com Opus; o formato se escolhe com `isTypeSupported`; o microfone só funciona em HTTPS; no app instalado no iPhone, a permissão tende a ser pedida de novo | [13], [14], [15], [16] |
 | A foto da câmera | No Home Assistant, `camera.async_get_image(hass, entity_id)` devolve a imagem e o tipo | [17] |
-| O WhatsApp | A Evolution (v2.3.8) avisa a mensagem recebida (`MESSAGES_UPSERT`), entrega o áudio em base64 (`getBase64FromMediaMessage`), manda texto (`sendText`) e imagem (`sendMedia`) e guarda as mensagens no banco dela; não há rota para apagar uma conversa inteira | [18] |
+| O WhatsApp | A Evolution (v2.3.8) avisa a mensagem recebida (`MESSAGES_UPSERT`), entrega o áudio em base64 (`getBase64FromMediaMessage`), manda texto (`sendText`) e imagem (`sendMedia`); por padrão guarda as mensagens no banco dela, o que se desliga (DEC-220), e não há rota para apagar uma conversa inteira | [18] |
 | A segurança | Injeção de instrução e agência excessiva (OWASP 2025): ferramentas mínimas, a permissão decidida pelo sistema e nunca pelo modelo, o sim humano no que é sensível e o conteúdo de terceiros marcado como dado | [19], [20], [21] |
 
 O agente de conversa do próprio Home Assistant [22] foi olhado e **não** é o caminho: ele não sabe a lista fechada do
@@ -42,9 +42,9 @@ que sai da casa, nem os papéis, os consentimentos e o "um morador" (DEC-166, DE
 6. **A região dos dados** continua nos EUA, como o consentimento já diz: o Brasil não é uma opção.
 7. **A chave de cada casa** segue a DEC-146: o n8n cria a conta de serviço e manda a chave à Central pelo túnel; a chave
    aparece uma vez só, então nunca passa por log. O teto de gasto do projeto é ligado pelo Jean, no painel da OpenAI.
-8. **O WhatsApp** passa pela Evolution da AVX e pelo n8n; o áudio vem em base64, e a conversa fica guardada lá
-   (DEC-061). Apagar a conversa de quem sai da casa ou retira o consentimento não tem rota na Evolution: o PR do
-   WhatsApp desenha como (seção 3).
+8. **O WhatsApp** passa pela Evolution da AVX e pelo n8n; o áudio vem em base64, e a Evolution não grava a
+   conversa (DEC-220): o texto fica só na Central (DEC-216). O workflow que apaga no banco da Evolution fica como rede
+   de segurança, para o que tenha sido gravado antes.
 
 ## 3. Os PRs, em ordem de Merge
 
@@ -66,7 +66,7 @@ túnel ([`servidor/LEIA-ME.md`](../../servidor/LEIA-ME.md)), e entra num PR depo
   quando a mensalidade para, a casa é entregue ou a Central é roubada (DEC-146);
 - o workflow que recebe da Evolution (`MESSAGES_UPSERT`), pega o áudio em base64, repassa à Central e responde com
   `sendText` ou `sendMedia`; as frases prontas da casa que caiu, pelo resumo de cada número (DEC-088, DEC-091);
-- apagar a conversa na Evolution, que espera a Q-213.
+- o workflow que apaga no banco da Evolution o que tenha sido gravado antes da DEC-220, só como rede de segurança.
 
 ## Fontes
 
@@ -97,7 +97,6 @@ Todas acessadas em 06/12/2026.
 
 ## Questões abertas para o Jean
 
-- **Q-213:** como apagar uma conversa na Evolution (seção 4; a sugestão está em
-  [`questoes-abertas.md`](../questoes-abertas.md)).
+Nenhuma. A Q-213 virou a DEC-220: a Evolution não grava as conversas.
 
 O que o Jean faz à mão (o projeto do mordomo e o teto de gasto no painel da OpenAI) vem com o workflow da chave (seção 4). Nenhuma parte do mordomo se testa antes do Headscale: no teste do Dokploy, o App AVX só chega à integração pelo portão e pelo túnel ([`teste-no-dokploy.md`](../../central/teste-no-dokploy.md), seção 3).

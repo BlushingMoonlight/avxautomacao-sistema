@@ -17,16 +17,9 @@ Entre parênteses, o documento de onde a questão veio.
 
 ## Em aberto
 
-As Q-001 a Q-212 estão respondidas (DEC-005 a DEC-077 e DEC-080 a DEC-200). As próximas nascem no fluxograma
-(`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no fim de cada documento.
-
-- **Q-213** — **Como apagar uma conversa na Evolution** ([planos/mordomo.md](planos/mordomo.md), seção 4). A Evolution
-  guarda as conversas do WhatsApp no banco dela e não tem rota para apagar uma conversa inteira, mas a DEC-043 e a
-  DEC-061 pedem que a conversa saia quando a casa é entregue, quando a pessoa sai ou retira o consentimento, e que o
-  áudio saia logo depois de virar texto. **Sugestão:** um workflow do n8n da AVX que apaga, no banco da própria
-  Evolution da AVX, as mensagens e a conversa daquele número, chamado pela Central nesses três momentos e logo depois
-  de cada áudio; o mesmo workflow confere, uma vez por semana, que nada ficou de quem já saiu. Ele mexe no banco da
-  Evolution, que é do projeto da AVX, mas não é o banco `avx`: por isso a pergunta.
+As Q-001 a Q-213 estão respondidas (DEC-005 a DEC-077, DEC-080 a DEC-200 e DEC-220). Nenhuma em aberto. As próximas
+nascem no fluxograma (`docs/fluxo/`), nos planos (`docs/planos/`), no design (`docs/design/`) e no código (`app/`), no
+fim de cada documento.
 
 ## Respondidas
 
@@ -245,3 +238,4 @@ reusado.
 - Q-210 → DEC-195
 - Q-211 → DEC-195
 - Q-212 → DEC-200
+- Q-213 → DEC-220

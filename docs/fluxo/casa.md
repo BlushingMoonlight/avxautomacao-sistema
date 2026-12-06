@@ -135,7 +135,7 @@ Quem liga é **só o titular** (DEC-008, DEC-027); as da instalação já vêm l
 - A AVX não projeta nem instala câmera; o produto se integra às do cliente (DEC-006).
 - **Sem vídeo ao vivo** no produto. Quando um morador pergunta sobre uma câmera, o mordomo **tira uma foto na hora**,
   a OpenAI analisa. Pelo App AVX, a foto **não é guardada** (DEC-035); **pelo WhatsApp, a imagem vai na conversa e
-  fica guardada na Evolution** (DEC-052; risco registrado: imagem de dentro da casa guardada fora dela). Isso entra no
+  fica no celular de quem pediu**; a Evolution não grava (DEC-052, DEC-220). Isso entra no
   consentimento do mordomo (DEC-039).
 - O morador com limites pede foto só das câmeras dos ambientes liberados (DEC-052).
 

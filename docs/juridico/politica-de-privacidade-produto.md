@@ -66,7 +66,7 @@ flowchart LR
   end
   subgraph AVX[No servidor da AVX, Hostinger, Brasil]
     B[banco avx<br/>cadastro, projeto da casa,<br/>resumo dos números]
-    E[Evolution<br/>conversas do WhatsApp]
+    E[Evolution<br/>só entrega o WhatsApp]
     N[n8n<br/>portão, avisos, cobrança]
   end
   C -- pedido, contexto, voz, foto --> O[OpenAI]
@@ -100,10 +100,10 @@ depois da entrega se perdem (os [Termos](termos-de-uso-produto.md), seção 12).
 | --- | --- | --- | --- |
 | O áudio do pedido falado ao mordomo, sem nome | OpenAI, direto da Central | Virar texto | DEC-020, DEC-136 |
 | O pedido escrito ao mordomo, com o **contexto completo da casa, inclusive os nomes, o histórico** e as lembranças de quem pediu, **só de quem deu o consentimento do mordomo**: quem não deu, a criança e os hóspedes não vão, no máximo como "um morador" | OpenAI, direto da Central | O mordomo entender e responder | DEC-009, DEC-035, DEC-087, DEC-136, DEC-166 |
-| A foto de uma câmera, tirada na hora em que alguém pergunta sobre ela | OpenAI; pelo WhatsApp, também a conversa guardada na Evolution | Responder à pergunta | DEC-035, DEC-052 |
-| As conversas com o mordomo pelo WhatsApp (o texto e as fotos pedidas por lá) | O WhatsApp e a Evolution da AVX | Atender pelo WhatsApp | DEC-018, DEC-043, DEC-053 |
+| A foto de uma câmera, tirada na hora em que alguém pergunta sobre ela | OpenAI; pelo WhatsApp, também a conversa no celular de quem pediu | Responder à pergunta | DEC-035, DEC-052, DEC-220 |
+| As conversas com o mordomo pelo WhatsApp (o texto e as fotos pedidas por lá) | O WhatsApp, pela Evolution da AVX, que só entrega e não grava; o texto fica na Central, como a conversa pelo App AVX | Atender pelo WhatsApp | DEC-018, DEC-053, DEC-220 |
 | A localização do celular, só "chegou" ou "saiu" | Do celular para a Central, pelo portão da AVX; pelo contexto completo, também à OpenAI | As regras de chegar e sair | DEC-045, DEC-059, DEC-137 |
-| Os avisos: os que cada pessoa escolheu e os de segurança, que vão a todos os adultos e não se desligam | O celular, pela notificação do App AVX (cifrada) ou pelo WhatsApp; **pelo WhatsApp, o aviso fica guardado na Evolution, como conversa**. Fora os de segurança, os avisos esperam no App AVX durante o horário de silêncio (das 22h às 7h, que cada pessoa muda) | Avisar | DEC-040, DEC-051, DEC-083, DEC-138 |
+| Os avisos: os que cada pessoa escolheu e os de segurança, que vão a todos os adultos e não se desligam | O celular, pela notificação do App AVX (cifrada) ou pelo WhatsApp; pelo WhatsApp, o aviso fica só na conversa do celular de quem recebe, porque a Evolution não grava. Fora os de segurança, os avisos esperam no App AVX durante o horário de silêncio (das 22h às 7h, que cada pessoa muda) | Avisar | DEC-040, DEC-051, DEC-083, DEC-138 |
 | O que o App AVX mostra e comanda, fora de casa, só na hora do uso | O portão da AVX, que repassa sem guardar | O acesso de fora | DEC-032, DEC-042, DEC-137 |
 | As frases prontas de que o mordomo está parado (sem nada da casa) | O WhatsApp de titulares e moradores | Avisar que a casa está sem internet ou a OpenAI fora do ar | DEC-088 |
 | Um resumo de cada número de titular e morador (não o número nem o nome) | O banco da AVX | Saber, com a casa fora do ar, a quem mandar as frases prontas | DEC-091, DEC-140, DEC-147 |
@@ -142,7 +142,6 @@ túnel). `[Base: DEC-053, ADR 0011, ADR 0012]` Lá ficam:
 - **o resumo dos números:** um código feito de cada número de titular e morador com uma chave secreta da AVX. A AVX
   não guarda o número nem o nome, mas o código continua sendo dado pessoal `[Base: DEC-091, DEC-140, DEC-147]`;
 - **os sinais técnicos** de cada Central `[Base: DEC-010]`;
-- **as conversas do mordomo pelo WhatsApp**, na Evolution da AVX `[Base: DEC-043, DEC-053]`;
 - **a situação da mensalidade** de cada casa `[Base: DEC-032, DEC-125]`;
 - **a equipe da AVX:** quem tem qual papel (venda, suporte, administrador) e os instaladores credenciados
   `[Base: DEC-029, DEC-030, DEC-130]`.
@@ -179,11 +178,11 @@ A AVX trata como sensíveis a **voz**, a **imagem** e a **biometria**. `[Base: D
 > identificar a pessoa (biometria). Tratá-las como sensíveis é uma escolha mais protetora da AVX (DEC-012); conferir se
 > o texto deve dizer que é uma escolha.
 
-- **A voz:** só o áudio do pedido vai à OpenAI, sem nome, para virar texto. A AVX não guarda a voz de ninguém; pelo
-  WhatsApp, o áudio é apagado logo depois de virar texto. `[Base: DEC-012, DEC-020, DEC-043]`
+- **A voz:** só o áudio do pedido vai à OpenAI, sem nome, para virar texto. A AVX não guarda a voz de ninguém; nem a
+  Evolution, que liga a AVX ao WhatsApp, guarda o áudio. `[Base: DEC-012, DEC-020, DEC-220]`
 - **A imagem:** o produto não tem vídeo ao vivo. A foto de uma câmera só é tirada quando alguém pergunta sobre ela, e
-  vai à OpenAI nesse momento. Pelo App AVX, não é guardada. **Pelo WhatsApp, fica na conversa** (seção 10).
-  `[Base: DEC-035, DEC-052]`
+  vai à OpenAI nesse momento. Pelo App AVX, não é guardada. **Pelo WhatsApp, fica na conversa**, no celular de quem
+  pediu; a AVX não guarda. `[Base: DEC-035, DEC-052, DEC-220]`
 - **A biometria** (a digital ou o rosto) fica **na própria fechadura**: o produto só recebe "abriu" ou "não abriu".
   `[Base: DEC-014]`
 - **A presença:** os sensores percebem que há alguém num ambiente, mas não identificam quem é. `[Base: DEC-012]`
@@ -207,8 +206,8 @@ Cada pessoa dá um consentimento **por finalidade**, pedido **no primeiro uso**,
 Sem o consentimento, a casa funciona; só aquela finalidade fica desligada para aquela pessoa. O mordomo **nunca** dá nem
 retira um consentimento por alguém. `[Base: DEC-039, DEC-086]`
 
-Quando alguém retira o consentimento do WhatsApp, as conversas e as fotos dela na Evolution são apagadas; o que está no
-WhatsApp do próprio celular fica com ela. `[Base: DEC-061]` Quando retira o consentimento do mordomo, as lembranças
+Quando alguém retira o consentimento do WhatsApp, o mordomo para de atender por lá. A AVX não guarda as conversas do
+WhatsApp fora da Central, e o que está no WhatsApp do próprio celular fica com a pessoa. `[Base: DEC-061, DEC-220]` Quando retira o consentimento do mordomo, as lembranças
 dela ficam paradas na Central, sem ir à OpenAI, e ela pode apagá-las. `[Base: DEC-090]`
 
 > [!NOTE]
@@ -226,7 +225,7 @@ dela ficam paradas na Central, sem ir à OpenAI, e ela pode apagá-las. `[Base: 
   DEC-072, DEC-166, DEC-167; LGPD, art. 14, § 1º]`
 - **Hóspedes e funcionários:** o produto percebe presença, sem identificar ninguém. O titular e os moradores adultos
   têm um **texto pronto de aviso** para eles, em Ajustes › Pessoas, que diz também que a foto de uma câmera pedida pelo
-  WhatsApp pode mostrá-los e fica guardada. `[Base: DEC-012, DEC-052, DEC-093]`
+  WhatsApp pode mostrá-los e fica no celular de quem pediu. `[Base: DEC-012, DEC-052, DEC-093, DEC-220]`
 
 > [!NOTE]
 > **Revisão jurídica:** a declaração do titular (DEC-167) atende ao art. 14, § 1º, pela forma de "esforço razoável"
@@ -234,12 +233,13 @@ dela ficam paradas na Central, sem ir à OpenAI, e ela pode apagá-las. `[Base: 
 
 > [!WARNING]
 > **Risco registrado (DEC-052):** a foto de uma câmera pedida pelo WhatsApp pode mostrar um hóspede ou um funcionário,
-> que não deu consentimento, e fica guardada na Evolution sem prazo. O aviso pronto conta isso a eles, mas não pede o
+> que não deu consentimento, e fica na conversa do celular de quem pediu (a AVX não guarda, DEC-220). O aviso pronto
+> conta isso a eles, mas não pede o
 > consentimento deles.
 
 > [!NOTE]
 > **Na publicação (DEC-164):** o texto pronto de aviso para hóspedes e funcionários são três frases (a casa percebe
-> presença sem identificar; tem câmeras em tais lugares; uma foto pedida pelo WhatsApp fica guardada), escritas junto
+> presença sem identificar; tem câmeras em tais lugares; uma foto pedida pelo WhatsApp fica no celular de quem pediu), escritas junto
 > com a publicação desta Política.
 
 ## 9. O acesso da AVX à Central
@@ -284,8 +284,8 @@ lê só até a entrega. `[Base: DEC-030, DEC-034, DEC-049, DEC-104, DEC-105, DEC
 | --- | --- | --- |
 | O histórico da casa, na Central | **Até o disco encher**; aí a Central apaga sozinha o mais antigo. O titular pode apagar antes | DEC-037, DEC-047 |
 | As lembranças de cada pessoa, na Central | Até ela apagar, sair da casa ou o "entregar a casa" | DEC-038, DEC-087, DEC-090 |
-| As conversas do mordomo e os avisos pelo WhatsApp, na Evolution (o texto, os avisos e as fotos pedidas por lá) | **Sem prazo**, até o "entregar a casa", até a pessoa sair da casa ou retirar o consentimento do WhatsApp | DEC-043, DEC-052, DEC-061, DEC-138 |
-| O áudio dos pedidos | A AVX não guarda; pelo WhatsApp, é apagado logo depois de virar texto | DEC-020, DEC-043 |
+| As conversas do mordomo e os avisos pelo WhatsApp, na Evolution | **Não são gravadas**: a Evolution só entrega. O texto da conversa fica na Central, como o do App AVX; o que está no celular fica com a pessoa | DEC-216, DEC-220 |
+| O áudio dos pedidos | A AVX não guarda, nem pelo App AVX nem pelo WhatsApp | DEC-020, DEC-220 |
 | A foto pedida pelo App AVX | Não é guardada depois da resposta | DEC-035 |
 | O cadastro de quem não comprou | Até 2 anos depois do último contato | DEC-031 |
 | O cadastro de quem comprou, a proposta, o contrato e o termo de entrega | Enquanto houver contrato e garantia, mais 5 anos depois do fim da garantia (**revisão jurídica**: confirmar o prazo fiscal, DEC-108) | DEC-031, DEC-108, DEC-109 |
@@ -315,7 +315,7 @@ A AVX não vende dados. Usa estes serviços para o produto funcionar:
 | Serviço | O que recebe | Onde | Base |
 | --- | --- | --- | --- |
 | **OpenAI** | O pedido, o contexto completo, o áudio e as fotos, com uma chave só daquela Central | Estados Unidos | DEC-009, DEC-035, DEC-136, DEC-146 |
-| **WhatsApp** (Meta) | As mensagens com o mordomo, os avisos e as frases prontas. A Evolution, que liga a AVX ao WhatsApp, **não é oficial** | Exterior | DEC-018, DEC-043, DEC-053 |
+| **WhatsApp** (Meta) | As mensagens com o mordomo, os avisos e as frases prontas. A Evolution, que liga a AVX ao WhatsApp, **não é oficial** e não grava as conversas | Exterior | DEC-018, DEC-053, DEC-220 |
 | **Apple ou Google** | O aviso **cifrado** para o navegador do celular; nem eles nem a AVX leem o texto | Exterior | DEC-138 |
 | **Asaas** | Para cobrar o sinal, o restante e a mensalidade: nome, CPF ou CNPJ, e-mail e o que o meio de pagamento pede (no cartão, também o telefone, o CEP e o número do endereço) | Brasil | DEC-125 |
 | **Resend** | Os e-mails de e para a AVX (`sac@`, `privacidade@`); quem lê os recebidos é o encarregado, no painel do Resend | Envio por São Paulo; os dados ficam nos Estados Unidos | DEC-063, DEC-065 |
@@ -352,10 +352,10 @@ Dentro da casa, sem pedir à AVX: `[Base: DEC-037, DEC-087, DEC-039]`
 
 - cada pessoa vê, corrige e apaga as suas lembranças e retira os seus consentimentos, no App AVX;
 - o titular apaga o histórico da casa e tira moradores;
-- o titular pede o "entregar a casa", que apaga tudo da Central, as conversas daquela casa na Evolution e os resumos
+- o titular pede o "entregar a casa", que apaga tudo da Central, confere que nada daquela casa ficou na Evolution, apaga os resumos
   dos números, apaga a chave da OpenAI daquela Central, cancela a mensalidade no Asaas, tira os sinais técnicos do
   servidor e remove a Central do túnel. O pedido é feito em até 15 dias, e o titular pode desistir enquanto espera.
-  `[Base: DEC-012, DEC-038, DEC-043, DEC-134, DEC-146, DEC-162]`
+  `[Base: DEC-012, DEC-038, DEC-134, DEC-146, DEC-162, DEC-220]`
 
 O que fica na AVX depois do "entregar a casa": o projeto da casa, para reinstalar se precisar, e o cadastro, pelos
 prazos da seção 10. Quando a casa é vendida, o projeto da casa passa ao novo dono, sem os dados do anterior.

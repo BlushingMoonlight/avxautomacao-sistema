@@ -34,9 +34,8 @@ flowchart LR
   casa, DEC-010, `sinais_tecnicos`), a **versão** dela e se passou na casa de teste (`atualizacao_central`) e o **projeto da casa**
   (`projeto_casa`, DEC-017, DEC-113).
 - **Não vê, no painel:** quem está em casa, o histórico, as cenas da família, as conversas com o mordomo, as câmeras.
-  O que sai da casa é só o da lista fechada do [dados.md](dados.md), seção 9 (DEC-015). A exceção que fica nos sistemas
-  da AVX são as conversas do mordomo pelo WhatsApp, guardadas na Evolution da AVX (DEC-043, DEC-053), que o painel não
-  mostra e que o "entregar a casa" apaga.
+  O que sai da casa é só o da lista fechada do [dados.md](dados.md), seção 9 (DEC-015). Nem as conversas do mordomo pelo
+  WhatsApp ficam nos sistemas da AVX: a Evolution só entrega e não grava (DEC-220).
 - **O acesso não se corta:** o cliente não corta o acesso da AVX (DEC-010); o risco jurídico é tarefa do Jean
   (DEC-016).
 - **Entrar não deixa registro** (DEC-041). Risco registrado: o titular não fica sabendo quando a AVX entra, e a AVX não
@@ -174,12 +173,12 @@ sequenceDiagram
   A->>P: confere e faz, com confirmação
   P->>C: reset total (DEC-038)
   C->>C: apaga tudo, inclusive as cenas de entrega
-  P->>P: apaga as conversas e os avisos daquela casa na Evolution (DEC-043, DEC-164), os sinais técnicos, a assinatura do Asaas (DEC-134) e os resumos dos números (DEC-162), e remove o nó do túnel (DEC-023)
+  P->>P: confere que nada daquela casa ficou na Evolution (DEC-220), apaga os sinais técnicos, a assinatura do Asaas (DEC-134) e os resumos dos números (DEC-162), e remove o nó do túnel (DEC-023)
   Note over P: o projeto da casa fica na AVX (DEC-017) e passa à casa vendida do novo dono, quando houver (DEC-162)
 ```
 
 - O titular pede (J8, DEC-029); o administrador faz (P6). É **reset total**: apaga tudo da Central, inclusive as cenas de
-  entrega (DEC-038), as conversas daquela casa na Evolution (DEC-043) e o nó da Central no túnel (DEC-023).
+  entrega (DEC-038), confere que nada daquela casa ficou na Evolution (DEC-220) e apaga o nó da Central no túnel (DEC-023).
 - O **projeto da casa** continua na AVX (DEC-017, DEC-038); se já houver a casa vendida do novo dono, passa a ela, sem os
   dados do anterior (DEC-162).
 - **O novo dono:** a Central volta ao túnel com uma **chave nova**, a AVX recarrega o projeto da casa e o novo titular
@@ -188,8 +187,8 @@ sequenceDiagram
   espera, o titular vê em J8 que o pedido foi feito e **pode desistir ali**; o pedido fica no início do painel até ser
   feito (DEC-134).
 - **No reset**, a **assinatura do Asaas** daquela casa é **cancelada**, os **sinais técnicos** guardados daquela
-  Central **saem do servidor**, os **resumos dos números** daquela casa saem do banco `avx` (DEC-162) e os **avisos pelo
-  WhatsApp** saem da Evolution com as conversas (DEC-164); a casa vendida fica no cadastro pelo prazo de quem comprou (DEC-031, DEC-134).
+  Central **saem do servidor**, os **resumos dos números** daquela casa saem do banco `avx` (DEC-162) e a Evolution, que não grava as conversas
+  nem os avisos, é conferida (DEC-220); a casa vendida fica no cadastro pelo prazo de quem comprou (DEC-031, DEC-134).
 
 ## A mensalidade e a frota
 
