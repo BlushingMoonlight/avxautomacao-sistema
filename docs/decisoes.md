@@ -4,7 +4,24 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-209**.
+Próximo número livre: **DEC-210**.
+
+## DEC-209 — As preferências de avisos na Central, com as de começo por papel
+
+Decisão técnica da sessão, de 06/12/2026, que liga a tela J3 da [árvore](fluxo/arvore.md) à Central de verdade, no
+`preferencias_avisos` do [dicionário](fluxo/dados.md) (a tabela `avx.preferencias_avisos` do Postgres local, o
+[`003_avisos.sql`](../central/integracao/custom_components/avx/sql/003_avisos.sql)):
+
+- **os avisos que cada papel escolhe:** o titular, a cena nova do mordomo (é ele quem dá o sim, DEC-019), o que o
+  mordomo fez e a casa vazia, destrancada ou desarmada; o morador adulto, os dois últimos; o morador com limites, só o
+  silêncio. O de segurança não se escolhe nem silencia (DEC-051);
+- **as de começo** (leitura da sessão, que o Jean pode mudar): todos no App AVX e nenhum por mensagem, porque a
+  mensagem pede o consentimento dela (DEC-039); o silêncio das 22h às 7h (DEC-083); o lembrete do titular ligado
+  (DEC-168). A pessoa muda e vale na hora;
+- as preferências saem com a pessoa e no "entregar a casa"; nada sai da casa.
+
+Mandar os avisos de verdade (no celular e por mensagem) chega com o PR dos avisos; a mensagem por WhatsApp, só com o
+consentimento dela.
 
 ## DEC-208 — As regras da instalação são as automações do Home Assistant
 

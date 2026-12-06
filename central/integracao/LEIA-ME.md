@@ -37,7 +37,7 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 | [`custom_components/avx/porta.py`](custom_components/avx/porta.py) | A porta própria: entrar, os pedidos com a chave, ouvir a casa e o caminho só do servidor, que chega pelo túnel com a chave dele |
 | [`custom_components/avx/ha_mapa.py`](custom_components/avx/ha_mapa.py) | A tradução, com testes: a entidade do Home Assistant vira o aparelho do contrato, o comando vira o serviço, e a cena do `scenes.yaml` vira a cena de entrega |
 | [`custom_components/avx/ha.py`](custom_components/avx/ha.py) | A casa de verdade: lê as áreas, as entidades e as cenas do Home Assistant e chama os serviços dele |
-| [`custom_components/avx/banco.py`](custom_components/avx/banco.py) e [`sql/`](custom_components/avx/sql/) (o `001_entrada.sql` e o `002_entrada_sem_prazo.sql`) | O banco local: as tabelas do esquema `avx`, que a integração aplica ao subir, cada arquivo uma vez (DEC-194), e o armazém no Postgres |
+| [`custom_components/avx/banco.py`](custom_components/avx/banco.py) e [`sql/`](custom_components/avx/sql/) (do `001_entrada.sql` em diante) | O banco local: as tabelas do esquema `avx`, que a integração aplica ao subir, cada arquivo uma vez (DEC-194), e o armazém no Postgres |
 | [`custom_components/avx/__init__.py`](custom_components/avx/__init__.py) e [`manifest.json`](custom_components/avx/manifest.json) | O componente `avx`: lê o bloco `avx:` do `configuration.yaml`, liga tudo e abre a porta com o certificado |
 | [`testes/`](testes/base.py) | A casa falsa e os testes |
 
@@ -57,7 +57,7 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 - **O acesso de fora:** só os adultos, com a mensalidade; quem confere é a Central, e o portão só repassa (DEC-204).
 
 O que ainda responde "ainda não está ligado nesta Central": desfazer o que a casa fez, responder a um aviso e os
-outros ajustes (o responsável pela criança, o código novo de quem trocou de celular, montar uma regra, os avisos, os
+outros ajustes (o responsável pela criança, o código novo de quem trocou de celular, montar uma regra, os
 consentimentos, o que o mordomo lembra), que ganham tabelas no passo 3, e o
 mordomo (PR 17).
 
@@ -83,9 +83,13 @@ App AVX mostra cada uma em três partes, que o instalador escreve na descrição
 
 Uma descrição sem as partes aparece inteira no "quando". As regras que a própria família monta (J2a) chegam depois.
 
-**O estado da casa ainda não está completo:** os Ajustes chegam no formato inteiro, mas os avisos de cada
-pessoa, os consentimentos e o que o mordomo lembra vêm vazios (o horário de silêncio, o de começo, das 22h às 7h), e
-os avisos e "A casa agiu" ainda não vêm. Eles chegam nos próximos PRs, com as tabelas deles.
+**Os avisos de cada pessoa (J3, DEC-209):** quais avisos ela recebe e por onde (o App AVX e a mensagem), o horário de
+silêncio e, no titular, o lembrete de testar a sirene e os sensores, no `avx.preferencias_avisos` (o `003_avisos.sql`).
+De começo: os do papel no App AVX, nenhum por mensagem, o silêncio das 22h às 7h e o lembrete ligado. O aviso de
+segurança não se escolhe. Mandar os avisos (no celular e por mensagem) chega com o PR dos avisos.
+
+**O estado da casa ainda não está completo:** os consentimentos e o que o mordomo lembra vêm vazios, e os avisos e "A
+casa agiu" ainda não vêm. Eles chegam nos próximos PRs, com as tabelas deles.
 
 **O link da mensagem** (DEC-198, DEC-201): com o `codigo_central` no bloco `avx:` (o código desta Central, "AVX-" e os
 algarismos, DEC-132), o convite volta com o link `https://app.avxautomacao.com.br/#/entrar/convite/<código da

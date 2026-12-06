@@ -20,6 +20,7 @@ class ArmazemMemoria:
         self.esperas: dict[str, object] = {}      # celular, ou "*" -> até quando espera
         self.cenas: dict[str, dict] = {}          # as cenas da família e do mordomo: id -> cena
         self.favoritas: dict[str, list] = {}      # pessoa -> [id da cena]
+        self.avisos: dict[str, dict] = {}         # pessoa -> as preferências de avisos (J3)
 
     # As pessoas
     async def pessoa(self, id_):
@@ -37,6 +38,7 @@ class ArmazemMemoria:
     async def apagar_pessoa(self, id_):
         self.pessoas.pop(id_, None)
         self.favoritas.pop(id_, None)
+        self.avisos.pop(id_, None)
 
     # Os códigos (só o resumo de cada um, nunca o código)
     async def gravar_codigo(self, codigo):
@@ -116,5 +118,12 @@ class ArmazemMemoria:
         self.favoritas[pessoa] = list(lista)
 
     # Entregar a casa (J8): sai tudo o que é das pessoas
+    # As preferências de avisos (J3)
+    async def avisos_de(self, pessoa):
+        return deepcopy(self.avisos.get(pessoa))
+
+    async def gravar_avisos(self, pessoa, dados):
+        self.avisos[pessoa] = deepcopy(dados)
+
     async def apagar_tudo(self):
         self.__init__()

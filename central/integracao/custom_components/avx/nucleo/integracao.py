@@ -335,6 +335,8 @@ class Integracao:
 
     async def _ajustes(self, sessao):
         aj = self._ajustes_vazios(sessao, "ativa" if self.mensalidade else "sem")
+        if sessao.papel != INSTALADOR:
+            aj["avisos"] = await self._avisos(sessao)
         if sessao.papel in (TITULAR, MORADOR, INSTALADOR):
             # J2: as regras da instalação, que o titular liga e desliga e o morador lê (DEC-046); o instalador vê as
             # que monta, no Home Assistant
@@ -357,6 +359,17 @@ class Integracao:
                              "por": por, "porNome": nomes.get(por, ""), "vence": c["vence"].isoformat()})
         aj["convites"] = convites
         return aj
+
+    async def _avisos(self, sessao):
+        """As preferências de avisos da pessoa (J3), com as de começo no que ela ainda não mudou."""
+        guardadas = await self.armazem.avisos_de(sessao.id) or {}
+        av = {"silencio": list(guardadas.get("silencio") or regras.SILENCIO)}
+        for tipo in regras.AVISOS_DO_PAPEL.get(sessao.papel, ()):
+            canais = guardadas.get(tipo) or {}
+            av[tipo] = {c: bool(canais.get(c, c == "app")) for c in regras.CANAIS}
+        if sessao.papel == TITULAR:
+            av["lembrete"] = bool(guardadas.get("lembrete", True))
+        return av
 
     @staticmethod
     def _pessoa_para_app(p):
@@ -654,6 +667,29 @@ class Integracao:
                 return _nao("Essa regra não está aqui.")
             if not await self.casa.ligar_regra(id_, ligada):
                 return _nao("A regra não respondeu. Tente de novo daqui a pouco.")
+            self.mudou()
+            return _sim()
+        if oque in ("aviso", "silencio", "lembrete"):
+            av = await self._avisos(sessao)
+            if oque == "aviso":
+                # { tipo, canal, sim }: a própria pessoa, nos avisos do papel dela (J3)
+                tipo, canal, sim = dados.get("tipo"), dados.get("canal"), dados.get("sim")
+                if tipo not in regras.AVISOS_DO_PAPEL.get(sessao.papel, ()) or canal not in regras.CANAIS \
+                        or not isinstance(sim, bool):
+                    return _nao("Esse aviso não se muda aqui.")
+                av[tipo][canal] = sim
+            elif oque == "silencio":
+                # { horario: "22:00-07:00" }
+                partes = str(dados.get("horario") or "").split("-")
+                if len(partes) != 2 or not all(re.fullmatch(r"([01][0-9]|2[0-3]):[0-5][0-9]", p) for p in partes):
+                    return _nao("Escolha o começo e o fim do silêncio.")
+                av["silencio"] = partes
+            else:
+                # { sim }: o lembrete de testar a sirene e os sensores é do titular (DEC-168)
+                if sessao.papel != TITULAR or not isinstance(dados.get("sim"), bool):
+                    return _nao("O lembrete é do titular.")
+                av["lembrete"] = dados["sim"]
+            await self.armazem.gravar_avisos(sessao.id, av)
             self.mudou()
             return _sim()
         if oque == "titularidade":

@@ -350,6 +350,43 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         r = await self.ajustar(self.marina, "regra", {"id": "luz-sol", "ligada": True})
         self.assertEqual(r["motivo"], "A regra não respondeu. Tente de novo daqui a pouco.")
 
+    # J3: os avisos de cada pessoa
+    async def test_os_avisos_de_comeco(self):
+        av = (await self.estado(self.marina))["ajustes"]["avisos"]
+        self.assertEqual(av, {"silencio": ["22:00", "07:00"], "cena": {"app": True, "mensagem": False},
+                              "agiu": {"app": True, "mensagem": False},
+                              "casa-vazia": {"app": True, "mensagem": False}, "lembrete": True})
+        self.assertEqual(set((await self.estado(self.rafael))["ajustes"]["avisos"]), {"silencio", "agiu", "casa-vazia"})
+        self.assertEqual((await self.estado(self.theo))["ajustes"]["avisos"], {"silencio": ["22:00", "07:00"]})
+
+    async def test_mudar_os_avisos(self):
+        self.assertTrue((await self.ajustar(self.rafael, "aviso", {"tipo": "agiu", "canal": "mensagem", "sim": True}))["ok"])
+        self.assertTrue((await self.ajustar(self.rafael, "silencio", {"horario": "23:00-08:00"}))["ok"])
+        av = (await self.estado(self.rafael))["ajustes"]["avisos"]
+        self.assertEqual((av["agiu"], av["silencio"]), ({"app": True, "mensagem": True}, ["23:00", "08:00"]))
+        self.assertEqual((await self.estado(self.marina))["ajustes"]["avisos"]["silencio"], ["22:00", "07:00"])
+        self.assertTrue((await self.ajustar(self.theo, "silencio", {"horario": "21:00-07:00"}))["ok"])
+        self.assertTrue((await self.ajustar(self.marina, "lembrete", {"sim": False}))["ok"])
+        self.assertFalse((await self.estado(self.marina))["ajustes"]["avisos"]["lembrete"])
+
+    async def test_os_avisos_que_nao_se_mudam(self):
+        for chave, oque, dados in [
+            (self.rafael, "aviso", {"tipo": "cena", "canal": "app", "sim": False}),       # a cena é do titular
+            (self.marina, "aviso", {"tipo": "seguranca", "canal": "app", "sim": False}),  # não se desliga (DEC-051)
+            (self.marina, "aviso", {"tipo": "agiu", "canal": "sms", "sim": True}),
+            (self.marina, "aviso", {"tipo": "agiu", "canal": "app", "sim": "nao"}),
+            (self.theo, "aviso", {"tipo": "agiu", "canal": "app", "sim": False}),
+            (self.marina, "silencio", {"horario": "25:00-07:00"}),
+            (self.marina, "silencio", {"horario": "22:00"}),
+            (self.rafael, "lembrete", {"sim": False}),
+        ]:
+            self.assertFalse((await self.ajustar(chave, oque, dados))["ok"], (oque, dados))
+
+    async def test_os_avisos_saem_com_a_pessoa(self):
+        await self.ajustar(self.rafael, "silencio", {"horario": "23:00-08:00"})
+        await self.ajustar(self.marina, "tirar", {"id": "rafael"})
+        self.assertIsNone(await self.arm.avisos_de("rafael"))
+
     async def test_por_e_tirar_os_limites(self):
         self.assertFalse((await self.ajustar(self.rafael, "pessoa", {"id": "theo", "limites": False}))["ok"])
         r = await self.ajustar(self.marina, "pessoa", {"id": "rafael", "limites": True,

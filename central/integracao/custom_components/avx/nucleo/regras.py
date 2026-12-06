@@ -32,3 +32,9 @@ MOTIVO_ESPERA = "Foram muitas tentativas. Espere 15 minutos e tente de novo."
 
 # O horário de silêncio dos avisos, das 22h às 7h, até a pessoa mudar (DEC-083)
 SILENCIO = ("22:00", "07:00")
+
+# Os avisos que cada papel escolhe por onde recebe (J3, DEC-040): a cena nova do mordomo vai a quem dá o sim a ela, o
+# titular (DEC-019); o que o mordomo fez e a casa vazia, aos adultos. O de segurança não se escolhe (DEC-051). De
+# começo, todos no App AVX e nenhum por mensagem: a mensagem pede o consentimento dela (DEC-039).
+AVISOS_DO_PAPEL = {"titular": ("cena", "agiu", "casa-vazia"), "morador": ("agiu", "casa-vazia"), "limites": ()}
+CANAIS = ("app", "mensagem")

@@ -222,7 +222,15 @@ class ArmazemPostgres:
                                 [(pessoa, cena, i) for i, cena in enumerate(lista)])
 
     # Entregar a casa (J8): todas as tabelas do esquema, menos avx.versoes (o test_banco.py confere a lista)
-    TABELAS = ("pessoas", "codigos", "entradas", "tentativas", "esperas", "cenas", "favoritas")
+    # As preferências de avisos (J3; sql/003)
+    async def avisos_de(self, pessoa):
+        return await self.pool.fetchval("SELECT dados FROM avx.preferencias_avisos WHERE pessoa = $1", pessoa)
+
+    async def gravar_avisos(self, pessoa, dados):
+        await self.pool.execute("INSERT INTO avx.preferencias_avisos (pessoa, dados) VALUES ($1, $2) "
+                                "ON CONFLICT (pessoa) DO UPDATE SET dados = $2", pessoa, dados)
+
+    TABELAS = ("pessoas", "codigos", "entradas", "tentativas", "esperas", "cenas", "favoritas", "preferencias_avisos")
 
     async def apagar_tudo(self):
         await self.pool.execute("TRUNCATE " + ", ".join(f"avx.{t}" for t in self.TABELAS))
