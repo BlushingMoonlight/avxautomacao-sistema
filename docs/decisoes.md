@@ -9,8 +9,8 @@ Próximo número livre: **DEC-205**.
 ## DEC-204 — O portão do App AVX: um nginx que só repassa, e a Central que confere
 
 Decisão técnica da sessão, de 06/12/2026, que põe em código o item 4 do ADR 0013 (o portão, DEC-137) e o caminho de
-fora da DEC-201, com o item 4 mudado pela [proposta](propostas/adr-0013-portao.md) que o orquestrador aplicou no
-`saas-standards` antes do Merge (o portão repassa e a Central confere; muda em parte a DEC-137). O código está em [`servidor/`](../servidor/LEIA-ME.md), com o teste `scripts/portao_teste.mjs` (a
+fora da DEC-201, no texto do item 4 mudado em 06/12/2026 ([saas-standards#42](https://github.com/BlushingMoonlight/saas-standards/pull/42)):
+o portão repassa e a Central confere (muda em parte a DEC-137). O código está em [`servidor/`](../servidor/LEIA-ME.md), com o teste `scripts/portao_teste.mjs` (a
 Action "Conferir o servidor"):
 
 - **o portão é um nginx** no projeto `avx` do Dokploy, que serve as telas do App AVX (a pasta `app/`) em

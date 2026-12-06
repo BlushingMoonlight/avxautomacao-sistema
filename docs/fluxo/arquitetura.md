@@ -91,7 +91,7 @@ Tudo no projeto `avx` do Dokploy, na VPS da Hostinger, em São Paulo (DEC-053, A
 | **Evolution** | O WhatsApp do mordomo; guarda o texto e as fotos da conversa e os avisos mandados por lá (DEC-164), para sempre, até o entregar a casa ou a pessoa sair ou retirar o consentimento | DEC-018, DEC-043, DEC-052, DEC-053, DEC-061 |
 | **Headscale** | O túnel da frota: as Centrais e o servidor da AVX (etiqueta `servidor`); diz ao n8n se cada Central está ligada; no endereço automático do Dokploy, como o n8n | DEC-023, DEC-139, DEC-141, DEC-163, ADR 0010 |
 | **Painel da AVX** | A frota, os clientes, as casas vendidas, as atualizações ([frota.md](frota.md)), num endereço com HTTPS (`painel.avxautomacao.com.br`), com o e-mail da AVX e a verificação em duas etapas | DEC-010, DEC-029, DEC-130 |
-| **O portão do App AVX** | `app.avxautomacao.com.br`: as telas do App AVX e, fora de casa, o repasse pelo túnel à Central daquela casa, sem guardar nada; quem confere a mensalidade e o papel é a Central | DEC-032, DEC-042, DEC-137, DEC-204 |
+| **O portão do App AVX** | `app.avxautomacao.com.br`: as telas do App AVX e, fora de casa, o repasse pelo túnel à Central daquela casa, sem guardar nada; quem confere a mensalidade e o papel é a Central (ADR 0013, item 4) | DEC-032, DEC-042, DEC-137, DEC-204 |
 
 ## Fora
 
