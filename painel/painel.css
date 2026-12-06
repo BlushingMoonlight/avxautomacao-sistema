@@ -1,0 +1,42 @@
+/* O painel técnico (DEC-213): o que é só do painel, copiado da prancheta aprovada (prototipo/painel/ do avxautomacao).
+   Só var(--...) dos tokens; o resto vem dos componentes. Começa no claro (DEC-143). */
+body { margin: 0; background: var(--fundo); color: var(--texto); }
+.pn { container-type: inline-size; min-height: 100vh; }
+
+/* O topo: a marca, quem entrou e, no estreito, o "Seções" */
+.pn-topo { display: flex; align-items: center; gap: var(--espaco-4); min-height: var(--navh); padding: 0 var(--espaco-5); border-bottom: var(--espessura-linha) solid var(--linha); }
+.pn-marca { display: inline-flex; align-items: center; min-height: var(--alvo); font-weight: var(--peso-forte); letter-spacing: var(--ls-texto); color: var(--texto); text-decoration: none; }
+.pn-marca__ponto { color: var(--acento); }
+.pn-quem { margin-left: auto; font-size: var(--letra-pequena); }
+.pn-abrir { flex: none; }
+
+/* O corpo: no estreito, só o conteúdo (as seções ficam atrás do "Seções") */
+.pn-corpo { display: grid; grid-template-columns: minmax(0, 1fr); }
+.pn-nav { display: none; }
+.pn-conteudo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-5); align-content: start; padding: var(--espaco-5); max-width: var(--max); }
+.pn-conteudo > p { margin: 0; }
+.pn-conteudo .lista__texto { min-width: 0; overflow-wrap: anywhere; }
+.pn-cab { display: grid; gap: var(--espaco-1); }
+.pn-cab > * { margin: 0; }
+.pn-nav__item { display: flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-3); border-radius: var(--raio-1); color: var(--texto-2); text-decoration: none; font-size: var(--letra-pequena); }
+.pn-nav__item[aria-current="page"] { color: var(--texto); background: var(--superficie); font-weight: var(--peso-medio); }
+
+/* As seções numa coluna à esquerda, no largo (a variante A, aprovada pelo Jean). O 44rem da condição é o da prancheta:
+   a condição de um @container não aceita var(--...) */
+@container (min-width: 44rem) {
+  .pn-abrir { display: none; }
+  .pn-nav { display: flex; flex-direction: column; gap: var(--espaco-1); padding: var(--espaco-3); border-right: var(--espessura-linha) solid var(--linha); }
+  .pn-corpo { grid-template-columns: calc(var(--espaco-8) * 3) minmax(0, 1fr); min-height: calc(100vh - var(--navh)); }
+  .pn-nav__fim { margin-top: var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); border-radius: 0; }
+}
+
+/* As ações: a principal primeiro; o perigoso no fim, separado por uma linha */
+.pn-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
+.pn-acoes--pilha { display: grid; }
+.pn-perigo { display: grid; gap: var(--espaco-2); justify-items: start; padding-top: var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); }
+.pn-perigo > p { margin: 0; }
+
+/* As seções no celular */
+.pn-folha { display: grid; }
+.pn-folha a { display: flex; align-items: center; min-height: var(--alvo-confortavel); border-bottom: var(--espessura-linha) solid var(--linha-suave); color: var(--texto); text-decoration: none; }
+.pn-folha__fim { margin-top: var(--espaco-5); }

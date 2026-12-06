@@ -4,7 +4,25 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-213**.
+Próximo número livre: **DEC-214**.
+
+## DEC-213 — O painel técnico em código, uma seção por PR, começando pelo Início e pelas Centrais
+
+Decisão técnica da sessão, de 06/12/2026, que começa a linha 16 do [plano](planos/projeto-inteiro.md): o painel
+técnico em código, na pasta [`painel/`](../painel/LEIA-ME.md), a partir da prancheta aprovada (variante A, DEC-160),
+sem mudar o [fluxo](fluxo/frota.md):
+
+- **como o App AVX** (DEC-120): uma seção por PR; o design é a cópia fixa dos tokens e dos componentes do
+  `avxautomacao`; a frota é simulada, com Centrais inventadas e sem nome de morador nem endereço, até o servidor da
+  AVX mandar a de verdade. A Action "Conferir o painel" roda os testes só no PR que mexe nele, sem rotina agendada
+  (ADR 0016);
+- **este primeiro PR:** o Início (P), com a Central sem sinal há 24 horas e a frota em números, e as Centrais (P1 e
+  P1a), com o achar pelo código, os sinais e a história, entrar para consertar e, só para o administrador, voltar à
+  versão anterior, com a confirmação. O suporte encontra só Início e Centrais;
+- **as seções que faltam aparecem quando chegam:** cada papel vê só as seções que já existem; o pedido de entregar a
+  casa e a versão esperando liberar entram no Início com P6 e P2;
+- **a ordem das próximas:** Atualizações (P2), Casas vendidas (P4), Instaladores (P5), Equipe (P7), Entregar a casa
+  (P6), Clientes (P3); depois, a entrada da equipe (DEC-130) e a frota de verdade. Aí a prancheta sai do site.
 
 ## DEC-212 — Os sinais técnicos de verdade da Central, com os limites do alerta
 
