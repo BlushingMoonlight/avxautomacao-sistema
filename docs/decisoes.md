@@ -4,7 +4,35 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-203**.
+Próximo número livre: **DEC-204**.
+
+## DEC-203 — GEO no site da AVX, no mesmo padrão do site do RXSync
+
+Pedido do Jean de 06/12/2026, registrado em 06/12/2026. Os clientes do RXSync chegaram pelo ChatGPT; o site da AVX
+passa a ser escrito para ser lido e citado pela busca e pelos assistentes de IA, **no mesmo padrão do site do RXSync**
+(que não muda). A pesquisa, com as fontes, está em [`design/pesquisa-geo.md`](design/pesquisa-geo.md); o fluxo, na
+seção 7 do [`venda.md`](fluxo/venda.md); as funcionalidades são a F-107 e a F-108.
+
+- **O `robots.txt`** nomeia e libera os buscadores e os robôs de IA (OAI-SearchBot, ChatGPT-User, GPTBot,
+  PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, ClaudeBot, Google-Extended, Applebot-Extended,
+  Bingbot, Applebot, CCBot, Meta-ExternalAgent), barra o Bytespider e deixa fora as páginas de uso e de trabalho: a
+  demonstração do App AVX (`app.html`, que ganha o noindex e sai do sitemap), os protótipos e o material de vendas;
+- **as perguntas frequentes do Início** (com o FAQPage nos dados estruturados, ao lado da Organization e do
+  Service/Offer que já existiam, sem preço) saem do conhecimento da Maria, como no RXSync (a decisão 258 do `rxsync-sistema`): as
+  respostas com "site: sim" (a Maria e o site dizem o mesmo) e as com "site: só" (só o site; a Maria não as recebe).
+  O assunto é a pergunta. O `node scripts/maria_conhecimento.mjs --faq` grava a lista, que o site copia em
+  `scripts/faq.json` e monta com o `scripts/faq_montar.mjs`; o `verificar_site.mjs` de lá acusa a diferença. Entram 16
+  perguntas: 11 que a Maria já respondia e 5 só do site (o valor, o arquiteto, o que a automação controla, como pedir
+  a proposta e a automação comercial);
+- **13 guias**, o mesmo número do RXSync, no mesmo formato: a fonte em Markdown em `guias/_fonte/`, montada pelo
+  `scripts/guias_montar.mjs` com um molde e 10 peças (a "na-rxsync" vira "na-avx" e o "modelo de mensagem" vira
+  "para conferir"), sem JavaScript, com as fontes citadas no fim de cada um. Três temas: para a sua casa, para
+  arquitetos e tecnologia. Um PR por guia, como rascunho (noindex, fora do sitemap); o último PR publica todos, com a
+  página Guias, o link no menu e o sitemap com a data de revisão de cada um;
+- **o texto segue o padrão de marca inteiro** (claims com a redação fechada, nada de número, cliente, projeto ou
+  certificação inventados; marca de terceiro só como compatibilidade) e o que a pesquisa do GEO mostrou: citações,
+  números com fonte e fontes de referência ajudam; a palavra-chave repetida atrapalha;
+- **o sitemap** leva o `lastmod` de cada página; o `verificar_site.mjs` confere.
 
 ## DEC-202 — A volta da Maria: quem saiu dela não recebe mais aviso, e o cadastro fica
 

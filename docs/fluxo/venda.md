@@ -17,6 +17,8 @@ aprovados em 03/12/2026 (DEC-161).
 ```mermaid
 flowchart TD
   MV[Material de vendas<br/>o PDF e a página, material.md] -- a reunião com o Jean --> F
+  IA[Busca e assistente de IA<br/>Google, ChatGPT, Perplexity, Claude] -- cita e leva --> G[Guias e perguntas frequentes<br/>seção 7, DEC-203]
+  G --> V
   V[Visitante no site] --> S[Simulador<br/>ambientes e aparelhos]
   S -- baixar o resumo --> PDF[O resumo em PDF<br/>no próprio celular]
   S -- solicitar proposta --> F[Formulário de contato<br/>com o resumo na mensagem]
@@ -190,6 +192,34 @@ stateDiagram-v2
   valorização, só "valorização estimada de até 11,3%*", nunca como garantia).
 - **Nunca** guarda o cadastro além dos prazos da DEC-031.
 
+## 7. As perguntas frequentes e os guias (o que a busca e a IA leem)
+
+Muita gente chega ao site pela pergunta que fez ao Google ou a um assistente de IA (ChatGPT, Perplexity, Claude,
+Gemini), e não pelo nome da AVX. Os clientes do RXSync chegaram assim. Por isso o site responde, com fonte, às
+perguntas de quem vai morar numa casa automatizada e de quem projeta essa casa, no mesmo padrão do site do RXSync
+(DEC-203; a pesquisa em [`docs/design/pesquisa-geo.md`](../design/pesquisa-geo.md)).
+
+| O quê | Onde fica | De onde vem o texto | Quem lê |
+| --- | --- | --- | --- |
+| **As perguntas frequentes** | No Início do site, logo antes do formulário; também nos dados estruturados da página | Do conhecimento da Maria ([`maria/conhecimento.md`](../../maria/conhecimento.md)): as respostas com "site: sim" (a Maria e o site dizem o mesmo) e "site: só" (só o site) | Visitante, busca e IA |
+| **Os guias** | Uma página por guia, mais a página Guias, que junta todos por tema: para a sua casa, para arquitetos e tecnologia | Escritos para o site, com as fontes no fim de cada um | Visitante, busca e IA |
+| **O robots e o sitemap** | Na raiz do site | Os robôs de busca e de IA nomeados e liberados; o de treino que não respeita o site, barrado | Robôs |
+
+- **O caminho do visitante:** da pergunta ao guia (0 toque, ele chega pela busca), do guia à resposta (lida na
+  página), do guia ao formulário ("Iniciar Projeto", 1 toque) e do Início às perguntas ("Dúvidas", 1 toque). Cada
+  pergunta abre e fecha com 1 toque. Do guia a outro guia, 1 toque ("Leia também").
+- **Uma chamada só:** o guia e as perguntas levam ao formulário do site, como todo o site; nada de WhatsApp.
+- **O que fica fora** da busca e da IA: a demonstração do App AVX (`app.html`), os protótipos e o material de vendas,
+  que vai por link (os três sem indexação).
+- **O texto segue o padrão de marca** do `CLAUDE.md` do `avxautomacao`: os claims com a redação fechada, nada de
+  preço, número, cliente, projeto ou certificação inventados, e marca de terceiro só como compatibilidade.
+- **Mudar uma pergunta frequente** é mudar a resposta no conhecimento da Maria, por PR aqui, e copiar a lista para o
+  site no PR de lá (`node scripts/maria_conhecimento.mjs --faq`), com a ordem do Merge: este primeiro.
+- **Um guia entra como rascunho** (a página existe, mas fica fora da busca, do sitemap, da página Guias e do menu), um
+  PR por guia; o último PR do trabalho publica todos juntos.
+- **Nada é coletado:** os guias não têm Google Analytics nem cookie; o Início continua com o aviso de cookies que já
+  tinha.
+
 ## Os toques, juntos
 
 | Ação | Quem | Conta |
@@ -199,6 +229,8 @@ stateDiagram-v2
 | Baixar o resumo em PDF | Visitante | 2 (o resumo, baixar) |
 | Do resumo ao pedido de proposta enviado | Visitante | 2 (solicitar, enviar), mais os campos do formulário |
 | Responder ao pedido | O Jean, hoje (DEC-065) | No e-mail do `sac@` |
+| Do Início a uma pergunta frequente respondida | Visitante | 2 (Dúvidas, a pergunta) |
+| Do guia ao formulário | Visitante | 1 (Iniciar Projeto), mais os campos do formulário |
 
 A meta da DEC-013 é a do uso da casa. No site, a conta mostra só que o caminho do simulador ao pedido não tem passo
 sobrando.
