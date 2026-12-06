@@ -20,6 +20,7 @@ from copy import deepcopy
 
 from . import regras
 from .entrada import Entradas
+from .mordomo import Mordomo
 from .papeis import (INSTALADOR, LIMITES, MORADOR, PODE, PODE_AJUSTE, PODE_DE_FORA, TITULAR, pode,
                      pode_mudar_cena)
 
@@ -28,7 +29,6 @@ AINDA_NAO = "Isso ainda não está ligado nesta Central."
 INCOMPLETO = "O pedido veio incompleto."
 NOME_MAX = 60                     # um nome de cena, de ambiente ou de aparelho
 _LOGGER = logging.getLogger(__name__)
-MORDOMO_AINDA_NAO = "O mordomo ainda não está ligado nesta Central."
 APP = "https://app.avxautomacao.com.br"   # o endereço do App AVX (DEC-137)
 CODIGO_CENTRAL = re.compile(r"^AVX-[0-9]{4,6}$")   # o código da Central (DEC-132): "AVX-" e os algarismos
 
@@ -111,7 +111,10 @@ class Integracao:
             "salvarCena": self._salvar_cena, "apagarCena": self._apagar_cena, "favorita": self._favorita,
             "sozinha": self._sozinha, "porta": self._porta, "alarme": self._alarme, "sirene": self._sirene,
             "testar": self._testar, "renomear": self._renomear, "ajustar": self._ajustar,
+            "desfazer": self._desfazer, "pedir": self._pedir, "responderMordomo": self._responder_mordomo,
+            "consentirMordomo": self._consentir_mordomo, "apagarConversa": self._apagar_conversa,
         }
+        self.mordomo = Mordomo(self)  # sem a chave da casa (DEC-146), o cérebro fica vazio e o mordomo não atende
 
     # A entrada e o pedido
     async def entrar(self, celular, codigo, via="casa"):
@@ -150,8 +153,7 @@ class Integracao:
             return _nao("Isso não é liberado para você nesta casa.")
         fazer = self._pedidos.get(metodo)
         if not fazer:
-            mordomo = metodo in ("pedir", "responderMordomo", "consentirMordomo", "apagarConversa", "pedirFoto")
-            return _nao(MORDOMO_AINDA_NAO if mordomo else AINDA_NAO)
+            return _nao(AINDA_NAO)
         if not isinstance(args, (list, tuple)):
             return _nao(INCOMPLETO)
         if metodo == "estado":
@@ -272,18 +274,17 @@ class Integracao:
                     "cameras": [], "sensores": [], "sirene": None}
         return {**seg, "fotoAutorizada": foto}
 
-    def _mordomo(self, sessao, consentiu):
+    async def _mordomo(self, sessao, consentiu):
         if sessao.papel == INSTALADOR:
             return None                                                    # DEC-034
-        if not self.internet:
-            situacao = "sem-internet"
-        elif not self.mensalidade:
-            situacao = "sem-mensalidade"                                   # DEC-011
-        elif not consentiu:
-            situacao = "sem-consentimento"                                 # DEC-166
-        else:
-            situacao = "atende"
-        return {"nome": self.nome_mordomo, "situacao": situacao, "conversa": []}
+        return await self.mordomo.para_app(sessao, consentiu)
+
+    async def _agiu(self, sessao):
+        """A casa agiu (DEC-044): o titular e o morador veem, sem quem pediu; o com limites e o instalador, não."""
+        if sessao.papel not in (TITULAR, MORADOR):
+            return []
+        return [{"id": a["id"], "quando": a["quando"].isoformat(), "oque": a["oque"], "porque": a["porque"],
+                 "quem": a["quem"], "desfeito": a["desfeito"]} for a in await self.armazem.agiu_recente(30)]
 
     def _estado_de_fora(self, sessao):
         """De fora, sem a mensalidade (DEC-011): só o nome da casa e da pessoa, para o App AVX dizer o porquê; nada da
@@ -323,12 +324,12 @@ class Integracao:
             "pessoa": pessoa,
             "rede": "fora" if via == "fora" else ("casa" if self.internet else "sem-internet"),
             "mensalidade": self.mensalidade,
-            "avisos": [], "silencio": [], "agiu": [],
+            "avisos": [], "silencio": [], "agiu": await self._agiu(sessao),
             "favoritas": favoritas, "favoritasDaCasa": da_casa, "favoritasDaPessoa": minhas,
             "ambientes": ambientes, "cenas": cenas,
             "seguranca": self._seguranca(sessao, await self.casa.seguranca(), consentiu),
             "ajustes": await self._ajustes(sessao),
-            "mordomo": self._mordomo(sessao, consentiu),
+            "mordomo": await self._mordomo(sessao, consentiu),
         })
 
     # Os ajustes que o estado leva (J a J11, o contrato em app/js/central.js)
@@ -604,6 +605,39 @@ class Integracao:
         if not cena or cena.get("origem") != "mordomo" or not cena.get("sozinha"):
             return _nao("Essa cena não é do mordomo.")
         await self.armazem.gravar_cena({**cena, "sozinha": {**cena["sozinha"], "sim": bool(sim)}})
+        self.mudou()
+        return _sim()
+
+    # A conversa com o mordomo (M) e "A casa agiu": o núcleo do mordomo está em nucleo/mordomo.py
+    async def _pedir(self, sessao, texto, contexto=None):
+        return await self.mordomo.pedir(sessao, texto, contexto)
+
+    async def _responder_mordomo(self, sessao, fala_id, valor):
+        return await self.mordomo.responder(sessao, fala_id, valor)
+
+    async def _consentir_mordomo(self, sessao):
+        """O primeiro sim ao mordomo, da própria pessoa (DEC-166); o da criança é o responsável que dá (DEC-167)."""
+        if sessao.papel == LIMITES:
+            return _nao("Quem autoriza por você é o seu responsável.")
+        return await self._ajustar(sessao, "consentimento", {"qual": "mordomo", "dar": True})
+
+    async def _apagar_conversa(self, sessao):
+        return await self.mordomo.apagar_conversa(sessao)
+
+    async def _desfazer(self, sessao, id_):
+        """Volta os aparelhos ao que eram (DEC-008). A porta, o alarme e o nome não se desfazem em 1 toque: o
+        desfazer deles é o mesmo pedido de novo, com o sim."""
+        item = await self.armazem.um_agiu(id_) if isinstance(id_, str) else None
+        if not item:
+            return _nao("Isso não está mais em A casa agiu.")
+        if item["desfeito"]:
+            return _nao("Isso já foi desfeito.")
+        if item.get("antes") is None:
+            return _nao("Isso não se desfaz em 1 toque. Peça de novo, que eu confirmo com você.")
+        for x in item["antes"]:
+            if not await self.casa.comandar(x["id"], x["comando"]):
+                return _nao("Um aparelho não respondeu. Tente de novo.")
+        await self.armazem.marcar_desfeito(id_)
         self.mudou()
         return _sim()
 

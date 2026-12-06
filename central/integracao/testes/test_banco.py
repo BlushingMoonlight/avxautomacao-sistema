@@ -10,6 +10,7 @@ import os
 import unittest
 
 import testes.test_entrada as te
+import testes.test_mordomo as tm
 import testes.test_pedidos as tp
 
 DSN = os.environ.get("AVX_POSTGRES", "")
@@ -42,6 +43,11 @@ class TesteEntradaPostgres(ComPostgres, te.TesteEntrada):
 
 @unittest.skipUnless(PRONTO, "sem o Postgres de teste")
 class TestePedidosPostgres(ComPostgres, tp.TestePedidos):
+    pass
+
+
+@unittest.skipUnless(PRONTO, "sem o Postgres de teste")
+class TesteMordomoPostgres(ComPostgres, tm.TesteMordomo):
     pass
 
 

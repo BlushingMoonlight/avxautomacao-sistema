@@ -1,0 +1,287 @@
+"""O mordomo na Central (nucleo/mordomo.py; docs/fluxo/mordomo.md; DEC-216): o que vai à OpenAI (só a lista fechada,
+DEC-015, DEC-166, DEC-173, DEC-176), as ferramentas de cada papel e canal, o sim escrito pela Central, a conversa de
+cada um, "A casa agiu" e o desfazer. O cérebro é falso: ele guarda tudo o que receberia, para os testes conferirem."""
+
+import json
+import unittest
+from datetime import timedelta
+
+from testes.base import cena_guardada, entrar, montar
+from avx.nucleo.mordomo import Cerebro, CerebroForaDoAr  # noqa: E402  (o base.py põe o componente no caminho)
+
+
+class CerebroFalso(Cerebro):
+    """Faz o roteiro do teste: as ferramentas que ele escolheria e o texto que responderia."""
+
+    def __init__(self):
+        self.roteiro = []          # [(ferramenta, argumentos)]
+        self.texto = "Pronto."
+        self.fora = False
+        self.recebeu = []          # tudo o que iria à OpenAI, por pedido
+        self.resultados = []
+
+    async def conversar(self, instrucoes, historico, pedido, ferramentas, executar):
+        self.recebeu.append({"instrucoes": instrucoes, "historico": historico, "pedido": pedido,
+                             "ferramentas": [f["name"] for f in ferramentas]})
+        if self.fora:
+            raise CerebroForaDoAr()
+        for nome, args in self.roteiro:
+            self.resultados.append(await executar(nome, args))
+        return self.texto
+
+    def tudo(self):
+        return json.dumps(self.recebeu, ensure_ascii=False)
+
+
+class TesteMordomo(unittest.IsolatedAsyncioTestCase):
+    async def novo_armazem(self):
+        return None
+
+    async def asyncSetUp(self):
+        self.integ, self.casa, self.arm, self.rel = montar(await self.novo_armazem())
+        self.marina = await entrar(self.integ, "entrega", "4899990001", "Marina", "titular")
+        self.rafael = await entrar(self.integ, "convite", "4899990002", "Rafael", "morador")
+        self.theo = await entrar(self.integ, "convite", "4899990003", "Theo", "limites",
+                                 ambientes=["quarto-theo"], quarto="quarto-theo")
+        self.cerebro = CerebroFalso()
+        self.integ.mordomo.cerebro = self.cerebro
+        self.integ.mensalidade = True
+        await self.ajustar(self.marina, "consentimento", {"qual": "mordomo", "dar": True})
+
+    async def ajustar(self, chave, oque, dados):
+        r = await self.integ.pedido(chave, "ajustar", [oque, dados])
+        self.assertTrue(r["ok"], r)
+
+    async def pedir(self, chave, texto, roteiro=(), contexto=None):
+        self.cerebro.roteiro = list(roteiro)
+        return await self.integ.pedido(chave, "pedir", [texto, contexto or {}])
+
+    async def m(self, chave):
+        r = await self.integ.pedido(chave, "estado")
+        return r["estado"]["mordomo"]
+
+    async def theo_com_consentimento(self):
+        await self.ajustar(self.marina, "responsavel", {"id": "theo", "quem": "marina"})
+        await self.ajustar(self.marina, "consentimento", {"qual": "mordomo", "dar": True, "pessoa": "theo"})
+
+    # Quando ele atende
+    async def test_sem_a_chave_sem_a_mensalidade_e_sem_o_consentimento(self):
+        r = await self.pedir(self.rafael, "acende a luz")
+        self.assertEqual(r["motivo"], "O mordomo não está atendendo agora.")        # o Rafael não consentiu
+        self.integ.mordomo.cerebro = None
+        r = await self.pedir(self.marina, "acende a luz")
+        self.assertEqual(r["motivo"], "O mordomo ainda não está ligado nesta Central.")
+        self.integ.mordomo.cerebro = self.cerebro
+        self.integ.mensalidade = False
+        self.assertFalse((await self.pedir(self.marina, "acende a luz"))["ok"])
+        self.integ.mensalidade = True
+        self.integ.internet = False
+        self.assertFalse((await self.pedir(self.marina, "acende a luz"))["ok"])
+        self.assertEqual(self.cerebro.recebeu, [])                                  # nada saiu
+
+    async def test_o_pedido_vazio_e_o_longo(self):
+        self.assertEqual((await self.pedir(self.marina, "  "))["motivo"], "Escreva ou fale o pedido.")
+        self.assertFalse((await self.pedir(self.marina, "a" * 1001))["ok"])
+
+    # O que vai à OpenAI: só a lista fechada (dados.md, seção 9)
+    async def test_quem_nao_consentiu_vai_como_um_morador(self):
+        await self.pedir(self.marina, "como está a casa?")
+        tudo = self.cerebro.tudo()
+        for nada in ("Rafael", "Theo", "4899990002", "4899990003", "4899990001"):
+            self.assertNotIn(nada, tudo)
+        self.assertIn("Quarto de um morador", tudo)                                 # DEC-176
+        pedido = self.cerebro.recebeu[0]["pedido"]
+        casa = json.loads(pedido.split("\n", 1)[1].split("\n\nO pedido:")[0])
+        self.assertEqual(casa["quem_pede"], "Marina")
+        self.assertEqual({p["nome"] for p in casa["pessoas"]}, {"Marina", "um morador"})
+        self.assertIn("portas", casa)
+
+    async def test_quem_consentiu_vai_pelo_nome(self):
+        await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": True})
+        await self.pedir(self.marina, "como está a casa?")
+        self.assertIn("Rafael", self.cerebro.tudo())
+
+    async def test_a_crianca_vai_sem_nome_sem_lista_e_sem_historico(self):
+        await self.theo_com_consentimento()
+        await self.pedir(self.theo, "acende a luz do meu quarto", [("aparelho", {"id": "luz-theo", "ligado": True})])
+        await self.pedir(self.theo, "e agora apaga")
+        segundo = self.cerebro.recebeu[1]
+        self.assertEqual(segundo["historico"], [])                                  # DEC-173
+        casa = json.loads(segundo["pedido"].split("\n", 1)[1].split("\n\nO pedido:")[0])
+        self.assertEqual(casa["quem_pede"], "um morador")
+        for k in ("o_que_lembra", "portas", "regras", "agiu", "pessoas"):
+            self.assertNotIn(k, casa)
+        self.assertEqual([a["id"] for a in casa["ambientes"]], ["quarto-theo"])
+        self.assertNotIn("Theo", self.cerebro.tudo())
+        self.assertEqual(set(segundo["ferramentas"]), {"ligar_cena", "aparelho", "lembrar", "caminho"})
+
+    async def test_a_crianca_sem_responsavel_nao_e_atendida(self):
+        await self.ajustar(self.marina, "responsavel", {"id": "theo", "quem": "rafael"})
+        await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": True, "pessoa": "theo"})
+        self.assertEqual((await self.m(self.theo))["situacao"], "atende")
+        await self.ajustar(self.marina, "tirar", {"id": "rafael"})                  # o responsável sai (DEC-173)
+        self.assertEqual((await self.m(self.theo))["situacao"], "sem-consentimento")
+        self.assertFalse((await self.pedir(self.theo, "oi"))["ok"])
+
+    async def test_o_historico_e_so_da_propria_pessoa_e_vai_ate_20(self):
+        await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": True})
+        await self.pedir(self.rafael, "segredo do Rafael")
+        for i in range(12):
+            await self.pedir(self.marina, f"pedido {i}")
+        ultimo = self.cerebro.recebeu[-1]
+        self.assertEqual(len(ultimo["historico"]), 20)
+        self.assertNotIn("segredo do Rafael", json.dumps(ultimo["historico"]))
+
+    # O que ele faz
+    async def test_acender_grava_em_a_casa_agiu_e_desfaz(self):
+        r = await self.pedir(self.marina, "acende a bancada", [("aparelho", {"id": "luz-cozinha", "ligado": True,
+                                                                             "brilho": None, "aberta": None,
+                                                                             "temperatura": None})])
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(self.casa.comandos[-1], ("luz-cozinha", {"ligado": True}))
+        estado = (await self.integ.pedido(self.marina, "estado"))["estado"]
+        agiu = estado["agiu"][0]
+        self.assertEqual((agiu["oque"], agiu["porque"], agiu["quem"]), ("Acendeu a luz da bancada",
+                                                                        "Pedido ao mordomo", "mordomo"))
+        self.assertNotIn("pessoa", agiu)                                            # DEC-044
+        fala = estado["mordomo"]["conversa"][-1]
+        self.assertEqual((fala["texto"], fala["desfazer"]), ("Pronto.", True))
+        self.assertTrue((await self.integ.pedido(self.marina, "responderMordomo", [fala["id"], "desfazer"]))["ok"])
+        self.assertEqual(self.casa.comandos[-1], ("luz-cozinha", {"ligado": False}))
+        self.assertTrue((await self.integ.pedido(self.marina, "estado"))["estado"]["agiu"][0]["desfeito"])
+        r = await self.integ.pedido(self.marina, "desfazer", [agiu["id"]])
+        self.assertEqual(r["motivo"], "Isso já foi desfeito.")
+
+    async def test_o_morador_ve_a_casa_agiu_e_a_crianca_nao(self):
+        await self.pedir(self.marina, "liga o jantar", [("ligar_cena", {"id": "jantar"})])
+        rafael = (await self.integ.pedido(self.rafael, "estado"))["estado"]["agiu"]
+        self.assertEqual(rafael[0]["oque"], "Ligou a cena Jantar")
+        self.assertEqual((await self.integ.pedido(self.theo, "estado"))["estado"]["agiu"], [])
+        self.assertTrue((await self.integ.pedido(self.rafael, "desfazer", [rafael[0]["id"]]))["ok"])
+        self.assertFalse((await self.integ.pedido(self.theo, "desfazer", [rafael[0]["id"]]))["ok"])
+
+    async def test_a_crianca_nao_mexe_fora_do_que_foi_liberado(self):
+        await self.theo_com_consentimento()
+        await self.pedir(self.theo, "apaga a sala", [("aparelho", {"id": "luz-teto", "ligado": False}),
+                                                    ("porta", {"id": "porta-frente", "trancar": False})])
+        self.assertFalse(self.cerebro.resultados[0]["ok"])
+        self.assertEqual(self.cerebro.resultados[1]["motivo"], "Isso eu não consigo fazer para você.")
+        self.assertEqual(self.casa.comandos, [])
+
+    # O sim: a pergunta é da Central
+    async def test_a_porta_espera_o_sim_e_a_pergunta_e_da_central(self):
+        self.cerebro.texto = "Vou destrancar tudo, ok?"
+        await self.pedir(self.marina, "tranca a porta", [("porta", {"id": "porta-frente", "trancar": True})])
+        self.assertEqual(self.casa.comandos, [])
+        fala = (await self.m(self.marina))["conversa"][-1]
+        self.assertEqual(fala["texto"], "Vou trancar a porta da frente. Confirma?")
+        self.assertEqual(fala["acoes"], [["sim", "Trancar", True], ["nao", "Não"]])
+        self.assertTrue((await self.integ.pedido(self.marina, "responderMordomo", [fala["id"], "sim"]))["ok"])
+        self.assertTrue(self.casa.seg["portas"][0]["trancada"])
+        estado = (await self.integ.pedido(self.marina, "estado"))["estado"]
+        self.assertEqual(estado["agiu"][0]["oque"], "Trancou a porta")
+        self.assertNotIn("desfazer", estado["mordomo"]["conversa"][-1])
+        # O sim vale uma vez só
+        r = await self.integ.pedido(self.marina, "responderMordomo", [fala["id"], "sim"])
+        self.assertEqual(r["motivo"], "Esse pedido já passou. Peça de novo.")
+
+    async def test_o_nao_e_o_silencio(self):
+        await self.pedir(self.marina, "arma o alarme", [("alarme", {"armar": True})])
+        fala = (await self.m(self.marina))["conversa"][-1]
+        self.assertTrue((await self.integ.pedido(self.marina, "responderMordomo", [fala["id"], "nao"]))["ok"])
+        self.assertEqual((await self.m(self.marina))["conversa"][-1]["texto"], "Tudo bem, não fiz nada.")
+        await self.pedir(self.marina, "arma o alarme", [("alarme", {"armar": True})])
+        fala = (await self.m(self.marina))["conversa"][-1]
+        self.rel.andar(timedelta(minutes=6))
+        self.assertNotIn("acoes", (await self.m(self.marina))["conversa"][-1])
+        self.assertFalse((await self.integ.pedido(self.marina, "responderMordomo", [fala["id"], "sim"]))["ok"])
+        self.assertEqual(self.casa.seg["alarme"]["estado"], "desarmado")
+
+    async def test_um_pedido_por_vez_espera_o_sim(self):
+        await self.pedir(self.marina, "tranca e arma", [("porta", {"id": "porta-frente", "trancar": True}),
+                                                       ("alarme", {"armar": True})])
+        self.assertEqual(self.cerebro.resultados[1]["motivo"], "Um pedido por vez espera o sim.")
+
+    async def test_pelo_whatsapp_nunca_a_porta(self):
+        sessao = await self.integ.entradas.conferir(self.marina)
+        self.cerebro.roteiro = [("porta", {"id": "porta-frente", "trancar": True})]
+        await self.integ.mordomo.pedir(sessao, "tranca a porta", canal="whatsapp")
+        self.assertNotIn("porta", self.cerebro.recebeu[-1]["ferramentas"])
+        self.assertEqual(self.cerebro.resultados[-1]["motivo"], "Isso eu não consigo fazer para você.")
+        self.assertIn("WhatsApp", self.cerebro.recebeu[-1]["instrucoes"])
+
+    async def test_criar_cena_e_renomear_com_o_sim(self):
+        await self.pedir(self.marina, "cria a cena Leitura", [("criar_cena", {"nome": "Leitura", "estados": [
+            {"id": "luz-teto", "ligado": True, "brilho": 40, "aberta": None, "temperatura": None}]})])
+        fala = (await self.m(self.marina))["conversa"][-1]
+        self.assertEqual(fala["texto"], "Vou criar a cena Leitura: pôs a luz do teto em 40%. Confirma?")
+        await self.integ.pedido(self.marina, "responderMordomo", [fala["id"], "sim"])
+        self.assertIsNotNone(await cena_guardada(self.arm, "leitura"))
+        await self.pedir(self.marina, "chama o living de estar", [("renomear_ambiente", {"id": "living",
+                                                                                         "nome": "Estar"})])
+        fala = (await self.m(self.marina))["conversa"][-1]
+        await self.integ.pedido(self.marina, "responderMordomo", [fala["id"], "sim"])
+        self.assertEqual(self.casa.amb[0]["nome"], "Estar")
+        # O morador não renomeia (DEC-048): a ferramenta nem vai
+        await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": True})
+        await self.pedir(self.rafael, "chama a cozinha de copa", [("renomear_ambiente", {"id": "cozinha",
+                                                                                          "nome": "Copa"})])
+        self.assertNotIn("renomear_ambiente", self.cerebro.recebeu[-1]["ferramentas"])
+        self.assertEqual(self.casa.amb[1]["nome"], "Cozinha")
+
+    # O caminho, o que ele lembra e a OpenAI fora do ar
+    async def test_o_caminho_do_que_ele_nao_faz(self):
+        await self.pedir(self.marina, "cancela a mensalidade", [("caminho", {"qual": "mensalidade"})])
+        fala = (await self.m(self.marina))["conversa"][-1]
+        self.assertEqual(fala["link"], ["#/ajustes/mensalidade", "Abrir a Mensalidade"])
+        await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": True})
+        await self.pedir(self.rafael, "cancela a mensalidade", [("caminho", {"qual": "mensalidade"})])
+        self.assertFalse(self.cerebro.resultados[-1]["ok"])
+        self.assertNotIn("link", (await self.m(self.rafael))["conversa"][-1])
+
+    async def test_lembrar(self):
+        await self.pedir(self.marina, "gosto da sala a 23 graus", [("lembrar", {"texto": "Gosta da sala a 23 graus"})])
+        lembra = (await self.integ.pedido(self.marina, "estado"))["estado"]["ajustes"]["lembra"]
+        self.assertEqual([x["texto"] for x in lembra], ["Gosta da sala a 23 graus"])
+        await self.pedir(self.marina, "e agora?")
+        self.assertIn("Gosta da sala a 23 graus", self.cerebro.recebeu[-1]["pedido"])
+
+    async def test_a_openai_fora_do_ar_oferece_as_cenas(self):
+        self.cerebro.fora = True
+        self.assertTrue((await self.pedir(self.marina, "liga o jantar"))["ok"])
+        fala = (await self.m(self.marina))["conversa"][-1]
+        self.assertTrue(fala["texto"].startswith("Não consigo entender pedidos agora."))
+        self.assertEqual(fala["acoes"][0], ["cena:sair", "Sair"])
+        self.assertTrue((await self.integ.pedido(self.marina, "responderMordomo", [fala["id"], "cena:sair"]))["ok"])
+        self.assertEqual((await self.m(self.marina))["conversa"][-1]["texto"], "Liguei a cena Sair.")
+        r = await self.integ.pedido(self.marina, "responderMordomo", [fala["id"], "cena:jantar"])
+        self.assertFalse(r["ok"])                                                   # só a cena oferecida
+
+    # A conversa de cada um
+    async def test_cada_um_ve_e_apaga_so_a_sua(self):
+        await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": True})
+        await self.pedir(self.marina, "oi")
+        await self.pedir(self.rafael, "oi do Rafael")
+        self.assertEqual([f["texto"] for f in (await self.m(self.rafael))["conversa"]], ["oi do Rafael", "Pronto."])
+        alheia = (await self.m(self.marina))["conversa"][-1]["id"]
+        self.assertFalse((await self.integ.pedido(self.rafael, "responderMordomo", [alheia, "desfazer"]))["ok"])
+        self.assertTrue((await self.integ.pedido(self.rafael, "apagarConversa", []))["ok"])
+        self.assertEqual((await self.m(self.rafael))["conversa"], [])
+        self.assertEqual(len((await self.m(self.marina))["conversa"]), 2)
+
+    async def test_o_primeiro_sim_ao_mordomo(self):
+        self.assertTrue((await self.integ.pedido(self.rafael, "consentirMordomo", []))["ok"])
+        self.assertEqual((await self.m(self.rafael))["situacao"], "atende")
+        r = await self.integ.pedido(self.theo, "consentirMordomo", [])
+        self.assertEqual(r["motivo"], "Quem autoriza por você é o seu responsável.")
+
+    async def test_quem_sai_da_casa_leva_a_conversa(self):
+        await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": True})
+        await self.pedir(self.rafael, "acende a bancada", [("aparelho", {"id": "luz-cozinha", "ligado": True})])
+        await self.ajustar(self.marina, "tirar", {"id": "rafael"})
+        self.assertEqual(await self.arm.falas_de("rafael"), [])
+        self.assertEqual(len(await self.arm.agiu_recente(10)), 1)                    # "A casa agiu" fica, sem quem
+
+
+if __name__ == "__main__":
+    unittest.main()

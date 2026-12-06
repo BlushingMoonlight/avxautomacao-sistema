@@ -4,7 +4,32 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-216**.
+Próximo número livre: **DEC-217**.
+
+## DEC-216 — O mordomo por texto na Central: o contexto, as ferramentas, o sim, a conversa e "A casa agiu"
+
+Decisão técnica da sessão, de 06/12/2026, o PR 3 do [plano do mordomo](planos/mordomo.md), com as escolhas da DEC-215:
+
+- **o que vai à OpenAI** é montado pela Central, só com o que a pessoa que pede vê e só com o da lista fechada (o
+  [`dados.md`](fluxo/dados.md), seção 9): os ambientes, os aparelhos e as cenas; para os adultos, as portas, o alarme,
+  as regras, as últimas 10 linhas de "A casa agiu" (sem quem pediu), as pessoas, a lista do que o mordomo lembra de
+  quem pede e as últimas 20 falas dela. Quem não deu o consentimento do mordomo e a criança vão como "um morador",
+  também dentro do nome de um ambiente (DEC-166, DEC-176); o pedido da criança vai sem nome, sem lista e sem histórico,
+  e ela vê só os ambientes liberados (DEC-173). O celular de ninguém vai;
+- **as ferramentas** são só as do papel e do canal: ligar uma cena, mexer num aparelho, lembrar e mostrar o caminho
+  (todos); desfazer e criar uma cena (titular e morador); a porta e o alarme (titular e morador, só no App AVX);
+  renomear um ambiente (o titular, só no App AVX). Cada uma passa pela mesma trava de um toque no App AVX;
+- **o sim** (a porta, o alarme, o nome de um ambiente e a cena nova) é perguntado com a frase escrita pela Central, e
+  o botão faz o que a Central guardou, nunca o que o texto do modelo disse; vale 5 minutos e uma vez; um pedido por vez
+  espera o sim;
+- **a conversa** fica no `avx.falas` (o `006_conversa.sql`), de cada pessoa, até ela apagar, sair da casa ou o
+  entregar a casa; **"A casa agiu"** fica no `avx.agiu`, com como os aparelhos estavam, para desfazer em 1 toque. A
+  porta, o alarme e o nome de um ambiente não se desfazem em 1 toque: o desfazer é o mesmo pedido de novo, com o sim;
+- **a OpenAI fora do ar** (ou a chave apagada) vira a frase pronta e as 3 cenas mais próximas, a 1 toque; sem a chave
+  da casa, o mordomo diz que ainda não está ligado nesta Central;
+- **por enquanto**, convidar alguém e mexer nas regras pela conversa mostram o caminho no App AVX: o convite precisa
+  mandar o código sem deixá-lo na conversa guardada, e a regra montada pela família chega com "Montar uma regra";
+- a chave da casa entra no bloco `avx:` (`chave_mordomo`, do `secrets.yaml`) até o PR da chave trazê-la pelo túnel.
 
 ## DEC-215 — O mordomo de ponta a ponta: a pesquisa e as escolhas técnicas
 

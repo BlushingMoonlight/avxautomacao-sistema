@@ -15,6 +15,9 @@ No configuration.yaml da Central (os valores vêm do secrets.yaml, nunca do repo
       porta: 8124
       certificado: /ssl/fullchain.pem
       chave_certificado: /ssl/privkey.pem
+      chave_mordomo: !secret avx_chave_mordomo   # a chave da casa no projeto do mordomo da OpenAI (DEC-146); sem ela,
+                                                 # o mordomo não atende. Vem pelo túnel no PR da chave; até lá, à mão
+      modelo_mordomo: gpt-6-luna                  # opcional (DEC-215)
 
 O Home Assistant só lê este arquivo quando o componente é carregado: os imports dele ficam dentro das funções, para o
 núcleo e os testes rodarem sem o Home Assistant instalado.
@@ -50,6 +53,8 @@ async def async_setup(hass, config):
         vol.Optional("porta", default=PORTA): cv.port,
         vol.Optional("certificado"): cv.string,
         vol.Optional("chave_certificado"): cv.string,
+        vol.Optional("chave_mordomo"): cv.string,
+        vol.Optional("modelo_mordomo"): cv.string,
     })
     if DOMINIO not in config:
         return True
@@ -74,6 +79,13 @@ async def async_setup(hass, config):
     integracao = Integracao(CasaHomeAssistant(hass), armazem, Relogio(), nome_casa=conf["nome_casa"],
                             codigo_central=conf["codigo_central"])
     hass.data[DOMINIO] = integracao
+    if conf.get("chave_mordomo"):
+        # O mordomo fala direto com a OpenAI, com a chave desta casa (DEC-136, DEC-146); nunca no log
+        from homeassistant.helpers.aiohttp_client import async_get_clientsession
+
+        from .cerebro_openai import MODELO, CerebroOpenAI
+        integracao.mordomo.cerebro = CerebroOpenAI(async_get_clientsession(hass), conf["chave_mordomo"],
+                                                   conf.get("modelo_mordomo") or MODELO)
 
     @callback
     def mudou(evento):
