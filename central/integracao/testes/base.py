@@ -128,6 +128,11 @@ class CasaFalsa(Casa):
         return {"ligadaHa": 3, "espaco": 82, "espacoFolga": True, "temperatura": 48, "temperaturaNormal": True,
                 "versao": "0.1.0 (Home Assistant 2026.12.1)"}
 
+    async def foto(self, camera):
+        if camera in self.mudos:
+            return None
+        return (b"\xff\xd8foto-inventada", "image/jpeg")
+
     async def ligar_regra(self, id_, ligar):
         for r in self.automacoes:
             if r["id"] == id_ and id_ not in self.mudos:

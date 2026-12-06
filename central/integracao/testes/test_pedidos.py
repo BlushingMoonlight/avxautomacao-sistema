@@ -606,8 +606,6 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(r["ok"], (metodo, args))
 
     async def test_o_que_ainda_nao_esta_ligado_diz_isso(self):
-        r = await self.integ.pedido(self.marina, "pedirFoto", ["cam-entrada"])
-        self.assertEqual(r["motivo"], "Isso ainda não está ligado nesta Central.")
         r = await self.integ.pedido(self.marina, "ajustar", ["cancelar-mensalidade", {}])
         self.assertEqual(r["motivo"], "Isso ainda não está ligado nesta Central.")
 

@@ -2,6 +2,7 @@
 DEC-015, DEC-166, DEC-173, DEC-176), as ferramentas de cada papel e canal, o sim escrito pela Central, a conversa de
 cada um, "A casa agiu" e o desfazer. O cérebro é falso: ele guarda tudo o que receberia, para os testes conferirem."""
 
+import base64
 import json
 import unittest
 from datetime import timedelta
@@ -19,6 +20,21 @@ class CerebroFalso(Cerebro):
         self.fora = False
         self.recebeu = []          # tudo o que iria à OpenAI, por pedido
         self.resultados = []
+        self.ouviu = "Acende a luz da bancada."
+        self.audios = []
+        self.fotos = []
+
+    async def transcrever(self, audio, tipo):
+        self.audios.append((audio, tipo))
+        if self.fora:
+            raise CerebroForaDoAr()
+        return self.ouviu
+
+    async def ver(self, instrucoes, pergunta, imagem, tipo):
+        self.fotos.append({"instrucoes": instrucoes, "pergunta": pergunta, "tipo": tipo})
+        if self.fora:
+            raise CerebroForaDoAr()
+        return "Uma pessoa está na porta."
 
     async def conversar(self, instrucoes, historico, pedido, ferramentas, executar):
         self.recebeu.append({"instrucoes": instrucoes, "historico": historico, "pedido": pedido,
@@ -33,7 +49,80 @@ class CerebroFalso(Cerebro):
         return json.dumps(self.recebeu, ensure_ascii=False)
 
 
-class TesteMordomo(unittest.IsolatedAsyncioTestCase):
+class VozEFoto:
+    """A voz em texto e a foto de agora (DEC-217): nada fica guardado, e a foto só de quem pode."""
+
+    async def test_a_foto_fora_do_formato_nao_vai(self):
+        cerebro = CerebroFalso()
+        self.integ.mordomo.cerebro = cerebro
+        for imagem in [(b"<svg/>", "image/svg+xml"), (b"", "image/jpeg"), (b"x" * (8 * 1024 * 1024 + 1), "image/jpeg")]:
+            async def foto(_camera, im=imagem):
+                return im
+            self.casa.foto = foto
+            r = await self.integ.pedido(self.marina, "pedirFoto", ["cam-entrada"])
+            self.assertFalse(r["ok"])
+            self.assertIn("formato", r["motivo"])
+        self.assertEqual(cerebro.fotos, [])
+
+    async def test_a_voz_vira_texto_e_o_audio_nao_fica(self):
+        audio = base64.b64encode(b"voz-inventada").decode()
+        r = await self.pedir(self.marina, "", [("aparelho", {"id": "luz-cozinha", "ligado": True})],
+                             {"voz": {"audio": audio, "tipo": "audio/mp4;codecs=mp4a.40.2"}})
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(self.cerebro.audios, [(b"voz-inventada", "audio/mp4")])
+        conversa = (await self.m(self.marina))["conversa"]
+        self.assertEqual(conversa[0]["texto"], "Acende a luz da bancada.")
+        self.assertNotIn(audio, json.dumps(await self.arm.falas_de("marina"), default=str))
+
+    async def test_a_voz_que_nao_serve(self):
+        casos = [({"voz": True}, "O microfone não gravou nada."), ({"voz": {"audio": "@@", "tipo": "audio/webm"}},
+                 "Esse áudio não deu para ouvir."), ({"voz": {"audio": "eA==", "tipo": "video/mp4"}},
+                 "Esse áudio não deu para ouvir."), ({"voz": {"audio": "A" * 2_200_000, "tipo": "audio/webm"}},
+                 "A fala passou de 60 segundos.")]
+        for contexto, motivo in casos:
+            r = await self.pedir(self.marina, "", contexto=contexto)
+            self.assertTrue(r["motivo"].startswith(motivo), r)
+        self.cerebro.ouviu = "  "
+        r = await self.pedir(self.marina, "", contexto={"voz": {"audio": "eA==", "tipo": "audio/webm"}})
+        self.assertEqual(r["motivo"], "Não ouvi nada. Tente de novo.")
+        self.cerebro.fora = True
+        r = await self.pedir(self.marina, "", contexto={"voz": {"audio": "eA==", "tipo": "audio/webm"}})
+        self.assertTrue(r["motivo"].startswith("Não consigo ouvir agora."))
+        self.assertEqual(await self.arm.falas_de("marina"), [])
+
+    async def test_a_foto_por_seguranca(self):
+        r = await self.integ.pedido(self.marina, "pedirFoto", ["cam-entrada"])
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(r["foto"]["viu"], "Uma pessoa está na porta.")
+        self.assertTrue(r["foto"]["imagem"].startswith("data:image/jpeg;base64,"))
+        self.assertIn("Nunca diga quem é uma pessoa", self.cerebro.fotos[0]["instrucoes"])
+        self.assertEqual(await self.arm.falas_de("marina"), [])                     # nada guardado
+        # Quem não consentiu, a câmera que não é dela e a que não responde
+        self.assertFalse((await self.integ.pedido(self.rafael, "pedirFoto", ["cam-entrada"]))["ok"])
+        await self.theo_com_consentimento()
+        r = await self.integ.pedido(self.theo, "pedirFoto", ["cam-entrada"])
+        self.assertEqual(r["motivo"], "Essa câmera não está aqui.")                  # DEC-052
+        self.casa.mudos.add("cam-entrada")
+        self.assertFalse((await self.integ.pedido(self.marina, "pedirFoto", ["cam-entrada"]))["ok"])
+        self.integ.internet = False
+        self.casa.mudos.clear()
+        self.assertFalse((await self.integ.pedido(self.marina, "pedirFoto", ["cam-entrada"]))["ok"])
+
+    async def test_a_foto_pela_conversa_volta_so_na_resposta(self):
+        self.cerebro.texto = "Uma pessoa está na porta."
+        r = await self.pedir(self.marina, "tem alguém na porta do Theo?", [("foto", {"camera": "cam-entrada"})])
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(r["foto"]["fala"], r["fala"])
+        self.assertTrue(r["foto"]["imagem"].startswith("data:image/jpeg;base64,"))
+        self.assertEqual(self.cerebro.resultados[0], {"ok": True, "viu": "Uma pessoa está na porta."})
+        self.assertNotIn("Theo", self.cerebro.fotos[0]["pergunta"])                 # a pergunta também é filtrada
+        guardadas = json.dumps(await self.arm.falas_de("marina"), default=str)
+        self.assertNotIn("base64", guardadas)                                         # a foto não fica (DEC-070)
+        casa = json.loads(self.cerebro.recebeu[0]["pedido"].split("\n", 1)[1].split("\n\nO pedido:")[0])
+        self.assertEqual(casa["cameras"][0], {"id": "cam-entrada", "nome": "Entrada"})
+
+
+class TesteMordomo(VozEFoto, unittest.IsolatedAsyncioTestCase):
     async def novo_armazem(self):
         return None
 
@@ -130,7 +219,7 @@ class TesteMordomo(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn(k, casa)
         self.assertEqual([a["id"] for a in casa["ambientes"]], ["quarto-theo"])
         self.assertNotIn("Theo", self.cerebro.tudo())
-        self.assertEqual(set(segundo["ferramentas"]), {"ligar_cena", "aparelho", "lembrar", "caminho"})
+        self.assertEqual(set(segundo["ferramentas"]), {"ligar_cena", "aparelho", "lembrar", "caminho", "foto"})
 
     async def test_a_crianca_sem_responsavel_nao_e_atendida(self):
         await self.ajustar(self.marina, "responsavel", {"id": "theo", "quem": "rafael"})

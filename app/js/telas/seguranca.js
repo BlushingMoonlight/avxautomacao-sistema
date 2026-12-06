@@ -4,7 +4,7 @@
 // (DEC-153), a foto de agora pelo mordomo (DEC-070), a sirene que só a titular desliga e liga (DEC-154, DEC-158) e o que
 // cada papel encontra. Cada função recebe o contexto e devolve a tela inteira.
 
-import { esc, num, hora, saudacao } from '../texto.js';
+import { esc, num, hora, saudacao, imagemDaFoto } from '../texto.js';
 import { moldura } from './moldura.js';
 import { inicio } from './casa.js';
 
@@ -230,7 +230,7 @@ export function camera(ctx, id) {
   const f = fotos[id];
   if (!c || !f) return cameras(ctx);
   return moldura({ nome: c.nome, apoio: esc(estado.casa.nome), secao: 'seguranca', voltar: ['#/cameras', 'Câmeras'], corpo: `
-    <div class="bloco foto" role="img" aria-label="Foto simulada da câmera da ${esc(c.nome.toLowerCase())}"><p class="texto-3">Foto simulada da câmera da ${esc(c.nome.toLowerCase())}</p></div>
+    ${imagemDaFoto(f.imagem, `Foto da câmera da ${c.nome.toLowerCase()}`) || `<div class="bloco foto" role="img" aria-label="Foto simulada da câmera da ${esc(c.nome.toLowerCase())}"><p class="texto-3">Foto simulada da câmera da ${esc(c.nome.toLowerCase())}</p></div>`}
     <p>${esc(f.viu)}</p>
     <p class="texto-3">Tirada às ${num(hora(f.quando))}. Ela não fica guardada.</p>
     <button class="botao botao--largo" type="button" data-acao="foto" data-id="${esc(c.id)}">Pedir outra</button>` });

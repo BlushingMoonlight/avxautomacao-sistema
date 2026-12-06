@@ -8,6 +8,7 @@ A pesquisa e as fontes estão em docs/planos/mordomo.md.
 """
 
 import asyncio
+import base64
 import json
 import logging
 
@@ -18,6 +19,9 @@ from .nucleo.mordomo import Cerebro, CerebroForaDoAr
 _LOGGER = logging.getLogger(__name__)
 ENDERECO = "https://api.openai.com/v1"
 MODELO = "gpt-6-luna"           # o mais barato com texto, imagem e ferramentas (DEC-215); muda no configuration.yaml
+TRANSCRICAO = "gpt-transcribe"  # a voz em texto (DEC-215)
+EXTENSAO = {"audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "aac", "audio/webm": "webm", "audio/ogg": "ogg",
+            "audio/mpeg": "mp3", "audio/wav": "wav"}
 VOLTAS_MAX = 4                  # pedidos à OpenAI por pedido da pessoa (as ferramentas e a resposta)
 ESPERA = aiohttp.ClientTimeout(total=30)
 
@@ -69,6 +73,35 @@ class CerebroOpenAI(Cerebro):
                 entrada.append({"type": "function_call_output", "call_id": c.get("call_id"),
                                 "output": json.dumps(resultado, ensure_ascii=False)})
         return "Não consegui terminar esse pedido. Peça uma coisa por vez."
+
+    async def transcrever(self, audio, tipo):
+        """A voz vai num formulário, como a OpenAI pede; o "prompt" diz o idioma e o assunto."""
+        form = aiohttp.FormData()
+        form.add_field("model", TRANSCRICAO)
+        form.add_field("prompt", "Um pedido à casa, em português do Brasil.")
+        form.add_field("file", audio, filename=f"voz.{EXTENSAO.get(tipo, 'webm')}", content_type=tipo)
+        try:
+            async with self._http.post(f"{self._endereco}/audio/transcriptions", data=form, timeout=ESPERA,
+                                       headers={"Authorization": f"Bearer {self._chave}"}) as r:
+                if r.status != 200:
+                    _LOGGER.warning("A OpenAI respondeu %s à voz.", r.status)
+                    raise CerebroForaDoAr()
+                dados = await r.json()
+        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as erro:
+            _LOGGER.warning("A OpenAI não respondeu à voz (%s).", type(erro).__name__)
+            raise CerebroForaDoAr() from None
+        return str(dados.get("text") or "") if isinstance(dados, dict) else ""
+
+
+    async def ver(self, instrucoes, pergunta, imagem, tipo):
+        """A foto vai com detail low: basta para dizer o que se vê, e custa menos (DEC-215)."""
+        url = f"data:{tipo};base64,{base64.b64encode(imagem).decode()}"
+        r = await self._post("/responses", {"model": self.modelo, "instructions": instrucoes, "store": False,
+                                            "input": [{"role": "user", "content": [
+                                                {"type": "input_text", "text": pergunta},
+                                                {"type": "input_image", "image_url": url, "detail": "low"}]}]})
+        saida = r.get("output") if isinstance(r.get("output"), list) else []
+        return _texto([x for x in saida if isinstance(x, dict)])
 
 
 def _texto(saida):

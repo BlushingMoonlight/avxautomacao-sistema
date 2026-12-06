@@ -20,8 +20,8 @@ passos:
    com a porta da integração dentro de casa e pelo portão, com a entrada pelo link e o aviso da cena de entrega que fica
    sem um aparelho, saiu (DEC-201). O que o estado da casa ainda não traz (abaixo) vem nos próximos PRs.
 
-O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
-[plano](../../docs/planos/projeto-inteiro.md); até lá, esses pedidos respondem que o mordomo ainda não está ligado.
+O mordomo (a conversa por texto e por voz e a foto de agora) entra pelo [plano do mordomo](../../docs/planos/mordomo.md),
+a linha 17 do [plano](../../docs/planos/projeto-inteiro.md); sem a chave da casa, ele diz que ainda não está ligado.
 
 ## O que tem
 
@@ -58,8 +58,7 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
   que o App AVX manda. Um pedido com dados estranhos volta recusado, sem derrubar a integração.
 - **O acesso de fora:** só os adultos, com a mensalidade; quem confere é a Central, e o portão só repassa (DEC-204).
 
-O que ainda responde "ainda não está ligado nesta Central": responder a um aviso, a foto da câmera (o PR da voz e da
-foto) e os outros ajustes (o código novo de quem trocou de celular, montar uma regra).
+O que ainda responde "ainda não está ligado nesta Central": responder a um aviso e os outros ajustes (o código novo de quem trocou de celular, montar uma regra).
 
 **O mordomo (M, DEC-216):** com a chave da casa no bloco `avx:` (`chave_mordomo: !secret avx_chave_mordomo`; o
 modelo, opcional, em `modelo_mordomo`), a Central entende o pedido escrito pela OpenAI e age pelas mesmas travas do
@@ -67,6 +66,11 @@ App AVX. O que vai lá é só o da lista fechada (quem não consentiu e a crian�
 alarme, o nome de um ambiente e a cena nova esperam o sim, com a pergunta escrita pela Central; a conversa de cada um
 fica no `avx.falas`, e o que a casa fez, no `avx.agiu` (o `006_conversa.sql`), com o desfazer em 1 toque. Sem a chave,
 o mordomo diz que ainda não está ligado; com a OpenAI fora do ar, oferece as cenas mais próximas.
+
+**A voz e a foto (DEC-217):** a voz chega no pedido (`voz: {audio, tipo}`, até 2 MB, o único caminho que aceita mais
+que 64 KB), vira texto no `gpt-transcribe` e não fica guardada. A foto (`pedirFoto`, ou a ferramenta `foto` da
+conversa) sai pelo `camera.async_get_image` do Home Assistant, só das câmeras que a pessoa vê, vai à OpenAI com
+`detail: low` e volta ao App AVX só na resposta; ninguém é reconhecido, e nada fica guardado.
 
 **As pessoas e os convites (J1 e J1a, DEC-206):** o estado traz, ao titular e ao morador adulto, as pessoas (sem o
 celular e sem o instalador) e os convites pendentes, com o final do celular, o papel, quem convidou e o prazo (o

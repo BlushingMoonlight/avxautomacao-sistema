@@ -113,6 +113,7 @@ class Integracao:
             "testar": self._testar, "renomear": self._renomear, "ajustar": self._ajustar,
             "desfazer": self._desfazer, "pedir": self._pedir, "responderMordomo": self._responder_mordomo,
             "consentirMordomo": self._consentir_mordomo, "apagarConversa": self._apagar_conversa,
+            "pedirFoto": self._pedir_foto,
         }
         self.mordomo = Mordomo(self)  # sem a chave da casa (DEC-146), o cérebro fica vazio e o mordomo não atende
 
@@ -620,6 +621,10 @@ class Integracao:
         if sessao.papel == LIMITES:
             return _nao("Quem autoriza por você é o seu responsável.")
         return await self._ajustar(sessao, "consentimento", {"qual": "mordomo", "dar": True})
+
+    async def _pedir_foto(self, sessao, id_):
+        """A foto de agora, por Segurança › Câmeras: vista pelo mordomo e devolvida só nesta resposta (DEC-070)."""
+        return await self.mordomo.foto(sessao, id_)
 
     async def _apagar_conversa(self, sessao):
         return await self.mordomo.apagar_conversa(sessao)

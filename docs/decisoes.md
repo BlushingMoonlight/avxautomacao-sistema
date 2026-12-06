@@ -4,7 +4,26 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-217**.
+Próximo número livre: **DEC-218**.
+
+## DEC-217 — A voz e a foto do mordomo: 60 segundos, nada guardado e ninguém reconhecido
+
+Decisão técnica da sessão, de 06/12/2026, o PR 4 do [plano do mordomo](planos/mordomo.md), com as escolhas da DEC-215:
+
+- **a voz** é gravada no celular só depois do toque em "Falar" (o iPhone só abre o microfone num toque), no formato
+  que ele sabe (MP4 no iPhone, WebM no Android), até 60 segundos; vai à Central no "Enviar", em base64, e de lá ao
+  `gpt-transcribe`, com um pedido de português. O áudio vive só na memória: o "Cancelar" e o sair da tela jogam fora e
+  fecham o microfone, e nem o App AVX nem a Central guardam. Na conversa fica só o texto (DEC-020);
+- **o tamanho:** a Central aceita até 2 MB no pedido ao mordomo (60 segundos passam longe disso) e 64 KB nos outros; o
+  portão segue a mesma conta, só nesse caminho; o que passa disso volta recusado antes de chegar à OpenAI;
+- **a foto** sai da câmera pelo Home Assistant só quando a pessoa pede (em Segurança ou na conversa), só das câmeras
+  que ela vê, com o consentimento do mordomo e a mensalidade; vai à OpenAI com `detail: low` e volta ao App AVX só na
+  resposta, em JPEG, PNG ou WebP, até 8 MB. Nem a Central nem o App AVX guardam: ao sair da tela, ela some (DEC-070);
+- **ninguém é reconhecido:** a instrução da foto manda dizer só "uma pessoa", nunca quem é, e não inventar o que não
+  dá para ver (DEC-012, DEC-014);
+- **o App AVX só mostra imagem** quando a Central manda uma imagem em base64; qualquer outra coisa vira o lugar vazio
+  da foto. Sem o microfone (sem permissão ou sem HTTPS), o "Enviar" responde que o microfone não gravou nada, e o
+  pedido escrito segue funcionando.
 
 ## DEC-216 — O mordomo por texto na Central: o contexto, as ferramentas, o sim, a conversa e "A casa agiu"
 

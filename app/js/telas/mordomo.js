@@ -5,7 +5,7 @@
 // consentimento, a tela diz o porquê. Apagar a própria conversa: M › apagar › confirmar, 3 toques (DEC-169). A
 // conversa não é uma seção: nenhuma das quatro fica marcada. O endereço é #/mordomo[/<ambiente>][/ouvindo|/apagar].
 
-import { esc, hora } from '../texto.js';
+import { esc, hora, imagemDaFoto } from '../texto.js';
 import { moldura } from './moldura.js';
 import { inicio } from './casa.js';
 
@@ -29,7 +29,7 @@ function fala(f, nome, { comPrincipal, foto: agora }) {
   }
   if (f.desfazer && !f.desfeito) acoes.push(`<button class="botao" type="button" data-acao="mordomo" data-id="${esc(f.id)}" data-valor="desfazer">Desfazer</button>`);
   // A foto de agora só na memória da tela, na resposta que a trouxe (DEC-070)
-  const foto = agora?.fala === f.id ? `<div class="bloco foto" role="img" aria-label="Foto simulada da ${esc(agora.camera)}"><p class="texto-3">Foto simulada da ${esc(agora.camera)}</p></div>
+  const foto = agora?.fala === f.id ? `${imagemDaFoto(agora.imagem, `Foto da ${agora.camera}`) || `<div class="bloco foto" role="img" aria-label="Foto simulada da ${esc(agora.camera)}"><p class="texto-3">Foto simulada da ${esc(agora.camera)}</p></div>`}
     <p class="texto-3">Tirada às <span class="numero">${esc(hora(agora.quando))}</span>. Ela não fica guardada.</p>` : '';
   // Só caminhos do próprio app: o link pode vir do mordomo de verdade, de fora
   const link = f.link && /^#\/[\w/-]*$/.test(f.link[0]) ? `<a class="link link--alvo" href="${esc(f.link[0])}">${esc(f.link[1])}</a>` : '';
@@ -92,7 +92,7 @@ export function mordomo(ctx, partes) {
   }
   // Ouvindo: a ação principal passa a ser enviar; a voz vai à OpenAI só para virar texto (DEC-012, DEC-020)
   if (passo === 'ouvindo') {
-    return tela(`${lista}<div class="aviso"><span class="selo">Ouvindo</span><p class="aviso__texto">Fale o pedido. O áudio vai à OpenAI só para virar texto e não fica guardado.</p></div>
+    return tela(`${lista}<div class="aviso"><span class="selo">Ouvindo</span><p class="aviso__texto">Fale o pedido, em até <span class="numero">60</span> segundos. O áudio vai à OpenAI só para virar texto e não fica guardado.</p></div>
       <div class="conversa__acoes"><button class="botao botao--principal" type="button" data-acao="voz" data-id="${esc(amb?.id || '')}">Enviar</button><a class="botao" href="${esc(base)}">Cancelar</a></div>`);
   }
   const entrada = `<form class="conversa__entrada" data-acao="pedir" data-id="${esc(amb?.id || '')}" novalidate>

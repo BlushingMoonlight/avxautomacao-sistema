@@ -48,7 +48,7 @@ export class Central {
   async sozinha(_id, _sim) { throw new Error('contrato'); }        // o sim da titular à cena do mordomo (DEC-019)
   async porta(_id, _trancar) { throw new Error('contrato'); }      // sempre depois da confirmação na tela (DEC-153)
   async alarme(_armar) { throw new Error('contrato'); }
-  async pedirFoto(_id) { throw new Error('contrato'); }            // { ok, foto: { quando, viu } }; não fica guardada; só com o consentimento
+  async pedirFoto(_id) { throw new Error('contrato'); }            // { ok, foto: { quando, camera, viu, imagem } }; não fica guardada; só com o consentimento
   async sirene(_ligar) { throw new Error('contrato'); }            // só a titular (DEC-154, DEC-158)
   async testar(_id) { throw new Error('contrato'); }               // o instalador, na casa em instalação (DEC-030)
   // Os ajustes (J): convidar, cancelar-convite, reenviar-convite, pessoa, responsavel, consentimento, tirar, titularidade, regra,
@@ -58,8 +58,9 @@ export class Central {
   // A conversa com o mordomo (M, DEC-169, DEC-170): o pedido (escrito, ou a voz já em texto) com o ambiente de onde
   // a conversa foi aberta; o toque num botão de uma fala (sim, nao, desfazer, cena:<id>); o primeiro consentimento
   // de quem usa (DEC-166); e apagar a própria conversa
-  // { onde: <id do ambiente>, voz: o áudio, que vira texto na OpenAI } → { ok, foto?: { fala, quando, camera } }: a foto
-  // de agora vem só nesta resposta e nunca entra na conversa guardada (DEC-070)
+  // { onde: <id do ambiente>, voz: { audio: base64, tipo } (até 60 segundos, que vira texto na OpenAI) } → { ok, foto?:
+  // { fala, quando, camera, viu, imagem: 'data:image/...;base64,...' } }: a foto de agora vem só nesta resposta e nunca
+  // entra na conversa guardada (DEC-070, DEC-217)
   async pedir(_texto, _contexto) { throw new Error('contrato'); }
   async responderMordomo(_falaId, _valor) { throw new Error('contrato'); }
   async consentirMordomo() { throw new Error('contrato'); }

@@ -54,6 +54,11 @@ class Casa:
         temperaturaNormal, versao}, cada um None quando não se mede."""
         raise NotImplementedError
 
+    async def foto(self, camera: str):
+        """A foto de agora de uma câmera: (os bytes, o tipo, como "image/jpeg"), ou None quando ela não respondeu.
+        Ninguém guarda: vai à OpenAI e ao App AVX só na hora (DEC-035, DEC-070)."""
+        raise NotImplementedError
+
     async def ligar_regra(self, id_: str, ligar: bool) -> bool:
         """Liga ou desliga uma regra; False quando ela não existe ou o Home Assistant não aceitou."""
         raise NotImplementedError
