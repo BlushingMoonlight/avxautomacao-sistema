@@ -20,12 +20,17 @@ Decisão técnica da sessão, de 06/12/2026, que liga a tela J4 e os consentimen
   AVX); retirar guarda quando retirou e mantém o registro do último "dar". No da criança, fica também quem deu,
   declarando ser o responsável legal, com o nome dela naquela hora (DEC-167);
 - **o responsável pela criança** é quem o titular marca entre os adultos da casa (ele mesmo ou o pai ou a mãe que mora
-  na casa, DEC-173). Sem ninguém marcado, ninguém dá o da criança: nem o titular, que só dá se for o marcado. Quem
-  sai da casa deixa a criança sem responsável até o titular marcar outro, e o que ele deu continua, com a declaração;
+  na casa, DEC-173). Sem ninguém marcado, ninguém dá o da criança: nem o titular, que só dá se for o marcado. Os
+  consentimentos da criança só o titular e o responsável marcado veem;
+- **quando cai:** se o responsável sai da casa, a criança fica sem responsável e sem os consentimentos (sem pai nem mãe
+  na casa, o mordomo não atende a criança, DEC-173); se o titular troca o responsável, o novo dá de novo, declarando
+  ele mesmo; e se a pessoa troca de papel (o adulto que vira "com limites" ou a criança que vira adulta), os dela
+  caem, e cada um dá de novo pelo caminho certo. Em todos, fica o registro do último "dar" e de quando caiu;
 - **o que já usa:** a foto da câmera (o `fotoAutorizada`) e a situação do mordomo leem o consentimento do mordomo de
   cada um. A localização e as mensagens ficam guardadas para a regra de chegar e sair e para o mordomo por mensagem,
   que chegam depois;
-- os consentimentos saem com a pessoa e no "entregar a casa"; nada sai da casa.
+- os consentimentos e os registros saem com a pessoa e no "entregar a casa", que é o reset total (DEC-038), de
+  propósito; nada sai da casa.
 
 ## DEC-209 — As preferências de avisos na Central, com as de começo por papel
 
