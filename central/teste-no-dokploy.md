@@ -180,13 +180,16 @@ broker (`HostSNI` com o nome), com o TLS terminado no Traefik pelo mesmo resolve
 o broker recebendo sem TLS dentro da rede, na 1883. Não abre porta nova nem cria ponto de entrada. **Depende de o
 Shelly mandar o nome do servidor na ligação (o SNI)**, o que a documentação dele não diz. A conferência: o Jean aponta
 um Shelly para `mqtt.<domínio>:443`, com o `ca.pem`; se ele liga (Settings › MQTT mostra "Connected"), o plano A fica.
+Como o Compose do teste é isolado, o Traefik só chega à 1883 se **o serviço do broker, e só ele**, entrar na rede do
+Traefik; o Home Assistant nunca entra nela (é o que mantém a regra acima).
 
 **Plano B, numa porta só do broker (se o Shelly não mandar o SNI):** sem o nome na ligação, uma rota de qualquer nome
 no Traefik entrega o **certificado padrão do Traefik**, e não o do broker, e o Shelly recusa (relatos da comunidade do
 Traefik). Por isso, no plano B, **quem termina o TLS é o próprio broker:**
 
-- a porta 8883 aberta no firewall da VPS só para o broker, e ou publicada direto no serviço do broker, ou num ponto de
-  entrada do Traefik só dela, com a rota de qualquer nome em modo de repasse (o Traefik não abre o TLS);
+- a porta 8883 só para o broker, de preferência num ponto de entrada do Traefik só dela, com a rota de qualquer nome em
+  modo de repasse (o Traefik não abre o TLS). Publicar a porta direto no serviço do broker também serve, mas o Docker
+  escreve as próprias regras e passa por cima do firewall da VPS: aí o controle é só o que o Compose publica;
 - o Mosquitto com o `listener 8883`, o certificado e a chave do nome do broker;
 - o certificado renovado sozinho: ou o Traefik obtém o do nome (por uma rota HTTP desse nome) e um extrator copia para o
   broker, ou um cliente do Let's Encrypt próprio do broker, com o desafio pelo DNS (pede uma chave da API do DNS, que
