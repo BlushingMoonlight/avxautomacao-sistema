@@ -113,6 +113,13 @@ Compose da Evolution. São só as variáveis e o registro do contêiner dela:
    N8N_ENABLED=false
    EVOAI_ENABLED=false
    TELEMETRY_ENABLED=false
+FLOWISE_ENABLED=false
+WEBSOCKET_ENABLED=false
+RABBITMQ_ENABLED=false
+SQS_ENABLED=false
+PUSHER_ENABLED=false
+KAFKA_ENABLED=false
+NATS_ENABLED=false
    ```
 
 3. No Compose do serviço da Evolution (não no do banco), acrescente embaixo do serviço:

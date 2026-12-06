@@ -319,7 +319,7 @@ O Rafael quer saber o que o mordomo guardou sobre ele.
 A Ana se muda, e a Helena tira ela da casa.
 
 - Ajustes › Pessoas › a Ana › tirar › confirmar: **5 toques**. Só a titular tira (DEC-033).
-- As **conversas da Ana com o mordomo saem da Central**; a Evolution não grava nada (DEC-220), e o que já está no
+- As **conversas da Ana com o mordomo saem da Central**; a Evolution não grava as conversas (DEC-220), e o que já está no
   WhatsApp do celular dela fica com ela (DEC-061).
 - A **lista do que ela contou ao mordomo** é apagada junto (DEC-090).
 

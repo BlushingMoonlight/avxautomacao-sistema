@@ -135,7 +135,7 @@ A **biometria** fica só na fechadura (DEC-014): não há nome para ela aqui, po
 | `sugestao_cena` | A cena que o mordomo criou da rotina, avisada aos moradores (DEC-008) | Central | Mordomo | T, M, Mo | Mo | P |
 | `tentativa_desconhecida` | Uma mensagem de um número que não é de titular nem de morador, para avisar o titular (DEC-028) | Central | Sistema | T | Sis | P |
 | `lembranca` | O que a pessoa contou de si ao mordomo ("gosto da sala a 23 graus"), numa lista dela, com a data de cada item; vai à OpenAI no contexto (DEC-087). Apagada quando a pessoa sai da casa; se ela retira o consentimento do mordomo, fica parada na Central (DEC-090) | Central | Pessoa, Mordomo | a própria pessoa, Mo; a do L, também T | Mo; a própria pessoa corrige e apaga; a do L, só T (DEC-087) | P |
-| `conversa_whatsapp` | As conversas do mordomo pelo WhatsApp: o texto fica na Central, com as do App AVX (`avx.falas`, DEC-216), pelos mesmos prazos; a Evolution da AVX só entrega e não grava nada (DEC-220). O que está no WhatsApp do celular da pessoa é dela | Central | Pessoa, Mordomo | a própria pessoa (no WhatsApp) | Sis | S |
+| `conversa_whatsapp` | As conversas do mordomo pelo WhatsApp: o texto fica na Central, com as do App AVX (`avx.falas`, DEC-216), pelos mesmos prazos; a Evolution da AVX só entrega e não grava as conversas (DEC-220). O que está no WhatsApp do celular da pessoa é dela | Central | Pessoa, Mordomo | a própria pessoa (no WhatsApp) | Sis | S |
 
 ## 6. A frota (fica na AVX)
 
