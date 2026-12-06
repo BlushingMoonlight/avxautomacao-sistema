@@ -4,7 +4,23 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-215**.
+Próximo número livre: **DEC-216**.
+
+## DEC-215 — O mordomo de ponta a ponta: a pesquisa e as escolhas técnicas
+
+Decisão técnica da sessão, de 06/12/2026, que abre a linha 17 do [plano](planos/projeto-inteiro.md), com a pesquisa
+e as fontes em [`planos/mordomo.md`](planos/mordomo.md) (ADR 0004):
+
+- a Central fala com a OpenAI pela Responses API, com `store: false` (nada guardado lá além dos registros de abuso de
+  até 30 dias), e manda só as últimas 20 falas da própria pessoa;
+- o modelo é um ajuste da Central, começando pelo `gpt-6-luna`; a voz vira texto no `gpt-transcribe`, em português, com
+  até 60 segundos gravados no celular; a foto vai com `detail: low`, só quando a pessoa pede;
+- as ferramentas do mordomo são só as do papel e do canal de quem pede, a Central confere a permissão como num toque, e
+  a pergunta do sim é escrita pela Central (OWASP LLM01 e LLM06 de 2025);
+- os dados continuam nos EUA (o Brasil não é uma região da OpenAI), como o consentimento já diz;
+- a chave de cada casa segue a DEC-146, e o teto de gasto do projeto é ligado no painel da OpenAI;
+- o WhatsApp passa pela Evolution da AVX e pelo n8n, e o PR dele desenha como apagar a conversa de quem sai, que a
+  Evolution não tem rota para apagar.
 
 ## DEC-214 — A regra sem resposta e a regra sem descrição
 
