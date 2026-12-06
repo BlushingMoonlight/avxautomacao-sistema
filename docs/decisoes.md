@@ -36,7 +36,7 @@ passo a passo do orquestrador.
 Pedido do Jean de 06/12/2026, registrado em 06/12/2026. Os clientes do RXSync chegaram pelo ChatGPT; o site da AVX
 passa a ser escrito para ser lido e citado pela busca e pelos assistentes de IA, **no mesmo padrão do site do RXSync**
 (que não muda). A pesquisa, com as fontes, está em [`design/pesquisa-geo.md`](design/pesquisa-geo.md); o fluxo, na
-seção 7 do [`venda.md`](fluxo/venda.md); as funcionalidades são a F-107, a F-108 (os guias, que saem um PR por guia, em rascunho, e o último publica todos) e a F-109.
+seção 7 do [`venda.md`](fluxo/venda.md); as funcionalidades são a F-107, a F-108 (os guias, que saíram um PR por guia, em rascunho, e foram publicados juntos no último) e a F-109.
 
 - **O `robots.txt`** nomeia e libera os buscadores e os robôs de IA (OAI-SearchBot, ChatGPT-User, GPTBot,
   PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, ClaudeBot, Google-Extended, Applebot-Extended,
