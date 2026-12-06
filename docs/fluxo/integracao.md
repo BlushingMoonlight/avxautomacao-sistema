@@ -14,7 +14,7 @@ coisa roda é o [arquitetura.md](arquitetura.md); o que o App AVX pede e o que a
 | Quem | Por onde | Para quê | Base |
 | --- | --- | --- | --- |
 | **O App AVX, dentro de casa** | Direto, pela rede da casa, no nome da Central (`<código>.casa.avxautomacao.com.br`) | O estado da casa, os comandos e a conversa com o mordomo | DEC-015, DEC-120, DEC-137, DEC-145 |
-| **O App AVX, fora de casa** | O portão (`app.avxautomacao.com.br`) e o túnel. O portão só repassa, sem guardar nada; a Central confere a mensalidade e o papel daquela chave (DEC-204) | O mesmo, para o titular e os moradores adultos, com a mensalidade ativa; o morador com limites não tem acesso de fora | DEC-026, DEC-032, DEC-042, DEC-137 |
+| **O App AVX, fora de casa** | O portão (`app.avxautomacao.com.br`) e o túnel. O portão só repassa, sem guardar nada; a Central confere a mensalidade e o papel daquela chave (ADR 0013, item 4; DEC-204) | O mesmo, para o titular e os moradores adultos, com a mensalidade ativa; o morador com limites não tem acesso de fora | DEC-026, DEC-032, DEC-042, DEC-137 |
 | **O mordomo** | Dentro da própria integração, e dela direto à OpenAI, com a chave da casa | Entender o pedido e responder | DEC-009, DEC-136, DEC-146 |
 | **O servidor da AVX** | O túnel, só na porta da integração | A chave do mordomo, a mensalidade ativa ou não, o código de entrega gerado pelo administrador (DEC-111), a abertura e o fim do acesso do instalador (DEC-104, DEC-049), o WhatsApp, os avisos, o projeto da casa, os sinais técnicos, as atualizações e o suporte | ADR 0013, DEC-141 |
 | **O Home Assistant** | Dentro da Central | Os aparelhos, os ambientes e as cenas de entrega, e os comandos a eles | DEC-121 |

@@ -31,6 +31,9 @@ class ArmazemMemoria:
     async def pessoas_do_papel(self, papel):
         return [deepcopy(x) for x in self.pessoas.values() if x["papel"] == papel]
 
+    async def todas_as_pessoas(self):
+        return [deepcopy(x) for x in self.pessoas.values()]
+
     async def apagar_pessoa(self, id_):
         self.pessoas.pop(id_, None)
         self.favoritas.pop(id_, None)
@@ -41,6 +44,9 @@ class ArmazemMemoria:
 
     async def codigos_do_celular(self, celular):
         return [deepcopy(c) for c in self.codigos if c["celular"] == celular]
+
+    async def codigos_do_tipo(self, tipo):
+        return [deepcopy(c) for c in self.codigos if c["tipo"] == tipo]
 
     async def apagar_codigo(self, resumo):
         self.codigos = [c for c in self.codigos if c["resumo"] != resumo]

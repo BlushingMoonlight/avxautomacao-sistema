@@ -391,7 +391,9 @@ export class CentralSimulada extends Central {
       case 'reenviar-convite': {
         const c = aj.convites.find(x => x.id === d.id);
         if (!c || c.por !== eu) return nao('Só quem convidou reenvia.');
-        c.vence = new Date(Date.now() + 7 * 86400000).toISOString(); return feito();
+        c.vence = new Date(Date.now() + 7 * 86400000).toISOString();
+        // Um código novo, como a Central faz (ela não guarda o código, só o resumo dele)
+        return feito({ texto: `${PESSOAS[this.papel].nome} convidou você para a casa no App AVX. O código vale 7 dias: ${String(Math.floor(Math.random() * 1e6)).padStart(6, '0')}` });
       }
       case 'pessoa': {
         if (!titular) return nao('Só a titular muda o papel e os ambientes.');

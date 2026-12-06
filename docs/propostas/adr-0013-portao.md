@@ -1,10 +1,13 @@
 # Proposta de mudança do ADR 0013: o portão repassa, e a Central confere
 
-Para o orquestrador (a sessão do `saas-standards`), que muda o ADR, e para as sessões do Claude. Escrita em 06/12/2026,
-junto com a DEC-204 (o portão em código). O orquestrador aplica esta mudança no `saas-standards` **antes do Merge** do
-PR do portão; os documentos da AVX já citam o item 4 mudado.
+> **Aplicada no item 4 do ADR 0013 do `saas-standards`** em 06/12/2026, pelo orquestrador
+> ([saas-standards#42](https://github.com/BlushingMoonlight/saas-standards/pull/42)), antes do Merge do PR do portão
+> (DEC-204). Os documentos citam o ADR 0013; este arquivo fica como o registro da proposta.
 
-- **Status:** proposta da sessão da AVX, aplicada pelo orquestrador antes do Merge do PR do portão
+Para o orquestrador (a sessão do `saas-standards`), que muda o ADR, e para as sessões do Claude. Escrita em 06/12/2026,
+junto com a DEC-204 (o portão em código).
+
+- **Status:** aplicada, no item 4 do ADR 0013 (saas-standards#42)
 - **Data:** 2026-12-06
 
 ## O que muda

@@ -121,7 +121,7 @@ function pessoas(ctx, [id, passo]) {
   const partes = [falhou(resultado)];
   const convite = c => linhaLer(`O celular que termina em ${num(c.final)}`,
     `${PAPEL[c.papel]}${papel === 'titular' ? ` · convidado ${/a$/.test(c.porNome) ? 'pela' : 'pelo'} ${esc(c.porNome)}` : ''} · ${new Date(c.vence) < new Date() ? 'venceu' : 'vale até'} ${num(data(c.vence))}`,
-    papel === 'titular' ? `<button class="botao" type="button" data-acao="ajuste" data-oque="cancelar-convite" data-id="${esc(c.id)}" aria-label="Cancelar o convite do celular que termina em ${esc(c.final)}">Cancelar</button>`
+    papel === 'titular' ? `${c.por === aj.eu ? `<button class="botao" type="button" data-acao="ajuste" data-oque="reenviar-convite" data-id="${esc(c.id)}" aria-label="Reenviar o convite do celular que termina em ${esc(c.final)}">Reenviar</button>` : ''}<button class="botao" type="button" data-acao="ajuste" data-oque="cancelar-convite" data-id="${esc(c.id)}" aria-label="Cancelar o convite do celular que termina em ${esc(c.final)}">Cancelar</button>`
       : `<button class="botao" type="button" data-acao="ajuste" data-oque="reenviar-convite" data-id="${esc(c.id)}">Reenviar</button>`);
   if (papel === 'titular') {
     const tit = aj.pessoas.filter(x => x.papel === 'titular');
@@ -392,19 +392,22 @@ function central(ctx) {
   if (papel !== 'titular' && papel !== 'instalador') return assuntos(ctx);
   const c = estado.ajustes.central;
   // O instalador vê os sinais técnicos daquela Central, até a entrega (DEC-030)
+  // Os sinais técnicos que a Central ainda não manda ficam "Sem a medida", nunca inventados
+  const SEM = 'Sem a medida';
+  const tem = v => v !== undefined && v !== null;
   if (papel === 'instalador') {
     return tela(estado, 'A Central', `<ul class="lista">
-      ${linhaLer('Ligada', `Há ${num(c.ligadaHa)} dias`, '<span class="selo selo--ok">Sim</span>')}
+      ${linhaLer('Ligada', tem(c.ligadaHa) ? `Há ${num(c.ligadaHa)} dias` : '', '<span class="selo selo--ok">Sim</span>')}
       ${linhaLer('Internet', 'Pelo cabo', c.internet ? '<span class="selo selo--ok">Conectada</span>' : '<span class="selo selo--alerta">Sem internet</span>')}
-      ${linhaLer('Espaço', `${num(`${c.espaco}%`)} livre`)}
-      ${linhaLer('Temperatura', num(`${c.temperatura} °C`))}
-      ${linhaLer('Versão', num(c.versao))}</ul>`);
+      ${linhaLer('Espaço', tem(c.espaco) ? `${num(`${c.espaco}%`)} livre` : SEM)}
+      ${linhaLer('Temperatura', tem(c.temperatura) ? num(`${c.temperatura} °C`) : SEM)}
+      ${linhaLer('Versão', tem(c.versao) ? num(c.versao) : SEM)}</ul>`);
   }
   const resumo = `<ul class="lista">
     ${linhaLer('Ligada', '', '<span class="selo selo--ok">Sim</span>')}
     ${linhaLer('Internet', '', c.internet ? '<span class="selo selo--ok">Conectada</span>' : '<span class="selo selo--alerta">Sem internet</span>')}
-    ${linhaLer('Espaço', '', '<span class="selo selo--ok">Com folga</span>')}
-    ${c.internet ? `${linhaLer('Temperatura', '', '<span class="selo selo--ok">Normal</span>')}${linhaLer('Versão', '', '<span class="selo selo--ok">Em dia</span>')}` : ''}</ul>`;
+    ${linhaLer('Espaço', tem(c.espaco) ? '' : SEM, tem(c.espaco) ? '<span class="selo selo--ok">Com folga</span>' : '')}
+    ${c.internet ? `${linhaLer('Temperatura', tem(c.temperatura) ? '' : SEM, tem(c.temperatura) ? '<span class="selo selo--ok">Normal</span>' : '')}${linhaLer('Versão', tem(c.versao) ? '' : SEM, tem(c.versao) ? '<span class="selo selo--ok">Em dia</span>' : '')}` : ''}</ul>`;
   const horas = Math.max(1, Math.round((Date.now() - new Date(c.semInternetDesde)) / 3600000));
   const topo = c.internet ? '<p><span class="selo selo--ok">Tudo certo</span></p>'
     : `<div class="aviso aviso--alerta"><span class="selo selo--alerta">Sem internet</span><p class="aviso__texto">A Central está sem internet há ${num(horas)} ${horas === 1 ? 'hora' : 'horas'}. A casa segue funcionando dentro de casa.</p></div>`;

@@ -12,6 +12,9 @@ não é workflow.
 | [`portao/Dockerfile`](portao/Dockerfile) | A imagem do portão: o nginx, a configuração e a pasta `app/` |
 | [`headscale/`](headscale/LEIA-ME.md) | As regras do túnel (ADR 0013) e o nome das Centrais nele |
 
+**Nada disto está no ar** até o Jean montar o Headscale, o DNS e o Compose do servidor, quando quiser, com o passo a
+passo do orquestrador (ADR 0013, item 9). Até lá, de fora de casa, o App AVX mostra "A Central da casa não respondeu" (o `SEM_RESPOSTA` do `app/js/central.js`).
+
 ## Como o pedido de fora chega à Central
 
 ```mermaid

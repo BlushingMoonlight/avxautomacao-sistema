@@ -4,13 +4,51 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-205**.
+Próximo número livre: **DEC-207**.
+
+## DEC-206 — As pessoas e os convites nos Ajustes, com a Central de verdade
+
+Decisão técnica da sessão, de 06/12/2026, que põe em código as telas J1 e J1a da [árvore](fluxo/arvore.md) na
+integração da AVX ([`central/integracao/`](../central/integracao/LEIA-ME.md)), sem mudar o fluxo:
+
+- **o estado leva os Ajustes no formato inteiro do contrato** (`app/js/central.js`): o que ainda não tem tabela (as
+  regras, os avisos de cada pessoa, os consentimentos e o que o mordomo lembra) vem vazio, com o horário de silêncio de
+  começo (das 22h às 7h, DEC-083), e o App AVX mostra os assuntos sem quebrar;
+- **as pessoas vão sem o celular** (DEC-034) e sem o instalador; os convites pendentes, com o final do celular, o
+  papel, quem convidou e o prazo; o titular vê todos, e o morador, os que ele mandou (DEC-096); o vencido fica, com "venceu" e o reenviar, até a
+  limpeza dos códigos vencidos (na próxima tentativa de entrada);
+- **o reenviar é de quem convidou** (o titular também, nos convites que ele mandou), e o convite com limites só pelo
+  titular, mesmo para quem já passou a titularidade (DEC-034); **ele gera um código novo**, com mais 7 dias, e o antigo deixa de valer: a Central guarda só o resumo do
+  código, nunca o código; o novo sai pelo compartilhar do celular, como o convite (DEC-092, DEC-156);
+- **os sinais técnicos da Central** (há quantos dias ligada, o espaço, a temperatura, a versão) vão vazios até o PR
+  deles, e o App AVX mostra "Sem a medida", sem inventar "Normal" ou "Em dia";
+- **pôr ou tirar os limites e passar a titularidade** valem no próximo pedido da pessoa, sem ela entrar de novo; os
+  ambientes liberados são só os que existem na casa.
+
+Ficam para os próximos PRs, com as tabelas deles: o responsável pela criança e os consentimentos (DEC-167, DEC-173), o
+código novo de quem trocou de celular (DEC-195), as regras, os avisos e o que o mordomo lembra.
+
+## DEC-205 — No teste do Jean, os Shelly pelo MQTT com TLS na 8883, e não pelo WebSocket de saída
+
+Decisão técnica da sessão, de 06/12/2026, depois da pesquisa pedida pelo orquestrador; completa a DEC-197. O como está
+no [`teste-no-dokploy.md`](../central/teste-no-dokploy.md), com as fontes:
+
+- **o WebSocket de saída do Shelly não serve ao teste:** na integração Shelly do Home Assistant, só os aparelhos a pilha
+  podem precisar dele; nos de tomada, o Home Assistant chama o endereço do aparelho na rede da casa, que a VPS não alcança, e a
+  proposta de comandar o Shelly só pela ligação de saída foi fechada sem entrar no Home Assistant. **O caminho é o MQTT
+  com TLS**, saindo da casa, sem porta aberta no roteador;
+- **a entrada do broker, de preferência numa porta própria (a 8883)**, com a rota de qualquer nome: a documentação do
+  Shelly não diz se o MQTT dele manda o SNI, que a rota pela 443 exigiria. Continua esperando o ok do orquestrador,
+  porque mexe no Traefik ou na VPS (ADR 0011);
+- **os aparelhos que o script de descoberta não atende** (o H&T Gen3 e o Presence Gen4) entram pela tela da integração
+  MQTT, e o relé de uma luz entra como luz; o `configuration.yaml` e a integração da AVX ficam iguais aos de uma
+  Central.
 
 ## DEC-204 — O portão do App AVX: um nginx que só repassa, e a Central que confere
 
 Decisão técnica da sessão, de 06/12/2026, que põe em código o item 4 do ADR 0013 (o portão, DEC-137) e o caminho de
-fora da DEC-201, com o item 4 mudado pela [proposta](propostas/adr-0013-portao.md) que o orquestrador aplicou no
-`saas-standards` antes do Merge (o portão repassa e a Central confere; muda em parte a DEC-137). O código está em [`servidor/`](../servidor/LEIA-ME.md), com o teste `scripts/portao_teste.mjs` (a
+fora da DEC-201, no texto do item 4 mudado em 06/12/2026 ([saas-standards#42](https://github.com/BlushingMoonlight/saas-standards/pull/42)):
+o portão repassa e a Central confere (muda em parte a DEC-137). O código está em [`servidor/`](../servidor/LEIA-ME.md), com o teste `scripts/portao_teste.mjs` (a
 Action "Conferir o servidor"):
 
 - **o portão é um nginx** no projeto `avx` do Dokploy, que serve as telas do App AVX (a pasta `app/`) em
