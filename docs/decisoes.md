@@ -9,9 +9,9 @@ Próximo número livre: **DEC-221**.
 ## DEC-220 — A Evolution da AVX não grava as conversas
 
 Resposta do Jean de 06/12/2026, registrada em 06/12/2026. Responde à Q-213. Em vez de apagar depois, a Evolution da AVX
-**não grava** as conversas do WhatsApp. Substitui em parte a DEC-043, a DEC-052, a DEC-061 e a DEC-164 no que elas
-dizem da Evolution guardar a conversa, as fotos e os avisos. Conferido no código da Evolution v2.3.8 em 06/12/2026 (a
-página de variáveis da documentação estava fora do ar nesse dia):
+**não grava** as conversas do WhatsApp. Substitui em parte a DEC-036, a DEC-043, a DEC-052, a DEC-061, a DEC-164 e a
+DEC-169 no que elas dizem da Evolution guardar a conversa, as fotos e os avisos. Conferido no código da Evolution v2.3.8
+em 06/12/2026 (a página de variáveis da documentação estava fora do ar nesse dia):
 
 - **as variáveis da Evolution da AVX** (no projeto `avx` do Dokploy): `DATABASE_SAVE_DATA_NEW_MESSAGE`,
   `DATABASE_SAVE_MESSAGE_UPDATE`, `DATABASE_SAVE_DATA_CHATS`, `DATABASE_SAVE_DATA_CONTACTS`,
@@ -29,7 +29,9 @@ página de variáveis da documentação estava fora do ar nesse dia):
   sem gravar;
 - **o que o mordomo perde:** nada do que ele usa. A conversa dele fica na Central (`avx.falas`, DEC-216), e a Evolution
   só entrega. Saem as buscas da própria Evolution (mensagens, conversas e contatos antigos), o histórico de "entregue" e
-  "lido", as etiquetas e o cache de "este número tem WhatsApp", que nada da AVX usa;
+  "lido", as etiquetas e o cache de "este número tem WhatsApp", que nada da AVX usa. Risco aceito: quando o celular de
+  quem recebe pede que uma mensagem seja mandada de novo, a Evolution não a tem guardada, e a pessoa pode ver, às vezes,
+  "Aguardando mensagem"; o mordomo responde de novo se ela perguntar de novo;
 - **o que fica:** a conversa no WhatsApp do celular da pessoa, que é dela, e o que a Meta guarda para entregar as
   mensagens. Pelo WhatsApp, a foto pedida fica na conversa do celular de quem pediu, não na Evolution;
 - **a rede de segurança:** o workflow que apaga no banco da Evolution o que tenha sido gravado antes das variáveis (o
@@ -889,7 +891,7 @@ Segurança e Ajustes ([pranchetas.md](design/pranchetas.md)). Com ela, **todas a
 aprovadas**, menos a do gêmeo 3D, que espera o teste num Android de entrada (DEC-144); o código do App AVX (PR 15 do
 [plano](planos/projeto-inteiro.md)) pode começar.
 
-## DEC-169 — Cada pessoa apaga a própria conversa com o mordomo
+## DEC-169 — Cada pessoa apaga a própria conversa com o mordomo (substituída em parte pela DEC-220)
 
 Resposta do Jean à Q-182, de 03/12/2026, como sugerido. Na tela M, **no fim e separado**, "apagar a conversa", com
 confirmação e o que sai escrito antes do sim: os pedidos e as respostas **desta pessoa** na Central (`pedido_texto`,
@@ -2226,7 +2228,7 @@ o mais antigo). O titular continua podendo apagar.
 **Risco registrado:** a LGPD pede um prazo para cada dado (sem prazo, é mais difícil justificar a guarda), e o disco
 enche com o tempo; o que acontece quando ele enche foi decidido na DEC-047.
 
-## DEC-036 — A Evolution guarda as conversas do mordomo pelo WhatsApp
+## DEC-036 — A Evolution guarda as conversas do mordomo pelo WhatsApp (substituída em parte pela DEC-220)
 
 Resposta do Jean de 01/12/2026, registrada em 01/12/2026. Responde à Q-061. Decisão do Jean. A Evolution **guarda** as
 conversas do mordomo pelo WhatsApp.
