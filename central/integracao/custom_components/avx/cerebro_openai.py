@@ -37,7 +37,10 @@ class CerebroOpenAI(Cerebro):
                     # 401: a chave foi apagada (a mensalidade parou, DEC-146); 429: o teto do projeto
                     _LOGGER.warning("A OpenAI respondeu %s ao mordomo.", r.status)
                     raise CerebroForaDoAr()
-                return await r.json()
+                dados = await r.json()
+                if not isinstance(dados, dict):
+                    raise ValueError("a resposta não é um objeto")
+                return dados
         except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as erro:
             _LOGGER.warning("A OpenAI não respondeu ao mordomo (%s).", type(erro).__name__)
             raise CerebroForaDoAr() from None
@@ -50,7 +53,7 @@ class CerebroOpenAI(Cerebro):
             r = await self._post("/responses", {"model": self.modelo, "instructions": instrucoes, "input": entrada,
                                                 "tools": ferramentas, "store": False,
                                                 "reasoning": {"effort": "low"}})
-            saida = r.get("output") or []
+            saida = [x for x in r.get("output") or [] if isinstance(x, dict)] if isinstance(r.get("output"), list) else []
             chamadas = [x for x in saida if x.get("type") == "function_call"]
             if not chamadas:
                 return _texto(saida)
@@ -72,5 +75,6 @@ def _texto(saida):
     partes = []
     for x in saida:
         if x.get("type") == "message":
-            partes += [c.get("text", "") for c in x.get("content") or [] if c.get("type") == "output_text"]
+            partes += [str(c.get("text") or "") for c in x.get("content") or []
+                       if isinstance(c, dict) and c.get("type") == "output_text"]
     return "\n".join(p for p in partes if p).strip()
