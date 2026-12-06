@@ -37,8 +37,6 @@ TAMANHO_MAXIMO = 64 * 1024                           # um pedido do App AVX é p
 VOZ_MAXIMA = 2 * 1024 * 1024                         # o pedido ao mordomo leva a voz, até 60 segundos (DEC-217)
 CAMINHO_DA_VOZ = "/avx/v1/pedido/pedir"
 CAMINHO_DO_WHATSAPP = "/avx/v1/servidor/whatsapp"   # a mensagem de voz do WhatsApp, pelo n8n (DEC-219)
-SERVIDOR = ("mensalidade", "internet", "codigo", "fechar-instalador", "entregar-casa", "papel", "chave-mordomo",
-            "whatsapp")
 
 
 def _via(request):

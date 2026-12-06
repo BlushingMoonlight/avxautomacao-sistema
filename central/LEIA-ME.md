@@ -24,7 +24,7 @@ A **integração da AVX** (a peça do Home Assistant que atende o App AVX e fala
 em [`central/integracao/`](integracao/LEIA-ME.md), ao lado desta configuração, porque roda na Central; o fluxo dela
 está no [`integracao.md`](../docs/fluxo/integracao.md). O núcleo (a entrada do celular, os papéis e o caminho de cada
 pedido), a porta própria (a 8124), a ligação ao Home Assistant e o banco local (as tabelas do esquema `avx`, que ela
-mesma cria ao subir, DEC-194) estão no código; o mordomo vem no PR 17. O bloco `avx:` do [`configuration.yaml`](homeassistant/configuration.yaml) fica desligado até a
+mesma cria ao subir, DEC-194) estão no código, e o mordomo também ([plano](../docs/planos/mordomo.md), DEC-215 a DEC-219). O bloco `avx:` do [`configuration.yaml`](homeassistant/configuration.yaml) fica desligado até a
 integração ser copiada para a Central. O App
 AVX, que fala com ela, fica na pasta própria dele, `app/` (DEC-120).
 
@@ -69,7 +69,7 @@ As regras da Central (DEC-163) entram aqui.
 - Pôr a câmera no histórico (DEC-035): nem a imagem nem o estado dela.
 - Religar a voz local, o bluetooth ou o app do Home Assistant fora do PR que os usar, com a razão.
 - Deixar a integração da AVX na mesma porta da tela de administração do Home Assistant: a regra do túnel (ADR 0013)
-  precisa separar as duas (no PR 15 ou no PR 17).
+  só abre a da integração (a 8124), separada da tela de administração (a 8123).
 - Ligar o Nabu Casa (o `cloud` do Home Assistant) ou qualquer acesso de fora que não seja o túnel (ADR 0010).
 - Abrir porta no roteador do cliente (ADR 0010, item 2).
 - Usar o nome do cliente no nome da Central, no Home Assistant ou no túnel (DEC-137).
@@ -102,5 +102,5 @@ Nada disto foi testado: depende do Raspberry e do SSD comprados (DEC-122) e do H
 9. **Os aparelhos por Wi-Fi local** (DEC-181): o Tasmota e o eWeLink no modo LAN entram no Home Assistant sem a nuvem;
    confere-se, na primeira instalação, se algum deles pede a nuvem para a primeira configuração. (O rádio Zigbee saiu pela DEC-181.)
 10. **O histórico até o disco encher** (DEC-047): o `recorder` só apaga por dias, então a limpeza pelo disco cheio entra
-    com a integração da AVX e se testa com ela (PR 15 ou PR 17, DEC-163).
+    com a integração da AVX e se testa com ela (DEC-163); ainda não saiu.
 11. **O backup só no SSD** (DEC-017): nenhum lugar de guarda fora da Central configurado.

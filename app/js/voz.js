@@ -65,7 +65,5 @@ export function cancelar() {
   if (g.fluxo) fechar(g);
 }
 
-export const gravandoAgora = () => gravando !== null;
-
 // O app foi para o fundo (outro app, a tela apagou): a gravação é jogada fora e o microfone fecha
 document.addEventListener('visibilitychange', () => { if (document.hidden) cancelar(); });

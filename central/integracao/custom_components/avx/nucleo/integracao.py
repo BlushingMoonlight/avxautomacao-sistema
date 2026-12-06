@@ -215,10 +215,6 @@ class Integracao:
         if fila.avisar in self._ouvintes:
             self._ouvintes.remove(fila.avisar)
 
-    @staticmethod
-    def pode_de_fora(papel):
-        return papel in PODE_DE_FORA
-
     # O que a pessoa vê
     async def _todas_as_cenas(self):
         entrega = [{**c, "origem": "entrega"} for c in await self.casa.cenas_entrega()]
