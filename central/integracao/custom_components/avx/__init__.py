@@ -92,20 +92,16 @@ async def async_setup(hass, config):
 
     class Chaveiro:
         async def ler(self):
+            # None: o servidor nunca mandou; {"chave": None}: o servidor apagou, e o secrets.yaml não religa
             dados = await guardada.async_load()
-            return dados.get("chave") if isinstance(dados, dict) else None
+            return dados if isinstance(dados, dict) else None
 
         async def guardar(self, chave):
-            if chave:
-                await guardada.async_save({"chave": chave})
-            else:
-                await guardada.async_remove()
+            await guardada.async_save({"chave": chave})
 
     integracao.mordomo.chaveiro = Chaveiro()
     integracao.mordomo.fazer_cerebro = lambda chave: CerebroOpenAI(sessao_http, chave, modelo)
-    chave = await integracao.mordomo.chaveiro.ler() or conf.get("chave_mordomo")
-    if chave:
-        integracao.mordomo.cerebro = integracao.mordomo.fazer_cerebro(chave)
+    await integracao.mordomo.carregar_chave(conf.get("chave_mordomo"))
 
     @callback
     def mudou(evento):

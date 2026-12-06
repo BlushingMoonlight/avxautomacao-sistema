@@ -184,12 +184,20 @@ class Mordomo:
             raise ValueError("Essa chave não tem o formato de uma chave da OpenAI.")
         if chave is not None and self.fazer_cerebro is None:
             raise ValueError("Esta Central ainda não sabe falar com a OpenAI.")
+        cerebro = self.fazer_cerebro(chave) if chave else None              # primeiro o cérebro, depois guarda
         if self.chaveiro is not None:
             await self.chaveiro.guardar(chave)
-        self.cerebro = self.fazer_cerebro(chave) if chave else None
+        self.cerebro = cerebro
         self._pendentes.clear()
         _LOGGER.info("A chave do mordomo foi %s pelo servidor.", "trocada" if chave else "apagada")
         return self.cerebro is not None
+
+    async def carregar_chave(self, da_bancada=None):
+        """Ao subir: a chave que o servidor mandou (ou o apagar dele) vale sempre; a do secrets.yaml só quando o
+        servidor nunca mandou nada (a bancada)."""
+        guardada = await self.chaveiro.ler() if self.chaveiro is not None else None
+        chave = guardada.get("chave") if isinstance(guardada, dict) else da_bancada
+        self.cerebro = self.fazer_cerebro(chave) if chave and self.fazer_cerebro else None
 
     # O que a tela M mostra
     async def situacao(self, sessao, consentiu):

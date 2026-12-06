@@ -33,11 +33,12 @@ Decisão técnica da sessão, de 06/12/2026, o PR 5 do [plano do mordomo](planos
 
 - **a Central recebe a chave** pelo caminho do servidor (`POST /avx/v1/servidor/chave-mordomo`, só pelo túnel e com a
   chave do servidor, como a mensalidade): `{"chave": "..."}` liga ou troca o mordomo na hora, e `{"chave": null}` apaga
-  e desliga. A resposta diz só se ele ficou ligado; a chave nunca volta, nunca vai a log e só passa se tiver o formato de
-  uma chave da OpenAI;
+  e desliga. A resposta diz só se ele ficou ligado; a chave nunca volta, nunca vai a log e só passa se tiver o formato
+  de uma chave da OpenAI;
 - **a chave fica no `.storage` do Home Assistant** (`avx_mordomo`, só legível pelo próprio Home Assistant), fora do
-  banco da casa, do App AVX e de qualquer tela, e volta sozinha quando a Central reinicia. A do `secrets.yaml`
-  (`chave_mordomo`) vale só na bancada, quando o servidor nunca mandou nenhuma;
+  banco da casa, do App AVX e de qualquer tela, e volta sozinha quando a Central reinicia; o apagar também fica
+  guardado, e a Central reiniciada segue desligada. A do `secrets.yaml` (`chave_mordomo`) vale só na bancada, quando o
+  servidor nunca mandou nada;
 - **quem manda é o n8n**, que cria a conta de serviço do projeto do mordomo com o nome feito do código da Central
   (`central-AVX-1234`, nunca o do cliente) e apaga quando a mensalidade para, a casa é entregue ou a Central é roubada.
   Esse workflow (da faixa 20) entra quando o n8n estiver no túnel e a credencial da API de administração existir no n8n:
