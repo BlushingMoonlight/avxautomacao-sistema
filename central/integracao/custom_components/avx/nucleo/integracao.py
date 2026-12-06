@@ -81,6 +81,19 @@ def _id_de(nome):
 
 
 class Integracao:
+    @property
+    def internet(self):
+        return self._internet
+
+    @internet.setter
+    def internet(self, ligada):
+        """O servidor avisa; a Central guarda desde quando está sem, para o titular ver em J7."""
+        if self._internet and not ligada:
+            self.sem_internet_desde = self.relogio.agora()
+        elif ligada:
+            self.sem_internet_desde = None
+        self._internet = ligada
+
     def __init__(self, casa, armazem, relogio, nome_casa="", nome_mordomo="", codigo_central=""):
         self.casa = casa
         self.codigo_central = codigo_central   # o código desta Central, para o link da mensagem (DEC-201)
@@ -90,7 +103,8 @@ class Integracao:
         self.nome_casa = nome_casa
         self.nome_mordomo = nome_mordomo
         self.mensalidade = False      # o que o servidor avisou por último (DEC-011); sem aviso, sem mensalidade
-        self.internet = True          # se a Central alcança o servidor
+        self._internet = True         # se a Central alcança o servidor
+        self.sem_internet_desde = None
         self._ouvintes = []
         self._pedidos = {
             "estado": self._estado, "aparelho": self._aparelho, "ligarCena": self._ligar_cena,
@@ -322,10 +336,10 @@ class Integracao:
         """O formato inteiro, com cada assunto vazio: o App AVX mostra os assuntos sem quebrar, e o _ajustes preenche
         o que cada papel vê."""
         aj = {"eu": sessao.id, "mensalidade": mensalidade, "mordomo": self.nome_mordomo,
-              # os sinais técnicos (há quantos dias ligada, o espaço, a temperatura, a versão) chegam com o PR deles:
-              # até lá, null, e o App AVX mostra "Sem a medida"
+              # os sinais técnicos vão só ao titular e ao instalador (J7); sem a medida, null
               "central": {"codigo": self.codigo_central, "internet": self.internet, "ligadaHa": None,
-                          "espaco": None, "temperatura": None, "versao": None},
+                          "espaco": None, "espacoFolga": None, "temperatura": None, "temperaturaNormal": None,
+                          "versao": None, "semInternetDesde": None},
               "avisos": {"silencio": list(regras.SILENCIO)}, "consentimentos": {}, "lembra": []}
         if sessao.papel == LIMITES:
             aj["quemAutorizou"] = None
@@ -337,6 +351,11 @@ class Integracao:
 
     async def _ajustes(self, sessao):
         aj = self._ajustes_vazios(sessao, "ativa" if self.mensalidade else "sem")
+        if sessao.papel in (TITULAR, INSTALADOR):
+            # J7: o resumo do titular e os sinais do instalador, até a entrega (DEC-034, DEC-212)
+            aj["central"].update(await self.casa.sinais())
+            if self.sem_internet_desde:
+                aj["central"]["semInternetDesde"] = self.sem_internet_desde.isoformat()
         if sessao.papel != INSTALADOR:
             aj["avisos"] = await self._avisos(sessao)
             # J4: os da própria pessoa; a criança só vê, e vê quem é o responsável que autoriza (DEC-072, DEC-167)

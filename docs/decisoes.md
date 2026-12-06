@@ -4,7 +4,28 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-212**.
+Próximo número livre: **DEC-213**.
+
+## DEC-212 — Os sinais técnicos de verdade da Central, com os limites do alerta
+
+Decisão técnica da sessão, de 06/12/2026, que liga a tela J7 da [árvore](fluxo/arvore.md) aos `sinais_tecnicos` do
+[dicionário](fluxo/dados.md) medidos na própria Central, no lugar do "Sem a medida", sem mudar o fluxo e sem
+biblioteca nova ([`sinais.py`](../central/integracao/custom_components/avx/sinais.py)):
+
+- **o que se mede:** há quantos dias a máquina está ligada (o `/proc/uptime`), o espaço livre da pasta do Home
+  Assistant, a temperatura do processador (o `/sys/class/thermal`, a zona do Raspberry) e a versão (a da integração da
+  AVX e a do Home Assistant). O que a máquina não tem (a temperatura numa máquina virtual, como a do teste no Dokploy)
+  continua "Sem a medida", nunca inventado;
+- **os limites, na Central** (leitura da sessão, que o Jean pode mudar): espaço "com folga" com pelo menos 2 GB e 10%
+  livres, porque abaixo de uns 2 GB o Home Assistant avisa e recusa atualizar; temperatura "normal" abaixo de 80 °C,
+  onde o Raspberry começa a reduzir a velocidade (e corta mais a 85 °C). Fora deles, o titular vê "Precisa de
+  atenção", com "Pouco espaço" ou "Quente", e o código para pedir ajuda; o instalador vê os números e o mesmo alerta;
+- **"em dia" só quando a Central sabe:** comparar a versão com a liberada chega com as atualizações (PR 21 do
+  [plano](planos/projeto-inteiro.md)); até lá, a versão do titular fica "Sem a medida";
+- **sem internet desde quando:** a Central guarda a hora em que o servidor avisou que ela ficou sem, e o titular vê
+  há quantas horas;
+- só o titular (o resumo) e o instalador (os números, até a entrega) veem J7 (DEC-034). Mandar os sinais ao painel
+  técnico, pelo túnel, chega com o painel, sem o "há quantos dias ligada" (DEC-160).
 
 ## DEC-211 — O que o mordomo lembra, na Central
 

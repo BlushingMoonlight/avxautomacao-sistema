@@ -16,7 +16,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.util.file import write_utf8_file_atomic
 from homeassistant.util.yaml import dump, load_yaml
 
-from . import ha_mapa
+from . import ha_mapa, sinais
 from .nucleo.casa import Casa
 
 _LOGGER = logging.getLogger(__name__)
@@ -186,6 +186,13 @@ class CasaHomeAssistant(Casa):
             estado = self.hass.states.get(entidade) if entidade else None
             lista.append(ha_mapa.regra(a, estado.state if estado else None))
         return lista
+
+    async def sinais(self):
+        from homeassistant.const import __version__ as versao_ha
+        from homeassistant.loader import async_get_integration
+        avx = (await async_get_integration(self.hass, "avx")).version
+        versao = f"{avx} (Home Assistant {versao_ha})"
+        return await self.hass.async_add_executor_job(sinais.ler, self.hass.config.config_dir, versao)
 
     async def ligar_regra(self, id_, ligar):
         entidade = self._entidade_da_regra(id_)

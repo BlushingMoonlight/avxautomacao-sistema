@@ -282,7 +282,7 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
                 self.assertIn(k, aj)
             self.assertEqual(aj["avisos"]["silencio"], ["22:00", "07:00"])
             self.assertEqual(aj["central"]["codigo"], "AVX-0142")
-            self.assertIsNone(aj["central"]["versao"])
+            self.assertIn("versao", aj["central"])
         aj = (await self.estado(self.theo))["ajustes"]
         self.assertNotIn("pessoas", aj)
         self.assertNotIn("convites", aj)
@@ -499,6 +499,23 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         await self.lembrar("rafael", "l4", "Prefere o quarto a 21 graus", 3)
         await self.ajustar(self.marina, "tirar", {"id": "rafael"})
         self.assertEqual(await self.arm.lembrancas_de("rafael"), [])
+
+    # A Central (J7)
+    async def test_os_sinais_da_central(self):
+        from datetime import timedelta
+        for chave in (self.marina, await entrar(self.integ, "instalador", "4899990009", "Caio", "instalador")):
+            c = (await self.estado(chave))["ajustes"]["central"]
+            self.assertEqual((c["ligadaHa"], c["espaco"], c["temperatura"], c["semInternetDesde"]), (3, 82, 48, None))
+        c = (await self.estado(self.rafael))["ajustes"]["central"]
+        self.assertIsNone(c["temperatura"])                                   # o morador não vê J7
+        antes = self.rel.agora()
+        self.integ.internet = False
+        self.rel.andar(timedelta(hours=2))
+        self.integ.internet = False                                           # o segundo aviso não muda o "desde"
+        c = (await self.estado(self.marina))["ajustes"]["central"]
+        self.assertEqual((c["internet"], c["semInternetDesde"]), (False, antes.isoformat()))
+        self.integ.internet = True
+        self.assertIsNone((await self.estado(self.marina))["ajustes"]["central"]["semInternetDesde"])
 
     async def test_por_e_tirar_os_limites(self):
         self.assertFalse((await self.ajustar(self.rafael, "pessoa", {"id": "theo", "limites": False}))["ok"])

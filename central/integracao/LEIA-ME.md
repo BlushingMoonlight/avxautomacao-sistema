@@ -97,8 +97,11 @@ guardado quem declarou. A foto da câmera e a situação do mordomo já leem o c
 item com a data. A pessoa corrige e apaga a dela; a da criança, o titular. Quem escreve é o mordomo (PR 17): até lá, a
 lista vem vazia.
 
-**O estado da casa ainda não está completo:** os sinais técnicos da Central vêm sem a medida, e os avisos e "A
-casa agiu" ainda não vêm. Eles chegam nos próximos PRs, com as tabelas deles.
+**Os sinais técnicos (J7, DEC-212):** o `sinais.py` lê há quantos dias a máquina está ligada, o espaço livre, a
+temperatura do processador e a versão, só de arquivos do sistema; o que a máquina não tem volta sem a medida. Os
+limites do alerta (2 GB e 10% livres; 80 °C) ficam no `nucleo/regras.py`.
+
+**O estado da casa ainda não está completo:** os avisos e "A casa agiu" ainda não vêm. Eles chegam nos próximos PRs, com as tabelas deles.
 
 **O link da mensagem** (DEC-198, DEC-201): com o `codigo_central` no bloco `avx:` (o código desta Central, "AVX-" e os
 algarismos, DEC-132), o convite volta com o link `https://app.avxautomacao.com.br/#/entrar/convite/<código da

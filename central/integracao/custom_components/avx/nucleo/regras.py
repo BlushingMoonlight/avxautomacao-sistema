@@ -46,3 +46,9 @@ FINALIDADES = tuple(TEXTO_CONSENTIMENTO)
 
 # O que o mordomo lembra (J10): o tamanho de um item corrigido
 LEMBRA_LETRAS = 300
+
+# Os sinais técnicos da Central (J7, DEC-212). "Com folga": pelo menos 2 GB e 10% livres (abaixo de uns 2 GB, o Home
+# Assistant avisa e recusa atualizar). "Normal": abaixo de 80 °C, onde o Raspberry começa a reduzir a velocidade.
+ESPACO_MINIMO = 2 * 1024 ** 3
+ESPACO_MINIMO_PCT = 10
+TEMPERATURA_ALTA = 80

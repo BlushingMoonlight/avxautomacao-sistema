@@ -124,6 +124,10 @@ class CasaFalsa(Casa):
     async def regras(self):
         return deepcopy(self.automacoes)
 
+    async def sinais(self):
+        return {"ligadaHa": 3, "espaco": 82, "espacoFolga": True, "temperatura": 48, "temperaturaNormal": True,
+                "versao": "0.1.0 (Home Assistant 2026.12.1)"}
+
     async def ligar_regra(self, id_, ligar):
         for r in self.automacoes:
             if r["id"] == id_ and id_ not in self.mudos:
