@@ -146,7 +146,86 @@ class VozEFoto:
         self.assertEqual(casa["cameras"][0], {"id": "cam-entrada", "nome": "Entrada"})
 
 
-class TesteMordomo(VozEFoto, unittest.IsolatedAsyncioTestCase):
+class WhatsApp:
+    """O mordomo pelo WhatsApp (DEC-219): só titular e morador com os dois consentimentos; sem porta e sem alarme."""
+
+    async def zap(self, celular, texto="", roteiro=(), voz=None):
+        self.cerebro.roteiro = list(roteiro)
+        return await self.integ.whatsapp(celular, texto, voz)
+
+    async def marina_no_zap(self):
+        await self.ajustar(self.marina, "consentimento", {"qual": "mensagens", "dar": True})
+
+    async def test_o_numero_desconhecido_e_quem_nao_consentiu_nao_recebem_nada_da_casa(self):
+        for numero in ("5548911112222", "", "abc", "554899990003"):                 # o último é o do Theo (criança)
+            self.assertEqual(await self.zap(numero, "acende a luz"), {"ok": True, "conhecido": False})
+        # A Marina deu o do mordomo, mas não o das mensagens
+        self.assertEqual(await self.zap("554899990001", "acende a luz"), {"ok": True, "conhecido": False})
+        self.assertEqual(self.cerebro.recebeu, [])
+
+    async def test_o_numero_com_55_e_com_ou_sem_o_nono_digito(self):
+        await self.marina_no_zap()
+        for numero in ("554899990001", "5548999990001", "(48) 9999-0001"):
+            r = await self.zap(numero, "acende a cozinha", [("aparelho", {"id": "luz-cozinha", "ligado": True})])
+            self.assertTrue(r["conhecido"], (numero, r))
+            self.assertEqual(r["texto"], "Pronto.")
+        self.assertNotIn("4899990001", self.cerebro.tudo())                          # o número não vai à OpenAI
+        conversa = await self.arm.falas_de("marina")
+        self.assertEqual({f["canal"] for f in conversa}, {"whatsapp"})
+
+    async def test_pelo_whatsapp_sem_porta_nem_alarme(self):
+        await self.marina_no_zap()
+        r = await self.zap("554899990001", "tranca a porta", [("porta", {"id": "porta-frente", "trancar": True})])
+        self.assertNotIn("porta", self.cerebro.recebeu[0]["ferramentas"])
+        self.assertNotIn("alarme", self.cerebro.recebeu[0]["ferramentas"])
+        self.assertEqual(self.cerebro.resultados[0]["ok"], False)
+        self.assertEqual(self.casa.comandos, [])
+        self.assertTrue(r["conhecido"])
+
+    async def test_o_sim_por_texto(self):
+        await self.marina_no_zap()
+        r = await self.zap("554899990001", "cria a cena Leitura", [("criar_cena", {"nome": "Leitura", "estados": [
+            {"id": "luz-cozinha", "ligado": True, "brilho": None, "temperatura": None, "aberta": None}]})])
+        self.assertIn("Leitura", r["texto"])
+        r = await self.zap("554899990001", "Sim!")
+        self.assertTrue(r["ok"], r)
+        self.assertIn("Leitura", [c["nome"] for c in (await self.integ.pedido(self.marina, "estado", []))["estado"]["cenas"]])
+        # Um "sim" sem nada esperando vai ao mordomo como pedido
+        await self.zap("554899990001", "sim")
+        self.assertEqual(self.cerebro.recebeu[-1]["pedido"].rsplit("O pedido:\n", 1)[1], "sim")
+
+    async def test_o_sim_do_app_nao_vale_pelo_whatsapp(self):
+        await self.marina_no_zap()
+        await self.pedir(self.marina, "cria a cena Leitura", [("criar_cena", {"nome": "Leitura", "estados": [
+            {"id": "luz-cozinha", "ligado": True, "brilho": None, "temperatura": None, "aberta": None}]})])
+        await self.zap("554899990001", "sim")
+        nomes = [c["nome"] for c in (await self.integ.pedido(self.marina, "estado", []))["estado"]["cenas"]]
+        self.assertNotIn("Leitura", nomes)
+
+    async def test_a_foto_vai_para_a_conversa_do_whatsapp(self):
+        await self.marina_no_zap()
+        r = await self.zap("554899990001", "tem alguém na porta?", [("foto", {"camera": "cam-entrada"})])
+        self.assertEqual(r["foto"]["tipo"], "image/jpeg")
+        self.assertEqual(base64.b64decode(r["foto"]["base64"]), b"\xff\xd8foto-inventada")
+        self.assertEqual(r["texto"], "Pronto.")
+        self.assertNotIn("base64", json.dumps(await self.arm.falas_de("marina"), default=str))
+
+    async def test_a_openai_fora_do_ar_pelo_whatsapp(self):
+        await self.marina_no_zap()
+        self.cerebro.fora = True
+        r = await self.zap("554899990001", "acende a luz")
+        self.assertEqual(r["texto"], "Não consigo entender pedidos agora. Tente em alguns minutos ou use o App AVX.")
+
+    async def test_a_voz_do_whatsapp(self):
+        await self.marina_no_zap()
+        audio = base64.b64encode(b"voz-do-zap").decode()
+        r = await self.zap("554899990001", "", [("aparelho", {"id": "luz-cozinha", "ligado": True})],
+                           {"audio": audio, "tipo": "audio/ogg; codecs=opus"})
+        self.assertTrue(r["conhecido"])
+        self.assertEqual(self.cerebro.audios, [(b"voz-do-zap", "audio/ogg")])
+
+
+class TesteMordomo(VozEFoto, WhatsApp, unittest.IsolatedAsyncioTestCase):
     async def novo_armazem(self):
         return None
 

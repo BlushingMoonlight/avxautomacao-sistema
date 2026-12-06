@@ -55,7 +55,18 @@ que sai da casa, nem os papéis, os consentimentos e o "um morador" (DEC-166, DE
 | 3 | A conversa por texto (DEC-216) | A Central entende o pedido escrito, age pelas mesmas travas do App AVX, guarda a conversa e "A casa agiu" e desfaz | Não: no teste do Dokploy, o App AVX chega à integração só pelo portão e pelo túnel |
 | 4 | A voz e a foto (DEC-217) | O App AVX grava a voz até 60 segundos, a Central transcreve; a foto de uma câmera pela conversa e por Segurança, sem guardar e sem reconhecer ninguém | Não, pelo mesmo motivo |
 | 5 | A chave de cada casa (DEC-218) | A Central recebe a chave pelo caminho do servidor e guarda no `.storage`; o workflow do n8n que cria e apaga a chave entra quando o n8n estiver no túnel | Não: a chave chega pelo túnel |
-| 6 | O WhatsApp | O n8n recebe da Evolution, confere o número e repassa à Central pelo túnel; as frases prontas e o número desconhecido; nasce desligado | Não: precisa do túnel e da Evolution |
+| 6 | O WhatsApp na Central (DEC-219) | A Central atende a mensagem que o n8n repassa: o número conhecido, os dois consentimentos, o sim por texto e a foto na conversa; os workflows do n8n entram quando o n8n estiver no túnel | Não: precisa do túnel e da Evolution |
+
+## 4. O que fica para quando o n8n estiver no túnel
+
+A Central já recebe a chave (DEC-218) e já atende o WhatsApp (DEC-219). O que falta é do n8n, que ainda não está no
+túnel ([`servidor/LEIA-ME.md`](../../servidor/LEIA-ME.md)), e entra num PR depois que o Headscale estiver montado:
+
+- o workflow da faixa 20 que cria a conta de serviço de cada Central (`central-AVX-1234`) e manda a chave, e a apaga
+  quando a mensalidade para, a casa é entregue ou a Central é roubada (DEC-146);
+- o workflow que recebe da Evolution (`MESSAGES_UPSERT`), pega o áudio em base64, repassa à Central e responde com
+  `sendText` ou `sendMedia`; as frases prontas da casa que caiu, pelo resumo de cada número (DEC-088, DEC-091);
+- apagar a conversa na Evolution, que espera a Q-213.
 
 ## Fontes
 
@@ -86,4 +97,7 @@ Todas acessadas em 06/12/2026.
 
 ## Questões abertas para o Jean
 
-Nenhuma. O que o Jean faz à mão (o teto de gasto no painel da OpenAI) vai na descrição do PR da chave. Nenhuma parte do mordomo se testa antes do Headscale: no teste do Dokploy, o App AVX só chega à integração pelo portão e pelo túnel ([`teste-no-dokploy.md`](../../central/teste-no-dokploy.md), seção 3).
+- **Q-213:** como apagar uma conversa na Evolution (seção 4; a sugestão está em
+  [`questoes-abertas.md`](../questoes-abertas.md)).
+
+O que o Jean faz à mão (o projeto do mordomo e o teto de gasto no painel da OpenAI) vem com o workflow da chave (seção 4). Nenhuma parte do mordomo se testa antes do Headscale: no teste do Dokploy, o App AVX só chega à integração pelo portão e pelo túnel ([`teste-no-dokploy.md`](../../central/teste-no-dokploy.md), seção 3).

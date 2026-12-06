@@ -376,8 +376,14 @@ class Mordomo:
         except Exception as erro:  # noqa: BLE001  (qualquer falha do cérebro: a casa segue, e a pessoa tem resposta)
             if not isinstance(erro, CerebroForaDoAr):
                 _LOGGER.warning("O cérebro do mordomo falhou (%s).", type(erro).__name__)
-            fala = await self._falar(sessao, "mordomo", "Não consigo entender pedidos agora. Tente em alguns minutos. "
-                                     "Estas cenas funcionam:", canal, {"acoes": await self._cenas_proximas(sessao)})
+            if canal == "whatsapp":
+                # Pelo WhatsApp não há botão: a frase pronta da DEC-088
+                fala = await self._falar(sessao, "mordomo", "Não consigo entender pedidos agora. Tente em alguns minutos "
+                                         "ou use o App AVX.", canal)
+            else:
+                fala = await self._falar(sessao, "mordomo", "Não consigo entender pedidos agora. Tente em alguns "
+                                         "minutos. Estas cenas funcionam:", canal,
+                                         {"acoes": await self._cenas_proximas(sessao)})
             self.i.mudou()
             return {"ok": True, "fala": fala["id"]}
         extra = {}

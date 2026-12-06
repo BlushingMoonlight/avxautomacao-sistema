@@ -19,7 +19,7 @@ import unicodedata
 from copy import deepcopy
 
 from . import regras
-from .entrada import Entradas
+from .entrada import Entradas, Sessao, so_digitos
 from .mordomo import Mordomo
 from .papeis import (INSTALADOR, LIMITES, MORADOR, PODE, PODE_AJUSTE, PODE_DE_FORA, TITULAR, pode,
                      pode_mudar_cena)
@@ -622,6 +622,48 @@ class Integracao:
             return _nao("Quem autoriza por você é o seu responsável.")
         return await self._ajustar(sessao, "consentimento", {"qual": "mordomo", "dar": True})
 
+    async def whatsapp(self, celular, texto="", voz=None):
+        """Uma mensagem do WhatsApp, que o n8n recebe da Evolution da AVX e repassa pelo caminho do servidor (DEC-219).
+
+        Só atende o titular e o morador adulto que deram o consentimento das mensagens e o do mordomo (DEC-039, DEC-166);
+        o número desconhecido, a criança e quem não consentiu voltam como "conhecido: False", e o n8n responde a frase
+        neutra, sem nada da casa (DEC-028). Pelo WhatsApp, ele nunca mexe na porta nem no alarme (DEC-018): as
+        ferramentas do canal já deixam isso de fora. O "sim" e o "não" vêm por texto. O celular não vai à OpenAI."""
+        pessoa = await self._pessoa_do_whatsapp(celular)
+        if not pessoa:
+            return {"ok": True, "conhecido": False}
+        consentiu = await self._consentimentos(pessoa["id"])
+        if not (consentiu["mensagens"] and consentiu["mordomo"]):
+            return {"ok": True, "conhecido": False}
+        sessao = Sessao(pessoa, "whatsapp")
+        texto = str(texto or "").strip()
+        resposta = SIM_NAO.get(_sem_acento(texto).strip(" .!").lower())
+        pendente = self.mordomo._pendente(sessao.id)
+        if resposta and pendente and pendente.get("canal") == "whatsapp":
+            r = await self.mordomo.responder(sessao, pendente["fala"], resposta, canal="whatsapp")
+        else:
+            r = await self.mordomo.pedir(sessao, texto, {"voz": voz} if voz else {}, canal="whatsapp")
+        if not r.get("ok"):
+            return {"ok": True, "conhecido": True, "texto": r.get("motivo") or "Não deu certo. Tente de novo."}
+        falas = await self.armazem.falas_de(sessao.id, 1)
+        ultima = falas[-1]["texto"] if falas and falas[-1]["quem"] == "mordomo" else "Feito."
+        saida = {"ok": True, "conhecido": True, "texto": ultima}
+        if r.get("foto"):
+            # Pelo WhatsApp, a foto fica na conversa de lá (DEC-035, DEC-052); a Central não guarda
+            tipo, dados = r["foto"]["imagem"][5:].split(";base64,", 1)
+            saida["foto"] = {"tipo": tipo, "base64": dados}                     # o texto vai como a legenda
+        return saida
+
+    async def _pessoa_do_whatsapp(self, celular):
+        """O titular ou o morador adulto daquele número. O WhatsApp manda o número com o 55 e, nos números antigos, sem
+        o nono dígito: compara o DDD e os 8 últimos."""
+        alvo = _numero_whatsapp(celular)
+        if not alvo:
+            return None
+        achados = [p for p in await self.armazem.todas_as_pessoas()
+                   if p.get("papel") in (TITULAR, MORADOR) and _numero_whatsapp(p.get("celular")) == alvo]
+        return achados[0] if len(achados) == 1 else None
+
     async def _pedir_foto(self, sessao, id_):
         """A foto de agora, por Segurança › Câmeras: vista pelo mordomo e devolvida só nesta resposta (DEC-070)."""
         return await self.mordomo.foto(sessao, id_)
@@ -895,3 +937,21 @@ class Integracao:
             self.mudou()
             return _sim()
         return _nao(AINDA_NAO)
+
+
+# O "sim" e o "não" do WhatsApp, por texto, ao que espera o sim (DEC-219)
+SIM_NAO = {"sim": "sim", "s": "sim", "pode": "sim", "confirmo": "sim", "nao": "nao", "n": "nao", "cancela": "nao"}
+
+
+def _sem_acento(texto):
+    return "".join(c for c in unicodedata.normalize("NFD", texto) if unicodedata.category(c) != "Mn")
+
+
+def _numero_whatsapp(celular):
+    """O DDD e os 8 últimos dígitos: o mesmo número, com ou sem o 55 e com ou sem o nono dígito."""
+    d = so_digitos(celular)
+    if len(d) in (12, 13) and d.startswith("55"):
+        d = d[2:]
+    if len(d) not in (10, 11):
+        return None
+    return d[:2] + d[-8:]

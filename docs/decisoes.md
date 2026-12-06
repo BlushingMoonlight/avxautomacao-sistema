@@ -4,7 +4,28 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-219**.
+Próximo número livre: **DEC-220**.
+
+## DEC-219 — O mordomo pelo WhatsApp na Central: o número conhecido, os dois consentimentos e o sim por texto
+
+Decisão técnica da sessão, de 06/12/2026, o PR 6 do [plano do mordomo](planos/mordomo.md), com o
+[`mordomo.md`](fluxo/mordomo.md) (seções 2 e 8) e a [`arquitetura.md`](fluxo/arquitetura.md):
+
+- **a Central atende o WhatsApp** pelo caminho do servidor (`POST /avx/v1/servidor/whatsapp`, só pelo túnel e com a
+  chave do servidor): o n8n repassa o número, o texto ou a voz (até 2 MB, como no App AVX) e devolve à Evolution a
+  resposta em texto e, quando a pessoa pediu, a foto, que pelo WhatsApp fica na conversa (DEC-052);
+- **só o titular e o morador adulto** com o consentimento das mensagens e o do mordomo (DEC-039, DEC-166) são
+  atendidos; o número desconhecido, a criança e quem não consentiu voltam como "desconhecido", e o n8n manda a frase
+  neutra, sem nada da casa (DEC-028). O número se compara pelo DDD e pelos 8 últimos dígitos (o WhatsApp manda com o
+  55 e, nos números antigos, sem o nono dígito); dois iguais na casa contam como desconhecido. O número não vai à
+  OpenAI;
+- **pelo WhatsApp**, as ferramentas são as do canal: nunca a porta, o alarme, o nome de um ambiente, o convite nem as
+  regras (DEC-018, DEC-081, DEC-082). O sim de uma cena nova vem por texto ("sim", "pode", "não"), e só vale o sim
+  perguntado pelo próprio WhatsApp; um "sim" sem nada esperando vai ao mordomo como pedido. Com a OpenAI fora do ar,
+  ele responde a frase pronta da DEC-088;
+- **o que falta, no n8n**, entra quando o n8n estiver no túnel: o workflow que recebe da Evolution, o resumo de cada
+  número para as frases prontas da casa que caiu (DEC-091), o aviso ao titular da tentativa de um número desconhecido
+  (com os avisos) e o apagar da conversa na Evolution, que espera a Q-213.
 
 ## DEC-218 — A chave do mordomo chega à Central pelo caminho do servidor e fica no `.storage`
 

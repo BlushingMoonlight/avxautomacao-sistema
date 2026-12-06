@@ -68,6 +68,11 @@ alarme, o nome de um ambiente e a cena nova esperam o sim, com a pergunta escrit
 fica no `avx.falas`, e o que a casa fez, no `avx.agiu` (o `006_conversa.sql`), com o desfazer em 1 toque. Sem a chave,
 o mordomo diz que ainda não está ligado; com a OpenAI fora do ar, oferece as cenas mais próximas.
 
+**O WhatsApp (DEC-219):** o n8n repassa a mensagem pelo caminho do servidor (`servidor/whatsapp`, com o número e o
+texto ou a voz); a Central só atende o titular e o morador adulto com os consentimentos das mensagens e do mordomo, e
+devolve o texto e, se pedida, a foto. Pelo WhatsApp, nada de porta, alarme, nome de ambiente, convite nem regra; o sim
+vem por texto.
+
 **A voz e a foto (DEC-217):** a voz chega no pedido (`voz: {audio, tipo}`, até 2 MB, o único caminho que aceita mais
 que 64 KB), vira texto no `gpt-transcribe` e não fica guardada. A foto (`pedirFoto`, ou a ferramenta `foto` da
 conversa) sai pelo `camera.async_get_image` do Home Assistant, só das câmeras que a pessoa vê, vai à OpenAI com
@@ -134,7 +139,7 @@ campo `por` (`codigo`, `espera`, `mensalidade` ou `dentro`).
   confere de novo se quem ouve ainda pode (quem saiu, ou perdeu o acesso de fora, para de ouvir); até 4 ligações por
   celular e 50 no total.
 - **O caminho do servidor** (a mensalidade, a internet, os códigos do administrador e do instalador, o fim do
-  instalador, o entregar a casa, o papel de uma chave e a chave do mordomo, que fica para o servidor e hoje não tem quem chame, DEC-204) só aceita quem chega pelo túnel com a chave do
+  instalador, o entregar a casa, o papel de uma chave, a chave do mordomo e o WhatsApp, que fica para o servidor e hoje não tem quem chame, DEC-204) só aceita quem chega pelo túnel com a chave do
   servidor, que fica só no `secrets.yaml` da Central (`avx_chave_servidor`).
 - **O App AVX** chega de `app.avxautomacao.com.br` (DEC-137): a porta só aceita essa origem no navegador.
 - **Sem o certificado**, só na bancada, a porta atende só a rede da casa: o caminho de fora e o do servidor ficam

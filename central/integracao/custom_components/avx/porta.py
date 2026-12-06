@@ -9,7 +9,7 @@ AVX, pelo túnel. Por ela:
                                   { "args": [...] }, na ordem dos argumentos do contrato
 - GET  /avx/v1/ouvir              avisa quando a casa muda: uma linha "mudou" a cada mudança, enquanto a ligação dura
 - POST /avx/v1/servidor/<o quê>   o que só o servidor da AVX pede (a mensalidade, os códigos do administrador, o fim
-                                  do instalador, o entregar a casa, o papel de uma chave e a chave do mordomo), com a chave do
+                                  do instalador, o entregar a casa, o papel de uma chave, a chave do mordomo e o WhatsApp), com a chave do
                                   servidor, que fica só no secrets.yaml da Central
 
 Dentro de casa ou fora, pela lista do que é aceito: o pedido que chega pelo túnel (os endereços do Headscale,
@@ -36,7 +36,9 @@ ORIGEM_DO_APP = "https://app.avxautomacao.com.br"   # as telas vêm daqui (DEC-1
 TAMANHO_MAXIMO = 64 * 1024                           # um pedido do App AVX é pequeno
 VOZ_MAXIMA = 2 * 1024 * 1024                         # o pedido ao mordomo leva a voz, até 60 segundos (DEC-217)
 CAMINHO_DA_VOZ = "/avx/v1/pedido/pedir"
-SERVIDOR = ("mensalidade", "internet", "codigo", "fechar-instalador", "entregar-casa", "papel", "chave-mordomo")
+CAMINHO_DO_WHATSAPP = "/avx/v1/servidor/whatsapp"   # a mensagem de voz do WhatsApp, pelo n8n (DEC-219)
+SERVIDOR = ("mensalidade", "internet", "codigo", "fechar-instalador", "entregar-casa", "papel", "chave-mordomo",
+            "whatsapp")
 
 
 def _via(request):
@@ -70,7 +72,7 @@ RECUSADO = {"ok": False, "motivo": "Este caminho não chega a esta Central."}
 
 
 def _limite(request):
-    return VOZ_MAXIMA if request.path == CAMINHO_DA_VOZ else TAMANHO_MAXIMO
+    return VOZ_MAXIMA if request.path in (CAMINHO_DA_VOZ, CAMINHO_DO_WHATSAPP) else TAMANHO_MAXIMO
 
 
 @web.middleware
@@ -201,6 +203,11 @@ def criar_app(integracao, chave_servidor: str, com_tls: bool = True, sinal_de_vi
                 return _resposta({"ok": False, "motivo": str(erro)}, 400)
             integracao.mudou()
             return _resposta({"ok": True, "ligado": ligado})
+        if oque == "whatsapp":
+            # { celular, texto } ou { celular, voz: { audio, tipo } } → { conhecido, texto, foto? } (DEC-219)
+            voz = dados.get("voz") if isinstance(dados.get("voz"), dict) else None
+            return _resposta(await integracao.whatsapp(str(dados.get("celular") or ""),
+                                                       str(dados.get("texto") or "")[:2000], voz))
         if oque == "papel":
             return _resposta({"ok": True, "papel": await integracao.papel_da_chave(str(dados.get("chave", "")))})
         return _resposta({"ok": False, "motivo": "Esse pedido não existe."}, 404)
