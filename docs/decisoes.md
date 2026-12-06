@@ -24,6 +24,8 @@ seção 7 do [`venda.md`](fluxo/venda.md); as funcionalidades são a F-107 e a F
   `scripts/faq.json` e monta com o `scripts/faq_montar.mjs`; o `verificar_site.mjs` de lá acusa a diferença. Entram 16
   perguntas: 11 que a Maria já respondia e 5 só do site (o valor, o arquiteto, o que a automação controla, como pedir
   a proposta e a automação comercial);
+  o resultado rico de FAQ do Google deixou de aparecer em 2026 (a pesquisa, aviso 1): as perguntas ficam pelo
+  visitante e pela IA, e o `FAQPage` fica porque descreve a página;
 - **13 guias**, o mesmo número do RXSync, no mesmo formato: a fonte em Markdown em `guias/_fonte/`, montada pelo
   `scripts/guias_montar.mjs` com um molde e 10 peças (a "na-rxsync" vira "na-avx" e o "modelo de mensagem" vira
   "para conferir"), sem JavaScript, com as fontes citadas no fim de cada um. Três temas: para a sua casa, para
