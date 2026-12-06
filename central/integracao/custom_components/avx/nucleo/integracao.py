@@ -319,8 +319,8 @@ class Integracao:
 
     # Os ajustes que o estado leva (J a J11, o contrato em app/js/central.js)
     def _ajustes_vazios(self, sessao, mensalidade):
-        """O formato inteiro, com o que ainda não tem tabela vazio (o que o mordomo lembra chega no próximo PR): o App
-        AVX mostra os assuntos sem quebrar."""
+        """O formato inteiro, com cada assunto vazio: o App AVX mostra os assuntos sem quebrar, e o _ajustes preenche
+        o que cada papel vê."""
         aj = {"eu": sessao.id, "mensalidade": mensalidade, "mordomo": self.nome_mordomo,
               # os sinais técnicos (há quantos dias ligada, o espaço, a temperatura, a versão) chegam com o PR deles:
               # até lá, null, e o App AVX mostra "Sem a medida"
@@ -341,6 +341,8 @@ class Integracao:
             aj["avisos"] = await self._avisos(sessao)
             # J4: os da própria pessoa; a criança só vê, e vê quem é o responsável que autoriza (DEC-072, DEC-167)
             aj["consentimentos"] = await self._consentimentos(sessao.id)
+            # J10: a própria lista; a criança só vê a dela (DEC-087)
+            aj["lembra"] = await self._lembra(sessao.id)
         if sessao.papel == LIMITES:
             resp = await self.armazem.pessoa(sessao.pessoa.get("responsavel"))
             aj["quemAutorizou"] = resp.get("nome") or None if resp else None
@@ -355,8 +357,8 @@ class Integracao:
         todas = [p for p in await self.armazem.todas_as_pessoas() if p["papel"] != INSTALADOR]
         nomes = {p["id"]: p.get("nome", "") for p in todas}
         ordem = {TITULAR: 0, MORADOR: 1, LIMITES: 2}
-        aj["pessoas"] = [await self._pessoa_para_app(p) for p in sorted(todas, key=lambda p: (ordem[p["papel"]],
-                                                                                                  p.get("nome", "")))]
+        aj["pessoas"] = [await self._pessoa_para_app(sessao, p)
+                         for p in sorted(todas, key=lambda p: (ordem[p["papel"]], p.get("nome", "")))]
         convites = []
         for c in await self.armazem.codigos_do_tipo("convite"):
             por = c["pessoa"].get("convidado_por")
@@ -383,16 +385,22 @@ class Integracao:
         guardados = await self.armazem.consentimentos_de(pessoa)
         return {f: bool((guardados.get(f) or {}).get("dado")) for f in regras.FINALIDADES}
 
-    async def _pessoa_para_app(self, p):
+    async def _lembra(self, pessoa):
+        return [{"id": x["id"], "texto": x["texto"], "quando": x["quando"].isoformat()}
+                for x in await self.armazem.lembrancas_de(pessoa)]
+
+    async def _pessoa_para_app(self, sessao, p):
         """Só o que a tela de Pessoas mostra: nunca o celular (DEC-034). Da criança, os ambientes, quem é o
-        responsável e os consentimentos (DEC-072, DEC-167); dos adultos, só se deram a localização, que a regra de
-        chegar e sair mostra (DEC-059)."""
+        responsável e os consentimentos (DEC-072, DEC-167) e, só ao titular, o que o mordomo lembra (DEC-087); dos
+        adultos, só se deram a localização, que a regra de chegar e sair mostra (DEC-059)."""
         x = {"id": p["id"], "nome": p.get("nome", ""), "papel": p["papel"]}
         cons = await self._consentimentos(p["id"])
         if p["papel"] == LIMITES:
             x["ambientes"] = list(p.get("ambientes") or [])
             x["responsavel"] = p.get("responsavel")
             x["consentimentos"] = cons
+            if sessao.papel == TITULAR:
+                x["lembra"] = await self._lembra(p["id"])
         else:
             x["localizacao"] = cons["localizacao"]
         return x
@@ -746,6 +754,33 @@ class Integracao:
                 return _nao("O responsável é um adulto da casa.")
             x["responsavel"] = r["id"]
             await self.armazem.gravar_pessoa(x)
+            self.mudou()
+            return _sim()
+        if oque in ("lembra-corrigir", "lembra-apagar"):
+            # { id?, texto?, pessoa? }: a própria pessoa corrige e apaga o que contou de si; a lista da criança, só o
+            # titular (J10, J1a; DEC-087). Sem id, apagar leva a lista inteira.
+            quem = dados.get("pessoa", sessao.id)
+            if not isinstance(quem, str):
+                return _nao(INCOMPLETO)
+            if quem != sessao.id:
+                x = await self.armazem.pessoa(quem)
+                if sessao.papel != TITULAR or not x or x["papel"] != LIMITES:
+                    return _nao("Só a própria pessoa muda o que contou.")
+            id_ = dados.get("id")
+            itens = {x["id"]: x for x in await self.armazem.lembrancas_de(quem)}
+            if oque == "lembra-apagar" and id_ is None:
+                await self.armazem.apagar_lembrancas(quem)
+            elif not isinstance(id_, str) or id_ not in itens:
+                return _nao("Esse item não está mais na lista.")
+            elif oque == "lembra-apagar":
+                await self.armazem.apagar_lembrancas(quem, id_)
+            else:
+                texto = " ".join(str(dados.get("texto") or "").split())
+                if not texto:
+                    return _nao("Escreva o que o mordomo deve lembrar.")
+                if len(texto) > regras.LEMBRA_LETRAS:
+                    return _nao(f"Escreva em até {regras.LEMBRA_LETRAS} letras.")
+                await self.armazem.gravar_lembranca({**itens[id_], "texto": texto})
             self.mudou()
             return _sim()
         if oque == "titularidade":

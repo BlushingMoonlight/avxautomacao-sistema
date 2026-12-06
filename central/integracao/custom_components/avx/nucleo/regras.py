@@ -43,3 +43,6 @@ CANAIS = ("app", "mensagem")
 # Mudou o texto de uma finalidade no App AVX (CONSENTIMENTOS, em app/js/telas/ajustes.js): mude a versão dela aqui.
 TEXTO_CONSENTIMENTO = {"mordomo": "2026-12-06", "mensagens": "2026-12-06", "localizacao": "2026-12-06"}
 FINALIDADES = tuple(TEXTO_CONSENTIMENTO)
+
+# O que o mordomo lembra (J10): o tamanho de um item corrigido
+LEMBRA_LETRAS = 300

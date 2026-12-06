@@ -57,8 +57,8 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 - **O acesso de fora:** só os adultos, com a mensalidade; quem confere é a Central, e o portão só repassa (DEC-204).
 
 O que ainda responde "ainda não está ligado nesta Central": desfazer o que a casa fez, responder a um aviso e os
-outros ajustes (o código novo de quem trocou de celular, montar uma regra, o que o mordomo lembra), que ganham
-tabelas no passo 3, e o mordomo (PR 17).
+outros ajustes (o código novo de quem trocou de celular, montar uma regra), que ganham tabelas no passo 3, e o
+mordomo (PR 17).
 
 **As pessoas e os convites (J1 e J1a, DEC-206):** o estado traz, ao titular e ao morador adulto, as pessoas (sem o
 celular e sem o instalador) e os convites pendentes, com o final do celular, o papel, quem convidou e o prazo (o
@@ -93,7 +93,11 @@ no `avx.consentimentos` (o `004_consentimentos.sql`). O "dar" guarda a data e a 
 mantém o registro do último "dar". Os da criança, só quem o titular marcou como responsável dá e retira, e fica
 guardado quem declarou. A foto da câmera e a situação do mordomo já leem o consentimento do mordomo.
 
-**O estado da casa ainda não está completo:** o que o mordomo lembra vem vazio, e os avisos e "A
+**O que o mordomo lembra (J10 e, da criança, J1a; DEC-211):** no `avx.lembrancas` (o `005_lembrancas.sql`), cada
+item com a data. A pessoa corrige e apaga a dela; a da criança, o titular. Quem escreve é o mordomo (PR 17): até lá, a
+lista vem vazia.
+
+**O estado da casa ainda não está completo:** os sinais técnicos da Central vêm sem a medida, e os avisos e "A
 casa agiu" ainda não vêm. Eles chegam nos próximos PRs, com as tabelas deles.
 
 **O link da mensagem** (DEC-198, DEC-201): com o `codigo_central` no bloco `avx:` (o código desta Central, "AVX-" e os

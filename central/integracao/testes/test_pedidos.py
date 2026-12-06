@@ -455,6 +455,51 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         await self.ajustar(self.marina, "tirar", {"id": "rafael"})
         self.assertEqual(await self.arm.consentimentos_de("rafael"), {})
 
+    # O que o mordomo lembra (J10 e, da criança, J1a)
+    async def lembrar(self, pessoa, id_, texto, dias):
+        from datetime import timedelta
+        await self.arm.gravar_lembranca({"id": id_, "pessoa": pessoa, "texto": texto,
+                                         "quando": self.rel.agora() - timedelta(days=dias)})
+
+    async def test_o_que_o_mordomo_lembra(self):
+        await self.lembrar("rafael", "l1", "Prefere o quarto a 21 graus", 8)
+        await self.lembrar("rafael", "l2", "Acorda às 06:30", 3)
+        lista = (await self.estado(self.rafael))["ajustes"]["lembra"]
+        self.assertEqual([x["id"] for x in lista], ["l2", "l1"])                  # do mais novo para o mais antigo
+        self.assertEqual((await self.estado(self.marina))["ajustes"]["lembra"], [])
+        r = await self.ajustar(self.rafael, "lembra-corrigir", {"id": "l1", "texto": "  Prefere o quarto  a 22 graus "})
+        self.assertTrue(r["ok"], r)
+        self.assertEqual((await self.arm.lembrancas_de("rafael"))[1]["texto"], "Prefere o quarto a 22 graus")
+        self.assertTrue((await self.ajustar(self.rafael, "lembra-apagar", {"id": "l2"}))["ok"])
+        self.assertEqual([x["id"] for x in await self.arm.lembrancas_de("rafael")], ["l1"])
+        self.assertTrue((await self.ajustar(self.rafael, "lembra-apagar", {}))["ok"])
+        self.assertEqual(await self.arm.lembrancas_de("rafael"), [])
+
+    async def test_o_que_o_mordomo_lembra_da_crianca(self):
+        await self.lembrar("theo", "l5", "Estuda no quarto depois da escola", 6)
+        await self.lembrar("rafael", "l4", "Prefere o quarto a 21 graus", 3)
+        # A criança vê, sem mudar; o titular vê e muda por Pessoas; o morador não vê a lista dela (DEC-087)
+        self.assertEqual([x["id"] for x in (await self.estado(self.theo))["ajustes"]["lembra"]], ["l5"])
+        self.assertFalse((await self.ajustar(self.theo, "lembra-apagar", {"id": "l5"}))["ok"])
+        theo = [x for x in (await self.estado(self.marina))["ajustes"]["pessoas"] if x["id"] == "theo"][0]
+        self.assertEqual([x["id"] for x in theo["lembra"]], ["l5"])
+        theo = [x for x in (await self.estado(self.rafael))["ajustes"]["pessoas"] if x["id"] == "theo"][0]
+        self.assertNotIn("lembra", theo)
+        for chave, dados in [(self.rafael, {"id": "l5", "pessoa": "theo"}), (self.marina, {"id": "l4", "pessoa": "rafael"}),
+                             (self.marina, {"id": "l4"}), (self.marina, {"id": "l5", "pessoa": "theo", "texto": ""}),
+                             (self.marina, {"id": "l5", "pessoa": "theo", "texto": "x" * 301})]:
+            self.assertFalse((await self.ajustar(chave, "lembra-corrigir", dados))["ok"], dados)
+        self.assertTrue((await self.ajustar(self.marina, "lembra-corrigir",
+                                            {"id": "l5", "pessoa": "theo", "texto": "Estuda na sala"}))["ok"])
+        self.assertTrue((await self.ajustar(self.marina, "lembra-apagar", {"pessoa": "theo"}))["ok"])
+        self.assertEqual(await self.arm.lembrancas_de("theo"), [])
+        self.assertEqual(len(await self.arm.lembrancas_de("rafael")), 1)
+
+    async def test_o_que_o_mordomo_lembra_sai_com_a_pessoa(self):
+        await self.lembrar("rafael", "l4", "Prefere o quarto a 21 graus", 3)
+        await self.ajustar(self.marina, "tirar", {"id": "rafael"})
+        self.assertEqual(await self.arm.lembrancas_de("rafael"), [])
+
     async def test_por_e_tirar_os_limites(self):
         self.assertFalse((await self.ajustar(self.rafael, "pessoa", {"id": "theo", "limites": False}))["ok"])
         r = await self.ajustar(self.marina, "pessoa", {"id": "rafael", "limites": True,

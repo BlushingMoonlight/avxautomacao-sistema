@@ -244,9 +244,25 @@ class ArmazemPostgres:
                  declarado_por = $6, declarado_nome = $7, retirado_em = $8""",
             pessoa, finalidade, *(registro.get(k) for k in _CONSENTIMENTO))
 
+    # O que o mordomo lembra (J10; sql/005)
+    async def lembrancas_de(self, pessoa):
+        return [dict(r) for r in await self.pool.fetch(
+            "SELECT id, pessoa, texto, quando FROM avx.lembrancas WHERE pessoa = $1 ORDER BY quando DESC", pessoa)]
+
+    async def gravar_lembranca(self, item):
+        await self.pool.execute(
+            "INSERT INTO avx.lembrancas (id, pessoa, texto, quando) VALUES ($1, $2, $3, $4) "
+            "ON CONFLICT (id) DO UPDATE SET texto = $3", item["id"], item["pessoa"], item["texto"], item["quando"])
+
+    async def apagar_lembrancas(self, pessoa, id_=None):
+        if id_ is None:
+            await self.pool.execute("DELETE FROM avx.lembrancas WHERE pessoa = $1", pessoa)
+        else:
+            await self.pool.execute("DELETE FROM avx.lembrancas WHERE pessoa = $1 AND id = $2", pessoa, id_)
+
     # Entregar a casa (J8): todas as tabelas do esquema, menos avx.versoes (o test_banco.py confere a lista)
     TABELAS = ("pessoas", "codigos", "entradas", "tentativas", "esperas", "cenas", "favoritas", "preferencias_avisos",
-               "consentimentos")
+               "consentimentos", "lembrancas")
 
     async def apagar_tudo(self):
         await self.pool.execute("TRUNCATE " + ", ".join(f"avx.{t}" for t in self.TABELAS))

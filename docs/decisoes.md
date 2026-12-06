@@ -4,7 +4,22 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-211**.
+Próximo número livre: **DEC-212**.
+
+## DEC-211 — O que o mordomo lembra, na Central
+
+Decisão técnica da sessão, de 06/12/2026, que liga a tela J10 e a lista da criança em J1a da
+[árvore](fluxo/arvore.md) à Central de verdade, no `lembranca` do [dicionário](fluxo/dados.md) (a tabela
+`avx.lembrancas` do Postgres local, o
+[`005_lembrancas.sql`](../central/integracao/custom_components/avx/sql/005_lembrancas.sql)), sem mudar o fluxo:
+
+- **cada item com a data**, do mais novo para o mais antigo. A pessoa corrige (até 300 letras) e apaga um item ou
+  tudo; a criança vê a dela sem mudar, e a lista dela o titular vê, corrige e apaga por Pessoas (DEC-087). O morador
+  adulto, mesmo o responsável pelos consentimentos da criança, não vê a lista dela;
+- **quem escreve é o mordomo**, que chega com o PR 17 do [plano](planos/projeto-inteiro.md): até lá, a lista fica vazia.
+  Quando ele chegar, a lista vai à OpenAI no contexto só de quem deu o consentimento do mordomo (DEC-166), e fica
+  parada sem ele (DEC-090);
+- a lista sai com a pessoa e no "entregar a casa"; nada sai da casa por este PR.
 
 ## DEC-210 — Os consentimentos na Central, com a prova do último "dar"
 
