@@ -141,7 +141,10 @@ class ArmazemMemoria:
                       key=lambda v: v["quando"], reverse=True)
 
     async def gravar_lembranca(self, item):
-        self.lembrancas[item["id"]] = deepcopy(item)
+        velho = self.lembrancas.get(item["id"])
+        if velho and velho["pessoa"] != item["pessoa"]:
+            return                                    # um item nunca passa de uma pessoa a outra (como no Postgres)
+        self.lembrancas[item["id"]] = {**(velho or deepcopy(item)), "texto": item["texto"]}
 
     async def apagar_lembrancas(self, pessoa, id_=None):
         self.lembrancas = {k: v for k, v in self.lembrancas.items()

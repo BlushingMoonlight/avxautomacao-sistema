@@ -1,6 +1,7 @@
 -- O que o mordomo lembra de cada pessoa (J10 e, da criança, J1a; docs/fluxo/dados.md, lembranca; DEC-087, DEC-211):
 -- o que ela contou de si ("gosta da sala a 23 graus"), cada item com a data. Vai à OpenAI no contexto, só de quem
--- deu o consentimento do mordomo (DEC-166); sem ele, a lista fica parada aqui (DEC-090).
+-- deu o consentimento do mordomo (DEC-166); sem ele, a lista fica parada aqui (DEC-090). A da criança nunca vai, nem
+-- com o consentimento dado pelo responsável (DEC-173).
 -- Quem usa: a própria integração (o usuário avx_integracao), que aplica este arquivo uma vez ao subir (banco.py).
 -- Pode rodar de novo? Sim: IF NOT EXISTS, e os COMMENT ON só trocam o texto.
 
