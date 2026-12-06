@@ -11,8 +11,8 @@ Próximo número livre: **DEC-206**.
 Decisão técnica da sessão, de 06/12/2026, depois da pesquisa pedida pelo orquestrador; completa a DEC-197. O como está
 no [`teste-no-dokploy.md`](../central/teste-no-dokploy.md), com as fontes:
 
-- **o WebSocket de saída do Shelly não serve ao teste:** na integração Shelly do Home Assistant, ele é só dos aparelhos
-  a pilha; para os de tomada, o Home Assistant chama o endereço do aparelho na rede da casa, que a VPS não alcança, e a
+- **o WebSocket de saída do Shelly não serve ao teste:** na integração Shelly do Home Assistant, só os aparelhos a pilha
+  podem precisar dele; nos de tomada, o Home Assistant chama o endereço do aparelho na rede da casa, que a VPS não alcança, e a
   proposta de comandar o Shelly só pela ligação de saída foi fechada sem entrar no Home Assistant. **O caminho é o MQTT
   com TLS**, saindo da casa, sem porta aberta no roteador;
 - **a entrada do broker, de preferência numa porta própria (a 8883)**, com a rota de qualquer nome: a documentação do

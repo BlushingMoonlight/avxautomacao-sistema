@@ -57,7 +57,8 @@ flowchart LR
   tela da integração MQTT, a entidade do relé do 1PM e do 2PM é criada como "luz"; se já existir como interruptor, a
   opção "Mostrar como" da entidade a troca para luz, igual numa Central.
 - **O WebSocket de saída do Shelly não serve ao teste** (pesquisa de 06/12/2026): na integração Shelly do Home
-  Assistant, ele é só dos aparelhos a pilha, para avisar quando acordam; para os de tomada, o Home Assistant chama o
+  Assistant, só os aparelhos a pilha podem precisar dele, para avisar quando acordam; nos de tomada, a integração fala
+  direto com o aparelho, e o Home Assistant chama o
   endereço do aparelho na rede da casa, que a VPS não alcança. A proposta que fazia o Home Assistant mandar no Shelly
   só por essa ligação de saída foi fechada sem entrar no Home Assistant (outubro de 2026). Por isso, no teste, o
   caminho é o MQTT; numa Central, os Shelly ficam na mesma rede e a integração Shelly fala direto com eles.
