@@ -91,7 +91,7 @@ segurança não se escolhe. Mandar os avisos (no celular e por mensagem) chega c
 no `avx.consentimentos` (o `004_consentimentos.sql`). O "dar" guarda a data e a versão do texto
 (`TEXTO_CONSENTIMENTO`, no `nucleo/regras.py`: mudou o texto de J4 no App AVX, mude a versão); retirar guarda quando e
 mantém o registro do último "dar". Os da criança, só quem o titular marcou como responsável dá e retira, e fica
-guardado quem declarou. A foto da câmera e a situação do mordomo já leem o consentimento do mordomo.
+guardado quem declarou; caem quando o responsável sai ou é trocado, e os de quem troca de papel também. A foto da câmera e a situação do mordomo já leem o consentimento do mordomo.
 
 **O que o mordomo lembra (J10 e, da criança, J1a; DEC-211):** no `avx.lembrancas` (o `005_lembrancas.sql`), cada
 item com a data. A pessoa corrige e apaga a dela; a da criança, o titular. Quem escreve é o mordomo (PR 17): até lá, a

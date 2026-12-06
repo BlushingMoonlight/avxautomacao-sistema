@@ -252,7 +252,7 @@ class ArmazemPostgres:
     async def gravar_lembranca(self, item):
         await self.pool.execute(
             "INSERT INTO avx.lembrancas (id, pessoa, texto, quando) VALUES ($1, $2, $3, $4) "
-            "ON CONFLICT (id) DO UPDATE SET texto = $3", item["id"], item["pessoa"], item["texto"], item["quando"])
+            "ON CONFLICT (id) DO UPDATE SET texto = $3 WHERE avx.lembrancas.pessoa = $2", item["id"], item["pessoa"], item["texto"], item["quando"])
 
     async def apagar_lembrancas(self, pessoa, id_=None):
         if id_ is None:
