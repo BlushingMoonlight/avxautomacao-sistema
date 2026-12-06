@@ -52,6 +52,30 @@ class CerebroFalso(Cerebro):
 class VozEFoto:
     """A voz em texto e a foto de agora (DEC-217): nada fica guardado, e a foto só de quem pode."""
 
+
+    async def test_a_chave_do_servidor_liga_troca_e_apaga(self):
+        guardadas = []
+
+        class Chaveiro:
+            async def guardar(self, chave):
+                guardadas.append(chave)
+        m = self.integ.mordomo
+        m.chaveiro, m.fazer_cerebro = Chaveiro(), lambda chave: CerebroFalso()
+        m.cerebro = None
+        for ruim in ["curta", "sk-com espaço-" + "x" * 20, 'sk-"aspas"' + "x" * 20, 123, {"a": 1}]:
+            with self.assertRaises(ValueError):
+                await m.trocar_chave(ruim)
+        self.assertEqual(guardadas, [])
+        self.assertIsNone(m.cerebro)
+        with self.assertLogs(level="INFO") as log:
+            self.assertTrue(await m.trocar_chave("sk-proj-" + "A1_b-" * 8))
+        self.assertNotIn("sk-proj", "".join(log.output))                 # a chave nunca no log
+        self.assertIsInstance(m.cerebro, CerebroFalso)
+        self.assertFalse(await m.trocar_chave(None))
+        self.assertIsNone(m.cerebro)
+        self.assertEqual(guardadas, ["sk-proj-" + "A1_b-" * 8, None])
+        r = await self.integ.pedido(self.marina, "pedir", ["Acende a cozinha", {}])
+        self.assertIn("ainda não está ligado", r.get("motivo", "") + str(r))
     async def test_a_foto_fora_do_formato_nao_vai(self):
         cerebro = CerebroFalso()
         self.integ.mordomo.cerebro = cerebro

@@ -60,8 +60,9 @@ a linha 17 do [plano](../../docs/planos/projeto-inteiro.md); sem a chave da casa
 
 O que ainda responde "ainda não está ligado nesta Central": responder a um aviso e os outros ajustes (o código novo de quem trocou de celular, montar uma regra).
 
-**O mordomo (M, DEC-216):** com a chave da casa no bloco `avx:` (`chave_mordomo: !secret avx_chave_mordomo`; o
-modelo, opcional, em `modelo_mordomo`), a Central entende o pedido escrito pela OpenAI e age pelas mesmas travas do
+**O mordomo (M, DEC-216):** com a chave da casa, que o servidor manda pelo caminho do servidor
+(`servidor/chave-mordomo`) e fica no `.storage` do Home Assistant (DEC-218; na bancada, no bloco `avx:`, em
+`chave_mordomo: !secret avx_chave_mordomo`; o modelo, opcional, em `modelo_mordomo`), a Central entende o pedido escrito pela OpenAI e age pelas mesmas travas do
 App AVX. O que vai lá é só o da lista fechada (quem não consentiu e a criança vão como "um morador"); a porta, o
 alarme, o nome de um ambiente e a cena nova esperam o sim, com a pergunta escrita pela Central; a conversa de cada um
 fica no `avx.falas`, e o que a casa fez, no `avx.agiu` (o `006_conversa.sql`), com o desfazer em 1 toque. Sem a chave,
@@ -133,7 +134,7 @@ campo `por` (`codigo`, `espera`, `mensalidade` ou `dentro`).
   confere de novo se quem ouve ainda pode (quem saiu, ou perdeu o acesso de fora, para de ouvir); até 4 ligações por
   celular e 50 no total.
 - **O caminho do servidor** (a mensalidade, a internet, os códigos do administrador e do instalador, o fim do
-  instalador, o entregar a casa e o papel de uma chave, que fica para o servidor e hoje não tem quem chame, DEC-204) só aceita quem chega pelo túnel com a chave do
+  instalador, o entregar a casa, o papel de uma chave e a chave do mordomo, que fica para o servidor e hoje não tem quem chame, DEC-204) só aceita quem chega pelo túnel com a chave do
   servidor, que fica só no `secrets.yaml` da Central (`avx_chave_servidor`).
 - **O App AVX** chega de `app.avxautomacao.com.br` (DEC-137): a porta só aceita essa origem no navegador.
 - **Sem o certificado**, só na bancada, a porta atende só a rede da casa: o caminho de fora e o do servidor ficam

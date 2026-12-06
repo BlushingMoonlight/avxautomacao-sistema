@@ -32,6 +32,7 @@ CHAMADAS_MAX = 6              # as ferramentas que um pedido usa, no máximo
 UM_MORADOR = "um morador"
 VOZ_BYTES = 1536 * 1024       # 60 segundos de voz, com folga (DEC-217); o portão e a porta deixam passar 2 MB em base64
 VOZ_TIPOS = ("audio/mp4", "audio/webm", "audio/ogg", "audio/mpeg", "audio/wav", "audio/x-m4a", "audio/aac")
+CHAVE_VALIDA = re.compile(r"[A-Za-z0-9_-]{20,300}")   # o formato das chaves da OpenAI, sem espaço nem aspas
 FOTO_TIPOS = {"image/jpeg", "image/png", "image/webp"}   # o que a OpenAI vê e o App AVX mostra
 FOTO_BYTES = 8 * 1024 * 1024                              # uma foto de câmera passa longe disso
 FOTO_INSTRUCOES = ("Você é o mordomo de uma casa. Responda em uma ou duas frases curtas, em português do Brasil, o que "
@@ -173,6 +174,22 @@ class Mordomo:
         self.i = integracao
         self.cerebro = None           # sem a chave da casa (DEC-146), o mordomo não está ligado
         self._pendentes = {}          # pessoa -> {fala, quando, oque, dados}: o que espera o sim (só na memória)
+        self.chaveiro = None          # onde a chave da casa fica guardada na Central (ler, guardar); no HA, o .storage
+        self.fazer_cerebro = None     # chave -> o cérebro (no HA, o CerebroOpenAI com a sessão do Home Assistant)
+
+    async def trocar_chave(self, chave):
+        """A chave da casa no projeto do mordomo, que o servidor manda pelo túnel (DEC-146, DEC-218): uma chave nova
+        liga (ou troca) o mordomo; None apaga a guardada e desliga. A chave nunca vai a log nem a resposta."""
+        if chave is not None and (not isinstance(chave, str) or not CHAVE_VALIDA.fullmatch(chave)):
+            raise ValueError("Essa chave não tem o formato de uma chave da OpenAI.")
+        if chave is not None and self.fazer_cerebro is None:
+            raise ValueError("Esta Central ainda não sabe falar com a OpenAI.")
+        if self.chaveiro is not None:
+            await self.chaveiro.guardar(chave)
+        self.cerebro = self.fazer_cerebro(chave) if chave else None
+        self._pendentes.clear()
+        _LOGGER.info("A chave do mordomo foi %s pelo servidor.", "trocada" if chave else "apagada")
+        return self.cerebro is not None
 
     # O que a tela M mostra
     async def situacao(self, sessao, consentiu):

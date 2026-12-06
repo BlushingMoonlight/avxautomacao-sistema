@@ -9,7 +9,7 @@ AVX, pelo túnel. Por ela:
                                   { "args": [...] }, na ordem dos argumentos do contrato
 - GET  /avx/v1/ouvir              avisa quando a casa muda: uma linha "mudou" a cada mudança, enquanto a ligação dura
 - POST /avx/v1/servidor/<o quê>   o que só o servidor da AVX pede (a mensalidade, os códigos do administrador, o fim
-                                  do instalador, o entregar a casa e o papel de uma chave), com a chave do
+                                  do instalador, o entregar a casa, o papel de uma chave e a chave do mordomo), com a chave do
                                   servidor, que fica só no secrets.yaml da Central
 
 Dentro de casa ou fora, pela lista do que é aceito: o pedido que chega pelo túnel (os endereços do Headscale,
@@ -36,7 +36,7 @@ ORIGEM_DO_APP = "https://app.avxautomacao.com.br"   # as telas vêm daqui (DEC-1
 TAMANHO_MAXIMO = 64 * 1024                           # um pedido do App AVX é pequeno
 VOZ_MAXIMA = 2 * 1024 * 1024                         # o pedido ao mordomo leva a voz, até 60 segundos (DEC-217)
 CAMINHO_DA_VOZ = "/avx/v1/pedido/pedir"
-SERVIDOR = ("mensalidade", "internet", "codigo", "fechar-instalador", "entregar-casa", "papel")
+SERVIDOR = ("mensalidade", "internet", "codigo", "fechar-instalador", "entregar-casa", "papel", "chave-mordomo")
 
 
 def _via(request):
@@ -192,6 +192,15 @@ def criar_app(integracao, chave_servidor: str, com_tls: bool = True, sinal_de_vi
         if oque == "entregar-casa":
             await integracao.entregar_casa()
             return _resposta({"ok": True})
+        if oque == "chave-mordomo":
+            # A chave da casa no projeto do mordomo (DEC-146, DEC-218): { "chave": "..." } liga, { "chave": null } apaga.
+            # A resposta diz só se o mordomo ficou ligado; a chave nunca volta nem vai a log.
+            try:
+                ligado = await integracao.mordomo.trocar_chave(dados.get("chave"))
+            except ValueError as erro:
+                return _resposta({"ok": False, "motivo": str(erro)}, 400)
+            integracao.mudou()
+            return _resposta({"ok": True, "ligado": ligado})
         if oque == "papel":
             return _resposta({"ok": True, "papel": await integracao.papel_da_chave(str(dados.get("chave", "")))})
         return _resposta({"ok": False, "motivo": "Esse pedido não existe."}, 404)
