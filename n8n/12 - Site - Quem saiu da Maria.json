@@ -1,4 +1,5 @@
 {
+  "id": "7QoYYDffyWlqYCUP",
   "name": "12 - Site - Quem saiu da Maria",
   "active": true,
   "nodes": [
@@ -179,7 +180,7 @@
     "saveManualExecutions": false,
     "saveDataErrorExecution": "none",
     "saveDataSuccessExecution": "none",
-    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "errorWorkflow": "guFbIcYeK4e07J5Q",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",
     "availableInMCP": false
