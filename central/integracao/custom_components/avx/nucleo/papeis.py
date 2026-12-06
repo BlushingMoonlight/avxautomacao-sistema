@@ -36,6 +36,10 @@ PODE = {
 PODE_AJUSTE = {
     "convidar": {TITULAR, MORADOR},                         # DEC-024; o com limites não convida (DEC-033)
     "tirar": {TITULAR},                                     # DEC-033
+    "cancelar-convite": {TITULAR},                          # J1: o titular cancela (DEC-096)
+    "reenviar-convite": {TITULAR, MORADOR},                 # J1: só quem convidou reenvia (DEC-096)
+    "pessoa": {TITULAR},                                    # J1a: o papel, "com limites" e os ambientes (DEC-026)
+    "titularidade": {TITULAR},                              # J1a: passar a titularidade (DEC-033)
 }
 
 # Fora de casa, pelo portão: só os adultos (DEC-032). O instalador trabalha na casa (DEC-030).

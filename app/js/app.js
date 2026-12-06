@@ -224,6 +224,12 @@ raiz.addEventListener('click', e => {
       lembrete: d.sim ? 'Lembrete ligado.' : 'Lembrete desligado.', silencio: 'Horário de silêncio salvo.', 'lembra-apagar': 'Apagado.',
       'cancelar-mensalidade': 'Mensalidade cancelada.', 'adicionar-aparelho': 'Aparelho adicionado.', 'por-no-lugar': 'Aparelho no lugar.',
       entregar: d.desistir ? 'Você desistiu de entregar a casa.' : 'Pedido feito.' };
+    // O convite reenviado leva um código novo: sai pelo compartilhar do celular, como o convite (DEC-156)
+    if (oque === 'reenviar-convite') {
+      let texto = '';
+      return comandar(async () => { const r = await central.ajustar(oque, d); texto = r.texto || ''; return r; }, textos[oque], async () => {
+        if (navigator.share && texto) navigator.share({ text: texto }).catch(() => {}); return depois; });
+    }
     return comandar(() => central.ajustar(oque, d), textos[oque] || 'Salvo.', depois);
   }
   // A conversa com o mordomo: o toque num botão de uma fala, a voz, o primeiro consentimento e apagar a conversa

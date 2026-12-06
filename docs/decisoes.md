@@ -4,7 +4,25 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-206**.
+Próximo número livre: **DEC-207**.
+
+## DEC-206 — As pessoas e os convites nos Ajustes, com a Central de verdade
+
+Decisão técnica da sessão, de 06/12/2026, que põe em código as telas J1 e J1a da [árvore](fluxo/arvore.md) na
+integração da AVX ([`central/integracao/`](../central/integracao/LEIA-ME.md)), sem mudar o fluxo:
+
+- **o estado leva os Ajustes no formato inteiro do contrato** (`app/js/central.js`): o que ainda não tem tabela (as
+  regras, os avisos de cada pessoa, os consentimentos e o que o mordomo lembra) vem vazio, com o horário de silêncio de
+  começo (das 22h às 7h, DEC-083), e o App AVX mostra os assuntos sem quebrar;
+- **as pessoas vão sem o celular** (DEC-034) e sem o instalador; os convites pendentes, com o final do celular, o
+  papel, quem convidou e o prazo; o titular vê todos, e o morador, os que ele mandou (DEC-096);
+- **o reenviar gera um código novo**, com mais 7 dias, e o antigo deixa de valer: a Central guarda só o resumo do
+  código, nunca o código; o novo sai pelo compartilhar do celular, como o convite (DEC-092, DEC-156);
+- **pôr ou tirar os limites e passar a titularidade** valem no próximo pedido da pessoa, sem ela entrar de novo; os
+  ambientes liberados são só os que existem na casa.
+
+Ficam para os próximos PRs, com as tabelas deles: o responsável pela criança e os consentimentos (DEC-167, DEC-173), o
+código novo de quem trocou de celular (DEC-195), as regras, os avisos e o que o mordomo lembra.
 
 ## DEC-205 — No teste do Jean, os Shelly pelo MQTT com TLS na 8883, e não pelo WebSocket de saída
 

@@ -271,6 +271,87 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         self.assertFalse((await self.integ.pedido(self.rafael, "estado"))["ok"])
         self.assertFalse((await self.integ.pedido(self.theo, "ajustar", ["tirar", {"id": "marina"}]))["ok"])
 
+    # J1 e J1a: as pessoas e os convites
+    async def ajustar(self, chave, oque, dados):
+        return await self.integ.pedido(chave, "ajustar", [oque, dados])
+
+    async def test_os_ajustes_vem_no_formato_inteiro(self):
+        for chave in (self.marina, self.rafael, self.theo):
+            aj = (await self.estado(chave))["ajustes"]
+            for k in ("eu", "mensalidade", "mordomo", "central", "avisos", "consentimentos", "lembra"):
+                self.assertIn(k, aj)
+            self.assertEqual(aj["avisos"]["silencio"], ["22:00", "07:00"])
+            self.assertEqual(aj["central"], {"codigo": "AVX-0142", "internet": True})
+        aj = (await self.estado(self.theo))["ajustes"]
+        self.assertNotIn("pessoas", aj)
+        self.assertNotIn("convites", aj)
+
+    async def test_as_pessoas_sem_o_celular(self):
+        aj = (await self.estado(self.marina))["ajustes"]
+        self.assertEqual([(x["id"], x["papel"]) for x in aj["pessoas"]],
+                         [("marina", "titular"), ("rafael", "morador"), ("theo", "limites")])
+        self.assertEqual(aj["pessoas"][2]["ambientes"], ["quarto-theo"])
+        self.assertNotIn("4899990001", str(aj))
+        caio = await entrar(self.integ, "instalador", "4899990009", "Caio", "instalador")
+        self.assertNotIn("caio", [x["id"] for x in (await self.estado(self.marina))["ajustes"]["pessoas"]])
+        self.assertNotIn("pessoas", (await self.estado(caio))["ajustes"])
+
+    async def test_os_convites_pendentes(self):
+        await self.ajustar(self.rafael, "convidar", {"celular": "4899990061"})
+        await self.ajustar(self.marina, "convidar", {"celular": "4899990072", "papel": "limites"})
+        da_marina = (await self.estado(self.marina))["ajustes"]["convites"]
+        self.assertEqual(sorted((c["final"], c["papel"], c["porNome"]) for c in da_marina),
+                         [("61", "morador", "Rafael"), ("72", "limites", "Marina")])
+        self.assertTrue(all(c["vence"].startswith("2026-") for c in da_marina))
+        do_rafael = (await self.estado(self.rafael))["ajustes"]["convites"]
+        self.assertEqual([c["final"] for c in do_rafael], ["61"])
+
+    async def test_cancelar_o_convite(self):
+        r = await self.ajustar(self.rafael, "convidar", {"celular": "4899990061"})
+        codigo = r["codigo"]
+        id_ = (await self.estado(self.marina))["ajustes"]["convites"][0]["id"]
+        self.assertFalse((await self.ajustar(self.rafael, "cancelar-convite", {"id": id_}))["ok"])   # só o titular
+        self.assertTrue((await self.ajustar(self.marina, "cancelar-convite", {"id": id_}))["ok"])
+        self.assertEqual((await self.estado(self.marina))["ajustes"]["convites"], [])
+        self.assertFalse((await self.integ.entrar("4899990061", codigo))["ok"])
+        self.assertFalse((await self.ajustar(self.marina, "cancelar-convite", {"id": id_}))["ok"])
+
+    async def test_reenviar_o_convite(self):
+        antigo = (await self.ajustar(self.rafael, "convidar", {"celular": "4899990061"}))["codigo"]
+        id_ = (await self.estado(self.rafael))["ajustes"]["convites"][0]["id"]
+        self.assertFalse((await self.ajustar(self.marina, "reenviar-convite", {"id": id_}))["ok"])   # só quem convidou
+        r = await self.ajustar(self.rafael, "reenviar-convite", {"id": id_})
+        self.assertTrue(r["ok"], r)
+        self.assertIn("/#/entrar/convite/AVX-0142/" + r["codigo"], r["texto"])
+        self.assertEqual(len((await self.estado(self.rafael))["ajustes"]["convites"]), 1)
+        if antigo != r["codigo"]:
+            self.assertFalse((await self.integ.entrar("4899990061", antigo))["ok"])
+        self.assertTrue((await self.integ.entrar("4899990061", r["codigo"]))["ok"])
+        self.assertEqual((await self.estado(self.rafael))["ajustes"]["convites"], [])
+
+    async def test_por_e_tirar_os_limites(self):
+        self.assertFalse((await self.ajustar(self.rafael, "pessoa", {"id": "theo", "limites": False}))["ok"])
+        r = await self.ajustar(self.marina, "pessoa", {"id": "rafael", "limites": True,
+                                                         "ambientes": ["living", "nao-existe", "living"]})
+        self.assertTrue(r["ok"], r)
+        e = await self.estado(self.rafael)
+        self.assertEqual(e["pessoa"]["papel"], "limites")
+        self.assertEqual([a["id"] for a in e["ambientes"]], ["living"])
+        self.assertTrue((await self.ajustar(self.marina, "pessoa", {"id": "theo", "limites": False}))["ok"])
+        e = await self.estado(self.theo)
+        self.assertEqual(e["pessoa"], {"nome": "Theo", "papel": "morador"})
+        self.assertEqual(len(e["ambientes"]), 3)
+        self.assertFalse((await self.ajustar(self.marina, "pessoa", {"id": "marina", "limites": True,
+                                                                       "ambientes": []}))["ok"])
+        self.assertFalse((await self.ajustar(self.marina, "pessoa", {"id": "theo"}))["ok"])
+
+    async def test_passar_a_titularidade(self):
+        self.assertFalse((await self.ajustar(self.marina, "titularidade", {"id": "theo"}))["ok"])
+        self.assertTrue((await self.ajustar(self.marina, "titularidade", {"id": "rafael"}))["ok"])
+        self.assertEqual((await self.estado(self.rafael))["pessoa"]["papel"], "titular")
+        self.assertEqual((await self.estado(self.marina))["pessoa"]["papel"], "morador")
+        self.assertFalse((await self.ajustar(self.marina, "titularidade", {"id": "rafael"}))["ok"])
+
     async def test_o_teste_volta_a_porta_como_estava(self):
         caio = await entrar(self.integ, "instalador", "4899990009", "Caio", "instalador")
         self.casa.seg["portas"][0]["trancada"] = True

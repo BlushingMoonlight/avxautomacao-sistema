@@ -730,7 +730,13 @@ const ESTADO_FALSO = {
   casa: { nome: 'Cobertura' }, pessoa: { nome: 'Lúcia', papel: 'morador' }, rede: 'casa', mensalidade: true,
   avisos: [], silencio: [], agiu: [], favoritas: [], favoritasDaCasa: true, favoritasDaPessoa: [], ambientes: [], cenas: [],
   seguranca: { portas: [], alarme: { estado: 'desarmado' }, cameras: [], sensores: [], sirene: 'ligada', fotoAutorizada: false },
-  ajustes: { eu: 'lucia', mensalidade: 'ativa' }, mordomo: { nome: 'Alma', situacao: 'sem-consentimento', conversa: [] },
+  // Os ajustes no formato inteiro que a integração devolve (_ajustes, central/integracao): as pessoas e os convites; o que
+  // ainda não tem tabela vem vazio
+  ajustes: { eu: 'lucia', mensalidade: 'ativa', mordomo: 'Alma', central: { codigo: 'AVX-0142', internet: true },
+    avisos: { silencio: ['22:00', '07:00'] }, consentimentos: {}, lembra: [], regras: [], entrega: null,
+    pessoas: [{ id: 'bia', nome: 'Bia', papel: 'titular' }, { id: 'lucia', nome: 'Lúcia', papel: 'morador' }],
+    convites: [{ id: 'c1', final: '61', papel: 'morador', por: 'lucia', porNome: 'Lúcia', vence: '2026-12-13T10:00:00-03:00' }] },
+  mordomo: { nome: 'Alma', situacao: 'sem-consentimento', conversa: [] },
 };
 // Cada celular do teste dá uma resposta da Central (inventados)
 const RESPOSTAS = {
@@ -972,6 +978,19 @@ if (capturas) {
   if (/Guardada sem/.test(await textos(p))) falha('a cena da família avisa um aparelho de fora, mas ela guarda qualquer aparelho');
   else ok('a cena da família guarda o clima sem aviso');
   await p.close();
+}
+
+// Os Ajustes e as Pessoas com a Central de verdade: abrem sem erro, com o reenviar do próprio convite
+for (const rota of ['#/ajustes', '#/ajustes/pessoas']) {
+  const p = await abrirReal(rota, { guardada: { central: 'AVX-0142', chave: 'chave-do-teste' } });
+  await p.waitForTimeout(150);
+  const t = await textos(p);
+  const r = [...await p.evaluate(CONFERIR), ...p.erros];
+  if (r.length) falha(`${rota} com a Central de verdade: ${[...new Set(r)].join('; ')}`);
+  else if (rota === '#/ajustes' && !/Pessoas/.test(t)) falha('os Ajustes com a Central de verdade não mostram as Pessoas');
+  else if (rota === '#/ajustes/pessoas' && !/termina em 61/.test(t)) falha('as Pessoas com a Central de verdade não mostram o convite');
+  else ok(`${rota} abre com a Central de verdade`);
+  await p.fechar();
 }
 
 await browser.close();

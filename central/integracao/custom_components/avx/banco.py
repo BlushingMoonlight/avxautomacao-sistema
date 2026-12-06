@@ -110,6 +110,9 @@ class ArmazemPostgres:
     async def pessoas_do_papel(self, papel):
         return [_pessoa(r) for r in await self.pool.fetch("SELECT * FROM avx.pessoas WHERE papel = $1", papel)]
 
+    async def todas_as_pessoas(self):
+        return [_pessoa(r) for r in await self.pool.fetch("SELECT * FROM avx.pessoas ORDER BY id")]
+
     async def gravar_pessoa(self, pessoa):
         resto = {k: v for k, v in pessoa.items() if k not in _COLUNAS}
         await self.pool.execute(
@@ -131,6 +134,9 @@ class ArmazemPostgres:
 
     async def codigos_do_celular(self, celular):
         return [dict(r) for r in await self.pool.fetch("SELECT * FROM avx.codigos WHERE celular = $1", celular)]
+
+    async def codigos_do_tipo(self, tipo):
+        return [dict(r) for r in await self.pool.fetch("SELECT * FROM avx.codigos WHERE tipo = $1 ORDER BY criado", tipo)]
 
     async def apagar_codigo(self, resumo):
         await self.pool.execute("DELETE FROM avx.codigos WHERE resumo = $1", resumo)

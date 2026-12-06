@@ -29,3 +29,6 @@ FAVORITAS_MAX = 4
 
 MOTIVO_CODIGO = "O código não confere. Confira o celular e o código e tente de novo."
 MOTIVO_ESPERA = "Foram muitas tentativas. Espere 15 minutos e tente de novo."
+
+# O horário de silêncio dos avisos, das 22h às 7h, até a pessoa mudar (DEC-083)
+SILENCIO = ("22:00", "07:00")

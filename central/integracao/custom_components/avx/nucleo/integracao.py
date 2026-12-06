@@ -283,7 +283,7 @@ class Integracao:
             "ambientes": [], "cenas": [],
             "seguranca": {"portas": [], "alarme": None, "cameras": [], "sensores": [], "sirene": None,
                           "fotoAutorizada": False},
-            "ajustes": {"eu": sessao.id, "mensalidade": "sem"},
+            "ajustes": self._ajustes_vazios(sessao, "sem"),
             "mordomo": None,
         }}
 
@@ -311,9 +311,73 @@ class Integracao:
             "favoritas": favoritas, "favoritasDaCasa": da_casa, "favoritasDaPessoa": minhas,
             "ambientes": ambientes, "cenas": cenas,
             "seguranca": self._seguranca(sessao, await self.casa.seguranca()),
-            "ajustes": {"eu": sessao.id, "mensalidade": "ativa" if self.mensalidade else "sem"},
+            "ajustes": await self._ajustes(sessao),
             "mordomo": self._mordomo(sessao),
         })
+
+    # Os ajustes que o estado leva (J a J11, o contrato em app/js/central.js)
+    def _ajustes_vazios(self, sessao, mensalidade):
+        """O formato inteiro, com o que ainda não tem tabela vazio (as regras, os avisos, os consentimentos e o que o
+        mordomo lembra chegam nos próximos PRs): o App AVX mostra os assuntos sem quebrar."""
+        aj = {"eu": sessao.id, "mensalidade": mensalidade, "mordomo": self.nome_mordomo,
+              "central": {"codigo": self.codigo_central, "internet": self.internet},
+              "avisos": {"silencio": list(regras.SILENCIO)}, "consentimentos": {}, "lembra": []}
+        if sessao.papel == LIMITES:
+            aj["quemAutorizou"] = None
+        elif sessao.papel == INSTALADOR:
+            aj.update(regras=[], montar=[], catalogo=[], cameras=[], sensores=[])
+        else:
+            aj.update(pessoas=[], convites=[], regras=[], entrega=None)
+        return aj
+
+    async def _ajustes(self, sessao):
+        aj = self._ajustes_vazios(sessao, "ativa" if self.mensalidade else "sem")
+        if sessao.papel not in (TITULAR, MORADOR):
+            return aj
+        # J1: as pessoas (sem o instalador, que é da instalação) e os convites pendentes, cada um com o prazo; o
+        # titular vê todos, e o morador, os que ele mandou (DEC-024, DEC-096)
+        todas = [p for p in await self.armazem.todas_as_pessoas() if p["papel"] != INSTALADOR]
+        nomes = {p["id"]: p.get("nome", "") for p in todas}
+        ordem = {TITULAR: 0, MORADOR: 1, LIMITES: 2}
+        aj["pessoas"] = [self._pessoa_para_app(p) for p in sorted(todas, key=lambda p: (ordem[p["papel"]],
+                                                                                            p.get("nome", "")))]
+        convites = []
+        for c in await self.armazem.codigos_do_tipo("convite"):
+            por = c["pessoa"].get("convidado_por")
+            if sessao.papel == MORADOR and por != sessao.id:
+                continue
+            convites.append({"id": c["pessoa"]["id"], "final": c["celular"][-2:], "papel": c["pessoa"]["papel"],
+                             "por": por, "porNome": nomes.get(por, ""), "vence": c["vence"].isoformat()})
+        aj["convites"] = convites
+        return aj
+
+    @staticmethod
+    def _pessoa_para_app(p):
+        """Só o que a tela de Pessoas mostra: nunca o celular (DEC-034)."""
+        x = {"id": p["id"], "nome": p.get("nome", ""), "papel": p["papel"]}
+        if p["papel"] == LIMITES:
+            x["ambientes"] = list(p.get("ambientes") or [])
+        return x
+
+    async def _convite(self, sessao, id_):
+        """O código do convite pendente daquela pessoa convidada, ou None."""
+        if not isinstance(id_, str):
+            return None
+        for c in await self.armazem.codigos_do_tipo("convite"):
+            if c["pessoa"].get("id") == id_:
+                return c
+        return None
+
+    def _mensagem_de_convite(self, sessao, codigo):
+        quem = sessao.pessoa.get("nome") or "Alguém da casa"
+        link = link_de_entrada("convite", self.codigo_central, codigo)
+        if not link:
+            return _sim(codigo=codigo, texto=f"{quem} convidou você para a casa no App AVX. O código vale 7 dias: "
+                                             f"{codigo}")
+        # O link leva a casa e o código; a pessoa só escreve o celular (DEC-198)
+        return _sim(codigo=codigo, link=link,
+                    texto=f"{quem} convidou você para a casa no App AVX. Abra o link e escreva o seu celular. O "
+                          f"código ({codigo}) vale 7 dias: {link}")
 
     # Os aparelhos
     async def _aparelho(self, sessao, id_, comando):
@@ -529,15 +593,61 @@ class Integracao:
             if papel == LIMITES:
                 pessoa["ambientes"] = []        # o titular libera os ambientes em J1a (DEC-026)
             codigo = await self.entradas.gerar_codigo("convite", celular, pessoa)
-            quem = sessao.pessoa.get("nome") or "Alguém da casa"
-            link = link_de_entrada("convite", self.codigo_central, codigo)
-            if not link:
-                return _sim(codigo=codigo, texto=f"{quem} convidou você para a casa no App AVX. O código vale 7 dias: "
-                                                 f"{codigo}")
-            # O link leva a casa e o código; a pessoa só escreve o celular (DEC-198)
-            return _sim(codigo=codigo, link=link,
-                        texto=f"{quem} convidou você para a casa no App AVX. Abra o link e escreva o seu celular. O "
-                              f"código ({codigo}) vale 7 dias: {link}")
+            self.mudou()
+            return self._mensagem_de_convite(sessao, codigo)
+        if oque == "cancelar-convite":
+            # { id }: o código deixa de valer na hora (J1)
+            c = await self._convite(sessao, dados.get("id"))
+            if not c:
+                return _nao("Esse convite não está mais pendente.")
+            await self.armazem.apagar_codigo(c["resumo"])
+            self.mudou()
+            return _sim()
+        if oque == "reenviar-convite":
+            # { id }: só quem convidou; um código novo, com mais 7 dias, e o antigo deixa de valer (o código não fica
+            # guardado, só o resumo dele, por isso não dá para mandar o mesmo de novo)
+            c = await self._convite(sessao, dados.get("id"))
+            if not c or c["pessoa"].get("convidado_por") != sessao.id:
+                return _nao("Só quem convidou reenvia.")
+            codigo = await self.entradas.gerar_codigo("convite", c["celular"], c["pessoa"])
+            self.mudou()
+            return self._mensagem_de_convite(sessao, codigo)
+        if oque == "pessoa":
+            # { id, limites, ambientes }: o titular muda um morador para "com limites" e escolhe os ambientes, ou
+            # tira os limites (J1a, DEC-026); a entrada da pessoa continua, e o que ela vê muda no próximo pedido
+            alvo = await self.armazem.pessoa(dados.get("id")) if isinstance(dados.get("id"), str) else None
+            if not alvo or alvo["papel"] not in (MORADOR, LIMITES):
+                return _nao("Essa pessoa não está aqui.")
+            if dados.get("limites") is True:
+                pedidos = dados.get("ambientes")
+                if not isinstance(pedidos, list) or not all(isinstance(a, str) for a in pedidos):
+                    return _nao(INCOMPLETO)
+                existem = {a["id"] for a in await self.casa.ambientes()}
+                alvo["papel"] = LIMITES
+                alvo["ambientes"] = [a for a in dict.fromkeys(pedidos) if a in existem]
+                if alvo.get("quarto") not in alvo["ambientes"]:
+                    alvo.pop("quarto", None)
+            elif dados.get("limites") is False:
+                alvo["papel"] = MORADOR
+                alvo.pop("ambientes", None)
+                alvo.pop("quarto", None)
+            else:
+                return _nao(INCOMPLETO)
+            await self.armazem.gravar_pessoa(alvo)
+            self.mudou()
+            return _sim()
+        if oque == "titularidade":
+            # { id }: passa a um morador adulto; quem passou continua como morador (J1a, DEC-033)
+            alvo = await self.armazem.pessoa(dados.get("id")) if isinstance(dados.get("id"), str) else None
+            if not alvo or alvo["papel"] != MORADOR:
+                return _nao("A titularidade passa só a um morador adulto.")
+            eu = await self.armazem.pessoa(sessao.id)
+            alvo["papel"] = TITULAR
+            eu["papel"] = MORADOR
+            await self.armazem.gravar_pessoa(alvo)
+            await self.armazem.gravar_pessoa(eu)
+            self.mudou()
+            return _sim()
         if oque == "tirar":
             # { id }; o titular tira moradores e outro titular (DEC-033), e a casa fica com um titular (DEC-024)
             alvo = await self.armazem.pessoa(dados.get("id")) if isinstance(dados.get("id"), str) else None

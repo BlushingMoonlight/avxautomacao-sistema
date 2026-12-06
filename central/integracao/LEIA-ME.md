@@ -57,13 +57,19 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 - **O acesso de fora:** só os adultos, com a mensalidade; quem confere é a Central, e o portão só repassa (DEC-204).
 
 O que ainda responde "ainda não está ligado nesta Central": desfazer o que a casa fez, responder a um aviso e os
-outros ajustes (as regras, os avisos, os consentimentos, o que o mordomo lembra), que ganham tabelas no passo 3, e o
+outros ajustes (o responsável pela criança, o código novo de quem trocou de celular, as regras, os avisos, os
+consentimentos, o que o mordomo lembra), que ganham tabelas no passo 3, e o
 mordomo (PR 17).
 
-**O estado da casa ainda não está completo:** ele traz a pessoa, a rede, a mensalidade, os ambientes, as cenas, as
-favoritas, a segurança e a situação do mordomo, mas ainda não traz o que os Ajustes leem (a Central, os
-consentimentos, o que o mordomo lembra, as pessoas e os convites) nem os avisos e "A casa agiu". Eles chegam nos
-próximos PRs, com as tabelas deles.
+**As pessoas e os convites (J1 e J1a, DEC-206):** o estado traz, ao titular e ao morador adulto, as pessoas (sem o
+celular e sem o instalador) e os convites pendentes, com o final do celular, o papel, quem convidou e o prazo (o
+titular vê todos; o morador, os dele). O titular cancela um convite, põe e tira os limites de um morador (com os
+ambientes liberados) e passa a titularidade; quem convidou reenvia, com um código novo (a Central não guarda o
+código, só o resumo dele), que sai pelo compartilhar do celular como o convite.
+
+**O estado da casa ainda não está completo:** os Ajustes chegam no formato inteiro, mas as regras, os avisos de cada
+pessoa, os consentimentos e o que o mordomo lembra vêm vazios (o horário de silêncio, o de começo, das 22h às 7h), e
+os avisos e "A casa agiu" ainda não vêm. Eles chegam nos próximos PRs, com as tabelas deles.
 
 **O link da mensagem** (DEC-198, DEC-201): com o `codigo_central` no bloco `avx:` (o código desta Central, "AVX-" e os
 algarismos, DEC-132), o convite volta com o link `https://app.avxautomacao.com.br/#/entrar/convite/<código da
