@@ -33,7 +33,9 @@ SINAL_DE_VIDA = 25          # segundos entre as linhas de sinal de vida do ouvir
 OUVINTES_POR_CHAVE = 4
 OUVINTES_NO_TOTAL = 50
 ORIGEM_DO_APP = "https://app.avxautomacao.com.br"   # as telas vêm daqui (DEC-137)
-TAMANHO_MAXIMO = 64 * 1024                           # um pedido do App AVX é pequeno; a voz vem com o mordomo (PR 17)
+TAMANHO_MAXIMO = 64 * 1024                           # um pedido do App AVX é pequeno
+VOZ_MAXIMA = 2 * 1024 * 1024                         # o pedido ao mordomo leva a voz, até 60 segundos (DEC-217)
+CAMINHO_DA_VOZ = "/avx/v1/pedido/pedir"
 SERVIDOR = ("mensalidade", "internet", "codigo", "fechar-instalador", "entregar-casa", "papel")
 
 
@@ -67,8 +69,22 @@ def _cors():
 RECUSADO = {"ok": False, "motivo": "Este caminho não chega a esta Central."}
 
 
+def _limite(request):
+    return VOZ_MAXIMA if request.path == CAMINHO_DA_VOZ else TAMANHO_MAXIMO
+
+
+@web.middleware
+async def _tamanho(request, handler):
+    """Só o pedido ao mordomo passa de 64 KB (a voz); os outros caminhos continuam pequenos."""
+    if request.content_length is not None and request.content_length > _limite(request):
+        return web.json_response({"ok": False, "motivo": "O pedido é grande demais."}, status=413)
+    return await handler(request)
+
+
 async def _json(request):
     try:
+        if len(await request.read()) > _limite(request):           # o corpo sem tamanho declarado
+            return None
         dados = await request.json()
     except (json.JSONDecodeError, UnicodeDecodeError, ValueError):
         return None
@@ -83,7 +99,7 @@ def _chave(request):
 def criar_app(integracao, chave_servidor: str, com_tls: bool = True, sinal_de_vida=SINAL_DE_VIDA) -> web.Application:
     """O aplicativo da porta. chave_servidor vem do secrets.yaml; sem ela, o caminho do servidor fica fechado. Sem o
     certificado (com_tls falso, só na bancada), o caminho de fora e o do servidor ficam fechados."""
-    app = web.Application(client_max_size=TAMANHO_MAXIMO)
+    app = web.Application(client_max_size=VOZ_MAXIMA, middlewares=[_tamanho])
     ouvintes = {}   # resumo da chave -> quantas ligações abertas
 
     def caminho(request):

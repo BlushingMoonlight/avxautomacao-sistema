@@ -57,6 +57,14 @@ class TestePorta(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(r.status, 400)
         r = await self.cliente.post("/avx/v1/entrar", data="x" * (porta.TAMANHO_MAXIMO + 1))
         self.assertEqual(r.status, 413)
+        r = await self.cliente.post("/avx/v1/pedido/estado", data="x" * (porta.TAMANHO_MAXIMO + 1))
+        self.assertEqual(r.status, 413)
+        # Só o pedido ao mordomo leva a voz, até 2 MB (DEC-217)
+        voz = '{"args": ["", {"voz": {"audio": "' + "x" * (porta.TAMANHO_MAXIMO * 4) + '"}}]}'
+        r = await self.cliente.post("/avx/v1/pedido/pedir", data=voz)
+        self.assertEqual(r.status, 401)                                   # passou do tamanho; falta a chave
+        r = await self.cliente.post("/avx/v1/pedido/pedir", data="x" * (porta.VOZ_MAXIMA + 1))
+        self.assertEqual(r.status, 413)
 
     async def test_o_servidor_so_pelo_tunel_e_com_a_chave(self):
         # O cliente do teste vem de 127.0.0.1, da rede da casa: nem com a chave certa ele chega ao caminho do servidor.
