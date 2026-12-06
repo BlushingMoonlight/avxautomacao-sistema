@@ -94,6 +94,8 @@ def _pessoa(r):
     return p
 
 
+_CONSENTIMENTO = ("dado", "dado_em", "versao", "declarado_por", "declarado_nome", "retirado_em")
+
 _COLUNAS = ("id", "nome", "papel", "ambientes", "quarto", "celular", "convidado_por")
 
 
@@ -221,8 +223,46 @@ class ArmazemPostgres:
             await c.executemany("INSERT INTO avx.favoritas (pessoa, cena, ordem) VALUES ($1, $2, $3)",
                                 [(pessoa, cena, i) for i, cena in enumerate(lista)])
 
+    # As preferências de avisos (J3; sql/003)
+    async def avisos_de(self, pessoa):
+        return await self.pool.fetchval("SELECT dados FROM avx.preferencias_avisos WHERE pessoa = $1", pessoa)
+
+    async def gravar_avisos(self, pessoa, dados):
+        await self.pool.execute("INSERT INTO avx.preferencias_avisos (pessoa, dados) VALUES ($1, $2) "
+                                "ON CONFLICT (pessoa) DO UPDATE SET dados = $2", pessoa, dados)
+
+    # Os consentimentos (J4; sql/004)
+    async def consentimentos_de(self, pessoa):
+        linhas = await self.pool.fetch("SELECT * FROM avx.consentimentos WHERE pessoa = $1", pessoa)
+        return {r["finalidade"]: {k: r[k] for k in _CONSENTIMENTO} for r in linhas}
+
+    async def gravar_consentimento(self, pessoa, finalidade, registro):
+        await self.pool.execute(
+            """INSERT INTO avx.consentimentos (pessoa, finalidade, dado, dado_em, versao, declarado_por, declarado_nome,
+                 retirado_em) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+               ON CONFLICT (pessoa, finalidade) DO UPDATE SET dado = $3, dado_em = $4, versao = $5,
+                 declarado_por = $6, declarado_nome = $7, retirado_em = $8""",
+            pessoa, finalidade, *(registro.get(k) for k in _CONSENTIMENTO))
+
+    # O que o mordomo lembra (J10; sql/005)
+    async def lembrancas_de(self, pessoa):
+        return [dict(r) for r in await self.pool.fetch(
+            "SELECT id, pessoa, texto, quando FROM avx.lembrancas WHERE pessoa = $1 ORDER BY quando DESC", pessoa)]
+
+    async def gravar_lembranca(self, item):
+        await self.pool.execute(
+            "INSERT INTO avx.lembrancas (id, pessoa, texto, quando) VALUES ($1, $2, $3, $4) "
+            "ON CONFLICT (id) DO UPDATE SET texto = $3 WHERE avx.lembrancas.pessoa = $2", item["id"], item["pessoa"], item["texto"], item["quando"])
+
+    async def apagar_lembrancas(self, pessoa, id_=None):
+        if id_ is None:
+            await self.pool.execute("DELETE FROM avx.lembrancas WHERE pessoa = $1", pessoa)
+        else:
+            await self.pool.execute("DELETE FROM avx.lembrancas WHERE pessoa = $1 AND id = $2", pessoa, id_)
+
     # Entregar a casa (J8): todas as tabelas do esquema, menos avx.versoes (o test_banco.py confere a lista)
-    TABELAS = ("pessoas", "codigos", "entradas", "tentativas", "esperas", "cenas", "favoritas")
+    TABELAS = ("pessoas", "codigos", "entradas", "tentativas", "esperas", "cenas", "favoritas", "preferencias_avisos",
+               "consentimentos", "lembrancas")
 
     async def apagar_tudo(self):
         await self.pool.execute("TRUNCATE " + ", ".join(f"avx.{t}" for t in self.TABELAS))

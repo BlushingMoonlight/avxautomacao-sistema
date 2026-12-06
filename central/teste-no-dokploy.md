@@ -3,7 +3,7 @@
 Para o Jean, que monta pelo iPad, e para o orquestrador e as sessões do Claude. Explica três coisas: como o Home
 Assistant do teste, num container no projeto `avx` do Dokploy, fala com as peças da casa do Jean; o passo a passo para
 montar; e o que a integração da AVX precisa para rodar igual no teste e numa Central de cliente (DEC-197). Escrito em
-05/12/2026 e revisto em 06/12/2026 (o WebSocket de saída e a porta do MQTT), no horário de Brasília.
+05/12/2026 e revisto em 06/12/2026 (o WebSocket de saída, a porta do MQTT e o passo da entrada do broker, seção 4), no horário de Brasília.
 
 **O teste não é etapa do projeto nem código** (DEC-196). Nada daqui vira código, teste automatizado ou workflow do
 repositório. Quando uma parte fica pronta, o relatório da sessão diz "pode testar X"; o Jean usa, e o retorno vira PR.
@@ -101,17 +101,11 @@ Os passos 1, 2 e 4 são serviços do mesmo Compose isolado (passo 4); estão sep
    ([`postgres/LEIA-ME.md`](postgres/LEIA-ME.md)).
 2. **O broker MQTT:** a imagem `eclipse-mosquitto:2`, um usuário e uma senha por aparelho (o arquivo de senhas do
    Mosquitto) e a porta 1883 só dentro do Compose, para o Home Assistant.
-3. **A entrada do broker pela internet, com TLS:** os aparelhos chegam ao broker com TLS e o certificado do Let's
-   Encrypt, de um destes jeitos:
-   - **numa porta própria da VPS (a 8883), o recomendado:** um ponto de entrada do Traefik só para o MQTT, com a rota
-     de qualquer nome (`HostSNI(*)`) para o broker, com o TLS e o certificado do Let's Encrypt; não depende de o
-     aparelho mandar o nome do servidor na ligação (o SNI). É a porta que o Shelly usa por padrão no MQTT com TLS;
-   - ou pela porta 443 que o Dokploy já usa, com uma rota TCP do Traefik só para o nome do broker; a documentação do
-     Shelly não diz se o MQTT dele manda o SNI, e sem o SNI a rota não acha o broker. Fica só se o Jean conferir num
-     aparelho.
-
-   **Os dois mexem no Traefik ou na VPS, que são de todos os projetos: esperam o ok do orquestrador** (ADR 0011). O
-   Dokploy pede mais um ponto de entrada no Traefik para o MQTT (o modelo do EMQX dele diz isso).
+3. **A entrada do broker pela internet, com TLS:** os aparelhos chegam ao broker com TLS e um certificado do Let's
+   Encrypt do nome do broker, que o Shelly confere com a lista de fábrica (`ca.pem`). Mexe no Traefik ou na VPS, que
+   são de todos os projetos: **o passo é do orquestrador, junto com o Headscale, quando o Jean quiser montar** (ADR
+   0011). O que ele precisa está na [seção 4](#4-o-que-o-passo-da-entrada-do-broker-precisa-para-o-orquestrador): o
+   plano A, pela 443, e o plano B, numa porta só do broker, se o Shelly não mandar o nome do servidor.
 4. **O Home Assistant e o túnel, num Compose só:** "Create Service" › "Compose", com "Isolated Deployment" ligado
    (o Compose fica numa rede só dele, fora da rede que o Dokploy divide entre os projetos), e quatro serviços:
    - o Home Assistant, pela imagem estável do modelo "Home Assistant" do Dokploy, com o volume `/config` e o fuso de
@@ -167,6 +161,43 @@ para o teste**:
    integração sobe, cria as tabelas e lê as áreas, os aparelhos e as cenas do Home Assistant (pelos registros do
    Home Assistant).
 
+## 4. O que o passo da entrada do broker precisa (para o orquestrador)
+
+Para o orquestrador montar o passo a passo quando o Jean quiser montar o Headscale (DEC-207). Nada daqui é feito pela
+sessão: a VPS, o Traefik e o firewall são de todos os projetos (ADR 0011). Nenhum endereço da VPS entra aqui.
+
+**O que vale nos dois planos:**
+
+- **Um nome para o broker**, debaixo do domínio da AVX (por exemplo `mqtt.avxautomacao.com.br`), apontado para a VPS,
+  com o certificado do Let's Encrypt **desse nome**. O Shelly confere o certificado pela lista de fábrica (`ca.pem`);
+  `*` (sem conferir) nunca, porque qualquer um no caminho leria e mandaria nos aparelhos.
+- **O broker** (o Mosquitto do Compose do teste, passo 2) com um usuário e uma senha por aparelho e só o que cada um
+  precisa nos tópicos dele; sem usuário anônimo.
+- **O Traefik nunca leva à 8123 nem à 8124** (seção 3).
+
+**Plano A, pela 443 (o primeiro a tentar):** uma rota TCP do Traefik na 443 que o Dokploy já usa, só para o nome do
+broker (`HostSNI` com o nome), com o TLS terminado no Traefik pelo mesmo resolvedor de certificados das outras rotas, e
+o broker recebendo sem TLS dentro da rede, na 1883. Não abre porta nova nem cria ponto de entrada. **Depende de o
+Shelly mandar o nome do servidor na ligação (o SNI)**, o que a documentação dele não diz. A conferência: o Jean aponta
+um Shelly para `mqtt.<domínio>:443`, com o `ca.pem`; se ele liga (Settings › MQTT mostra "Connected"), o plano A fica.
+Como o Compose do teste é isolado, o Traefik só chega à 1883 se **o serviço do broker, e só ele**, entrar na rede do
+Traefik; o Home Assistant nunca entra nela (é o que mantém a regra acima).
+
+**Plano B, numa porta só do broker (se o Shelly não mandar o SNI):** sem o nome na ligação, uma rota de qualquer nome
+no Traefik entrega o **certificado padrão do Traefik**, e não o do broker, e o Shelly recusa (relatos da comunidade do
+Traefik). Por isso, no plano B, **quem termina o TLS é o próprio broker:**
+
+- a porta 8883 só para o broker, de preferência num ponto de entrada do Traefik só dela, com a rota de qualquer nome em
+  modo de repasse (o Traefik não abre o TLS). Publicar a porta direto no serviço do broker também serve, mas o Docker
+  escreve as próprias regras e passa por cima do firewall da VPS: aí o controle é só o que o Compose publica;
+- o Mosquitto com o `listener 8883`, o certificado e a chave do nome do broker;
+- o certificado renovado sozinho: ou o Traefik obtém o do nome (por uma rota HTTP desse nome) e um extrator copia para o
+  broker, ou um cliente do Let's Encrypt próprio do broker, com o desafio pelo DNS (pede uma chave da API do DNS, que
+  fica só no servidor); o broker recarrega o certificado novo.
+
+**O que o Jean faz, em qualquer plano:** em cada Shelly, Settings › MQTT, com o nome e a porta do broker, o "SSL" com
+o `ca.pem`, o usuário e a senha daquele aparelho (seção 1.1).
+
 ## Fontes
 
 Consultadas em 05/12/2026 e, as do WebSocket de saída e do MQTT, de novo em 06/12/2026. Fato é o que a fonte diz; leitura é o que a sessão tira dela.
@@ -179,6 +210,8 @@ Consultadas em 05/12/2026 e, as do WebSocket de saída e do MQTT, de novo em 06/
 | O Shelly comandado só pela ligação de saída | A proposta "Add remote WebSocket pairing to Shelly" (endereço público com HTTPS e uma credencial de pareamento) foi fechada sem entrar no Home Assistant, em outubro de 2026 | Fato | [home-assistant/core#183944](https://github.com/home-assistant/core/pull/183944) |
 | O MQTT do Shelly com TLS | `ssl_ca`: `ca.pem` (os certificados de fábrica), `user_ca.pem` ou `*`; "default port for secure connection is 8883"; nada sobre o SNI | Fato | [API do Shelly, MQTT](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Mqtt) |
 | O MQTT com TLS no Traefik sem o SNI | Sem o nome do servidor na ligação, a rota TCP precisa de `HostSNI(*)` num ponto de entrada só dela | Relato da comunidade | [Fórum do Traefik](https://community.traefik.io/t/mosquitto-mqtt-and-tls-without-client-hostsni/21912) |
+| O certificado sem o SNI | Sem o nome na ligação, o Traefik entrega o certificado padrão dele, mesmo com o resolvedor de certificados na rota | Relato da comunidade | [Fórum do Traefik](https://community.traefik.io/t/traefik-serves-default-cert-for-hostsni-tls-over-tcp/19480), [outro](https://community.traefik.io/t/letsencrypt-with-tcp-router-and-non-sni-traffic/8107) |
+| O TLS na rota TCP | O resolvedor obtém o certificado dos nomes do `HostSNI` ou do `tls.domains` | Fato | [Documentação do Traefik](https://doc.traefik.io/traefik/reference/routing-configuration/tcp/tls/) |
 | O interruptor que vira luz | A opção "Mostrar como" de uma entidade de interruptor a mostra como luz, cortina e outros | Fato | [home-assistant.io/integrations/switch_as_x](https://www.home-assistant.io/integrations/switch_as_x/) |
 | Aparelho MQTT pela tela | A integração MQTT do Home Assistant acrescenta um aparelho e as entidades dele pela tela (subentrada) | Fato | [home-assistant.io/integrations/mqtt](https://www.home-assistant.io/integrations/mqtt/) |
 | O TLS de saída dos Shelly Gen2 e mais novos | Os certificados de fábrica (`ca.pem`), ou uma lista própria enviada ao aparelho | Fato | [Documentação da API do Shelly](https://shelly-api-docs.shelly.cloud/gen2/General/SSLsupportForOutboundConnections) |

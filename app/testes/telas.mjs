@@ -180,6 +180,7 @@ const TELAS = [
   ['J1a · morador adulto', '', '#/ajustes/pessoas/rafael'],
   ['J1a · morador com limites', '', '#/ajustes/pessoas/theo'],
   ['J1a · o pai responsável', 'papel=morador&responsavel=rafael', '#/ajustes/pessoas/theo'],
+  ['J1a · sem responsável', 'responsavel=nenhum', '#/ajustes/pessoas/theo'],
   ['J1a · tirar da casa', '', '#/ajustes/pessoas/rafael/tirar'],
   ['J1a · passar a titularidade', '', '#/ajustes/pessoas/rafael/titularidade'],
   ['J1a · o que lembra da criança', '', '#/ajustes/pessoas/theo/lembra'],
@@ -209,6 +210,7 @@ const TELAS = [
   ['J7 · titular', '', '#/ajustes/central'],
   ['J7 · sem internet', 'rede=sem-internet', '#/ajustes/central'],
   ['J7 · instalador', 'papel=instalador', '#/ajustes/central'],
+  ['J7 · precisa de atenção', 'central=atencao', '#/ajustes/central'],
   ['J9 · ambientes', '', '#/ajustes/ambientes'],
   ['J9 · renomear', '', '#/ajustes/ambientes/living'],
   ['J9 · criar', '', '#/ajustes/ambientes/criar'],
@@ -610,6 +612,9 @@ await toques('papel=instalador', '#/', [AJ, '#app a[href="#/ajustes/montar"]', '
   if ((await h1(p)) !== 'Ajustes') falha('a titular abre o Montar a casa, que é só do instalador (DEC-116)');
   await p.goto(`${BASE}?#/ajustes/central`); await p.waitForSelector('#app h1');
   if (/°C|2026\.12/.test(await textos(p))) falha('a titular vê os números técnicos da Central, em vez do resumo simples');
+  await p.goto(`${BASE}?central=atencao#/ajustes/central`); await p.waitForSelector('#app h1');
+  if (!/Precisa de atenção[\s\S]*Pouco espaço[\s\S]*Quente/.test(await textos(p))) falha('a titular não vê o alerta da Central com pouco espaço e quente (DEC-212)');
+  else ok('a titular vê o alerta da Central com pouco espaço e quente');
   await p.close();
 }
 {
@@ -981,7 +986,7 @@ if (capturas) {
 }
 
 // Os Ajustes e as Pessoas com a Central de verdade: abrem sem erro, com o reenviar do próprio convite
-for (const rota of ['#/ajustes', '#/ajustes/pessoas']) {
+for (const rota of ['#/ajustes', '#/ajustes/pessoas', '#/ajustes/central']) {
   const p = await abrirReal(rota, { guardada: { central: 'AVX-0142', chave: 'chave-do-teste' } });
   await p.waitForTimeout(150);
   const t = await textos(p);

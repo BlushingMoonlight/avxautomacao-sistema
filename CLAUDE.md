@@ -129,6 +129,9 @@ de quem mora ali (LGPD). Voz, imagem e biometria são sensíveis (DEC-012, DEC-0
 - `app/` (DEC-120, DEC-171): o App AVX em código, uma seção por PR, a partir da prancheta aprovada; o design é a cópia fixa
   do `avxautomacao` (`app/design/ORIGEM.md`), e a Action "Conferir o App AVX" roda os testes das telas. Mais em
   [`app/LEIA-ME.md`](app/LEIA-ME.md).
+- `painel/` (DEC-213): o painel técnico em código, uma seção por PR, a partir da prancheta aprovada (DEC-160), com a
+  frota simulada até o servidor mandar a de verdade; a Action "Conferir o painel" roda os testes das telas. Mais em
+  [`painel/LEIA-ME.md`](painel/LEIA-ME.md).
 - `servidor/` (ADR 0013, DEC-204): o que não é workflow no servidor da AVX: o portão do App AVX (um nginx que serve as
   telas e repassa pelo túnel à Central, sem guardar nada), o Compose do Dokploy com o cliente do túnel e as regras do
   Headscale. O `scripts/portao_teste.mjs` confere na Action "Conferir o servidor". Mais em

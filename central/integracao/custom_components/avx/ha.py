@@ -16,7 +16,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.util.file import write_utf8_file_atomic
 from homeassistant.util.yaml import dump, load_yaml
 
-from . import ha_mapa
+from . import ha_mapa, sinais
 from .nucleo.casa import Casa
 
 _LOGGER = logging.getLogger(__name__)
@@ -161,6 +161,49 @@ class CasaHomeAssistant(Casa):
     async def apagar_cena_entrega(self, id_):
         return await self._mudar_cenas(lambda cenas: [c for c in cenas
                                                       if not (isinstance(c, dict) and c.get("id") == id_)])
+
+    # As regras da instalação: as automações do automations.yaml (J2, DEC-046)
+    def _ler_automacoes(self):
+        try:
+            return load_yaml(self.hass.config.path("automations.yaml")) or []
+        except FileNotFoundError:
+            return []
+
+    def _entidade_da_regra(self, id_):
+        return er.async_get(self.hass).async_get_entity_id("automation", "automation", str(id_))
+
+    async def regras(self):
+        try:
+            automacoes = await self.hass.async_add_executor_job(self._ler_automacoes)
+        except HomeAssistantError:
+            _LOGGER.warning("O automations.yaml não pôde ser lido; as regras ficam de fora por agora.")
+            return []
+        lista = []
+        for a in automacoes if isinstance(automacoes, list) else []:
+            if not isinstance(a, dict) or not a.get("id"):
+                continue
+            entidade = self._entidade_da_regra(a["id"])
+            estado = self.hass.states.get(entidade) if entidade else None
+            lista.append(ha_mapa.regra(a, estado.state if estado else None))
+        return lista
+
+    async def sinais(self):
+        from homeassistant.const import __version__ as versao_ha
+        from homeassistant.loader import async_get_integration
+        # Um sinal que falha nunca derruba o estado: a J7 mostra "Sem a medida"
+        try:
+            avx = (await async_get_integration(self.hass, "avx")).version
+            versao = f"{avx} (Home Assistant {versao_ha})"
+            return await self.hass.async_add_executor_job(sinais.ler, self.hass.config.config_dir, versao)
+        except Exception:  # noqa: BLE001
+            _LOGGER.exception("Os sinais técnicos não foram lidos")
+            return {}
+
+    async def ligar_regra(self, id_, ligar):
+        entidade = self._entidade_da_regra(id_)
+        if not entidade:
+            return False
+        return await self._chamar([("automation", "turn_on" if ligar else "turn_off", {"entity_id": entidade})])
 
     async def seguranca(self):
         portas, cameras, sensores = [], [], []

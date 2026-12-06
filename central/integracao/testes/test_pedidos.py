@@ -282,7 +282,7 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
                 self.assertIn(k, aj)
             self.assertEqual(aj["avisos"]["silencio"], ["22:00", "07:00"])
             self.assertEqual(aj["central"]["codigo"], "AVX-0142")
-            self.assertIsNone(aj["central"]["versao"])
+            self.assertIn("versao", aj["central"])
         aj = (await self.estado(self.theo))["ajustes"]
         self.assertNotIn("pessoas", aj)
         self.assertNotIn("convites", aj)
@@ -335,6 +335,217 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         id_ = (await self.estado(self.marina))["ajustes"]["convites"][0]["id"]
         self.assertTrue((await self.ajustar(self.marina, "titularidade", {"id": "rafael"}))["ok"])
         self.assertFalse((await self.ajustar(self.marina, "reenviar-convite", {"id": id_}))["ok"])
+
+    # J2: as regras da instalação
+    async def test_as_regras(self):
+        for chave in (self.marina, self.rafael):
+            self.assertEqual([r["id"] for r in (await self.estado(chave))["ajustes"]["regras"]], ["luz-sol"])
+        self.assertNotIn("regras", (await self.estado(self.theo))["ajustes"])
+        self.assertFalse((await self.ajustar(self.rafael, "regra", {"id": "luz-sol", "ligada": False}))["ok"])
+        self.assertTrue((await self.ajustar(self.marina, "regra", {"id": "luz-sol", "ligada": False}))["ok"])
+        self.assertFalse((await self.estado(self.marina))["ajustes"]["regras"][0]["ligada"])
+        self.assertFalse((await self.ajustar(self.marina, "regra", {"id": "outra", "ligada": True}))["ok"])
+        self.assertFalse((await self.ajustar(self.marina, "regra", {"id": "luz-sol", "ligada": "sim"}))["ok"])
+        self.casa.mudos.add("luz-sol")
+        r = await self.ajustar(self.marina, "regra", {"id": "luz-sol", "ligada": True})
+        self.assertEqual(r["motivo"], "A regra não respondeu. Tente de novo daqui a pouco.")
+
+    # J3: os avisos de cada pessoa
+    async def test_os_avisos_de_comeco(self):
+        av = (await self.estado(self.marina))["ajustes"]["avisos"]
+        self.assertEqual(av, {"silencio": ["22:00", "07:00"], "cena": {"app": True, "mensagem": False},
+                              "agiu": {"app": True, "mensagem": False},
+                              "casa-vazia": {"app": True, "mensagem": False}, "lembrete": True})
+        self.assertEqual(set((await self.estado(self.rafael))["ajustes"]["avisos"]), {"silencio", "agiu", "casa-vazia"})
+        self.assertEqual((await self.estado(self.theo))["ajustes"]["avisos"], {"silencio": ["22:00", "07:00"]})
+
+    async def test_mudar_os_avisos(self):
+        self.assertTrue((await self.ajustar(self.rafael, "aviso", {"tipo": "agiu", "canal": "mensagem", "sim": True}))["ok"])
+        self.assertTrue((await self.ajustar(self.rafael, "silencio", {"horario": "23:00-08:00"}))["ok"])
+        av = (await self.estado(self.rafael))["ajustes"]["avisos"]
+        self.assertEqual((av["agiu"], av["silencio"]), ({"app": True, "mensagem": True}, ["23:00", "08:00"]))
+        self.assertEqual((await self.estado(self.marina))["ajustes"]["avisos"]["silencio"], ["22:00", "07:00"])
+        self.assertTrue((await self.ajustar(self.theo, "silencio", {"horario": "21:00-07:00"}))["ok"])
+        self.assertTrue((await self.ajustar(self.marina, "lembrete", {"sim": False}))["ok"])
+        self.assertFalse((await self.estado(self.marina))["ajustes"]["avisos"]["lembrete"])
+
+    async def test_os_avisos_que_nao_se_mudam(self):
+        for chave, oque, dados in [
+            (self.rafael, "aviso", {"tipo": "cena", "canal": "app", "sim": False}),       # a cena é do titular
+            (self.marina, "aviso", {"tipo": "seguranca", "canal": "app", "sim": False}),  # não se desliga (DEC-051)
+            (self.marina, "silencio", {"horario": "22:00-22:00"}),                       # começo igual ao fim
+            (self.marina, "aviso", {"tipo": "agiu", "canal": "sms", "sim": True}),
+            (self.marina, "aviso", {"tipo": "agiu", "canal": "app", "sim": "nao"}),
+            (self.theo, "aviso", {"tipo": "agiu", "canal": "app", "sim": False}),
+            (self.marina, "silencio", {"horario": "25:00-07:00"}),
+            (self.marina, "silencio", {"horario": "22:00"}),
+            (self.rafael, "lembrete", {"sim": False}),
+        ]:
+            self.assertFalse((await self.ajustar(chave, oque, dados))["ok"], (oque, dados))
+
+    async def test_os_avisos_saem_com_a_pessoa(self):
+        await self.ajustar(self.rafael, "silencio", {"horario": "23:00-08:00"})
+        await self.ajustar(self.marina, "tirar", {"id": "rafael"})
+        self.assertIsNone(await self.arm.avisos_de("rafael"))
+
+    # Os consentimentos (J4 e, da criança, J1a)
+    async def test_o_consentimento_da_propria_pessoa(self):
+        self.integ.mensalidade = True
+        e = await self.estado(self.rafael)
+        self.assertEqual(e["ajustes"]["consentimentos"], {"mordomo": False, "mensagens": False, "localizacao": False})
+        self.assertFalse(e["seguranca"]["fotoAutorizada"])
+        self.assertTrue((await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": True}))["ok"])
+        e = await self.estado(self.rafael)
+        self.assertTrue(e["ajustes"]["consentimentos"]["mordomo"])
+        self.assertTrue(e["seguranca"]["fotoAutorizada"])
+        self.assertEqual(e["mordomo"]["situacao"], "atende")
+        reg = (await self.arm.consentimentos_de("rafael"))["mordomo"]
+        self.assertEqual((reg["versao"], reg["declarado_por"], reg["retirado_em"]), ("2026-12-06", None, None))
+        dado_em = reg["dado_em"]
+        # Retirar guarda quando, e o registro do "dar" fica
+        self.assertTrue((await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": False}))["ok"])
+        reg = (await self.arm.consentimentos_de("rafael"))["mordomo"]
+        self.assertFalse(reg["dado"])
+        self.assertEqual(reg["dado_em"], dado_em)
+        self.assertIsNotNone(reg["retirado_em"])
+        self.assertEqual((await self.estado(self.rafael))["mordomo"]["situacao"], "sem-consentimento")
+        # A localização do adulto aparece para quem vê as pessoas (a regra de chegar e sair, DEC-059)
+        await self.ajustar(self.rafael, "consentimento", {"qual": "localizacao", "dar": True})
+        rafael = [x for x in (await self.estado(self.marina))["ajustes"]["pessoas"] if x["id"] == "rafael"][0]
+        self.assertEqual(rafael, {"id": "rafael", "nome": "Rafael", "papel": "morador", "localizacao": True})
+
+    async def test_o_consentimento_da_crianca_e_do_responsavel(self):
+        # Sem responsável marcado, ninguém dá; a criança nunca dá o dela (DEC-072, DEC-167)
+        for chave, dados in [(self.marina, {"qual": "mordomo", "dar": True, "pessoa": "theo"}),
+                             (self.theo, {"qual": "mordomo", "dar": True})]:
+            self.assertFalse((await self.ajustar(chave, "consentimento", dados))["ok"])
+        self.assertFalse((await self.ajustar(self.rafael, "responsavel", {"id": "theo", "quem": "rafael"}))["ok"])
+        self.assertFalse((await self.ajustar(self.marina, "responsavel", {"id": "theo", "quem": "theo"}))["ok"])
+        self.assertTrue((await self.ajustar(self.marina, "responsavel", {"id": "theo", "quem": "rafael"}))["ok"])
+        # O titular, que não é o responsável, não dá; o pai marcado dá, declarando ser o responsável legal
+        dar = {"qual": "mordomo", "dar": True, "pessoa": "theo"}
+        self.assertFalse((await self.ajustar(self.marina, "consentimento", dar))["ok"])
+        self.assertTrue((await self.ajustar(self.rafael, "consentimento", dar))["ok"])
+        reg = (await self.arm.consentimentos_de("theo"))["mordomo"]
+        self.assertEqual((reg["declarado_por"], reg["declarado_nome"]), ("rafael", "Rafael"))
+        theo = [x for x in (await self.estado(self.marina))["ajustes"]["pessoas"] if x["id"] == "theo"][0]
+        self.assertEqual((theo["responsavel"], theo["consentimentos"]["mordomo"]), ("rafael", True))
+        self.assertIn("consentimentos", [x for x in (await self.estado(self.rafael))["ajustes"]["pessoas"]
+                                         if x["id"] == "theo"][0])
+        ana = await entrar(self.integ, "convite", "4899990004", "Ana", "morador")
+        self.assertNotIn("consentimentos", [x for x in (await self.estado(ana))["ajustes"]["pessoas"]
+                                            if x["id"] == "theo"][0])
+        self.assertNotIn("localizacao", theo)
+        e = await self.estado(self.theo)
+        self.assertEqual((e["ajustes"]["consentimentos"]["mordomo"], e["ajustes"]["quemAutorizou"]), (True, "Rafael"))
+        self.assertTrue(e["seguranca"]["fotoAutorizada"])
+        # Quem sai deixa a criança sem responsável e sem o consentimento (DEC-173); a declaração fica no registro
+        self.assertTrue((await self.ajustar(self.marina, "tirar", {"id": "rafael"}))["ok"])
+        theo = [x for x in (await self.estado(self.marina))["ajustes"]["pessoas"] if x["id"] == "theo"][0]
+        self.assertIsNone(theo["responsavel"])
+        self.assertFalse(theo["consentimentos"]["mordomo"])
+        e = await self.estado(self.theo)
+        self.assertIsNone(e["ajustes"]["quemAutorizou"])
+        self.assertFalse(e["seguranca"]["fotoAutorizada"])
+        reg = (await self.arm.consentimentos_de("theo"))["mordomo"]
+        self.assertEqual((reg["declarado_nome"], reg["dado"]), ("Rafael", False))
+        self.assertIsNotNone(reg["retirado_em"])
+
+    async def test_o_consentimento_cai_ao_trocar_o_papel_ou_o_responsavel(self):
+        # O adulto que vira "com limites" não leva o que deu a si mesmo; a criança que vira adulta dá o dela
+        await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": True})
+        await self.ajustar(self.marina, "pessoa", {"id": "rafael", "limites": True, "ambientes": ["living"]})
+        self.assertFalse((await self.estado(self.rafael))["ajustes"]["consentimentos"]["mordomo"])
+        await self.ajustar(self.marina, "responsavel", {"id": "theo", "quem": "marina"})
+        await self.ajustar(self.marina, "consentimento", {"qual": "mordomo", "dar": True, "pessoa": "theo"})
+        await self.ajustar(self.marina, "pessoa", {"id": "theo", "limites": False})
+        self.assertFalse((await self.estado(self.theo))["ajustes"]["consentimentos"]["mordomo"])
+        # Trocar o responsável: o novo dá de novo, declarando ele mesmo
+        await self.ajustar(self.marina, "pessoa", {"id": "theo", "limites": True, "ambientes": ["quarto-theo"]})
+        await self.ajustar(self.marina, "responsavel", {"id": "theo", "quem": "marina"})
+        await self.ajustar(self.marina, "consentimento", {"qual": "mordomo", "dar": True, "pessoa": "theo"})
+        await self.ajustar(self.marina, "responsavel", {"id": "theo", "quem": "marina"})     # o mesmo: nada cai
+        self.assertTrue((await self.arm.consentimentos_de("theo"))["mordomo"]["dado"])
+        await self.ajustar(self.marina, "pessoa", {"id": "rafael", "limites": False})
+        await self.ajustar(self.marina, "responsavel", {"id": "theo", "quem": "rafael"})
+        self.assertFalse((await self.arm.consentimentos_de("theo"))["mordomo"]["dado"])
+
+    async def test_os_consentimentos_que_nao_se_mudam(self):
+        for chave, oque, dados in [
+            (self.marina, "consentimento", {"qual": "whatsapp", "dar": True}),
+            (self.marina, "consentimento", {"qual": "mordomo", "dar": "sim"}),
+            (self.marina, "consentimento", {"qual": "mordomo", "dar": True, "pessoa": "rafael"}),
+            (self.marina, "responsavel", {"id": "rafael", "quem": "marina"}),
+        ]:
+            self.assertFalse((await self.ajustar(chave, oque, dados))["ok"], (oque, dados))
+        self.assertEqual(await self.arm.consentimentos_de("rafael"), {})
+
+    async def test_os_consentimentos_saem_com_a_pessoa(self):
+        await self.ajustar(self.rafael, "consentimento", {"qual": "mensagens", "dar": True})
+        await self.ajustar(self.marina, "tirar", {"id": "rafael"})
+        self.assertEqual(await self.arm.consentimentos_de("rafael"), {})
+
+    # O que o mordomo lembra (J10 e, da criança, J1a)
+    async def lembrar(self, pessoa, id_, texto, dias):
+        from datetime import timedelta
+        await self.arm.gravar_lembranca({"id": id_, "pessoa": pessoa, "texto": texto,
+                                         "quando": self.rel.agora() - timedelta(days=dias)})
+
+    async def test_o_que_o_mordomo_lembra(self):
+        await self.lembrar("rafael", "l1", "Prefere o quarto a 21 graus", 8)
+        await self.lembrar("rafael", "l2", "Acorda às 06:30", 3)
+        lista = (await self.estado(self.rafael))["ajustes"]["lembra"]
+        self.assertEqual([x["id"] for x in lista], ["l2", "l1"])                  # do mais novo para o mais antigo
+        self.assertEqual((await self.estado(self.marina))["ajustes"]["lembra"], [])
+        r = await self.ajustar(self.rafael, "lembra-corrigir", {"id": "l1", "texto": "  Prefere o quarto  a 22 graus "})
+        self.assertTrue(r["ok"], r)
+        self.assertEqual((await self.arm.lembrancas_de("rafael"))[1]["texto"], "Prefere o quarto a 22 graus")
+        self.assertTrue((await self.ajustar(self.rafael, "lembra-apagar", {"id": "l2"}))["ok"])
+        self.assertEqual([x["id"] for x in await self.arm.lembrancas_de("rafael")], ["l1"])
+        self.assertTrue((await self.ajustar(self.rafael, "lembra-apagar", {}))["ok"])
+        self.assertEqual(await self.arm.lembrancas_de("rafael"), [])
+
+    async def test_o_que_o_mordomo_lembra_da_crianca(self):
+        await self.lembrar("theo", "l5", "Estuda no quarto depois da escola", 6)
+        await self.lembrar("rafael", "l4", "Prefere o quarto a 21 graus", 3)
+        # A criança vê, sem mudar; o titular vê e muda por Pessoas; o morador não vê a lista dela (DEC-087)
+        self.assertEqual([x["id"] for x in (await self.estado(self.theo))["ajustes"]["lembra"]], ["l5"])
+        self.assertFalse((await self.ajustar(self.theo, "lembra-apagar", {"id": "l5"}))["ok"])
+        theo = [x for x in (await self.estado(self.marina))["ajustes"]["pessoas"] if x["id"] == "theo"][0]
+        self.assertEqual([x["id"] for x in theo["lembra"]], ["l5"])
+        theo = [x for x in (await self.estado(self.rafael))["ajustes"]["pessoas"] if x["id"] == "theo"][0]
+        self.assertNotIn("lembra", theo)
+        for chave, dados in [(self.rafael, {"id": "l5", "pessoa": "theo"}), (self.marina, {"id": "l4", "pessoa": "rafael"}),
+                             (self.marina, {"id": "l4"}), (self.marina, {"id": "l5", "pessoa": "theo", "texto": ""}),
+                             (self.marina, {"id": "l5", "pessoa": "theo", "texto": "x" * 301})]:
+            self.assertFalse((await self.ajustar(chave, "lembra-corrigir", dados))["ok"], dados)
+        self.assertTrue((await self.ajustar(self.marina, "lembra-corrigir",
+                                            {"id": "l5", "pessoa": "theo", "texto": "Estuda na sala"}))["ok"])
+        self.assertTrue((await self.ajustar(self.marina, "lembra-apagar", {"pessoa": "theo"}))["ok"])
+        self.assertEqual(await self.arm.lembrancas_de("theo"), [])
+        self.assertEqual(len(await self.arm.lembrancas_de("rafael")), 1)
+
+    async def test_o_que_o_mordomo_lembra_sai_com_a_pessoa(self):
+        await self.lembrar("rafael", "l4", "Prefere o quarto a 21 graus", 3)
+        await self.ajustar(self.marina, "tirar", {"id": "rafael"})
+        self.assertEqual(await self.arm.lembrancas_de("rafael"), [])
+
+    # A Central (J7)
+    async def test_os_sinais_da_central(self):
+        from datetime import timedelta
+        for chave in (self.marina, await entrar(self.integ, "instalador", "4899990009", "Caio", "instalador")):
+            c = (await self.estado(chave))["ajustes"]["central"]
+            self.assertEqual((c["ligadaHa"], c["espaco"], c["temperatura"], c["semInternetDesde"]), (3, 82, 48, None))
+        c = (await self.estado(self.rafael))["ajustes"]["central"]
+        self.assertIsNone(c["temperatura"])                                   # o morador não vê J7
+        antes = self.rel.agora()
+        self.integ.internet = False
+        self.rel.andar(timedelta(hours=2))
+        self.integ.internet = False                                           # o segundo aviso não muda o "desde"
+        c = (await self.estado(self.marina))["ajustes"]["central"]
+        self.assertEqual((c["internet"], c["semInternetDesde"]), (False, antes.isoformat()))
+        self.integ.internet = True
+        self.assertIsNone((await self.estado(self.marina))["ajustes"]["central"]["semInternetDesde"])
 
     async def test_por_e_tirar_os_limites(self):
         self.assertFalse((await self.ajustar(self.rafael, "pessoa", {"id": "theo", "limites": False}))["ok"])
@@ -394,7 +605,7 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
     async def test_o_que_ainda_nao_esta_ligado_diz_isso(self):
         r = await self.integ.pedido(self.marina, "pedir", ["acende a luz", {}])
         self.assertEqual(r["motivo"], "O mordomo ainda não está ligado nesta Central.")
-        r = await self.integ.pedido(self.marina, "ajustar", ["regra", {}])
+        r = await self.integ.pedido(self.marina, "ajustar", ["cancelar-mensalidade", {}])
         self.assertEqual(r["motivo"], "Isso ainda não está ligado nesta Central.")
 
     async def test_todos_os_pedidos_do_contrato_tem_resposta(self):

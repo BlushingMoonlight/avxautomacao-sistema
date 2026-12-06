@@ -20,6 +20,9 @@ class ArmazemMemoria:
         self.esperas: dict[str, object] = {}      # celular, ou "*" -> até quando espera
         self.cenas: dict[str, dict] = {}          # as cenas da família e do mordomo: id -> cena
         self.favoritas: dict[str, list] = {}      # pessoa -> [id da cena]
+        self.avisos: dict[str, dict] = {}         # pessoa -> as preferências de avisos (J3)
+        self.consentimentos: dict[str, dict] = {} # pessoa -> finalidade -> o registro (J4)
+        self.lembrancas: dict[str, dict] = {}     # id -> {id, pessoa, texto, quando} (J10)
 
     # As pessoas
     async def pessoa(self, id_):
@@ -37,6 +40,9 @@ class ArmazemMemoria:
     async def apagar_pessoa(self, id_):
         self.pessoas.pop(id_, None)
         self.favoritas.pop(id_, None)
+        self.avisos.pop(id_, None)
+        self.consentimentos.pop(id_, None)
+        self.lembrancas = {k: v for k, v in self.lembrancas.items() if v["pessoa"] != id_}
 
     # Os códigos (só o resumo de cada um, nunca o código)
     async def gravar_codigo(self, codigo):
@@ -114,6 +120,35 @@ class ArmazemMemoria:
 
     async def gravar_favoritas(self, pessoa, lista):
         self.favoritas[pessoa] = list(lista)
+
+    # As preferências de avisos (J3)
+    async def avisos_de(self, pessoa):
+        return deepcopy(self.avisos.get(pessoa))
+
+    async def gravar_avisos(self, pessoa, dados):
+        self.avisos[pessoa] = deepcopy(dados)
+
+    # Os consentimentos (J4): finalidade -> {dado, dado_em, versao, declarado_por, declarado_nome, retirado_em}
+    async def consentimentos_de(self, pessoa):
+        return deepcopy(self.consentimentos.get(pessoa, {}))
+
+    async def gravar_consentimento(self, pessoa, finalidade, registro):
+        self.consentimentos.setdefault(pessoa, {})[finalidade] = deepcopy(registro)
+
+    # O que o mordomo lembra (J10): do mais novo para o mais antigo
+    async def lembrancas_de(self, pessoa):
+        return sorted((deepcopy(v) for v in self.lembrancas.values() if v["pessoa"] == pessoa),
+                      key=lambda v: v["quando"], reverse=True)
+
+    async def gravar_lembranca(self, item):
+        velho = self.lembrancas.get(item["id"])
+        if velho and velho["pessoa"] != item["pessoa"]:
+            return                                    # um item nunca passa de uma pessoa a outra (como no Postgres)
+        self.lembrancas[item["id"]] = {**(velho or deepcopy(item)), "texto": item["texto"]}
+
+    async def apagar_lembrancas(self, pessoa, id_=None):
+        self.lembrancas = {k: v for k, v in self.lembrancas.items()
+                           if not (v["pessoa"] == pessoa and (id_ is None or k == id_))}
 
     # Entregar a casa (J8): sai tudo o que é das pessoas
     async def apagar_tudo(self):

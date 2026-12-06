@@ -11,7 +11,8 @@
 //   ?mensalidade=nao | parada   (dentro de casa, sem a mensalidade ou com o pagamento parado, DEC-011)
 //   ?lembra=vazio   (o mordomo ainda não guardou nada sobre a pessoa, J10)
 //   ?mordomo=vazia | sem-nome | openai | sem-consentimento   (a conversa com o mordomo, M: mordomo-simulado.js)
-//   ?responsavel=rafael   (o Rafael, e não a Marina, é o responsável pelo Theo, DEC-173)
+//   ?central=atencao   (a Central com pouco espaço e quente, J7)
+//   ?responsavel=rafael | nenhum   (o Rafael, e não a Marina, é o responsável pelo Theo, DEC-173; ou ninguém marcado)
 
 import { Central } from './central.js';
 import { MordomoSimulado } from './mordomo-simulado.js';
@@ -177,7 +178,7 @@ function ajustesInventados() {
       rafael: [{ id: 'l4', texto: 'Prefere o quarto a 21 graus', quando: dias(3) }],
       theo: [{ id: 'l5', texto: 'Estuda no quarto depois da escola', quando: dias(6) }, { id: 'l6', texto: 'Gosta da luz da escrivaninha acesa', quando: dias(11) }],
     },
-    central: { codigo: 'AVX-7K2Q', ligadaHa: 3, espaco: 82, temperatura: 48, versao: '2026.12.1', semInternetDesde: hoje(-2, 0) },
+    central: { codigo: 'AVX-7K2Q', ligadaHa: 3, espaco: 82, espacoFolga: true, temperatura: 48, temperaturaNormal: true, versao: '0.1.0 (Home Assistant 2026.12.1)', versaoEmDia: true, semInternetDesde: hoje(-2, 0) },
     entrega: null,
     montar: [
       { ambiente: 'living', aparelhos: [{ id: 'luz-teto', nome: 'Luz do teto', lugar: true }, { id: 'pendentes', nome: 'Pendentes', lugar: true }, { id: 'cortina-living', nome: 'Cortina', lugar: true }, { id: 'tv-living', nome: 'TV e som', lugar: true }] },
@@ -214,6 +215,9 @@ export class CentralSimulada extends Central {
     if (parametros.get('mensalidade') === 'parada') this.mensalidadeParada = true;
     // O pai que a titular marcou como responsável pela criança (DEC-167, DEC-173)
     if (parametros.get('responsavel') === 'rafael') this.aj.pessoas.find(x => x.id === 'theo').responsavel = 'rafael';
+    // ?central=atencao: pouco espaço e quente (DEC-212)
+    if (parametros.get('central') === 'atencao') Object.assign(this.aj.central, { espaco: 4, espacoFolga: false, temperatura: 82, temperaturaNormal: false });
+    if (parametros.get('responsavel') === 'nenhum') delete this.aj.pessoas.find(x => x.id === 'theo').responsavel;
     this.mordomo = new MordomoSimulado(this, parametros);
     if (parametros.get('lembra') === 'vazio') for (const k of Object.keys(this.aj.lembra)) this.aj.lembra[k] = [];
   }

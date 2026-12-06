@@ -161,6 +161,7 @@ function umaPessoa(ctx, id, passo) {
     dado ? '<span class="selo selo--ok">Dado</span>' : '<span class="selo">Não dado</span>',
     responsavel ? `<button class="botao" type="button" data-acao="ajuste" data-oque="consentimento" data-pessoa="${esc(x.id)}" data-qual="${k}" data-dar="${!dado}">${dado ? 'Retirar' : 'Dar'}</button>` : '')).join('')}</ul>
     ${responsavel ? `<p class="texto-3">Ao dar, você declara que é ${eu?.genero === 'f' ? 'a' : 'o'} responsável legal ${x.genero === 'f' ? 'pela' : 'pelo'} ${esc(x.nome)}.</p>`
+    : !x.responsavel ? `<p class="texto-3">Primeiro, marque quem é ${x.genero === 'f' ? 'responsável por ela' : 'responsável por ele'}.</p>`
     : `<p class="texto-3">Quem dá e retira é ${/a$/.test(aj.pessoas.find(y => y.id === x.responsavel)?.nome || '') ? 'a' : 'o'} ${esc(aj.pessoas.find(y => y.id === x.responsavel)?.nome || 'responsável')}, ${x.genero === 'f' ? 'a responsável por ela' : 'o responsável por ele'}.</p>`}`);
 
   // Quem é o responsável legal pela criança: a titular declara, e marca o pai ou a mãe que mora na casa (DEC-167,
@@ -395,22 +396,28 @@ function central(ctx) {
   // Os sinais técnicos que a Central ainda não manda ficam "Sem a medida", nunca inventados
   const SEM = 'Sem a medida';
   const tem = v => v !== undefined && v !== null;
+  // O juízo (com folga, normal) vem da Central, com os limites dela (DEC-212); "em dia" só quando ela sabe
+  const espacoSelo = c.espacoFolga === false ? '<span class="selo selo--alerta">Pouco espaço</span>' : '<span class="selo selo--ok">Com folga</span>';
+  const tempSelo = c.temperaturaNormal === false ? '<span class="selo selo--alerta">Quente</span>' : '<span class="selo selo--ok">Normal</span>';
   if (papel === 'instalador') {
     return tela(estado, 'A Central', `<ul class="lista">
-      ${linhaLer('Ligada', tem(c.ligadaHa) ? `Há ${num(c.ligadaHa)} dias` : '', '<span class="selo selo--ok">Sim</span>')}
+      ${linhaLer('Ligada', tem(c.ligadaHa) ? (c.ligadaHa ? `Há ${num(c.ligadaHa)} ${c.ligadaHa === 1 ? 'dia' : 'dias'}` : 'Desde hoje') : '', '<span class="selo selo--ok">Sim</span>')}
       ${linhaLer('Internet', 'Pelo cabo', c.internet ? '<span class="selo selo--ok">Conectada</span>' : '<span class="selo selo--alerta">Sem internet</span>')}
-      ${linhaLer('Espaço', tem(c.espaco) ? `${num(`${c.espaco}%`)} livre` : SEM)}
-      ${linhaLer('Temperatura', tem(c.temperatura) ? num(`${c.temperatura} °C`) : SEM)}
+      ${linhaLer('Espaço', tem(c.espaco) ? `${num(`${c.espaco}%`)} livre` : SEM, tem(c.espaco) && c.espacoFolga === false ? espacoSelo : '')}
+      ${linhaLer('Temperatura', tem(c.temperatura) ? num(`${c.temperatura} °C`) : SEM, tem(c.temperatura) && c.temperaturaNormal === false ? tempSelo : '')}
       ${linhaLer('Versão', tem(c.versao) ? num(c.versao) : SEM)}</ul>`);
   }
   const resumo = `<ul class="lista">
     ${linhaLer('Ligada', '', '<span class="selo selo--ok">Sim</span>')}
     ${linhaLer('Internet', '', c.internet ? '<span class="selo selo--ok">Conectada</span>' : '<span class="selo selo--alerta">Sem internet</span>')}
-    ${linhaLer('Espaço', tem(c.espaco) ? '' : SEM, tem(c.espaco) ? '<span class="selo selo--ok">Com folga</span>' : '')}
-    ${c.internet ? `${linhaLer('Temperatura', tem(c.temperatura) ? '' : SEM, tem(c.temperatura) ? '<span class="selo selo--ok">Normal</span>' : '')}${linhaLer('Versão', tem(c.versao) ? '' : SEM, tem(c.versao) ? '<span class="selo selo--ok">Em dia</span>' : '')}` : ''}</ul>`;
-  const horas = Math.max(1, Math.round((Date.now() - new Date(c.semInternetDesde)) / 3600000));
-  const topo = c.internet ? '<p><span class="selo selo--ok">Tudo certo</span></p>'
-    : `<div class="aviso aviso--alerta"><span class="selo selo--alerta">Sem internet</span><p class="aviso__texto">A Central está sem internet há ${num(horas)} ${horas === 1 ? 'hora' : 'horas'}. A casa segue funcionando dentro de casa.</p></div>`;
+    ${linhaLer('Espaço', tem(c.espaco) ? '' : SEM, tem(c.espaco) ? espacoSelo : '')}
+    ${c.internet ? `${linhaLer('Temperatura', tem(c.temperatura) ? '' : SEM, tem(c.temperatura) ? tempSelo : '')}${linhaLer('Versão', c.versaoEmDia === true ? '' : SEM, c.versaoEmDia === true ? '<span class="selo selo--ok">Em dia</span>' : '')}` : ''}</ul>`;
+  const horas = c.semInternetDesde ? Math.max(1, Math.round((Date.now() - new Date(c.semInternetDesde)) / 3600000)) : null;
+  const atencao = c.espacoFolga === false || (c.internet && c.temperaturaNormal === false);
+  const topo = !c.internet
+    ? `<div class="aviso aviso--alerta"><span class="selo selo--alerta">Sem internet</span><p class="aviso__texto">A Central está sem internet${horas ? ` há ${num(horas)} ${horas === 1 ? 'hora' : 'horas'}` : ''}. A casa segue funcionando dentro de casa.</p></div>`
+    : atencao ? '<div class="aviso aviso--alerta"><span class="selo selo--alerta">Precisa de atenção</span><p class="aviso__texto">A casa segue funcionando. Para pedir ajuda, escreva com o código abaixo.</p></div>'
+    : '<p><span class="selo selo--ok">Tudo certo</span></p>';
   return tela(estado, 'A Central', `${topo}${resumo}
     ${grupo('codigo', 'O código da Central', `<p class="numero">${esc(c.codigo)}</p><p class="texto-3">Para pedir ajuda, escreva para sac@avxautomacao.com.br com este código.</p>`)}`);
 }

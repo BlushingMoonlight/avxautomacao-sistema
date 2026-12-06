@@ -4,7 +4,135 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-207**.
+Próximo número livre: **DEC-214**.
+
+## DEC-213 — O painel técnico em código, uma seção por PR, começando pelo Início e pelas Centrais
+
+Decisão técnica da sessão, de 06/12/2026, que começa a linha 16 do [plano](planos/projeto-inteiro.md): o painel
+técnico em código, na pasta [`painel/`](../painel/LEIA-ME.md), a partir da prancheta aprovada (variante A, DEC-160),
+sem mudar o [fluxo](fluxo/frota.md):
+
+- **como o App AVX** (DEC-120): uma seção por PR; o design é a cópia fixa dos tokens e dos componentes do
+  `avxautomacao`; a frota é simulada, com Centrais inventadas e sem nome de morador nem endereço, até o servidor da
+  AVX mandar a de verdade. A Action "Conferir o painel" roda os testes só no PR que mexe nele, sem rotina agendada
+  (ADR 0016);
+- **este primeiro PR:** o Início (P), com a Central sem sinal há 24 horas e a frota em números, e as Centrais (P1 e
+  P1a), com o achar pelo código, os sinais e a história, entrar para consertar e, só para o administrador, voltar à
+  versão anterior, com a confirmação. O suporte encontra só Início e Centrais;
+- **as seções que faltam aparecem quando chegam:** cada papel vê só as seções que já existem; o pedido de entregar a
+  casa e a versão esperando liberar entram no Início com P6 e P2;
+- **a ordem das próximas:** Atualizações (P2), Casas vendidas (P4), Instaladores (P5), Equipe (P7), Entregar a casa
+  (P6), Clientes (P3); depois, a entrada da equipe (DEC-130) e a frota de verdade. Aí a prancheta sai do site.
+
+## DEC-212 — Os sinais técnicos de verdade da Central, com os limites do alerta
+
+Decisão técnica da sessão, de 06/12/2026, que liga a tela J7 da [árvore](fluxo/arvore.md) aos `sinais_tecnicos` do
+[dicionário](fluxo/dados.md) medidos na própria Central, no lugar do "Sem a medida", sem mudar o fluxo e sem
+biblioteca nova ([`sinais.py`](../central/integracao/custom_components/avx/sinais.py)):
+
+- **o que se mede:** há quantos dias a máquina está ligada (o `/proc/uptime`), o espaço livre da pasta do Home
+  Assistant, a temperatura do processador (o `/sys/class/thermal`, a zona do Raspberry) e a versão (a da integração da
+  AVX e a do Home Assistant). O que a máquina não tem (a temperatura numa máquina virtual, como a do teste no Dokploy)
+  continua "Sem a medida", nunca inventado;
+- **os limites, na Central** (leitura da sessão, que o Jean pode mudar): espaço "com folga" com pelo menos 2 GB e 10%
+  livres, porque abaixo de uns 2 GB o Home Assistant avisa e recusa atualizar; temperatura "normal" abaixo de 80 °C,
+  onde o Raspberry começa a reduzir a velocidade (e corta mais a 85 °C). Fora deles, o titular vê "Precisa de
+  atenção", com "Pouco espaço" ou "Quente", e o código para pedir ajuda; o instalador vê os números e o mesmo alerta;
+- **"em dia" só quando a Central sabe:** comparar a versão com a liberada chega com as atualizações (PR 21 do
+  [plano](planos/projeto-inteiro.md)); até lá, a versão do titular fica "Sem a medida";
+- **sem internet desde quando:** a Central guarda a hora em que o servidor avisou que ela ficou sem, e o titular vê
+  há quantas horas. Limite conhecido: o aviso vem pelo túnel, que cai junto com a internet; a Central perceber a
+  queda sozinha (o túnel caído ou o servidor mudo por alguns minutos) chega com o túnel de verdade (o Headscale);
+- só o titular (o resumo) e o instalador (os números, até a entrega) veem J7 (DEC-034). Mandar os sinais ao painel
+  técnico, pelo túnel, chega com o painel, sem o "há quantos dias ligada" (DEC-160).
+
+## DEC-211 — O que o mordomo lembra, na Central
+
+Decisão técnica da sessão, de 06/12/2026, que liga a tela J10 e a lista da criança em J1a da
+[árvore](fluxo/arvore.md) à Central de verdade, no `lembranca` do [dicionário](fluxo/dados.md) (a tabela
+`avx.lembrancas` do Postgres local, o
+[`005_lembrancas.sql`](../central/integracao/custom_components/avx/sql/005_lembrancas.sql)), sem mudar o fluxo:
+
+- **cada item com a data**, do mais novo para o mais antigo. A pessoa corrige (até 300 letras) e apaga um item ou
+  tudo; a criança vê a dela sem mudar, e a lista dela o titular vê, corrige e apaga por Pessoas (DEC-087). O morador
+  adulto, mesmo o responsável pelos consentimentos da criança, não vê a lista dela;
+- **quem escreve é o mordomo**, que chega com o PR 17 do [plano](planos/projeto-inteiro.md): até lá, a lista fica vazia.
+  Quando ele chegar, a lista vai à OpenAI no contexto só de quem deu o consentimento do mordomo (DEC-166), e fica
+  parada sem ele (DEC-090); a da criança nunca vai, nem com o consentimento dado pelo responsável (DEC-173);
+- a lista sai com a pessoa e no "entregar a casa"; nada sai da casa por este PR.
+
+## DEC-210 — Os consentimentos na Central, com a prova do último "dar"
+
+Decisão técnica da sessão, de 06/12/2026, que liga a tela J4 e os consentimentos da criança em J1a da
+[árvore](fluxo/arvore.md) à Central de verdade, no `consentimentos` do [dicionário](fluxo/dados.md) (a tabela
+`avx.consentimentos` do Postgres local, o
+[`004_consentimentos.sql`](../central/integracao/custom_components/avx/sql/004_consentimentos.sql)), sem mudar o fluxo:
+
+- **um por finalidade** (o mordomo na nuvem, as mensagens com o mordomo e a localização do celular, DEC-039, DEC-059),
+  e sem registro vale "não dado". A pessoa dá e retira os dela; a criança só vê, com o nome de quem é o responsável
+  (DEC-072);
+- **a prova:** o "dar" guarda a data e a versão do texto (a versão muda na Central quando o texto de J4 muda no App
+  AVX); retirar guarda quando retirou e mantém o registro do último "dar". No da criança, fica também quem deu,
+  declarando ser o responsável legal, com o nome dela naquela hora (DEC-167);
+- **o responsável pela criança** é quem o titular marca entre os adultos da casa (ele mesmo ou o pai ou a mãe que mora
+  na casa, DEC-173). Sem ninguém marcado, ninguém dá o da criança: nem o titular, que só dá se for o marcado. Os
+  consentimentos da criança só o titular e o responsável marcado veem;
+- **quando cai:** se o responsável sai da casa, a criança fica sem responsável e sem os consentimentos (sem pai nem mãe
+  na casa, o mordomo não atende a criança, DEC-173); se o titular troca o responsável, o novo dá de novo, declarando
+  ele mesmo; e se a pessoa troca de papel (o adulto que vira "com limites" ou a criança que vira adulta), os dela
+  caem, e cada um dá de novo pelo caminho certo. Em todos, fica o registro do último "dar" e de quando caiu;
+- **o que já usa:** a foto da câmera (o `fotoAutorizada`) e a situação do mordomo leem o consentimento do mordomo de
+  cada um. A localização e as mensagens ficam guardadas para a regra de chegar e sair e para o mordomo por mensagem,
+  que chegam depois;
+- os consentimentos e os registros saem com a pessoa e no "entregar a casa", que é o reset total (DEC-038), de
+  propósito; nada sai da casa.
+
+## DEC-209 — As preferências de avisos na Central, com as de começo por papel
+
+Decisão técnica da sessão, de 06/12/2026, que liga a tela J3 da [árvore](fluxo/arvore.md) à Central de verdade, no
+`preferencias_avisos` do [dicionário](fluxo/dados.md) (a tabela `avx.preferencias_avisos` do Postgres local, o
+[`003_avisos.sql`](../central/integracao/custom_components/avx/sql/003_avisos.sql)):
+
+- **os avisos que cada papel escolhe:** o titular, a cena nova do mordomo (é ele quem dá o sim, DEC-019), o que o
+  mordomo fez e a casa vazia, destrancada ou desarmada; o morador adulto, os dois últimos; o morador com limites, só o
+  silêncio. O de segurança não se escolhe nem silencia (DEC-051);
+- **as de começo** (leitura da sessão, que o Jean pode mudar): todos no App AVX e nenhum por mensagem, porque a
+  mensagem pede o consentimento dela (DEC-039); o silêncio das 22h às 7h (DEC-083); o lembrete do titular ligado
+  (DEC-168). A pessoa muda e vale na hora;
+- as preferências saem com a pessoa e no "entregar a casa"; nada sai da casa.
+
+Mandar os avisos de verdade (no celular e por mensagem) chega com o PR dos avisos; a mensagem por WhatsApp, só com o
+consentimento dela.
+
+## DEC-208 — As regras da instalação são as automações do Home Assistant
+
+Decisão técnica da sessão, de 06/12/2026, que liga a tela J2 da [árvore](fluxo/arvore.md) à Central de verdade, sem
+mudar o fluxo e sem tabela nova:
+
+- **as regras da instalação** (DEC-046) são as automações que o instalador monta no Home Assistant da Central (o
+  `automations.yaml`); a integração da AVX as lê e mostra, e o ligar e desligar do titular liga e desliga a própria
+  automação. Assim a regra roda no Home Assistant, sem internet, e não existe uma segunda cópia dela no Postgres local;
+- **as três partes que o App AVX mostra** ("quando", "se" e "faça") vêm da descrição da automação, uma por linha, que o
+  instalador escreve ([`central/integracao/LEIA-ME.md`](../central/integracao/LEIA-ME.md)); uma descrição sem as partes
+  aparece inteira no "quando";
+- quem pode, como na árvore: o titular liga e desliga, o morador lê, o morador com limites não vê, e o instalador vê
+  as que monta.
+
+As regras que a família monta pelo App AVX (J2a, DEC-045) chegam num PR próprio, com o fluxo de montar.
+
+## DEC-207 — A entrada do broker do teste: primeiro pela 443; sem o SNI, numa porta em que o broker termina o TLS
+
+Decisão técnica da sessão, de 06/12/2026, depois de o orquestrador deixar a entrada do broker MQTT para quando o Jean
+montar o Headscale, com o passo a passo dele (ADR 0011). **Substitui em parte a DEC-205** (a 8883 com a rota de
+qualquer nome e o TLS no Traefik): sem o nome do servidor na ligação, o Traefik entrega o certificado padrão dele, e o
+Shelly, que confere pela lista de fábrica, recusa. O que o passo precisa está na seção 4 do
+[`teste-no-dokploy.md`](../central/teste-no-dokploy.md):
+
+- **plano A, pela 443:** uma rota TCP só para o nome do broker, com o TLS no Traefik; não abre porta nem ponto de
+  entrada; o Jean confere com um Shelly se ele manda o nome (o SNI);
+- **plano B, se não mandar:** a 8883 só para o broker, com o TLS terminado no próprio broker, com o certificado do nome
+  dele renovado sozinho;
+- nos dois, o certificado é conferido pelo Shelly (`ca.pem`), nunca desligado, e um usuário e uma senha por aparelho.
 
 ## DEC-206 — As pessoas e os convites nos Ajustes, com a Central de verdade
 
@@ -28,7 +156,7 @@ integração da AVX ([`central/integracao/`](../central/integracao/LEIA-ME.md)),
 Ficam para os próximos PRs, com as tabelas deles: o responsável pela criança e os consentimentos (DEC-167, DEC-173), o
 código novo de quem trocou de celular (DEC-195), as regras, os avisos e o que o mordomo lembra.
 
-## DEC-205 — No teste do Jean, os Shelly pelo MQTT com TLS na 8883, e não pelo WebSocket de saída
+## DEC-205 — No teste do Jean, os Shelly pelo MQTT com TLS na 8883, e não pelo WebSocket de saída (substituída em parte pela DEC-207)
 
 Decisão técnica da sessão, de 06/12/2026, depois da pesquisa pedida pelo orquestrador; completa a DEC-197. O como está
 no [`teste-no-dokploy.md`](../central/teste-no-dokploy.md), com as fontes:

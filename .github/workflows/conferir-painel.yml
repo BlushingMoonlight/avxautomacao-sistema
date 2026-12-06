@@ -1,0 +1,57 @@
+name: Conferir o painel
+
+# O painel técnico (painel/): primeiro o leve, as cópias do design iguais às do avxautomacao, nenhum valor fora dos
+# tokens e o noindex (painel/testes/conferir.mjs); depois, só se o leve passar, o pesado: as telas no Chromium, com a
+# frota simulada, em cada papel, estado, tamanho e modo, com os toques do frota.md (painel/testes/telas.mjs). Sem
+# segredo nenhum.
+# Quando roda (ADR 0016): só no PR que mexe em painel/ ou neste arquivo (um push novo cancela o velho) e no "Run
+# workflow". Sem rotina agendada: o painel ainda não está em uso, e o PR já roda o mesmo teste.
+on:
+  pull_request:
+    paths:
+      - 'painel/**'
+      - '.github/workflows/conferir-painel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conferir-painel-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - run: node painel/testes/conferir.mjs
+
+  telas:
+    needs: leve
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT: '1.49.1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT }}
+      - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
+      - run: npx playwright install --with-deps chromium
+      - run: node painel/testes/telas.mjs

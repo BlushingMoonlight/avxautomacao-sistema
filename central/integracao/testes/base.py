@@ -56,6 +56,10 @@ class CasaFalsa(Casa):
         self.mudos = set()        # o que não responde
         self.sem_modo = set()     # o clima que não diz o modo: fica de fora da cena de entrega (DEC-198)
         self.comandos = []        # o que foi mandado, para os testes conferirem
+        self.automacoes = [       # as regras da instalação (J2)
+            {"id": "luz-sol", "nome": "A luz que segue o sol", "origem": "instalacao", "ligada": True, "responde": True,
+             "quando": "O sol se põe", "se": "", "faca": "Acender a luz da varanda"},
+        ]
 
     async def ambientes(self):
         return deepcopy(self.amb)
@@ -116,6 +120,20 @@ class CasaFalsa(Casa):
 
     async def apagar_cena_entrega(self, id_):
         self.entrega = [c for c in self.entrega if c["id"] != id_]
+
+    async def regras(self):
+        return deepcopy(self.automacoes)
+
+    async def sinais(self):
+        return {"ligadaHa": 3, "espaco": 82, "espacoFolga": True, "temperatura": 48, "temperaturaNormal": True,
+                "versao": "0.1.0 (Home Assistant 2026.12.1)"}
+
+    async def ligar_regra(self, id_, ligar):
+        for r in self.automacoes:
+            if r["id"] == id_ and id_ not in self.mudos:
+                r["ligada"] = ligar
+                return True
+        return False
 
 
 def montar(armazem=None):

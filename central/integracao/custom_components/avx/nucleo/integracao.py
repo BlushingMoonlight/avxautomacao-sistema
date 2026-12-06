@@ -81,6 +81,19 @@ def _id_de(nome):
 
 
 class Integracao:
+    @property
+    def internet(self):
+        return self._internet
+
+    @internet.setter
+    def internet(self, ligada):
+        """O servidor avisa; a Central guarda desde quando está sem, para o titular ver em J7."""
+        if self._internet and not ligada:
+            self.sem_internet_desde = self.relogio.agora()
+        elif ligada:
+            self.sem_internet_desde = None
+        self._internet = ligada
+
     def __init__(self, casa, armazem, relogio, nome_casa="", nome_mordomo="", codigo_central=""):
         self.casa = casa
         self.codigo_central = codigo_central   # o código desta Central, para o link da mensagem (DEC-201)
@@ -90,7 +103,8 @@ class Integracao:
         self.nome_casa = nome_casa
         self.nome_mordomo = nome_mordomo
         self.mensalidade = False      # o que o servidor avisou por último (DEC-011); sem aviso, sem mensalidade
-        self.internet = True          # se a Central alcança o servidor
+        self._internet = True         # se a Central alcança o servidor
+        self.sem_internet_desde = None
         self._ouvintes = []
         self._pedidos = {
             "estado": self._estado, "aparelho": self._aparelho, "ligarCena": self._ligar_cena,
@@ -247,8 +261,7 @@ class Integracao:
                              "ligada": bool(c.get("ligada"))})
         return visiveis
 
-    def _seguranca(self, sessao, seg):
-        foto = bool((sessao.pessoa.get("consentimentos") or {}).get("mordomo"))
+    def _seguranca(self, sessao, seg, foto):
         if sessao.papel == LIMITES:
             liberados = sessao.ambientes()
             return {"fotoAutorizada": foto, "portas": [], "alarme": None, "sirene": None,
@@ -259,14 +272,14 @@ class Integracao:
                     "cameras": [], "sensores": [], "sirene": None}
         return {**seg, "fotoAutorizada": foto}
 
-    def _mordomo(self, sessao):
+    def _mordomo(self, sessao, consentiu):
         if sessao.papel == INSTALADOR:
             return None                                                    # DEC-034
         if not self.internet:
             situacao = "sem-internet"
         elif not self.mensalidade:
             situacao = "sem-mensalidade"                                   # DEC-011
-        elif not (sessao.pessoa.get("consentimentos") or {}).get("mordomo"):
+        elif not consentiu:
             situacao = "sem-consentimento"                                 # DEC-166
         else:
             situacao = "atende"
@@ -299,6 +312,9 @@ class Integracao:
         da_casa = not favoritas
         if da_casa:
             favoritas = [c for c in cenas if c["origem"] == "entrega" and c["onde"] == "A casa toda"][:2]
+        # A foto da câmera e o mordomo pedem o consentimento do mordomo (DEC-035, DEC-166); o da criança, o
+        # responsável dá por ela (DEC-167)
+        consentiu = (await self._consentimentos(sessao.id))["mordomo"]
         pessoa = {"nome": sessao.pessoa.get("nome", ""), "papel": sessao.papel}
         if sessao.pessoa.get("quarto"):
             pessoa["quarto"] = sessao.pessoa["quarto"]
@@ -310,20 +326,20 @@ class Integracao:
             "avisos": [], "silencio": [], "agiu": [],
             "favoritas": favoritas, "favoritasDaCasa": da_casa, "favoritasDaPessoa": minhas,
             "ambientes": ambientes, "cenas": cenas,
-            "seguranca": self._seguranca(sessao, await self.casa.seguranca()),
+            "seguranca": self._seguranca(sessao, await self.casa.seguranca(), consentiu),
             "ajustes": await self._ajustes(sessao),
-            "mordomo": self._mordomo(sessao),
+            "mordomo": self._mordomo(sessao, consentiu),
         })
 
     # Os ajustes que o estado leva (J a J11, o contrato em app/js/central.js)
     def _ajustes_vazios(self, sessao, mensalidade):
-        """O formato inteiro, com o que ainda não tem tabela vazio (as regras, os avisos, os consentimentos e o que o
-        mordomo lembra chegam nos próximos PRs): o App AVX mostra os assuntos sem quebrar."""
+        """O formato inteiro, com cada assunto vazio: o App AVX mostra os assuntos sem quebrar, e o _ajustes preenche
+        o que cada papel vê."""
         aj = {"eu": sessao.id, "mensalidade": mensalidade, "mordomo": self.nome_mordomo,
-              # os sinais técnicos (há quantos dias ligada, o espaço, a temperatura, a versão) chegam com o PR deles:
-              # até lá, null, e o App AVX mostra "Sem a medida"
+              # os sinais técnicos vão só ao titular e ao instalador (J7); sem a medida, null
               "central": {"codigo": self.codigo_central, "internet": self.internet, "ligadaHa": None,
-                          "espaco": None, "temperatura": None, "versao": None},
+                          "espaco": None, "espacoFolga": None, "temperatura": None, "temperaturaNormal": None,
+                          "versao": None, "semInternetDesde": None},
               "avisos": {"silencio": list(regras.SILENCIO)}, "consentimentos": {}, "lembra": []}
         if sessao.papel == LIMITES:
             aj["quemAutorizou"] = None
@@ -335,6 +351,24 @@ class Integracao:
 
     async def _ajustes(self, sessao):
         aj = self._ajustes_vazios(sessao, "ativa" if self.mensalidade else "sem")
+        if sessao.papel in (TITULAR, INSTALADOR):
+            # J7: o resumo do titular e os sinais do instalador, até a entrega (DEC-034, DEC-212)
+            aj["central"].update(await self.casa.sinais())
+            if self.sem_internet_desde:
+                aj["central"]["semInternetDesde"] = self.sem_internet_desde.isoformat()
+        if sessao.papel != INSTALADOR:
+            aj["avisos"] = await self._avisos(sessao)
+            # J4: os da própria pessoa; a criança só vê, e vê quem é o responsável que autoriza (DEC-072, DEC-167)
+            aj["consentimentos"] = await self._consentimentos(sessao.id)
+            # J10: a própria lista; a criança só vê a dela (DEC-087)
+            aj["lembra"] = await self._lembra(sessao.id)
+        if sessao.papel == LIMITES:
+            resp = await self.armazem.pessoa(sessao.pessoa.get("responsavel"))
+            aj["quemAutorizou"] = (resp.get("nome") or None) if resp else None
+        if sessao.papel in (TITULAR, MORADOR, INSTALADOR):
+            # J2: as regras da instalação, que o titular liga e desliga e o morador lê (DEC-046); o instalador vê as
+            # que monta, no Home Assistant
+            aj["regras"] = await self.casa.regras()
         if sessao.papel not in (TITULAR, MORADOR):
             return aj
         # J1: as pessoas (sem o instalador, que é da instalação) e os convites pendentes, cada um com o prazo; o
@@ -342,8 +376,8 @@ class Integracao:
         todas = [p for p in await self.armazem.todas_as_pessoas() if p["papel"] != INSTALADOR]
         nomes = {p["id"]: p.get("nome", "") for p in todas}
         ordem = {TITULAR: 0, MORADOR: 1, LIMITES: 2}
-        aj["pessoas"] = [self._pessoa_para_app(p) for p in sorted(todas, key=lambda p: (ordem[p["papel"]],
-                                                                                            p.get("nome", "")))]
+        aj["pessoas"] = [await self._pessoa_para_app(sessao, p)
+                         for p in sorted(todas, key=lambda p: (ordem[p["papel"]], p.get("nome", "")))]
         convites = []
         for c in await self.armazem.codigos_do_tipo("convite"):
             por = c["pessoa"].get("convidado_por")
@@ -354,12 +388,52 @@ class Integracao:
         aj["convites"] = convites
         return aj
 
-    @staticmethod
-    def _pessoa_para_app(p):
-        """Só o que a tela de Pessoas mostra: nunca o celular (DEC-034)."""
+    async def _avisos(self, sessao):
+        """As preferências de avisos da pessoa (J3), com as de começo no que ela ainda não mudou."""
+        guardadas = await self.armazem.avisos_de(sessao.id) or {}
+        av = {"silencio": list(guardadas.get("silencio") or regras.SILENCIO)}
+        for tipo in regras.AVISOS_DO_PAPEL.get(sessao.papel, ()):
+            canais = guardadas.get(tipo) or {}
+            av[tipo] = {c: bool(canais.get(c, c == "app")) for c in regras.CANAIS}
+        if sessao.papel == TITULAR:
+            av["lembrete"] = bool(guardadas.get("lembrete", True))
+        return av
+
+    async def _retirar_todos(self, pessoa):
+        """Retira os consentimentos dados de uma pessoa, guardando quando: ao trocar o papel dela (o adulto que virou
+        "com limites" e a criança que virou adulta dão de novo, cada um pelo caminho certo) e ao a criança ficar sem o
+        responsável que deu (DEC-167, DEC-173). O registro do último "dar" fica."""
+        agora = self.relogio.agora()
+        for qual, reg in (await self.armazem.consentimentos_de(pessoa)).items():
+            if reg.get("dado"):
+                await self.armazem.gravar_consentimento(pessoa, qual, {**reg, "dado": False, "retirado_em": agora})
+
+    async def _consentimentos(self, pessoa):
+        """Dado ou não, por finalidade (J4); sem registro, não dado."""
+        guardados = await self.armazem.consentimentos_de(pessoa)
+        return {f: bool((guardados.get(f) or {}).get("dado")) for f in regras.FINALIDADES}
+
+    async def _lembra(self, pessoa):
+        return [{"id": x["id"], "texto": x["texto"], "quando": x["quando"].isoformat()}
+                for x in await self.armazem.lembrancas_de(pessoa)]
+
+    async def _pessoa_para_app(self, sessao, p):
+        """Só o que a tela de Pessoas mostra: nunca o celular (DEC-034). Da criança, os ambientes; quem é o
+        responsável e os consentimentos, só ao titular e ao responsável (DEC-072, DEC-167); o que o mordomo lembra,
+        só ao titular (DEC-087). Dos adultos, só se deram a localização, que a regra de chegar e sair mostra
+        (DEC-059)."""
         x = {"id": p["id"], "nome": p.get("nome", ""), "papel": p["papel"]}
+        cons = await self._consentimentos(p["id"])
         if p["papel"] == LIMITES:
             x["ambientes"] = list(p.get("ambientes") or [])
+            # Os consentimentos da criança, só ao titular e ao responsável marcado (DEC-167)
+            if sessao.papel == TITULAR or p.get("responsavel") == sessao.id:
+                x["responsavel"] = p.get("responsavel")
+                x["consentimentos"] = cons
+            if sessao.papel == TITULAR:
+                x["lembra"] = await self._lembra(p["id"])
+        else:
+            x["localizacao"] = cons["localizacao"]
         return x
 
     async def _convite(self, sessao, id_):
@@ -623,6 +697,7 @@ class Integracao:
             alvo = await self.armazem.pessoa(dados.get("id")) if isinstance(dados.get("id"), str) else None
             if not alvo or alvo["papel"] not in (MORADOR, LIMITES):
                 return _nao("Essa pessoa não está aqui.")
+            antes = alvo["papel"]
             if dados.get("limites") is True:
                 pedidos = dados.get("ambientes")
                 if not isinstance(pedidos, list) or not all(isinstance(a, str) for a in pedidos):
@@ -636,9 +711,114 @@ class Integracao:
                 alvo["papel"] = MORADOR
                 alvo.pop("ambientes", None)
                 alvo.pop("quarto", None)
+                alvo.pop("responsavel", None)
             else:
                 return _nao(INCOMPLETO)
             await self.armazem.gravar_pessoa(alvo)
+            if alvo["papel"] != antes:
+                await self._retirar_todos(alvo["id"])
+            self.mudou()
+            return _sim()
+        if oque == "regra":
+            # { id, ligada }: só o titular liga e desliga (J2, DEC-046)
+            id_, ligada = dados.get("id"), dados.get("ligada")
+            if not isinstance(id_, str) or not isinstance(ligada, bool):
+                return _nao(INCOMPLETO)
+            if not any(r["id"] == id_ for r in await self.casa.regras()):
+                return _nao("Essa regra não está aqui.")
+            if not await self.casa.ligar_regra(id_, ligada):
+                return _nao("A regra não respondeu. Tente de novo daqui a pouco.")
+            self.mudou()
+            return _sim()
+        if oque in ("aviso", "silencio", "lembrete"):
+            av = await self._avisos(sessao)
+            if oque == "aviso":
+                # { tipo, canal, sim }: a própria pessoa, nos avisos do papel dela (J3)
+                tipo, canal, sim = dados.get("tipo"), dados.get("canal"), dados.get("sim")
+                if tipo not in regras.AVISOS_DO_PAPEL.get(sessao.papel, ()) or canal not in regras.CANAIS \
+                        or not isinstance(sim, bool):
+                    return _nao("Esse aviso não se muda aqui.")
+                av[tipo][canal] = sim
+            elif oque == "silencio":
+                # { horario: "22:00-07:00" }
+                partes = str(dados.get("horario") or "").split("-")
+                if len(partes) != 2 or partes[0] == partes[1] or \
+                        not all(re.fullmatch(r"([01][0-9]|2[0-3]):[0-5][0-9]", p) for p in partes):
+                    return _nao("Escolha o começo e o fim do silêncio.")
+                av["silencio"] = partes
+            else:
+                # { sim }: o lembrete de testar a sirene e os sensores é do titular (DEC-168)
+                if sessao.papel != TITULAR or not isinstance(dados.get("sim"), bool):
+                    return _nao("O lembrete é do titular.")
+                av["lembrete"] = dados["sim"]
+            await self.armazem.gravar_avisos(sessao.id, av)
+            self.mudou()
+            return _sim()
+        if oque == "consentimento":
+            # { qual, dar, pessoa? }: a própria pessoa dá e retira os dela; os da criança, só o responsável marcado,
+            # que declara ao dar que é o responsável legal (J4, J1a; DEC-072, DEC-167, DEC-173)
+            qual, dar, quem = dados.get("qual"), dados.get("dar"), dados.get("pessoa", sessao.id)
+            if qual not in regras.FINALIDADES or not isinstance(dar, bool) or not isinstance(quem, str):
+                return _nao(INCOMPLETO)
+            crianca = quem != sessao.id
+            if crianca:
+                x = await self.armazem.pessoa(quem)
+                if not x or x["papel"] != LIMITES or x.get("responsavel") != sessao.id:
+                    return _nao("Só o responsável pela criança dá ou retira esse consentimento.")
+            elif sessao.papel == LIMITES:
+                return _nao("Quem dá e retira o seu consentimento é o seu responsável.")
+            reg = (await self.armazem.consentimentos_de(quem)).get(qual) or {}
+            agora = self.relogio.agora()
+            if dar:
+                reg = {"dado": True, "dado_em": agora, "versao": regras.TEXTO_CONSENTIMENTO[qual],
+                       "declarado_por": sessao.id if crianca else None,
+                       "declarado_nome": (sessao.pessoa.get("nome") or None) if crianca else None, "retirado_em": None}
+            elif reg.get("dado"):
+                reg = {**reg, "dado": False, "retirado_em": agora}
+            else:
+                return _sim()                                      # retirar o que não estava dado não muda nada
+            await self.armazem.gravar_consentimento(quem, qual, reg)
+            self.mudou()
+            return _sim()
+        if oque == "responsavel":
+            # { id, quem }: o titular marca quem é o responsável legal pela criança, ele mesmo ou o pai ou a mãe que
+            # mora na casa (J1a; DEC-167, DEC-173)
+            x = await self.armazem.pessoa(dados.get("id")) if isinstance(dados.get("id"), str) else None
+            r = await self.armazem.pessoa(dados.get("quem")) if isinstance(dados.get("quem"), str) else None
+            if not x or x["papel"] != LIMITES or not r or r["papel"] not in (TITULAR, MORADOR):
+                return _nao("O responsável é um adulto da casa.")
+            if x.get("responsavel") != r["id"]:
+                # O novo responsável dá de novo, declarando ele mesmo (DEC-167)
+                await self._retirar_todos(x["id"])
+            x["responsavel"] = r["id"]
+            await self.armazem.gravar_pessoa(x)
+            self.mudou()
+            return _sim()
+        if oque in ("lembra-corrigir", "lembra-apagar"):
+            # { id?, texto?, pessoa? }: a própria pessoa corrige e apaga o que contou de si; a lista da criança, só o
+            # titular (J10, J1a; DEC-087). Sem id, apagar leva a lista inteira.
+            quem = dados.get("pessoa", sessao.id)
+            if not isinstance(quem, str):
+                return _nao(INCOMPLETO)
+            if quem != sessao.id:
+                x = await self.armazem.pessoa(quem)
+                if sessao.papel != TITULAR or not x or x["papel"] != LIMITES:
+                    return _nao("Só a própria pessoa muda o que contou.")
+            id_ = dados.get("id")
+            itens = {x["id"]: x for x in await self.armazem.lembrancas_de(quem)}
+            if oque == "lembra-apagar" and id_ is None:
+                await self.armazem.apagar_lembrancas(quem)
+            elif not isinstance(id_, str) or id_ not in itens:
+                return _nao("Esse item não está mais na lista.")
+            elif oque == "lembra-apagar":
+                await self.armazem.apagar_lembrancas(quem, id_)
+            else:
+                texto = " ".join(str(dados.get("texto") or "").split())
+                if not texto:
+                    return _nao("Escreva o que o mordomo deve lembrar.")
+                if len(texto) > regras.LEMBRA_LETRAS:
+                    return _nao(f"Escreva em até {regras.LEMBRA_LETRAS} letras.")
+                await self.armazem.gravar_lembranca({**itens[id_], "texto": texto})
             self.mudou()
             return _sim()
         if oque == "titularidade":
@@ -661,6 +841,13 @@ class Integracao:
             if alvo["papel"] == TITULAR and len(await self.armazem.pessoas_do_papel(TITULAR)) <= 1:
                 return _nao("A casa precisa de pelo menos um titular.")
             await self.entradas.tirar_pessoa(alvo["id"])
+            # A criança de quem ela era a responsável fica sem responsável e sem os consentimentos, até o titular marcar
+            # outro e ele dar de novo: sem pai nem mãe na casa, o mordomo não atende a criança (DEC-173)
+            for x in await self.armazem.pessoas_do_papel(LIMITES):
+                if x.get("responsavel") == alvo["id"]:
+                    x.pop("responsavel")
+                    await self.armazem.gravar_pessoa(x)
+                    await self._retirar_todos(x["id"])
             self.mudou()
             return _sim()
         return _nao(AINDA_NAO)

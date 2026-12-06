@@ -125,3 +125,27 @@ def cena_para_o_home_assistant(cena, modos=None):
         if alvo.get("state"):
             entidades[e["id"]] = alvo
     return {"id": cena["id"], "name": cena["nome"], "entities": entidades}
+
+
+# As regras da instalação (J2): cada uma é uma automação do automations.yaml. O instalador escreve na descrição dela
+# as três partes, uma por linha, como o App AVX mostra: "Quando: ...", "Se: ..." e "Faça: ..." (central/integracao/
+# LEIA-ME.md). Uma descrição sem as partes vira o "quando", inteira.
+_PARTES = {"quando": "quando", "se": "se", "faca": "faca", "faça": "faca"}
+
+
+def regra(config, estado):
+    """Uma automação do automations.yaml e o estado da entidade dela → a regra do contrato (app/js/central.js)."""
+    partes = {"quando": "", "se": "", "faca": ""}
+    descricao = str(config.get("description") or "").strip()
+    soltas = []
+    for linha in descricao.splitlines():
+        chave, _, resto = linha.partition(":")
+        k = _PARTES.get(chave.strip().lower())
+        if k and resto.strip():
+            partes[k] = resto.strip()
+        elif linha.strip():
+            soltas.append(linha.strip())
+    if not any(partes.values()):
+        partes["quando"] = " ".join(soltas)
+    return {"id": str(config["id"]), "nome": str(config.get("alias") or config["id"]), "origem": "instalacao",
+            "ligada": estado == "on", "responde": estado not in (None, *INDISPONIVEL), **partes}
