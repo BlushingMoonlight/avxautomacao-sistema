@@ -681,7 +681,8 @@ class Integracao:
             elif oque == "silencio":
                 # { horario: "22:00-07:00" }
                 partes = str(dados.get("horario") or "").split("-")
-                if len(partes) != 2 or not all(re.fullmatch(r"([01][0-9]|2[0-3]):[0-5][0-9]", p) for p in partes):
+                if len(partes) != 2 or partes[0] == partes[1] or \
+                        not all(re.fullmatch(r"([01][0-9]|2[0-3]):[0-5][0-9]", p) for p in partes):
                     return _nao("Escolha o começo e o fim do silêncio.")
                 av["silencio"] = partes
             else:
