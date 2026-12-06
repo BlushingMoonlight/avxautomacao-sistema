@@ -4,7 +4,23 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-205**.
+Próximo número livre: **DEC-206**.
+
+## DEC-205 — No teste do Jean, os Shelly pelo MQTT com TLS na 8883, e não pelo WebSocket de saída
+
+Decisão técnica da sessão, de 06/12/2026, depois da pesquisa pedida pelo orquestrador; completa a DEC-197. O como está
+no [`teste-no-dokploy.md`](../central/teste-no-dokploy.md), com as fontes:
+
+- **o WebSocket de saída do Shelly não serve ao teste:** na integração Shelly do Home Assistant, ele é só dos aparelhos
+  a pilha; para os de tomada, o Home Assistant chama o endereço do aparelho na rede da casa, que a VPS não alcança, e a
+  proposta de comandar o Shelly só pela ligação de saída foi fechada sem entrar no Home Assistant. **O caminho é o MQTT
+  com TLS**, saindo da casa, sem porta aberta no roteador;
+- **a entrada do broker, de preferência numa porta própria (a 8883)**, com a rota de qualquer nome: a documentação do
+  Shelly não diz se o MQTT dele manda o SNI, que a rota pela 443 exigiria. Continua esperando o ok do orquestrador,
+  porque mexe no Traefik ou na VPS (ADR 0011);
+- **os aparelhos que o script de descoberta não atende** (o H&T Gen3 e o Presence Gen4) entram pela tela da integração
+  MQTT, e o relé de uma luz entra como luz; o `configuration.yaml` e a integração da AVX ficam iguais aos de uma
+  Central.
 
 ## DEC-204 — O portão do App AVX: um nginx que só repassa, e a Central que confere
 

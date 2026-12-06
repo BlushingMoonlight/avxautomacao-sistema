@@ -3,7 +3,7 @@
 Para o Jean, que monta pelo iPad, e para o orquestrador e as sessões do Claude. Explica três coisas: como o Home
 Assistant do teste, num container no projeto `avx` do Dokploy, fala com as peças da casa do Jean; o passo a passo para
 montar; e o que a integração da AVX precisa para rodar igual no teste e numa Central de cliente (DEC-197). Escrito em
-05/12/2026, no horário de Brasília.
+05/12/2026 e revisto em 06/12/2026 (o WebSocket de saída e a porta do MQTT), no horário de Brasília.
 
 **O teste não é etapa do projeto nem código** (DEC-196). Nada daqui vira código, teste automatizado ou workflow do
 repositório. Quando uma parte fica pronta, o relatório da sessão diz "pode testar X"; o Jean usa, e o retorno vira PR.
@@ -47,13 +47,20 @@ flowchart LR
 - **No Home Assistant:** a integração MQTT, apontada para o broker pelo nome do serviço, dentro do projeto. **Os Shelly
   das gerações 2 a 4 não se anunciam sozinhos ao Home Assistant pelo MQTT** (a descoberta automática é do Tasmota, não
   do Shelly). As opções, a escolher na montagem:
-  - o script da comunidade "ha-shellies-discovery-gen2", que lista os Gen4 entre os aparelhos que atende (pede o
-    `python_script` no Home Assistant);
-  - ou os aparelhos escritos à mão no `configuration.yaml` do teste (o relé, a potência, a temperatura e a presença,
-    pelos tópicos de cada Shelly).
-- **O WebSocket de saída do Shelly não resolve** sozinho: a integração Shelly do Home Assistant continua chamando o
-  aparelho pelo endereço da rede da casa, que a VPS não alcança (relato da comunidade, a conferir). Ele serve aos
-  Shelly a pilha **na mesma rede** do Home Assistant, que não é o caso aqui.
+  - o script da comunidade "ha-shellies-discovery-gen2", que lista o 1PM Gen4 e o 2PM Gen4 entre os aparelhos que
+    atende (pede o `python_script` no Home Assistant); o H&T Gen3 e o Presence Gen4 não estão na lista dele;
+  - ou cada aparelho acrescentado pela tela da integração MQTT ("adicionar um aparelho MQTT"): o aparelho e as
+    entidades dele, pelos tópicos de cada Shelly. É o caminho do H&T e do Presence, e não mexe no
+    `configuration.yaml`, que continua igual ao da Central.
+- **O relé que acende uma luz entra como luz:** a integração da AVX lê do Home Assistant as luzes, as cortinas e a
+  mídia (`light`, `cover` e `media_player`); um relé que fica como interruptor (`switch`) não aparece no App AVX. Na
+  tela da integração MQTT, a entidade do relé do 1PM e do 2PM é criada como "luz"; se já existir como interruptor, a
+  opção "Mostrar como" da entidade a troca para luz, igual numa Central.
+- **O WebSocket de saída do Shelly não serve ao teste** (pesquisa de 06/12/2026): na integração Shelly do Home
+  Assistant, ele é só dos aparelhos a pilha, para avisar quando acordam; para os de tomada, o Home Assistant chama o
+  endereço do aparelho na rede da casa, que a VPS não alcança. A proposta que fazia o Home Assistant mandar no Shelly
+  só por essa ligação de saída foi fechada sem entrar no Home Assistant (outubro de 2026). Por isso, no teste, o
+  caminho é o MQTT; numa Central, os Shelly ficam na mesma rede e a integração Shelly fala direto com eles.
 
 ### 1.2 O interruptor (AVX-Touchpad) e a tomada
 
@@ -95,10 +102,12 @@ Os passos 1, 2 e 4 são serviços do mesmo Compose isolado (passo 4); estão sep
    Mosquitto) e a porta 1883 só dentro do Compose, para o Home Assistant.
 3. **A entrada do broker pela internet, com TLS:** os aparelhos chegam ao broker com TLS e o certificado do Let's
    Encrypt, de um destes jeitos:
-   - pela porta 443 que o Dokploy já usa, com uma rota TCP do Traefik só para o nome do broker (o TLS termina no
-     Traefik, e o broker recebe na 1883); depende de o MQTT do Shelly e do Tasmota mandar o nome do servidor na
-     ligação (o SNI), a conferir;
-   - ou numa porta própria da VPS (a 8883).
+   - **numa porta própria da VPS (a 8883), o recomendado:** um ponto de entrada do Traefik só para o MQTT, com a rota
+     de qualquer nome (`HostSNI(*)`) para o broker, com o TLS e o certificado do Let's Encrypt; não depende de o
+     aparelho mandar o nome do servidor na ligação (o SNI). É a porta que o Shelly usa por padrão no MQTT com TLS;
+   - ou pela porta 443 que o Dokploy já usa, com uma rota TCP do Traefik só para o nome do broker; a documentação do
+     Shelly não diz se o MQTT dele manda o SNI, e sem o SNI a rota não acha o broker. Fica só se o Jean conferir num
+     aparelho.
 
    **Os dois mexem no Traefik ou na VPS, que são de todos os projetos: esperam o ok do orquestrador** (ADR 0011). O
    Dokploy pede mais um ponto de entrada no Traefik para o MQTT (o modelo do EMQX dele diz isso).
@@ -159,14 +168,20 @@ para o teste**:
 
 ## Fontes
 
-Consultadas em 05/12/2026. Fato é o que a fonte diz; leitura é o que a sessão tira dela.
+Consultadas em 05/12/2026 e, as do WebSocket de saída e do MQTT, de novo em 06/12/2026. Fato é o que a fonte diz; leitura é o que a sessão tira dela.
 
 | O quê | O que diz | Tipo | Fonte |
 | --- | --- | --- | --- |
 | A integração Shelly do Home Assistant | Os Gen2 e mais novos falam pelo RPC com o aparelho; o WebSocket de saída é configurado no aparelho, com o endereço do Home Assistant | Fato | [home-assistant.io/integrations/shelly](https://www.home-assistant.io/integrations/shelly/) |
-| O WebSocket de saída fora da rede da casa | Um usuário relata que, com o aparelho fora da rede, a integração continua chamando o endereço antigo dele | Relato, a conferir | [Fórum do Home Assistant](https://community.home-assistant.io/t/shelly-outbound-websocket-connection/808446) |
+| O WebSocket de saída fora da rede da casa | Um usuário relata que, com o aparelho fora da rede, a integração continua chamando o endereço antigo dele | Relato | [Fórum do Home Assistant](https://community.home-assistant.io/t/shelly-outbound-websocket-connection/808446) |
+| A integração Shelly, consultada de novo em 06/12/2026 | "Only battery-operated devices" podem precisar do WebSocket de saída; o Host é "the Hostname or IP address of your Shelly device" | Fato | [home-assistant.io/integrations/shelly](https://www.home-assistant.io/integrations/shelly/) |
+| O Shelly comandado só pela ligação de saída | A proposta "Add remote WebSocket pairing to Shelly" (endereço público com HTTPS e uma credencial de pareamento) foi fechada sem entrar no Home Assistant, em outubro de 2026 | Fato | [home-assistant/core#183944](https://github.com/home-assistant/core/pull/183944) |
+| O MQTT do Shelly com TLS | `ssl_ca`: `ca.pem` (os certificados de fábrica), `user_ca.pem` ou `*`; "default port for secure connection is 8883"; nada sobre o SNI | Fato | [API do Shelly, MQTT](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Mqtt) |
+| O MQTT com TLS no Traefik sem o SNI | Sem o nome do servidor na ligação, a rota TCP precisa de `HostSNI(*)` num ponto de entrada só dela | Relato da comunidade | [Fórum do Traefik](https://community.traefik.io/t/mosquitto-mqtt-and-tls-without-client-hostsni/21912) |
+| O interruptor que vira luz | A opção "Mostrar como" de uma entidade de interruptor a mostra como luz, cortina e outros | Fato | [home-assistant.io/integrations/switch_as_x](https://www.home-assistant.io/integrations/switch_as_x/) |
+| Aparelho MQTT pela tela | A integração MQTT do Home Assistant acrescenta um aparelho e as entidades dele pela tela (subentrada) | Fato | [home-assistant.io/integrations/mqtt](https://www.home-assistant.io/integrations/mqtt/) |
 | O TLS de saída dos Shelly Gen2 e mais novos | Os certificados de fábrica (`ca.pem`), ou uma lista própria enviada ao aparelho | Fato | [Documentação da API do Shelly](https://shelly-api-docs.shelly.cloud/gen2/General/SSLsupportForOutboundConnections) |
-| A descoberta dos Shelly pelo MQTT | Um script da comunidade anuncia os Gen2 a Gen4 ao Home Assistant pelo MQTT | Fato (o projeto diz); se serve aos Gen4 do teste, a conferir | [ha-shellies-discovery-gen2](https://github.com/bieniu/ha-shellies-discovery-gen2) |
+| A descoberta dos Shelly pelo MQTT | Um script da comunidade anuncia os Gen2 a Gen4 ao Home Assistant pelo MQTT; a lista dele tem o 1PM Gen4 e o 2PM Gen4, e não o H&T Gen3 nem o Presence Gen4 | Fato (o projeto diz) | [ha-shellies-discovery-gen2](https://github.com/bieniu/ha-shellies-discovery-gen2) |
 | O Home Assistant no Dokploy | O Dokploy tem um modelo pronto do Home Assistant, um Compose com a imagem estável | Fato | [Dokploy, modelo do Home Assistant](https://docs.dokploy.com/docs/templates/homeassistant) |
 | Um broker MQTT no Dokploy | O modelo do EMQX pede um ponto de entrada a mais no Traefik para o MQTT com TLS na 8883 | Fato | [Dokploy, modelo do EMQX](https://docs.dokploy.com/docs/templates/emqx) |
 
