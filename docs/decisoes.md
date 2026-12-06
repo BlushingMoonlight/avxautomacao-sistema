@@ -4,7 +4,28 @@ Toda decisão do produto AVX, da mais nova para a mais antiga. O próximo númer
 outra marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número. Decisão transversal (que vale para
 vários SaaS) é ADR no `saas-standards`, e o ADR vence a DEC.
 
-Próximo número livre: **DEC-210**.
+Próximo número livre: **DEC-211**.
+
+## DEC-210 — Os consentimentos na Central, com a prova do último "dar"
+
+Decisão técnica da sessão, de 06/12/2026, que liga a tela J4 e os consentimentos da criança em J1a da
+[árvore](fluxo/arvore.md) à Central de verdade, no `consentimentos` do [dicionário](fluxo/dados.md) (a tabela
+`avx.consentimentos` do Postgres local, o
+[`004_consentimentos.sql`](../central/integracao/custom_components/avx/sql/004_consentimentos.sql)), sem mudar o fluxo:
+
+- **um por finalidade** (o mordomo na nuvem, as mensagens com o mordomo e a localização do celular, DEC-039, DEC-059),
+  e sem registro vale "não dado". A pessoa dá e retira os dela; a criança só vê, com o nome de quem é o responsável
+  (DEC-072);
+- **a prova:** o "dar" guarda a data e a versão do texto (a versão muda na Central quando o texto de J4 muda no App
+  AVX); retirar guarda quando retirou e mantém o registro do último "dar". No da criança, fica também quem deu,
+  declarando ser o responsável legal, com o nome dela naquela hora (DEC-167);
+- **o responsável pela criança** é quem o titular marca entre os adultos da casa (ele mesmo ou o pai ou a mãe que mora
+  na casa, DEC-173). Sem ninguém marcado, ninguém dá o da criança: nem o titular, que só dá se for o marcado. Quem
+  sai da casa deixa a criança sem responsável até o titular marcar outro, e o que ele deu continua, com a declaração;
+- **o que já usa:** a foto da câmera (o `fotoAutorizada`) e a situação do mordomo leem o consentimento do mordomo de
+  cada um. A localização e as mensagens ficam guardadas para a regra de chegar e sair e para o mordomo por mensagem,
+  que chegam depois;
+- os consentimentos saem com a pessoa e no "entregar a casa"; nada sai da casa.
 
 ## DEC-209 — As preferências de avisos na Central, com as de começo por papel
 

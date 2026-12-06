@@ -387,6 +387,74 @@ class TestePedidos(unittest.IsolatedAsyncioTestCase):
         await self.ajustar(self.marina, "tirar", {"id": "rafael"})
         self.assertIsNone(await self.arm.avisos_de("rafael"))
 
+    # Os consentimentos (J4 e, da criança, J1a)
+    async def test_o_consentimento_da_propria_pessoa(self):
+        self.integ.mensalidade = True
+        e = await self.estado(self.rafael)
+        self.assertEqual(e["ajustes"]["consentimentos"], {"mordomo": False, "mensagens": False, "localizacao": False})
+        self.assertFalse(e["seguranca"]["fotoAutorizada"])
+        self.assertTrue((await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": True}))["ok"])
+        e = await self.estado(self.rafael)
+        self.assertTrue(e["ajustes"]["consentimentos"]["mordomo"])
+        self.assertTrue(e["seguranca"]["fotoAutorizada"])
+        self.assertEqual(e["mordomo"]["situacao"], "atende")
+        reg = (await self.arm.consentimentos_de("rafael"))["mordomo"]
+        self.assertEqual((reg["versao"], reg["declarado_por"], reg["retirado_em"]), ("2026-12-06", None, None))
+        dado_em = reg["dado_em"]
+        # Retirar guarda quando, e o registro do "dar" fica
+        self.assertTrue((await self.ajustar(self.rafael, "consentimento", {"qual": "mordomo", "dar": False}))["ok"])
+        reg = (await self.arm.consentimentos_de("rafael"))["mordomo"]
+        self.assertFalse(reg["dado"])
+        self.assertEqual(reg["dado_em"], dado_em)
+        self.assertIsNotNone(reg["retirado_em"])
+        self.assertEqual((await self.estado(self.rafael))["mordomo"]["situacao"], "sem-consentimento")
+        # A localização do adulto aparece para quem vê as pessoas (a regra de chegar e sair, DEC-059)
+        await self.ajustar(self.rafael, "consentimento", {"qual": "localizacao", "dar": True})
+        rafael = [x for x in (await self.estado(self.marina))["ajustes"]["pessoas"] if x["id"] == "rafael"][0]
+        self.assertEqual(rafael, {"id": "rafael", "nome": "Rafael", "papel": "morador", "localizacao": True})
+
+    async def test_o_consentimento_da_crianca_e_do_responsavel(self):
+        # Sem responsável marcado, ninguém dá; a criança nunca dá o dela (DEC-072, DEC-167)
+        for chave, dados in [(self.marina, {"qual": "mordomo", "dar": True, "pessoa": "theo"}),
+                             (self.theo, {"qual": "mordomo", "dar": True})]:
+            self.assertFalse((await self.ajustar(chave, "consentimento", dados))["ok"])
+        self.assertFalse((await self.ajustar(self.rafael, "responsavel", {"id": "theo", "quem": "rafael"}))["ok"])
+        self.assertFalse((await self.ajustar(self.marina, "responsavel", {"id": "theo", "quem": "theo"}))["ok"])
+        self.assertTrue((await self.ajustar(self.marina, "responsavel", {"id": "theo", "quem": "rafael"}))["ok"])
+        # O titular, que não é o responsável, não dá; o pai marcado dá, declarando ser o responsável legal
+        dar = {"qual": "mordomo", "dar": True, "pessoa": "theo"}
+        self.assertFalse((await self.ajustar(self.marina, "consentimento", dar))["ok"])
+        self.assertTrue((await self.ajustar(self.rafael, "consentimento", dar))["ok"])
+        reg = (await self.arm.consentimentos_de("theo"))["mordomo"]
+        self.assertEqual((reg["declarado_por"], reg["declarado_nome"]), ("rafael", "Rafael"))
+        theo = [x for x in (await self.estado(self.marina))["ajustes"]["pessoas"] if x["id"] == "theo"][0]
+        self.assertEqual((theo["responsavel"], theo["consentimentos"]["mordomo"]), ("rafael", True))
+        self.assertNotIn("localizacao", theo)
+        e = await self.estado(self.theo)
+        self.assertEqual((e["ajustes"]["consentimentos"]["mordomo"], e["ajustes"]["quemAutorizou"]), (True, "Rafael"))
+        self.assertTrue(e["seguranca"]["fotoAutorizada"])
+        # Quem sai deixa a criança sem responsável; o consentimento dado continua, com a declaração
+        self.assertTrue((await self.ajustar(self.marina, "tirar", {"id": "rafael"}))["ok"])
+        theo = [x for x in (await self.estado(self.marina))["ajustes"]["pessoas"] if x["id"] == "theo"][0]
+        self.assertIsNone(theo["responsavel"])
+        self.assertIsNone((await self.estado(self.theo))["ajustes"]["quemAutorizou"])
+        self.assertEqual((await self.arm.consentimentos_de("theo"))["mordomo"]["declarado_nome"], "Rafael")
+
+    async def test_os_consentimentos_que_nao_se_mudam(self):
+        for chave, oque, dados in [
+            (self.marina, "consentimento", {"qual": "whatsapp", "dar": True}),
+            (self.marina, "consentimento", {"qual": "mordomo", "dar": "sim"}),
+            (self.marina, "consentimento", {"qual": "mordomo", "dar": True, "pessoa": "rafael"}),
+            (self.marina, "responsavel", {"id": "rafael", "quem": "marina"}),
+        ]:
+            self.assertFalse((await self.ajustar(chave, oque, dados))["ok"], (oque, dados))
+        self.assertEqual(await self.arm.consentimentos_de("rafael"), {})
+
+    async def test_os_consentimentos_saem_com_a_pessoa(self):
+        await self.ajustar(self.rafael, "consentimento", {"qual": "mensagens", "dar": True})
+        await self.ajustar(self.marina, "tirar", {"id": "rafael"})
+        self.assertEqual(await self.arm.consentimentos_de("rafael"), {})
+
     async def test_por_e_tirar_os_limites(self):
         self.assertFalse((await self.ajustar(self.rafael, "pessoa", {"id": "theo", "limites": False}))["ok"])
         r = await self.ajustar(self.marina, "pessoa", {"id": "rafael", "limites": True,

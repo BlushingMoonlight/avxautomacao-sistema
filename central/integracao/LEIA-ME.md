@@ -57,9 +57,8 @@ O mordomo (a conversa, a foto de agora e o consentimento) entra com o PR 17 do
 - **O acesso de fora:** só os adultos, com a mensalidade; quem confere é a Central, e o portão só repassa (DEC-204).
 
 O que ainda responde "ainda não está ligado nesta Central": desfazer o que a casa fez, responder a um aviso e os
-outros ajustes (o responsável pela criança, o código novo de quem trocou de celular, montar uma regra, os
-consentimentos, o que o mordomo lembra), que ganham tabelas no passo 3, e o
-mordomo (PR 17).
+outros ajustes (o código novo de quem trocou de celular, montar uma regra, o que o mordomo lembra), que ganham
+tabelas no passo 3, e o mordomo (PR 17).
 
 **As pessoas e os convites (J1 e J1a, DEC-206):** o estado traz, ao titular e ao morador adulto, as pessoas (sem o
 celular e sem o instalador) e os convites pendentes, com o final do celular, o papel, quem convidou e o prazo (o
@@ -88,7 +87,13 @@ silêncio e, no titular, o lembrete de testar a sirene e os sensores, no `avx.pr
 De começo: os do papel no App AVX, nenhum por mensagem, o silêncio das 22h às 7h e o lembrete ligado. O aviso de
 segurança não se escolhe. Mandar os avisos (no celular e por mensagem) chega com o PR dos avisos.
 
-**O estado da casa ainda não está completo:** os consentimentos e o que o mordomo lembra vêm vazios, e os avisos e "A
+**Os consentimentos (J4 e, da criança, J1a; DEC-210):** um por finalidade (o mordomo, as mensagens e a localização),
+no `avx.consentimentos` (o `004_consentimentos.sql`). O "dar" guarda a data e a versão do texto
+(`TEXTO_CONSENTIMENTO`, no `nucleo/regras.py`: mudou o texto de J4 no App AVX, mude a versão); retirar guarda quando e
+mantém o registro do último "dar". Os da criança, só quem o titular marcou como responsável dá e retira, e fica
+guardado quem declarou. A foto da câmera e a situação do mordomo já leem o consentimento do mordomo.
+
+**O estado da casa ainda não está completo:** o que o mordomo lembra vem vazio, e os avisos e "A
 casa agiu" ainda não vêm. Eles chegam nos próximos PRs, com as tabelas deles.
 
 **O link da mensagem** (DEC-198, DEC-201): com o `codigo_central` no bloco `avx:` (o código desta Central, "AVX-" e os

@@ -11,7 +11,7 @@
 //   ?mensalidade=nao | parada   (dentro de casa, sem a mensalidade ou com o pagamento parado, DEC-011)
 //   ?lembra=vazio   (o mordomo ainda não guardou nada sobre a pessoa, J10)
 //   ?mordomo=vazia | sem-nome | openai | sem-consentimento   (a conversa com o mordomo, M: mordomo-simulado.js)
-//   ?responsavel=rafael   (o Rafael, e não a Marina, é o responsável pelo Theo, DEC-173)
+//   ?responsavel=rafael | nenhum   (o Rafael, e não a Marina, é o responsável pelo Theo, DEC-173; ou ninguém marcado)
 
 import { Central } from './central.js';
 import { MordomoSimulado } from './mordomo-simulado.js';
@@ -214,6 +214,7 @@ export class CentralSimulada extends Central {
     if (parametros.get('mensalidade') === 'parada') this.mensalidadeParada = true;
     // O pai que a titular marcou como responsável pela criança (DEC-167, DEC-173)
     if (parametros.get('responsavel') === 'rafael') this.aj.pessoas.find(x => x.id === 'theo').responsavel = 'rafael';
+    if (parametros.get('responsavel') === 'nenhum') delete this.aj.pessoas.find(x => x.id === 'theo').responsavel;
     this.mordomo = new MordomoSimulado(this, parametros);
     if (parametros.get('lembra') === 'vazio') for (const k of Object.keys(this.aj.lembra)) this.aj.lembra[k] = [];
   }

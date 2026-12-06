@@ -161,6 +161,7 @@ function umaPessoa(ctx, id, passo) {
     dado ? '<span class="selo selo--ok">Dado</span>' : '<span class="selo">Não dado</span>',
     responsavel ? `<button class="botao" type="button" data-acao="ajuste" data-oque="consentimento" data-pessoa="${esc(x.id)}" data-qual="${k}" data-dar="${!dado}">${dado ? 'Retirar' : 'Dar'}</button>` : '')).join('')}</ul>
     ${responsavel ? `<p class="texto-3">Ao dar, você declara que é ${eu?.genero === 'f' ? 'a' : 'o'} responsável legal ${x.genero === 'f' ? 'pela' : 'pelo'} ${esc(x.nome)}.</p>`
+    : !x.responsavel ? `<p class="texto-3">Primeiro, marque quem é ${x.genero === 'f' ? 'responsável por ela' : 'responsável por ele'}.</p>`
     : `<p class="texto-3">Quem dá e retira é ${/a$/.test(aj.pessoas.find(y => y.id === x.responsavel)?.nome || '') ? 'a' : 'o'} ${esc(aj.pessoas.find(y => y.id === x.responsavel)?.nome || 'responsável')}, ${x.genero === 'f' ? 'a responsável por ela' : 'o responsável por ele'}.</p>`}`);
 
   // Quem é o responsável legal pela criança: a titular declara, e marca o pai ou a mãe que mora na casa (DEC-167,

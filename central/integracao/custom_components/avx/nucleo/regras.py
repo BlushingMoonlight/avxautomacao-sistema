@@ -38,3 +38,8 @@ SILENCIO = ("22:00", "07:00")
 # começo, todos no App AVX e nenhum por mensagem: a mensagem pede o consentimento dela (DEC-039).
 AVISOS_DO_PAPEL = {"titular": ("cena", "agiu", "casa-vazia"), "morador": ("agiu", "casa-vazia"), "limites": ()}
 CANAIS = ("app", "mensagem")
+
+# Os consentimentos (J4, DEC-039, DEC-059) e a versão do texto de cada um, que fica guardada com o "dar" (DEC-210).
+# Mudou o texto de uma finalidade no App AVX (CONSENTIMENTOS, em app/js/telas/ajustes.js): mude a versão dela aqui.
+TEXTO_CONSENTIMENTO = {"mordomo": "2026-12-06", "mensagens": "2026-12-06", "localizacao": "2026-12-06"}
+FINALIDADES = tuple(TEXTO_CONSENTIMENTO)

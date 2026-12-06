@@ -180,6 +180,7 @@ const TELAS = [
   ['J1a · morador adulto', '', '#/ajustes/pessoas/rafael'],
   ['J1a · morador com limites', '', '#/ajustes/pessoas/theo'],
   ['J1a · o pai responsável', 'papel=morador&responsavel=rafael', '#/ajustes/pessoas/theo'],
+  ['J1a · sem responsável', 'responsavel=nenhum', '#/ajustes/pessoas/theo'],
   ['J1a · tirar da casa', '', '#/ajustes/pessoas/rafael/tirar'],
   ['J1a · passar a titularidade', '', '#/ajustes/pessoas/rafael/titularidade'],
   ['J1a · o que lembra da criança', '', '#/ajustes/pessoas/theo/lembra'],

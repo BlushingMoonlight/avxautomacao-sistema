@@ -21,6 +21,7 @@ class ArmazemMemoria:
         self.cenas: dict[str, dict] = {}          # as cenas da família e do mordomo: id -> cena
         self.favoritas: dict[str, list] = {}      # pessoa -> [id da cena]
         self.avisos: dict[str, dict] = {}         # pessoa -> as preferências de avisos (J3)
+        self.consentimentos: dict[str, dict] = {} # pessoa -> finalidade -> o registro (J4)
 
     # As pessoas
     async def pessoa(self, id_):
@@ -39,6 +40,7 @@ class ArmazemMemoria:
         self.pessoas.pop(id_, None)
         self.favoritas.pop(id_, None)
         self.avisos.pop(id_, None)
+        self.consentimentos.pop(id_, None)
 
     # Os códigos (só o resumo de cada um, nunca o código)
     async def gravar_codigo(self, codigo):
@@ -117,7 +119,6 @@ class ArmazemMemoria:
     async def gravar_favoritas(self, pessoa, lista):
         self.favoritas[pessoa] = list(lista)
 
-    # Entregar a casa (J8): sai tudo o que é das pessoas
     # As preferências de avisos (J3)
     async def avisos_de(self, pessoa):
         return deepcopy(self.avisos.get(pessoa))
@@ -125,5 +126,13 @@ class ArmazemMemoria:
     async def gravar_avisos(self, pessoa, dados):
         self.avisos[pessoa] = deepcopy(dados)
 
+    # Os consentimentos (J4): finalidade -> {dado, dado_em, versao, declarado_por, declarado_nome, retirado_em}
+    async def consentimentos_de(self, pessoa):
+        return deepcopy(self.consentimentos.get(pessoa, {}))
+
+    async def gravar_consentimento(self, pessoa, finalidade, registro):
+        self.consentimentos.setdefault(pessoa, {})[finalidade] = deepcopy(registro)
+
+    # Entregar a casa (J8): sai tudo o que é das pessoas
     async def apagar_tudo(self):
         self.__init__()
