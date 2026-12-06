@@ -285,8 +285,8 @@ sozinha se a nova não subir certo. `[Base: DEC-010, DEC-133, DEC-200]`
 1. Quando o titular cancela, muda ou vende o imóvel, ele pede o "entregar a casa" no App AVX. O mordomo não faz esse
    pedido.
 2. A AVX faz o reset em **até 15 dias**; enquanto espera, o titular vê o pedido e **pode desistir**.
-3. O reset **apaga tudo da Central**, inclusive as cenas de entrega, apaga as conversas daquela casa na Evolution e os
-   resumos dos números, apaga a chave da OpenAI daquela Central, cancela a mensalidade, tira os sinais técnicos do
+3. O reset **apaga tudo da Central**, inclusive as cenas de entrega, confere que nada daquela casa ficou na Evolution
+   (que não grava as conversas, DEC-220), apaga os resumos dos números, apaga a chave da OpenAI daquela Central, cancela a mensalidade, tira os sinais técnicos do
    servidor e **remove a Central do túnel**.
 4. **Fica na AVX:** o projeto da casa, para reinstalar se precisar, e o cadastro, pelos prazos da Política.
 5. A Central volta para o novo titular com uma chave nova no túnel e o projeto da casa recarregado. Se a casa mudou,

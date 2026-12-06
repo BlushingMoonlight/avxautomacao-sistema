@@ -83,7 +83,57 @@ pipeline de SQL voltaram (DEC-118).
 
 **Falta:**
 
-- a **Evolution** (quando o mordomo for construído) e o **Headscale** (quando a primeira Central for instalada).
+- a **Evolution** e o **Headscale**, que o Jean monta juntos, quando a primeira Central for instalada.
+
+### A Evolution sem gravar as conversas (DEC-220)
+
+Quando o Jean montar a Evolution da AVX, **dentro do projeto `avx` do Dokploy** (nada fora dele), com o modelo de
+Compose da Evolution. São só as variáveis e o registro do contêiner dela:
+
+1. No Dokploy, abra o projeto `avx` e o serviço da Evolution.
+2. Em "Environment", deixe estas linhas exatamente assim (troque as que já existirem com outro valor; as outras
+   variáveis do modelo ficam como estão):
+
+   ```
+   DATABASE_SAVE_DATA_INSTANCE=true
+   DATABASE_SAVE_DATA_NEW_MESSAGE=false
+   DATABASE_SAVE_MESSAGE_UPDATE=false
+   DATABASE_SAVE_DATA_CHATS=false
+   DATABASE_SAVE_DATA_CONTACTS=false
+   DATABASE_SAVE_DATA_HISTORIC=false
+   DATABASE_SAVE_DATA_LABELS=false
+   DATABASE_SAVE_IS_ON_WHATSAPP=false
+   DATABASE_DELETE_MESSAGE=false
+   LOG_LEVEL=ERROR,WARN,INFO,LOG
+   CHATWOOT_ENABLED=false
+   S3_ENABLED=false
+   OPENAI_ENABLED=false
+   TYPEBOT_ENABLED=false
+   DIFY_ENABLED=false
+   N8N_ENABLED=false
+   EVOAI_ENABLED=false
+   TELEMETRY_ENABLED=false
+FLOWISE_ENABLED=false
+WEBSOCKET_ENABLED=false
+RABBITMQ_ENABLED=false
+SQS_ENABLED=false
+PUSHER_ENABLED=false
+KAFKA_ENABLED=false
+NATS_ENABLED=false
+   ```
+
+3. No Compose do serviço da Evolution (não no do banco), acrescente embaixo do serviço:
+
+   ```yaml
+       logging:
+         driver: "none"
+   ```
+
+4. Salve e clique em "Deploy". Para investigar uma falha, tire as duas linhas do `logging`, faça o "Deploy", veja o
+   registro e ponha as duas linhas de volta.
+
+O webhook da instância, com o áudio no próprio aviso (`base64: true`), é montado pelo workflow do WhatsApp, quando o n8n
+estiver no túnel ([`mordomo.md`](mordomo.md), seção 4).
 
 ## 4. A troca do formulário, em PRs (concluída)
 

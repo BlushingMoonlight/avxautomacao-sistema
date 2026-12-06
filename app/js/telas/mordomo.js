@@ -72,7 +72,7 @@ export function mordomo(ctx, partes) {
   }
   if (passo === 'apagar') {
     return tela(`<p class="titulo">Apagar a sua conversa com ${para}?</p>
-      <p>Os pedidos e as respostas saem da Central, e não voltam. A conversa por mensagem fica guardada na AVX até você retirar aquele consentimento ou sair da casa; o que está no seu celular fica com você. O que ${para} lembra de você fica em O que o mordomo lembra.</p>
+      <p>Os pedidos e as respostas saem da Central, e não voltam, também os que você fez por mensagem; o que está no seu celular fica com você. O que ${para} lembra de você fica em O que o mordomo lembra.</p>
       <button class="botao botao--perigo botao--largo" type="button" data-acao="apagar-conversa" data-depois="${esc(base)}">Apagar</button>
       <a class="botao botao--largo" href="${esc(base)}">Agora não</a>`);
   }

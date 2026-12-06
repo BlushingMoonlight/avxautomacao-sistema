@@ -106,8 +106,8 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   entrega** (o titular desliga as que não quiser, DEC-046). Os "quando" incluem a **localização do celular** (chegar e
   sair), com consentimento próprio de cada pessoa localizada (DEC-059, DEC-064) e só com a mensalidade (DEC-060) (DEC-045; risco registrado: mais um
   dado pessoal sai do aparelho).
-- **A foto da câmera pelo WhatsApp** vai na conversa e fica guardada na Evolution (DEC-052; risco registrado: imagem de
-  dentro da casa guardada fora dela).
+- **A foto da câmera pelo WhatsApp** vai na conversa e fica no celular de quem pediu; a Evolution da AVX não grava
+  (DEC-052, DEC-220).
 
 ## Casa e nuvem (DEC-009, DEC-015, DEC-017, DEC-043, DEC-047, DEC-042, DEC-053)
 
@@ -117,8 +117,8 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   escolher).
 - **O que sai:** tudo o que for preciso para o produto funcionar, numa **lista fechada** no [`fluxo/dados.md`](../fluxo/dados.md) (seção 9), cada
   dado com destino e finalidade (DEC-015). O que sai: o pedido com o contexto completo, o áudio
-  do pedido e a foto da câmera (OpenAI), as conversas do WhatsApp (só o texto e as fotos pedidas por lá,
-  guardadas para sempre na **Evolution própria da AVX**, até o "entregar a casa", DEC-043, DEC-053), os avisos, os sinais técnicos, o acesso de fora (o mesmo que o App AVX dentro de casa, só na hora
+  do pedido e a foto da câmera (OpenAI), as conversas do WhatsApp (pela **Evolution própria da AVX**, que só
+  entrega e não grava, DEC-053, DEC-220), os avisos, os sinais técnicos, o acesso de fora (o mesmo que o App AVX dentro de casa, só na hora
   do uso, DEC-042) e o projeto da casa.
 - **A casa funciona inteira sem internet:** param só o mordomo e o acesso de fora (o do morador e o da AVX) (DEC-015).
 - **O projeto próprio da AVX** (ADR 0011, DEC-053): o n8n e a Evolution da AVX ficam num projeto só dela no Dokploy;
@@ -162,8 +162,8 @@ A meta de toques é a do Toada: o que é de todo dia a 1 ou 2 toques (ou frases)
   do morador. O encarregado de dados é o Jean.
 - **Dados sensíveis:** voz, imagem e biometria. A biometria fica na fechadura: o produto só recebe "abriu" ou "não
   abriu" (DEC-014).
-- **A voz não é guardada de ninguém:** vira texto na OpenAI, só o áudio do pedido, sem nome (DEC-020). A Evolution guarda
-  só o texto do WhatsApp: o áudio é apagado depois de virar texto (DEC-043).
+- **A voz não é guardada de ninguém:** vira texto na OpenAI, só o áudio do pedido, sem nome (DEC-020). A Evolution não
+  grava nada do WhatsApp (DEC-220).
 - **A Política de Privacidade e os Termos mudam antes do primeiro cliente** (DEC-015): a lista do que precisa estar
   neles, com os riscos, está em [juridico/politica-e-termos.md](../juridico/politica-e-termos.md).
 - **O produto percebe presença, não identifica pessoas.** Um número desconhecido no WhatsApp recebe uma resposta
